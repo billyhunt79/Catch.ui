@@ -37,7 +37,12 @@ class _MessageViewState extends State<MessageView> {
     final GetMessage = getMessageC.asFunction<GetJsonBlobFromStrStrIntFn>();
 
     _updateMessageCount(context, NumMessages);
-    timer = Timer.periodic(Duration(seconds: 1), (Timer t) => _updateMessageCount(context, NumMessages));
+    if (timer == null) {
+      timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
+        print("tick");
+        _updateMessageCount(context, NumMessages);
+      });
+    }
 
 
     return ProxyProvider0(
@@ -64,6 +69,11 @@ class _MessageViewState extends State<MessageView> {
   }
 
   Future _updateMessageCount(BuildContext context, GetIntFromStrStrFn cfn) async {
+    if (!mounted) {
+      if (timer != null && timer.isActive) timer.cancel();
+      return;
+    }
+
     setState(() {
       conversationNumMessages = cfn(
         Utf8.toUtf8(widget.profileOnion), widget.profileOnion.length,

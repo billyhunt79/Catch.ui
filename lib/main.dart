@@ -29,7 +29,7 @@ class FlwtchState extends State<Flwtch> {
     // ignore: non_constant_identifier_names
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
 
-    var cwtchDir = "/home/erinn/.cwtch/dev/";
+    var cwtchDir = "/home/sarah/.cwtch/dev/";
     StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length);
 
     return Provider<FlwtchState>(
