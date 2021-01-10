@@ -4,6 +4,27 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
+import 'package:flutter/services.dart';
+import 'dart:io' show Platform;
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
+import 'model.dart' as model;
+import 'dart:collection';
+import 'dart:convert';
+import 'package:flutter/material.dart';
+
+typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length);
+typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len);
+
+typedef access_cwtch_eventbus_function = Void Function();
+typedef NextEventFn = void Function();
+
+
+typedef get_json_blob_void_function = Pointer<Utf8> Function();
+typedef GetJsonBlobVoidFn = Pointer<Utf8> Function();
+
+typedef get_json_blob_string_function = Pointer<Utf8> Function(Pointer<Utf8> str, Int32 length);
+typedef GetJsonBlobStringFn = Pointer<Utf8> Function(Pointer<Utf8> str,int len);
 
 void main() => runApp(Flwtch());
 
@@ -20,16 +41,56 @@ class FlwtchState extends State<Flwtch> {
   DynamicLibrary library;
   AppModel appStatus;
 
+  static const appInfoPlatform = const MethodChannel('test.flutter.dev/applicationInfo');
+  var androidLibraryDir = "";
+  var androidHomeDirectory = "";
+
+  @override
+  initState() {
+    super.initState();
+
+    if (Platform.isAndroid) {
+      getApplicationDocumentsDirectory().then((directory) =>
+      {
+        setState(() {
+          print("androidHomeDir = $directory");
+          androidHomeDirectory = directory.path;
+        })
+      });
+
+      appInfoPlatform.invokeMethod('getNativeLibDir').then((value) =>
+      {
+        setState(() {
+          print("nativeLibraryDir = $value");
+          androidLibraryDir = value;
+        })
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     library = DynamicLibrary.open("libCwtch.so");
     appStatus = AppModel(library: library);
 
+    String home = "";
+    Map<String, String> envVars = Platform.environment;
+    if (Platform.isMacOS) {
+      home = envVars['HOME'];
+    } else if (Platform.isLinux) {
+      home = envVars['HOME'];
+    } else if (Platform.isWindows) {
+      home = envVars['UserProfile'];
+    } else if (Platform.isAndroid) {
+      home = androidHomeDirectory;
+    }
+
     var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("StartCwtch");
     // ignore: non_constant_identifier_names
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
 
-    var cwtchDir = "/home/sarah/.cwtch/dev/";
+    var cwtchDir = path.join(home, ".cwtch/dev/");
+    print("cwtchDir $cwtchDir");
     StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length);
 
     return Provider<FlwtchState>(
