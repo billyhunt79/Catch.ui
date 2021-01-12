@@ -29,32 +29,20 @@ class _MessageViewState extends State<MessageView> {
   }
 
   Widget _buildMessageView(BuildContext context) {
-    var numMessagesC = Provider.of<FlwtchState>(context).library.lookup<NativeFunction<get_int_from_str_str_function>>("NumMessages");
-    // ignore: non_constant_identifier_names
-    final NumMessages = numMessagesC.asFunction<GetIntFromStrStrFn>();
-    var getMessageC = Provider.of<FlwtchState>(context).library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("GetMessage");
-    // ignore: non_constant_identifier_names
-    final GetMessage = getMessageC.asFunction<GetJsonBlobFromStrStrIntFn>();
-
-    _updateMessageCount(context, NumMessages);
+    _updateMessageCount(context);
     if (timer == null) {
       timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
         print("tick");
-        _updateMessageCount(context, NumMessages);
+        _updateMessageCount(context);
       });
     }
-
 
     return ProxyProvider0(
         update: (_, __) => MessageCounter(conversationNumMessages),
         child: ListView.builder(
       itemCount: conversationNumMessages,
       itemBuilder: (context, index) {
-        Pointer<Utf8> jsonMessageBytes = GetMessage(
-            Utf8.toUtf8(widget.profileOnion), widget.profileOnion.length,
-            Utf8.toUtf8(widget.conversationHandle), widget.conversationHandle.length,
-            index);
-        String jsonMessage = Utf8.fromUtf8(jsonMessageBytes);
+        String jsonMessage = Provider.of<FlwtchState>(context).cwtch.GetMessage(widget.profileOnion, widget.conversationHandle, index);
         //print(jsonMessage);
         dynamic messageWrapper = jsonDecode(jsonMessage);
         dynamic message = jsonDecode(messageWrapper['Message']);
@@ -68,18 +56,13 @@ class _MessageViewState extends State<MessageView> {
     ));
   }
 
-  Future _updateMessageCount(BuildContext context, GetIntFromStrStrFn cfn) async {
+  Future _updateMessageCount(BuildContext context) async {
     if (!mounted) {
       if (timer != null && timer.isActive) timer.cancel();
       return;
     }
-
     setState(() {
-      conversationNumMessages = cfn(
-        Utf8.toUtf8(widget.profileOnion), widget.profileOnion.length,
-        Utf8.toUtf8(widget.conversationHandle),
-        widget.conversationHandle.length,
-      );
+      conversationNumMessages = Provider.of<FlwtchState>(context).cwtch.NumMessages(widget.profileOnion,  widget.conversationHandle);
     });
   }
 }

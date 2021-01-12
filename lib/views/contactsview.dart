@@ -31,15 +31,10 @@ class _ContactsViewState extends State<ContactsView> {
 
 
   Widget _buildContactList() {
-    var getContactsC = Provider.of<FlwtchState>(context).library.lookup<NativeFunction<get_json_blob_string_function>>("GetContacts");
-    // ignore: non_constant_identifier_names
-    final GetContacts = getContactsC.asFunction<GetJsonBlobStringFn>();
-
     return StreamBuilder<String>(
       stream: Provider.of<FlwtchState>(context).appStatus.contactEvents(),
       builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-        Pointer<Utf8> jsonContactBytes = GetContacts(Utf8.toUtf8(widget.profileOnion), widget.profileOnion.length);
-        String jsonContacts = Utf8.fromUtf8(jsonContactBytes);
+        String jsonContacts = Provider.of<FlwtchState>(context).cwtch.GetContacts(widget.profileOnion);
         print(jsonContacts);
         List<dynamic> contacts = jsonDecode(jsonContacts);
 

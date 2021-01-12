@@ -24,12 +24,8 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     }
 
     if (_profiles.length < 1) {
-      var getProfilesC = Provider.of<FlwtchState>(context).library.lookup<NativeFunction<get_json_blob_void_function>>("GetProfiles");
-      // ignore: non_constant_identifier_names
-      final GetProfiles = getProfilesC.asFunction<GetJsonBlobVoidFn>();
 
-      Pointer<Utf8> jsonProfilesBytes = GetProfiles();
-      String jsonProfiles = Utf8.fromUtf8(jsonProfilesBytes);
+      String jsonProfiles = Provider.of<FlwtchState>(context).cwtch.GetProfiles();
       print(jsonProfiles);
 
       Map<String, dynamic> profiles = jsonDecode(jsonProfiles);
@@ -84,11 +80,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
           subtitle: Text(profile.onion),
           onTap: () {
             setState(() {
-              var selectProfileC = Provider.of<FlwtchState>(context, listen:false).library.lookup<NativeFunction<get_json_blob_string_function>>("SelectProfile");
-              // ignore: non_constant_identifier_names
-              final SelectProfile = selectProfileC.asFunction<GetJsonBlobStringFn>();
-
-              SelectProfile(Utf8.toUtf8(profile.onion), profile.onion.length);
+              Provider.of<FlwtchState>(context, listen:false).cwtch.SelectProfile(profile.onion);
               _pushContactList(profile.onion);
             });
           },

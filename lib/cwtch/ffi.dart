@@ -1,0 +1,115 @@
+import 'dart:ffi';
+
+import 'package:ffi/ffi.dart';
+import 'package:flutter_app/cwtch/cwtch.dart';
+
+/////////////////////
+///   Cwtch API   ///
+/////////////////////
+
+typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length);
+typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len);
+
+typedef access_cwtch_eventbus_function = Void Function();
+typedef NextEventFn = void Function();
+
+typedef get_json_blob_void_function = Pointer<Utf8> Function();
+typedef GetJsonBlobVoidFn = Pointer<Utf8> Function();
+
+typedef get_json_blob_string_function = Pointer<Utf8> Function(Pointer<Utf8> str, Int32 length);
+typedef GetJsonBlobStringFn = Pointer<Utf8> Function(Pointer<Utf8> str,int len);
+
+//func NumMessages(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int) (n C.int) {
+typedef get_int_from_str_str_function = Int32 Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
+typedef GetIntFromStrStrFn = int Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
+
+//func GetMessage(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int, message_index C.int) *C.char {
+typedef get_json_blob_from_str_str_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32);
+typedef GetJsonBlobFromStrStrIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int);
+
+typedef acn_events_function = Pointer<Utf8> Function();
+typedef ACNEventsFn =  Pointer<Utf8> Function();
+
+class CwtchFfi implements Cwtch {
+  DynamicLibrary library;
+
+  CwtchFfi() {
+    library = DynamicLibrary.open("libCwtch.so");
+  }
+
+  void Start(String appDir, String torPath) {
+    var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("StartCwtch");
+    // ignore: non_constant_identifier_names
+    final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
+    StartCwtch(Utf8.toUtf8(appDir), appDir.length);
+  }
+
+  void SelectProfile(String onion) {
+    var selectProfileC = library.lookup<NativeFunction<get_json_blob_string_function>>("SelectProfile");
+    // ignore: non_constant_identifier_names
+    final SelectProfile = selectProfileC.asFunction<GetJsonBlobStringFn>();
+
+    SelectProfile(Utf8.toUtf8(onion), onion.length);
+  }
+
+  String ACNEvents() {
+    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
+        "ACNEvents");
+    // ignore: non_constant_identifier_names
+    final ACNEvents = acnEventsC.asFunction<ACNEventsFn>();
+
+    Pointer<Utf8> result = ACNEvents();
+    String event = Utf8.fromUtf8(result);
+    return event;
+  }
+
+
+  String ContactEvents() {
+    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
+        "ContactEvents");
+    // ignore: non_constant_identifier_names
+    final ContactEvents = acnEventsC.asFunction<ACNEventsFn>();
+
+    Pointer<Utf8> result = ContactEvents();
+    String event = Utf8.fromUtf8(result);
+    return event;
+  }
+
+  String GetProfiles() {
+    var getProfilesC = library.lookup<NativeFunction<get_json_blob_void_function>>("GetProfiles");
+    // ignore: non_constant_identifier_names
+    final GetProfiles = getProfilesC.asFunction<GetJsonBlobVoidFn>();
+
+    Pointer<Utf8> jsonProfilesBytes = GetProfiles();
+    String jsonProfiles = Utf8.fromUtf8(jsonProfilesBytes);
+    return jsonProfiles;
+  }
+
+  String GetContacts(String onion) {
+    var getContactsC = library.lookup<NativeFunction<get_json_blob_string_function>>("GetContacts");
+    // ignore: non_constant_identifier_names
+    final GetContacts = getContactsC.asFunction<GetJsonBlobStringFn>();
+    Pointer<Utf8> jsonContactBytes = GetContacts(Utf8.toUtf8(onion), onion.length);
+    String jsonContacts = Utf8.fromUtf8(jsonContactBytes);
+    return jsonContacts;
+  }
+
+  int NumMessages(String profile, String handle) {
+    var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("NumMessages");
+    // ignore: non_constant_identifier_names
+    final NumMessages = numMessagesC.asFunction<GetIntFromStrStrFn>();
+
+    int num = NumMessages(Utf8.toUtf8(profile), profile.length, Utf8.toUtf8(handle), handle.length);
+    return num;
+  }
+
+  String GetMessage(String profile, String handle, int index) {
+    var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("GetMessage");
+    // ignore: non_constant_identifier_names
+    final GetMessage = getMessageC.asFunction<GetJsonBlobFromStrStrIntFn>();
+
+    Pointer<Utf8> jsonMessageBytes =  GetMessage(Utf8.toUtf8(profile), profile.length, Utf8.toUtf8(handle), handle.length, index);
+    String jsonMessage = Utf8.fromUtf8(jsonMessageBytes);
+    return jsonMessage;
+  }
+}

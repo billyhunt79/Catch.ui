@@ -1,30 +1,13 @@
-import 'dart:ffi';
-import 'package:ffi/ffi.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_app/cwtch/ffi.dart';
 import 'package:provider/provider.dart';
+import 'cwtch/cwtch.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
 import 'package:flutter/services.dart';
 import 'dart:io' show Platform;
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
-import 'model.dart' as model;
-import 'dart:collection';
-import 'dart:convert';
-import 'package:flutter/material.dart';
-
-typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length);
-typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len);
-
-typedef access_cwtch_eventbus_function = Void Function();
-typedef NextEventFn = void Function();
-
-
-typedef get_json_blob_void_function = Pointer<Utf8> Function();
-typedef GetJsonBlobVoidFn = Pointer<Utf8> Function();
-
-typedef get_json_blob_string_function = Pointer<Utf8> Function(Pointer<Utf8> str, Int32 length);
-typedef GetJsonBlobStringFn = Pointer<Utf8> Function(Pointer<Utf8> str,int len);
 
 void main() => runApp(Flwtch());
 
@@ -38,7 +21,7 @@ class Flwtch extends StatefulWidget {
 class FlwtchState extends State<Flwtch> {
   final TextStyle biggerFont = const TextStyle(fontSize: 18);
 
-  DynamicLibrary library;
+  Cwtch cwtch;
   AppModel appStatus;
 
   static const appInfoPlatform = const MethodChannel('test.flutter.dev/applicationInfo');
@@ -70,8 +53,10 @@ class FlwtchState extends State<Flwtch> {
 
   @override
   Widget build(BuildContext context) {
-    library = DynamicLibrary.open("libCwtch.so");
-    appStatus = AppModel(library: library);
+
+    cwtch = CwtchFfi();
+
+    appStatus = AppModel(cwtch: cwtch);
 
     String home = "";
     Map<String, String> envVars = Platform.environment;
@@ -85,13 +70,9 @@ class FlwtchState extends State<Flwtch> {
       home = androidHomeDirectory;
     }
 
-    var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("StartCwtch");
-    // ignore: non_constant_identifier_names
-    final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
-
     var cwtchDir = path.join(home, ".cwtch/dev/");
     print("cwtchDir $cwtchDir");
-    StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length);
+    cwtch.Start(cwtchDir, "tor");
 
     return Provider<FlwtchState>(
         create: (_) => this,
