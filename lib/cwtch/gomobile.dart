@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:async';
@@ -18,31 +20,20 @@ class CwtchGomobile implements Cwtch {
   static const appInfoPlatform = const MethodChannel('test.flutter.dev/applicationInfo');
   static const cwtchPlatform = const MethodChannel('cwtch');
 
-  var androidLibraryDir = "";
-  var androidHomeDirectory = "";
+  Future<String> androidLibraryDir;
+  Future<Directory> androidHomeDirectory;
 
   CwtchGomobile() {
-    print("CwtchGomobile()");
-    /*getApplicationDocumentsDirectory().then((directory) =>
-    {
-        print("androidHomeDir = $directory"),
-        androidHomeDirectory = directory.path
-    });
-
-    appInfoPlatform.invokeMethod('getNativeLibDir').then((value) =>
-    {
-        print("nativeLibraryDir = $value"),
-        androidLibraryDir = value
-    });*/
+    print("gomobile.dart: CwtchGomobile()");
+    androidHomeDirectory = getApplicationDocumentsDirectory();
+    androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
   }
 
-  void Start() async {
-    var androidHome = getApplicationDocumentsDirectory();
-    var androidLibDir = appInfoPlatform.invokeMethod('getNativeLibDir');
-
-    var cwtchDir = path.join((await androidHome).path, ".cwtch/dev/");
-    String torPath = path.join(await androidLibDir, "libtor.so");
-    print("gomobile.dart: Start($cwtchDir, $torPath)");
+  Future<void> Start() async {
+    print("gomobile.dart: Start()...");
+    var cwtchDir = path.join((await androidHomeDirectory).path, ".cwtch/dev/");
+    String torPath = path.join(await androidLibraryDir, "libtor.so");
+    print("gomobile.dart: Start invokeMethod Start($cwtchDir, $torPath)...");
     cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
   }
 
@@ -58,6 +49,7 @@ class CwtchGomobile implements Cwtch {
   }
 
   Future<String> GetProfiles() {
+    print("gomobile.dart: GetProfiles()");
     return cwtchPlatform.invokeMethod("GetProfiles");
   }
 

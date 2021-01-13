@@ -1,5 +1,5 @@
 abstract class Cwtch {
-  void Start();
+  Future<void> Start();
 
   void SelectProfile(String onion);
 

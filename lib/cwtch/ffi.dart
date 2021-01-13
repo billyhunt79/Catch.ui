@@ -39,7 +39,7 @@ class CwtchFfi implements Cwtch {
     library = DynamicLibrary.open("libCwtch.so");
   }
 
-  void Start() {
+  Future<void> Start() {
     String home = "";
     Map<String, String> envVars = Platform.environment;
     if (Platform.isLinux) {

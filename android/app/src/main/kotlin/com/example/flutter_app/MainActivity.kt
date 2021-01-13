@@ -52,6 +52,7 @@ class MainActivity: FlutterActivity() {
                 Log.i("MainActivity.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
                 Cwtch.startCwtch(appDir, torPath)
             }
+            "GetProfiles" -> result.success(Cwtch.getProfiles())
             else -> result.notImplemented()
         }
     }

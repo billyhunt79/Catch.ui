@@ -15,31 +15,10 @@ class ProfileMgrView extends StatefulWidget {
 }
 
 class _ProfileMgrViewState extends State<ProfileMgrView> {
-  HashMap<String, ProfileModel> _profiles;
-
   @override
   Widget build(BuildContext context) {
-    if (_profiles == null) {
-      _profiles = new HashMap<String, ProfileModel>();
-    }
-
-    if (_profiles.length < 1) {
-
-      String jsonProfiles = Provider.of<FlwtchState>(context).cwtch.GetProfiles();
-      print(jsonProfiles);
-
-      Map<String, dynamic> profiles = jsonDecode(jsonProfiles);
-
-      profiles.forEach((onion,nick) {
-        ProfileModel profile1 = new ProfileModel();
-        profile1.onion = onion;
-        profile1.nickname = nick;
-        profile1.creationDate = "4 jan 2020";
-        profile1.contacts = new HashMap<String, ContactModel>();
-
-        _profiles.putIfAbsent(profile1.onion, () => profile1);
-      });
-    }
+    print("ProfileMgrViewState.build()");
+    //HashMap<String, ProfileModel> _profiles = Provider.of<FlwtchState>(context).profiles;
 
     return Scaffold (
       appBar: AppBar(
@@ -66,11 +45,11 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   String getNick(String profile, String contact) {
-    return contact == profile ? "me" : _profiles[profile].contacts[contact].nickname;
+    return contact == profile ? "me" : Provider.of<FlwtchState>(context).profiles[profile].contacts[contact].nickname;
   }
 
   Widget _buildProfileManager() {
-    final tiles = _profiles.values.map(
+    final tiles = Provider.of<FlwtchState>(context).profiles.values.map(
           (ProfileModel profile) {
         return ListTile(
           title: Text(
