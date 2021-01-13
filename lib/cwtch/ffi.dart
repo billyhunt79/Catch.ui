@@ -1,4 +1,6 @@
 import 'dart:ffi';
+import 'dart:io';
+import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter_app/cwtch/cwtch.dart';
@@ -7,8 +9,8 @@ import 'package:flutter_app/cwtch/cwtch.dart';
 ///   Cwtch API   ///
 /////////////////////
 
-typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length);
-typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len);
+typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
+typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len, Pointer<Utf8> tor, int torLen);
 
 typedef access_cwtch_eventbus_function = Void Function();
 typedef NextEventFn = void Function();
@@ -37,15 +39,25 @@ class CwtchFfi implements Cwtch {
     library = DynamicLibrary.open("libCwtch.so");
   }
 
-  void Start(String appDir, String torPath) {
-    var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("StartCwtch");
+  void Start() {
+    String home = "";
+    Map<String, String> envVars = Platform.environment;
+    if (Platform.isLinux) {
+      home = envVars['HOME'];
+    } else if (Platform.isWindows) {
+      home = envVars['UserProfile'];
+    }
+    var cwtchDir = path.join(home, ".cwtch/dev/");
+    print("cwtchDir $cwtchDir");
+
+    var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("c_StartCwtch");
     // ignore: non_constant_identifier_names
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
-    StartCwtch(Utf8.toUtf8(appDir), appDir.length);
+    StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length, Utf8.toUtf8(""), 0);
   }
 
   void SelectProfile(String onion) {
-    var selectProfileC = library.lookup<NativeFunction<get_json_blob_string_function>>("SelectProfile");
+    var selectProfileC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_SelectProfile");
     // ignore: non_constant_identifier_names
     final SelectProfile = selectProfileC.asFunction<GetJsonBlobStringFn>();
 
@@ -54,7 +66,7 @@ class CwtchFfi implements Cwtch {
 
   String ACNEvents() {
     var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
-        "ACNEvents");
+        "c_ACNEvents");
     // ignore: non_constant_identifier_names
     final ACNEvents = acnEventsC.asFunction<ACNEventsFn>();
 
@@ -66,7 +78,7 @@ class CwtchFfi implements Cwtch {
 
   String ContactEvents() {
     var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
-        "ContactEvents");
+        "c_ContactEvents");
     // ignore: non_constant_identifier_names
     final ContactEvents = acnEventsC.asFunction<ACNEventsFn>();
 
@@ -75,8 +87,8 @@ class CwtchFfi implements Cwtch {
     return event;
   }
 
-  String GetProfiles() {
-    var getProfilesC = library.lookup<NativeFunction<get_json_blob_void_function>>("GetProfiles");
+  Future<String> GetProfiles() async {
+    var getProfilesC = library.lookup<NativeFunction<get_json_blob_void_function>>("c_GetProfiles");
     // ignore: non_constant_identifier_names
     final GetProfiles = getProfilesC.asFunction<GetJsonBlobVoidFn>();
 
@@ -86,7 +98,7 @@ class CwtchFfi implements Cwtch {
   }
 
   String GetContacts(String onion) {
-    var getContactsC = library.lookup<NativeFunction<get_json_blob_string_function>>("GetContacts");
+    var getContactsC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_GetContacts");
     // ignore: non_constant_identifier_names
     final GetContacts = getContactsC.asFunction<GetJsonBlobStringFn>();
     Pointer<Utf8> jsonContactBytes = GetContacts(Utf8.toUtf8(onion), onion.length);
@@ -95,7 +107,7 @@ class CwtchFfi implements Cwtch {
   }
 
   int NumMessages(String profile, String handle) {
-    var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("NumMessages");
+    var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
     // ignore: non_constant_identifier_names
     final NumMessages = numMessagesC.asFunction<GetIntFromStrStrFn>();
 
@@ -104,7 +116,7 @@ class CwtchFfi implements Cwtch {
   }
 
   String GetMessage(String profile, String handle, int index) {
-    var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("GetMessage");
+    var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("c_GetMessage");
     // ignore: non_constant_identifier_names
     final GetMessage = getMessageC.asFunction<GetJsonBlobFromStrStrIntFn>();
 

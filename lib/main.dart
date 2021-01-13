@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/cwtch/ffi.dart';
+import 'package:flutter_app/cwtch/gomobile.dart';
 import 'package:provider/provider.dart';
 import 'cwtch/cwtch.dart';
 import 'model.dart';
@@ -24,55 +25,23 @@ class FlwtchState extends State<Flwtch> {
   Cwtch cwtch;
   AppModel appStatus;
 
-  static const appInfoPlatform = const MethodChannel('test.flutter.dev/applicationInfo');
-  var androidLibraryDir = "";
-  var androidHomeDirectory = "";
+
 
   @override
   initState() {
     super.initState();
 
     if (Platform.isAndroid) {
-      getApplicationDocumentsDirectory().then((directory) =>
-      {
-        setState(() {
-          print("androidHomeDir = $directory");
-          androidHomeDirectory = directory.path;
-        })
-      });
-
-      appInfoPlatform.invokeMethod('getNativeLibDir').then((value) =>
-      {
-        setState(() {
-          print("nativeLibraryDir = $value");
-          androidLibraryDir = value;
-        })
-      });
+      cwtch = CwtchGomobile();
+    } else {
+      cwtch = CwtchFfi();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-
-    cwtch = CwtchFfi();
-
     appStatus = AppModel(cwtch: cwtch);
-
-    String home = "";
-    Map<String, String> envVars = Platform.environment;
-    if (Platform.isMacOS) {
-      home = envVars['HOME'];
-    } else if (Platform.isLinux) {
-      home = envVars['HOME'];
-    } else if (Platform.isWindows) {
-      home = envVars['UserProfile'];
-    } else if (Platform.isAndroid) {
-      home = androidHomeDirectory;
-    }
-
-    var cwtchDir = path.join(home, ".cwtch/dev/");
-    print("cwtchDir $cwtchDir");
-    cwtch.Start(cwtchDir, "tor");
+    cwtch.Start();
 
     return Provider<FlwtchState>(
         create: (_) => this,

@@ -1,12 +1,12 @@
 abstract class Cwtch {
-  void Start(String appDir, String torPath) ;
+  void Start();
 
   void SelectProfile(String onion);
 
   String ACNEvents();
   String ContactEvents();
 
-  String GetProfiles();
+  Future<String> GetProfiles();
   String GetContacts(String onion);
 
   int NumMessages(String profile, String handle);
