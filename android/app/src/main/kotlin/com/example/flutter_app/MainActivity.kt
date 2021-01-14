@@ -52,7 +52,35 @@ class MainActivity: FlutterActivity() {
                 Log.i("MainActivity.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
                 Cwtch.startCwtch(appDir, torPath)
             }
+            "SelectProfile" -> {
+                val onion = (call.argument("profile") as? String) ?: "";
+                Cwtch.selectProfile(onion)
+            }
             "GetProfiles" -> result.success(Cwtch.getProfiles())
+            "ACNEvents" -> result.success(Cwtch.acnEvents())
+            "ContactEvents" -> result.success(Cwtch.contactEvents())
+            "GetContacts" -> {
+                val onion = (call.argument("profile") as? String) ?: "";
+                result.success(Cwtch.getContacts(onion))
+            }
+            "NumMessages" -> {
+                val profile = (call.argument("profile") as? String) ?: "";
+                val handle = (call.argument("contact") as? String) ?: "";
+                result.success(Cwtch.numMessages(profile, handle))
+            }
+            "GetMessage" -> {
+                val profile = (call.argument("profile") as? String) ?: "";
+                val handle = (call.argument("contact") as? String) ?: "";
+                val index = (call.argument("index") as? Long) ?: 0;
+                result.success(Cwtch.getMessage(profile, handle, index))
+            }
+            "GetMessages" -> {
+                val profile = (call.argument("profile") as? String) ?: "";
+                val handle = (call.argument("contact") as? String) ?: "";
+                val start = (call.argument("start") as? Long) ?: 0;
+                val end = (call.argument("end") as? Long) ?: 0;
+                result.success(Cwtch.getMessages(profile, handle, start, end))
+            }
             else -> result.notImplemented()
         }
     }

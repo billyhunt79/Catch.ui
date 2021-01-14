@@ -26,6 +26,12 @@ class ContactModel {
   ContactModel({this.onion, this.nickname, this.status});
 }
 
+class MessageModel {
+  String Timestamp;
+  bool Acknowledged;
+  String Message;
+}
+
 /////////////
 ///  ACN  ///
 /////////////
@@ -38,7 +44,7 @@ class AppModel {
 
   Stream<String> contactEvents() async* {
     while (true) {
-      String event = cwtch.ContactEvents();
+      String event = await cwtch.ContactEvents();
       if (event != "") {
         print(event);
         yield event;
@@ -50,7 +56,7 @@ class AppModel {
 
   Stream<String> torStatus() async* {
     while (true) {
-      String event = cwtch.ACNEvents();
+      String event = await cwtch.ACNEvents();
       if (event != "") {
         yield event;
       } else {

@@ -29,6 +29,10 @@ typedef GetIntFromStrStrFn = int Function(Pointer<Utf8>, int, Pointer<Utf8>, int
 typedef get_json_blob_from_str_str_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32);
 typedef GetJsonBlobFromStrStrIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int);
 
+//func GetMessages(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int, start C.int, end C.int) *C.char {
+typedef get_json_blob_from_str_str_int_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32, Int32);
+typedef GetJsonBlobFromStrStrIntIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int, int);
+
 typedef acn_events_function = Pointer<Utf8> Function();
 typedef ACNEventsFn =  Pointer<Utf8> Function();
 
@@ -39,7 +43,7 @@ class CwtchFfi implements Cwtch {
     library = DynamicLibrary.open("libCwtch.so");
   }
 
-  Future<void> Start() {
+  Future<void> Start() async {
     String home = "";
     Map<String, String> envVars = Platform.environment;
     if (Platform.isLinux) {
@@ -56,7 +60,7 @@ class CwtchFfi implements Cwtch {
     StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length, Utf8.toUtf8(""), 0);
   }
 
-  void SelectProfile(String onion) {
+  void SelectProfile(String onion) async {
     var selectProfileC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_SelectProfile");
     // ignore: non_constant_identifier_names
     final SelectProfile = selectProfileC.asFunction<GetJsonBlobStringFn>();
@@ -64,7 +68,7 @@ class CwtchFfi implements Cwtch {
     SelectProfile(Utf8.toUtf8(onion), onion.length);
   }
 
-  String ACNEvents() {
+  Future<String> ACNEvents() async {
     var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
         "c_ACNEvents");
     // ignore: non_constant_identifier_names
@@ -76,7 +80,7 @@ class CwtchFfi implements Cwtch {
   }
 
 
-  String ContactEvents() {
+  Future<String> ContactEvents() async {
     var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
         "c_ContactEvents");
     // ignore: non_constant_identifier_names
@@ -97,7 +101,7 @@ class CwtchFfi implements Cwtch {
     return jsonProfiles;
   }
 
-  String GetContacts(String onion) {
+  Future<String> GetContacts(String onion) async {
     var getContactsC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_GetContacts");
     // ignore: non_constant_identifier_names
     final GetContacts = getContactsC.asFunction<GetJsonBlobStringFn>();
@@ -106,7 +110,7 @@ class CwtchFfi implements Cwtch {
     return jsonContacts;
   }
 
-  int NumMessages(String profile, String handle) {
+  Future<int> NumMessages(String profile, String handle) async {
     var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
     // ignore: non_constant_identifier_names
     final NumMessages = numMessagesC.asFunction<GetIntFromStrStrFn>();
@@ -115,7 +119,7 @@ class CwtchFfi implements Cwtch {
     return num;
   }
 
-  String GetMessage(String profile, String handle, int index) {
+  Future<String> GetMessage(String profile, String handle, int index) async {
     var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("c_GetMessage");
     // ignore: non_constant_identifier_names
     final GetMessage = getMessageC.asFunction<GetJsonBlobFromStrStrIntFn>();
@@ -123,5 +127,15 @@ class CwtchFfi implements Cwtch {
     Pointer<Utf8> jsonMessageBytes =  GetMessage(Utf8.toUtf8(profile), profile.length, Utf8.toUtf8(handle), handle.length, index);
     String jsonMessage = Utf8.fromUtf8(jsonMessageBytes);
     return jsonMessage;
+  }
+
+  Future<String> GetMessages(String profile, String handle, int start, int end) async {
+    var getMessagesC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_int_function>>("c_GetMessages");
+    // ignore: non_constant_identifier_names
+    final GetMessages = getMessagesC.asFunction<GetJsonBlobFromStrStrIntIntFn>();
+
+    Pointer<Utf8> jsonMessagesBytes =  GetMessages(Utf8.toUtf8(profile), profile.length, Utf8.toUtf8(handle), handle.length, start, end);
+    String jsonMessages = Utf8.fromUtf8(jsonMessagesBytes);
+    return jsonMessages;
   }
 }

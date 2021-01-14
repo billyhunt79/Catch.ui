@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_app/cwtch/cwtch.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
@@ -10,15 +11,22 @@ import 'dart:collection';
 import 'contactsview.dart';
 
 class ProfileMgrView extends StatefulWidget {
+  final Cwtch cwtch;
+
+  ProfileMgrView(this.cwtch);
+
   @override
-  _ProfileMgrViewState createState() => _ProfileMgrViewState();
+  _ProfileMgrViewState createState() => _ProfileMgrViewState(cwtch);
 }
 
 class _ProfileMgrViewState extends State<ProfileMgrView> {
+  final Cwtch cwtch;
+
+  _ProfileMgrViewState(this.cwtch);
+
   @override
   Widget build(BuildContext context) {
     print("ProfileMgrViewState.build()");
-    //HashMap<String, ProfileModel> _profiles = Provider.of<FlwtchState>(context).profiles;
 
     return Scaffold (
       appBar: AppBar(
@@ -37,7 +45,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         builder: (BuildContext context) {
           return Provider(
             create: (_) => Provider.of<FlwtchState>(context),
-            child: ContactsView(profileOnion: profile),
+            child: ContactsView(profileOnion: profile, cwtch: cwtch),
           );
         },
       ),

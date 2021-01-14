@@ -101,7 +101,7 @@ class FlwtchState extends State<Flwtch> {
               canvasColor: Color(0xFFB09CBC),
               accentColor: Color(0xFFD01972),
             ),
-            home: cwtchInit == true ? ProfileMgrView() : SplashView(),
+            home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
           ));
   }
 }

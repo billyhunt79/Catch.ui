@@ -3,12 +3,13 @@ abstract class Cwtch {
 
   void SelectProfile(String onion);
 
-  String ACNEvents();
-  String ContactEvents();
+  Future<String> ACNEvents();
+  Future<String> ContactEvents();
 
   Future<String> GetProfiles();
-  String GetContacts(String onion);
+  Future<String> GetContacts(String onion);
 
-  int NumMessages(String profile, String handle);
-  String GetMessage(String profile, String handle, int index);
+  Future<int> NumMessages(String profile, String handle);
+  Future<String> GetMessage(String profile, String handle, int index);
+  Future<String> GetMessages(String profile, String handle, int start, int end);
 }

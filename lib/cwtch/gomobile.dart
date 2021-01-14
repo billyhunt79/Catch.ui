@@ -8,6 +8,8 @@ import 'package:path/path.dart' as path;
 import 'cwtch.dart';
 
 /*
+TODO: make a reusable plugin for other flutter apps
+
 import 'package:federated_plugin_platform_interface/federated_plugin_platform_interface.dart';
 
 /// It uses [FederatedPluginInterface]
@@ -38,14 +40,15 @@ class CwtchGomobile implements Cwtch {
   }
 
   void SelectProfile(String onion) {
+    cwtchPlatform.invokeMethod("SelectProfile", {"profile" : onion});
   }
 
-  String ACNEvents() {
-    return "{}";
+  Future<String> ACNEvents() {
+    return cwtchPlatform.invokeMethod("ACNEvents");
   }
 
-  String ContactEvents() {
-    return "{}";
+  Future<String> ContactEvents() {
+    return cwtchPlatform.invokeMethod("ContactEvents");
   }
 
   Future<String> GetProfiles() {
@@ -53,16 +56,20 @@ class CwtchGomobile implements Cwtch {
     return cwtchPlatform.invokeMethod("GetProfiles");
   }
 
-  String GetContacts(String onion) {
-    return "{}";
+  Future<String> GetContacts(String onion) {
+    return cwtchPlatform.invokeMethod("GetContacts", {"profile" : onion});
   }
 
-  int NumMessages(String profile, String handle) {
-    return 0;
+  Future<int> NumMessages(String profile, String handle) {
+    return cwtchPlatform.invokeMethod("NumMessages", {"profile" : profile, "contact": handle});
   }
 
-  String GetMessage(String profile, String handle, int index) {
-    return "{}";
+  Future<String> GetMessage(String profile, String handle, int index) {
+    return cwtchPlatform.invokeMethod("GetMessage",  {"profile" : profile, "contact": handle, "index": index});
+  }
+
+  Future<String> GetMessages(String profile, String handle, int start, int end) {
+    return cwtchPlatform.invokeMethod("GetMessage",  {"profile" : profile, "contact": handle, "start": start, "end": end});
   }
 
 
