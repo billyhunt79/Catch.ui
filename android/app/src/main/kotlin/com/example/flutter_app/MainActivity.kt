@@ -1,31 +1,45 @@
 package com.example.flutter_app
 
-import io.flutter.embedding.android.FlutterActivity
 import androidx.annotation.NonNull
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.os.Looper
+import android.util.Log
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+
+import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
-import android.content.pm.PackageManager
-
-import android.util.Log
 
 import cwtch.Cwtch
-
+import io.flutter.plugin.common.EventChannel
+import kotlin.concurrent.thread
 
 class MainActivity: FlutterActivity() {
 
+    // Channel to get app info
     private val CHANNEL_APP_INFO = "test.flutter.dev/applicationInfo"
     private val CALL_APP_INFO = "getNativeLibDir"
 
+    // Channel to get cwtch api calls on
     private val CHANNEL_CWTCH = "cwtch"
+
+    // Channel to send eventbus events on
+    private val CWTCH_EVENTBUS = "test.flutter.dev/eventBus"
 
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        // Note: this method is invoked on the main thread.
+        // Note: this methods are invoked on the main thread.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_APP_INFO).setMethodCallHandler { call, result -> handleAppInfo(call, result) }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CWTCH).setMethodCallHandler { call, result -> handleCwtch(call, result) }
+
+
     }
 
     private fun handleAppInfo(@NonNull call: MethodCall, @NonNull result: Result) {
@@ -51,6 +65,21 @@ class MainActivity: FlutterActivity() {
                 val torPath = (call.argument("torPath") as? String) ?: "tor";
                 Log.i("MainActivity.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
                 Cwtch.startCwtch(appDir, torPath)
+
+                // seperate coroutine to poll event bus and send to dart
+                val eventbus_chan = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
+                Log.i("MainActivity.kt", "got event chan: " + eventbus_chan + " launching corouting...")
+                GlobalScope.launch(Dispatchers.IO)  {
+                    while(true) {
+                        val jsonEvent = Cwtch.getAppBusEvent()
+                        Log.i("MainActivity.kt", "got appbusEvent: " + jsonEvent)
+                        launch(Dispatchers.Main) {
+                            eventbus_chan.invokeMethod("AppbusEvent", jsonEvent)
+                        }
+                    }
+                }
+
+
             }
             "SelectProfile" -> {
                 val onion = (call.argument("profile") as? String) ?: "";

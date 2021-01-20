@@ -22,6 +22,8 @@ class CwtchGomobile implements Cwtch {
   static const appInfoPlatform = const MethodChannel('test.flutter.dev/applicationInfo');
   static const cwtchPlatform = const MethodChannel('cwtch');
 
+  final appbusEventChannelName = 'test.flutter.dev/eventBus';
+
   Future<String> androidLibraryDir;
   Future<Directory> androidHomeDirectory;
 
@@ -29,6 +31,9 @@ class CwtchGomobile implements Cwtch {
     print("gomobile.dart: CwtchGomobile()");
     androidHomeDirectory = getApplicationDocumentsDirectory();
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
+
+    final appbusEventChannel = MethodChannel(appbusEventChannelName);
+    appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
   }
 
   Future<void> Start() async {
@@ -37,6 +42,11 @@ class CwtchGomobile implements Cwtch {
     String torPath = path.join(await androidLibraryDir, "libtor.so");
     print("gomobile.dart: Start invokeMethod Start($cwtchDir, $torPath)...");
     cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
+  }
+
+  Future<void> _handleAppbusEvent(MethodCall call) async {
+    final String json = call.arguments;
+    print("appbus event: ${call.method} $json");
   }
 
   void SelectProfile(String onion) {
