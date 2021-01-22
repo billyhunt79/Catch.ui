@@ -12,6 +12,9 @@ import 'package:flutter_app/cwtch/cwtch.dart';
 typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
 typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len, Pointer<Utf8> tor, int torLen);
 
+typedef void_from_string_string_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
+typedef VoidFromStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
+
 typedef access_cwtch_eventbus_function = Void Function();
 typedef NextEventFn = void Function();
 
@@ -60,12 +63,21 @@ class CwtchFfi implements Cwtch {
     StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length, Utf8.toUtf8(""), 0);
   }
 
+  // ignore: non_constant_identifier_names
   void SelectProfile(String onion) async {
     var selectProfileC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_SelectProfile");
     // ignore: non_constant_identifier_names
     final SelectProfile = selectProfileC.asFunction<GetJsonBlobStringFn>();
 
     SelectProfile(Utf8.toUtf8(onion), onion.length);
+  }
+
+  // ignore: non_constant_identifier_names
+  void CreateProfile(String nick, String pass) {
+    var createProfileC = library.lookup<NativeFunction<void_from_string_string_function>>("c_CreateProfile");
+    // ignore: non_constant_identifier_names
+    final CreateProfile = createProfileC.asFunction<VoidFromStringStringFn>();
+    CreateProfile(Utf8.toUtf8(nick), nick.length, Utf8.toUtf8(pass), pass.length);
   }
 
   Future<String> ACNEvents() async {

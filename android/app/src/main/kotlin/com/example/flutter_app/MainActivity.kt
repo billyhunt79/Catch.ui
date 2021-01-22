@@ -85,6 +85,11 @@ class MainActivity: FlutterActivity() {
                 val onion = (call.argument("profile") as? String) ?: "";
                 Cwtch.selectProfile(onion)
             }
+            "CreateProfile" -> {
+                val nick = (call.argument("nick") as? String) ?: "";
+                val pass = (call.argument("pass") as? String) ?: "";
+                Cwtch.createProfile(nick, pass)
+            }
             "GetProfiles" -> result.success(Cwtch.getProfiles())
             "ACNEvents" -> result.success(Cwtch.acnEvents())
             "ContactEvents" -> result.success(Cwtch.contactEvents())
@@ -98,10 +103,17 @@ class MainActivity: FlutterActivity() {
                 result.success(Cwtch.numMessages(profile, handle))
             }
             "GetMessage" -> {
+                //Log.i("MainActivivity.kt", (call.argument("index")));
+
+//                var args : HashMap<String, dynamic> = call.arguments();
+//                Log.i("MainActivity.kt", args);
+
+
                 val profile = (call.argument("profile") as? String) ?: "";
                 val handle = (call.argument("contact") as? String) ?: "";
-                val index = (call.argument("index") as? Long) ?: 0;
-                result.success(Cwtch.getMessage(profile, handle, index))
+                val indexI = call.argument<Int>("index") ?: 0;
+                Log.i("MainActivity.kt", "indexI = " + indexI)
+                result.success(Cwtch.getMessage(profile, handle, indexI.toLong()))
             }
             "GetMessages" -> {
                 val profile = (call.argument("profile") as? String) ?: "";

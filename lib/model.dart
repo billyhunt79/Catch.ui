@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 import 'dart:async';
@@ -13,6 +14,7 @@ class ProfileModel {
   String onion;
   String nickname;
   String creationDate;
+  String imagePath;
   HashMap<String, ContactModel> contacts;
 }
 
@@ -20,16 +22,35 @@ class ContactModel {
   String onion;
   String nickname;
   bool isGroup;
+  bool isInvitation;
   bool isBlocked;
   String status;
+  String imagePath;
 
-  ContactModel({this.onion, this.nickname, this.status});
+  ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
 }
 
-class MessageModel {
+class DanMessageModel {
   String Timestamp;
   bool Acknowledged;
   String Message;
+}
+
+class ChatMessage {
+  final int o;
+  final String d;
+
+  ChatMessage({this.o, this.d});
+
+  ChatMessage.fromJson(Map<String, dynamic> json)
+      : o = json['o'],
+        d = json['d'];
+
+  Map<String, dynamic> toJson() =>
+      {
+        'o': o,
+        'd': d,
+      };
 }
 
 /////////////

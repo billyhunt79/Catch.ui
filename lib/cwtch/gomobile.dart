@@ -53,6 +53,10 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("SelectProfile", {"profile" : onion});
   }
 
+  void CreateProfile(String nick, String pass) {
+    cwtchPlatform.invokeMethod("CreateProfile", {"nick": nick, "pass": pass});
+  }
+
   Future<String> ACNEvents() {
     return cwtchPlatform.invokeMethod("ACNEvents");
   }
@@ -75,6 +79,7 @@ class CwtchGomobile implements Cwtch {
   }
 
   Future<String> GetMessage(String profile, String handle, int index) {
+    print("gomobile.dart GetMessage " + index.toString());
     return cwtchPlatform.invokeMethod("GetMessage",  {"profile" : profile, "contact": handle, "index": index});
   }
 

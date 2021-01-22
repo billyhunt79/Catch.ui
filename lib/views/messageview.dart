@@ -1,101 +1,93 @@
-import 'dart:async';
-import 'dart:convert';
-import 'dart:ffi';
 
-import 'package:ffi/ffi.dart';
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_app/cwtch/cwtch.dart';
 import 'package:provider/provider.dart';
 
 import '../main.dart';
 import '../model.dart';
+import '../opaque.dart';
+import '../widgets/messagelist.dart';
 
 class MessageView extends StatefulWidget {
-  const MessageView({Key key, this.flwtch, this.profileOnion, this.conversationHandle, this.cwtch}) : super(key: key);
-  final GlobalKey<FlwtchState> flwtch;
-  final String profileOnion;
+  const MessageView({Key key, this.profile, this.conversationHandle}) : super(key: key);
+  final ProfileModel profile;
   final String conversationHandle;
-  final Cwtch cwtch;
 
   @override
-  _MessageViewState createState() => _MessageViewState(cwtch);
+  _MessageViewState createState() => _MessageViewState();
 }
 
 class _MessageViewState extends State<MessageView> {
-  _MessageViewState(this.cwtch);
-  final Cwtch cwtch;
-  int conversationNumMessages = 0;
-  Timer timer;
-  List<MessageModel> messages;
+  final ctrlrCompose = TextEditingController();
 
   @override
-  initState() {
-    messages = [];
+  void dispose() {
+    ctrlrCompose.dispose();
+    super.dispose();
   }
-
-
 
   @override
   Widget build(BuildContext context) {
-    return _buildMessageView(context);
+    return Scaffold (
+      appBar: AppBar(
+        title: Text(widget.conversationHandle),
+        actions: [
+          IconButton(icon: Icon(Icons.chat), onPressed: _pushConvoSettings),
+          IconButton(icon: Icon(Icons.list), onPressed: _pushConvoSettings),
+          IconButton(icon: Icon(Icons.push_pin), onPressed: _pushConvoSettings),
+          IconButton(icon: Icon(Icons.settings), onPressed: _pushConvoSettings),
+        ],
+      ),
+        body: MessageList(profile: widget.profile, conversationHandle: widget.conversationHandle),
+      bottomSheet: _buildComposeBox(),
+    );
   }
 
-  Widget _buildMessageView(BuildContext context) {
-    _updateMessageCount(context);
-    if (timer == null) {
-      timer = Timer.periodic(Duration(seconds: 1), (Timer t) {
-        print("tick");
-        _updateMessageCount(context);
-      });
-    }
+  void _pushConvoSettings(){}
 
-    return ProxyProvider0(
-        update: (_, __) => MessageCounter(conversationNumMessages),
-        child: ListView.builder(
-      itemCount: conversationNumMessages,
-      itemBuilder: (context, index) {
-        return ListTile(
-            title: Text(messages[index].Message),
-            subtitle: Row(
-              children: [Text(messages[index].Timestamp), messages[index].Acknowledged ? Icon(Icons.check_circle_outline) : Icon(Icons.hourglass_bottom_outlined)],
-            ));
-      },
-    ));
+  void _sendMessage() {
+    ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
+    //todo: merge: Provider.of<FlwtchState>(context).cwtch.SendMessage(widget.profile.onion, widget.conversationHandle, jsonEncode(cm));
+    ctrlrCompose.clear();
   }
 
-  Future _updateMessageCount(BuildContext context) async {
-    if (!mounted) {
-      if (timer != null && timer.isActive) timer.cancel();
-      return;
-    }
-    cwtch.NumMessages(widget.profileOnion,  widget.conversationHandle).then((numMessages) {
-      // don't update/setState -> force redraw if no need to
-      if (conversationNumMessages != numMessages) {
-        setState(() {
-          conversationNumMessages = numMessages;
-        });
-        cwtch.GetMessages(widget.profileOnion,  widget.conversationHandle, 0, numMessages-1).then((messagesJson) {
-          List<dynamic> messages = jsonDecode(messagesJson);
-          List<MessageModel> newMessages = [];
-          messages.forEach((messageWrapper) {
-            dynamic message = jsonDecode(messageWrapper['Message']);
-            MessageModel messageModel = new MessageModel();
-            messageModel.Acknowledged = messageWrapper['Acknowledged'];
-            messageModel.Timestamp = messageWrapper['Timestamp'];
-            messageModel.Message = message['d'];
-
-            newMessages.add(messageModel);
-          });
-          setState(() {
-            messages = newMessages;
-          });
-        });
-      }
-    });
+  Widget _buildComposeBox() {
+    return Container (
+      color: Opaque.current().backgroundMainColor(),
+      height: 100,
+      child: Row(
+        children: <Widget>[
+          Expanded (
+            child:TextField(controller:ctrlrCompose)
+          ),
+          SizedBox(
+            width: 100,
+          height: 80,
+          child: Column(
+            children: <Widget>[
+              ElevatedButton(
+                child: Icon(Icons.send, color: Opaque.current().mainTextColor()),
+                style: ButtonStyle(
+                  backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+                ), onPressed: _sendMessage,
+              ),
+              Row (
+                children: <Widget>[
+                  SizedBox(width:45, child:ElevatedButton(
+                    child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor())
+                  )),
+                  SizedBox(width:45, child:ElevatedButton(
+                    child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor())
+                  )),
+                ]
+              )
+            ]
+          ),
+          ),
+        ],
+      ),
+    );
   }
-}
-
-class MessageCounter {
-  MessageCounter(this.x);
-  int x = 0;
 }
