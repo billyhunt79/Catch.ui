@@ -19,7 +19,6 @@ class ProfileMgrView extends StatefulWidget {
 }
 
 class _ProfileMgrViewState extends State<ProfileMgrView> {
-  HashMap<String, ProfileModel> _profiles;
   final ctrlrPassword = TextEditingController();
 
   @override
@@ -30,24 +29,6 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
   @override
   Widget build(BuildContext context) {
-    if (_profiles == null) {
-      _profiles = new HashMap<String, ProfileModel>();
-    }
-
-    if (_profiles.length < 1) {
-      Provider.of<FlwtchState>(context).cwtch.GetProfiles().then((profilesJson) {
-        jsonDecode(profilesJson).forEach((profile) {
-          ProfileModel profile1 = new ProfileModel();
-          profile1.onion = profile['onion'];
-          profile1.nickname = profile['name'];
-          profile1.creationDate = "4 jan 2020";
-          profile1.contacts = new HashMap<String, ContactModel>();
-          profile1.imagePath = profile['imagePath'];
-
-          _profiles.putIfAbsent(profile1.onion, () => profile1);
-        });
-      });
-    }
 
     return Scaffold (
       appBar: AppBar(
@@ -129,7 +110,12 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
               ElevatedButton(
                 child: const Text('Unlock'),
                 onPressed: () {
-                  setState(() => _profiles.clear());
+                    Provider
+                        .of<FlwtchState>(context, listen: false)
+                        .cwtch
+                        .LoadProfiles(ctrlrPassword.value.text);
+                    Provider.of<FlwtchState>(context, listen: false)
+                        .loadProfiles();
                   Navigator.pop(context);
                 },
               ),

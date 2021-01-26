@@ -57,6 +57,10 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("CreateProfile", {"nick": nick, "pass": pass});
   }
 
+  void LoadProfiles(String pass) {
+    cwtchPlatform.invokeMethod("LoadProfiles", {"pass": pass});
+  }
+
   Future<String> ACNEvents() {
     return cwtchPlatform.invokeMethod("ACNEvents");
   }
@@ -86,6 +90,5 @@ class CwtchGomobile implements Cwtch {
   Future<String> GetMessages(String profile, String handle, int start, int end) {
     return cwtchPlatform.invokeMethod("GetMessage",  {"profile" : profile, "contact": handle, "start": start, "end": end});
   }
-
 
 }
