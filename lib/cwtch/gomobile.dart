@@ -32,8 +32,8 @@ class CwtchGomobile implements Cwtch {
     androidHomeDirectory = getApplicationDocumentsDirectory();
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
 
-    final appbusEventChannel = MethodChannel(appbusEventChannelName);
-    appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
+   // final appbusEventChannel = MethodChannel(appbusEventChannelName);
+  //  appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
   }
 
   Future<void> Start() async {
