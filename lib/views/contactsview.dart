@@ -1,57 +1,74 @@
 import 'dart:collection';
 import 'dart:convert';
-import 'dart:ffi';
-
-import 'package:ffi/ffi.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
+import '../opaque.dart';
+import 'addcontactview.dart';
 import 'messageview.dart';
 import '../model.dart';
 
 class ContactsView extends StatefulWidget {
-  const ContactsView({Key key, this.flwtch, this.profileOnion}) : super(key: key);
-  final GlobalKey<FlwtchState> flwtch;
-  final String profileOnion;
+  const ContactsView({Key key, this.profile}) : super(key: key);
+  final ProfileModel profile;
 
   @override
   _ContactsViewState createState() => _ContactsViewState();
 }
 
 class _ContactsViewState extends State<ContactsView> {
+  _ContactsViewState();
+  Map<String, ContactModel> _contacts = new HashMap<String, ContactModel>();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    Provider.of<FlwtchState>(context).cwtch.GetContacts(widget.profile.onion).then((jsonContacts) {
+      print("got contact: $jsonContacts");
+      setState(() {
+        List<dynamic> contacts = jsonDecode(jsonContacts);
+        contacts.forEach((onion) {
+          _contacts.putIfAbsent(onion['onion'], () => ContactModel(onion: onion['onion'], nickname: onion['name'], status: onion['status']));
+        });
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Contacts for ' + widget.profileOnion),
+        title: Text(widget.profile.nickname + '\'s contacts'),
+        actions: [
+          IconButton(icon: Icon(Icons.copy), onPressed: _copyOnion,),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _pushAddContact,
+        tooltip: 'New Contact',
+        child: const Icon(Icons.person_add_sharp),
       ),
       body: _buildContactList(),
     );
   }
 
-
   Widget _buildContactList() {
-    var getContactsC = Provider.of<FlwtchState>(context).library.lookup<NativeFunction<get_json_blob_string_function>>("GetContacts");
-    // ignore: non_constant_identifier_names
-    final GetContacts = getContactsC.asFunction<GetJsonBlobStringFn>();
-
     return StreamBuilder<String>(
       stream: Provider.of<FlwtchState>(context).appStatus.contactEvents(),
       builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-        Pointer<Utf8> jsonContactBytes = GetContacts(Utf8.toUtf8(widget.profileOnion), widget.profileOnion.length);
-        String jsonContacts = Utf8.fromUtf8(jsonContactBytes);
-        print(jsonContacts);
-        List<dynamic> contacts = jsonDecode(jsonContacts);
-
-        Map<String, ContactModel> _contacts = new HashMap<String, ContactModel>();
-        contacts.forEach((onion) {
-          _contacts.putIfAbsent(onion['onion'], () => ContactModel(onion: onion['onion'], nickname: onion['name'], status: onion['status']));
-        });
-
-        //  Map<String, ContactModel> _contacts = _profiles[currentlySelectedProfile].contacts;
         final tiles = _contacts.values.map(
               (ContactModel contact) {
             return ListTile(
+              leading: SizedBox(
+                width: 60,
+                height: 60,
+                child: ClipOval(
+                  child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/profiles/001-centaur.png"), width:50,height:50,))),
+                  //child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage(contact.imagePath), width:50,height:50,))),
+                ),
+              ),
+              trailing: contact.isInvitation != null && contact.isInvitation ? Column(children:<Widget>[Icon(Icons.favorite, color: Opaque.current().mainTextColor()),Icon(Icons.delete, color: Opaque.current().mainTextColor())]) : Text("99+"),//(nb: Icons.create is a pencil and we use it for "edit", not create)
               title: Text(
                 contact.nickname,
                 style: Provider.of<FlwtchState>(context).biggerFont,
@@ -59,7 +76,11 @@ class _ContactsViewState extends State<ContactsView> {
               subtitle: Text(contact.status),
               onTap: () {
                 setState(() {
-                  _pushMessageView(contact.onion);
+                  var flwtch = Provider.of<FlwtchState>(context, listen:false);
+                  flwtch.setState(() => flwtch.selectedConversation = contact.onion);
+
+                  // case 2/3 handled by Double/TripleColumnView respectively
+                  if (flwtch.columns.length == 1) _pushMessageView(contact.onion);
                 });
               },
             );
@@ -82,15 +103,29 @@ class _ContactsViewState extends State<ContactsView> {
         builder: (BuildContext context) {
           return Provider(
               create: (_) => Provider.of<FlwtchState>(context),
-              child: Scaffold(
-            appBar: AppBar(
-              title: Text('Convo: ' + widget.profileOnion),
-            ),
-            body: MessageView(profileOnion: widget.profileOnion, conversationHandle: handle),
-          ));
+              child: MessageView(profile: widget.profile, conversationHandle: handle),
+          );
         },
       ),
     );
   }
 
+  void _pushAddContact() {
+    Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (BuildContext context) {
+            return Provider (
+              create: (_) => Provider.of<FlwtchState>(context),
+              child: AddContactView(),
+            );
+          },
+        )
+    );
+  }
+
+  void _copyOnion() {
+    final snackBar = SnackBar(content: Text('NYI:( Copied profile address to clipboard'));//todo
+    // Find the Scaffold in the widget tree and use it to show a SnackBar.
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
 }

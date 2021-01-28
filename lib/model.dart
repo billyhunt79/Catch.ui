@@ -1,7 +1,10 @@
+import 'dart:convert';
 import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 import 'dart:async';
 import 'dart:collection';
+
+import 'cwtch/cwtch.dart';
 
 ////////////////////
 ///   UI State   ///
@@ -11,6 +14,7 @@ class ProfileModel {
   String onion;
   String nickname;
   String creationDate;
+  String imagePath;
   HashMap<String, ContactModel> contacts;
 }
 
@@ -18,32 +22,50 @@ class ContactModel {
   String onion;
   String nickname;
   bool isGroup;
+  bool isInvitation;
   bool isBlocked;
   String status;
+  String imagePath;
 
-  ContactModel({this.onion, this.nickname, this.status});
+  ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
+}
+
+class DanMessageModel {
+  String Timestamp;
+  bool Acknowledged;
+  String Message;
+}
+
+class ChatMessage {
+  final int o;
+  final String d;
+
+  ChatMessage({this.o, this.d});
+
+  ChatMessage.fromJson(Map<String, dynamic> json)
+      : o = json['o'],
+        d = json['d'];
+
+  Map<String, dynamic> toJson() =>
+      {
+        'o': o,
+        'd': d,
+      };
 }
 
 /////////////
 ///  ACN  ///
 /////////////
 
-typedef acn_events_function = Pointer<Utf8> Function();
-typedef ACNEventsFn =  Pointer<Utf8> Function();
+
 
 class AppModel {
-  final DynamicLibrary library;
-  AppModel({this.library});
+  final Cwtch cwtch;
+  AppModel({this.cwtch});
 
   Stream<String> contactEvents() async* {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
-        "ContactEvents");
-    // ignore: non_constant_identifier_names
-    final ContactEvents = acnEventsC.asFunction<ACNEventsFn>();
-
     while (true) {
-      Pointer<Utf8> result = ContactEvents();
-      String event = Utf8.fromUtf8(result);
+      String event = await cwtch.ContactEvents();
       if (event != "") {
         print(event);
         yield event;
@@ -53,16 +75,9 @@ class AppModel {
     }
   }
 
-
   Stream<String> torStatus() async* {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
-        "ACNEvents");
-    // ignore: non_constant_identifier_names
-    final ACNEvents = acnEventsC.asFunction<ACNEventsFn>();
-
     while (true) {
-      Pointer<Utf8> result = ACNEvents();
-      String event = Utf8.fromUtf8(result);
+      String event = await cwtch.ACNEvents();
       if (event != "") {
         yield event;
       } else {
@@ -71,27 +86,3 @@ class AppModel {
     }
   }
 }
-
-/////////////////////
-///   Cwtch API   ///
-/////////////////////
-
-typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length);
-typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len);
-
-typedef access_cwtch_eventbus_function = Void Function();
-typedef NextEventFn = void Function();
-
-typedef get_json_blob_void_function = Pointer<Utf8> Function();
-typedef GetJsonBlobVoidFn = Pointer<Utf8> Function();
-
-typedef get_json_blob_string_function = Pointer<Utf8> Function(Pointer<Utf8> str, Int32 length);
-typedef GetJsonBlobStringFn = Pointer<Utf8> Function(Pointer<Utf8> str,int len);
-
-//func NumMessages(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int) (n C.int) {
-typedef get_int_from_str_str_function = Int32 Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
-typedef GetIntFromStrStrFn = int Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
-
-//func GetMessage(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int, message_index C.int) *C.char {
-typedef get_json_blob_from_str_str_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32);
-typedef GetJsonBlobFromStrStrIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int);
