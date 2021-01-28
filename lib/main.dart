@@ -102,7 +102,8 @@ class FlwtchState extends State<Flwtch> {
     print("FlwtchState.build() cwtchInit: $cwtchInit");
     return MultiProvider(
         providers: [getFlwtchStateProvider(), getOpaqueProvider()],
-        builder:  (context, widget) { return MaterialApp(
+        builder:  (context, widget) {
+          return MaterialApp(
               title: 'Cwtch',
               theme: ThemeData(
                 visualDensity: VisualDensity.adaptivePlatformDensity,
