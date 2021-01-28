@@ -32,17 +32,17 @@ class FlwtchState extends State<Flwtch> {
   // mergenotes: ui stuff
   ProfileModel selectedProfile;
   String selectedConversation = "";
-  var columns = [1];// default or 'single column' mode
+  var columns = [1]; // default or 'single column' mode
   //var columns = [1, 1, 2];
 
   AppModel appStatus;
   HashMap<String, ProfileModel> profiles;
 
-
   @override
   initState() {
     super.initState();
     cwtchInit = false;
+
     profiles = new HashMap<String, ProfileModel>();
 
     print("FlwtchState.initState()");
@@ -80,32 +80,55 @@ class FlwtchState extends State<Flwtch> {
     });
   }
 
+  ChangeNotifierProvider<OpaqueTheme> getOpaqueProvider() {
+    return  ChangeNotifierProvider(create: (context) => OpaqueTheme(Opaque.dark));
+  }
+
+  Provider<FlwtchState> getFlwtchStateProvider() {
+    return Provider<FlwtchState>(
+      create: (_) => this,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     appStatus = AppModel(cwtch: cwtch);
 
     final newTextTheme = Theme.of(context).textTheme.apply(
-      bodyColor: Opaque.current().mainTextColor(),
-      displayColor: Opaque.current().mainTextColor(),
-    );
+          bodyColor: Opaque.current().mainTextColor(),
+          displayColor: Opaque.current().mainTextColor(),
+        );
 
     print("FlwtchState.build() cwtchInit: $cwtchInit");
-    return Provider<FlwtchState>(
-        create: (_) => this,
-        child: MaterialApp(
-          title: 'Cwtch',
-          theme: ThemeData(
-            visualDensity: VisualDensity.adaptivePlatformDensity,
-            primarySwatch: Colors.red,
-            primaryColor: Opaque.current().backgroundMainColor(),
-            canvasColor: Opaque.current().backgroundPaneColor(),
-            accentColor: Opaque.current().defaultButtonColor(),
-            buttonColor: Opaque.current().defaultButtonColor(),
-            textTheme: newTextTheme,
-          ),
-          // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
-          // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
-          home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),
-      ));
+    return MultiProvider(
+        providers: [getFlwtchStateProvider(), getOpaqueProvider()],
+        builder:  (context, widget) { return MaterialApp(
+              title: 'Cwtch',
+              theme: ThemeData(
+                visualDensity: VisualDensity.adaptivePlatformDensity,
+                primarySwatch: Colors.red,
+                primaryColor: Provider.of<OpaqueTheme>(context)
+                    .current()
+                    .backgroundMainColor(),
+                canvasColor: Provider.of<OpaqueTheme>(context)
+                    .current()
+                    .backgroundPaneColor(),
+                accentColor: Provider.of<OpaqueTheme>(context)
+                    .current()
+                    .defaultButtonColor(),
+                buttonColor: Provider.of<OpaqueTheme>(context)
+                    .current()
+                    .defaultButtonColor(),
+                textTheme: newTextTheme,
+              ),
+              // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
+              // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
+              home: cwtchInit == true
+                  ? (columns.length == 3
+                      ? TripleColumnView()
+                      : ProfileMgrView())
+                  : SplashView(),
+        );},
+    );
   }
 }

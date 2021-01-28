@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/main.dart';
+import 'package:flutter_app/opaque.dart';
+import 'package:provider/provider.dart';
 
 class GlobalSettingsView extends StatefulWidget {
   @override
@@ -35,7 +38,18 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
           },
         ),
         Text("Zoom"),
-        Text("Theme"),
+        SwitchListTile(
+          title: const Text('Theme'),
+          value: Provider.of<OpaqueTheme>(context).current() == Opaque.light,
+          onChanged: (bool value) {
+              if (value) {
+                Provider.of<OpaqueTheme>(context, listen: false).setLight();
+              } else {
+                Provider.of<OpaqueTheme>(context, listen: false).setDark();
+              }
+          },
+          secondary: const Icon(Icons.lightbulb_outline),
+        ),
         Text("Experiments enabled"),
         Text("Text magnification reference"),
         Text("Acknowledgements"),

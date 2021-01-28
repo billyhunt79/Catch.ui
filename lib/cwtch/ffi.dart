@@ -18,6 +18,9 @@ typedef VoidFromStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>
 typedef access_cwtch_eventbus_function = Void Function();
 typedef NextEventFn = void Function();
 
+typedef string_to_void_function = Void Function(Pointer<Utf8> str, Int32 length);
+typedef StringFn = void Function(Pointer<Utf8> dir, int);
+
 typedef get_json_blob_void_function = Pointer<Utf8> Function();
 typedef GetJsonBlobVoidFn = Pointer<Utf8> Function();
 
@@ -78,6 +81,14 @@ class CwtchFfi implements Cwtch {
     // ignore: non_constant_identifier_names
     final CreateProfile = createProfileC.asFunction<VoidFromStringStringFn>();
     CreateProfile(Utf8.toUtf8(nick), nick.length, Utf8.toUtf8(pass), pass.length);
+  }
+
+  // ignore: non_constant_identifier_names
+  void LoadProfiles(String pass) {
+    var loadProfileC = library.lookup<NativeFunction<string_to_void_function>>("c_LoadProfiles");
+    // ignore: non_constant_identifier_names
+    final LoadProfiles = loadProfileC.asFunction<StringFn>();
+    LoadProfiles(Utf8.toUtf8(pass), pass.length);
   }
 
   Future<String> ACNEvents() async {

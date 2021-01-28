@@ -5,6 +5,8 @@
 
 import 'dart:ui';
 import 'dart:core';
+
+import 'package:flutter/material.dart';
 abstract class OpaqueThemeType {
     static final Color red = Color(0xFFFF0000);
     Color backgroundMainColor(){return red;}
@@ -421,9 +423,12 @@ class Opaque extends OpaqueThemeType {
     int chatPaneMinSize() { return chatPaneMinSizeBase[p[scale]]; }
     int doublePaneMinSize() { return sidePaneMinSize() + chatPaneMinSize(); }
 
+    static OpaqueThemeType _current;
     static final OpaqueThemeType dark = CwtchDark();
     static final OpaqueThemeType light = CwtchLight();
-    static OpaqueThemeType current() { return dark; }
+    static void setDark() { _current = dark; }
+    static void setLight() { _current = light; }
+    static OpaqueThemeType current() { if (_current == null) {setDark();} return _current; }
 
     
 int scale = 2;
@@ -506,4 +511,16 @@ int scale = 2;
     int tabSize() { return textMediumPt(); }
     
     
+}
+
+
+
+/// TODO: Wire into libCwtch saveSettings / updateTheme etc...
+class OpaqueTheme extends ChangeNotifier {
+    OpaqueThemeType theme;
+    void setDark() { theme = Opaque.dark;     notifyListeners();}
+    void setLight() { theme = Opaque.light;     notifyListeners();}
+    OpaqueThemeType current() { return theme; }
+
+    OpaqueTheme(this.theme);
 }
