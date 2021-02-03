@@ -10,7 +10,7 @@ import '../model.dart';
 
 class ContactsView extends StatefulWidget {
   const ContactsView({Key key, this.profile}) : super(key: key);
-  final ProfileModel profile;
+  final ProfileInfoState profile;
 
   @override
   _ContactsViewState createState() => _ContactsViewState();

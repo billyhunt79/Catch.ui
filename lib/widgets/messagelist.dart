@@ -7,7 +7,7 @@ import '../model.dart';
 import 'messagebubble.dart';
 
 class MessageList extends StatefulWidget {
-  final ProfileModel profile;
+  final ProfileInfoState profile;
   final String conversationHandle;
 
   const MessageList({Key key, this.profile, this.conversationHandle}) : super(key: key);

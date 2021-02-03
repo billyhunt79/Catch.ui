@@ -1,14 +1,9 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_app/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
-import 'dart:collection';
-import '../opaque.dart';
 import 'addeditprofileview.dart';
-import 'contactsview.dart';
-import 'doublecolview.dart';
 import 'globalsettingsview.dart';
 
 class ProfileMgrView extends StatefulWidget {
@@ -29,7 +24,6 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold (
       appBar: AppBar(
         title: Text('Profiles'),
@@ -44,19 +38,6 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         child: const Icon(Icons.add),
       ),
       body: _buildProfileManager(),//_buildSuggestions(),
-    );
-  }
-
-  void _pushContactList(ProfileModel profile, bool includeDoublePane) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (BuildContext context) {
-          return Provider(
-            create: (_) => Provider.of<FlwtchState>(context),
-            child: includeDoublePane ? DoubleColumnView() : ContactsView(profile:profile),
-          );
-        },
-      ),
     );
   }
 
@@ -75,14 +56,14 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
   void _pushAddEditProfile({onion: ""}) {
     Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (BuildContext context) {
-            return Provider (
-              create: (_) => Provider.of<FlwtchState>(context, listen: false),
-              child: AddEditProfileView(profileOnion: onion),
-            );
-          },
-        )
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) {
+          return Provider (
+            create: (_) => Provider.of<FlwtchState>(context, listen: false),
+            child: AddEditProfileView(profileOnion: onion),
+          );
+        },
+      )
     );
   }
 
@@ -110,12 +91,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
               ElevatedButton(
                 child: const Text('Unlock'),
                 onPressed: () {
-                    Provider
-                        .of<FlwtchState>(context, listen: false)
-                        .cwtch
-                        .LoadProfiles(ctrlrPassword.value.text);
-                    Provider.of<FlwtchState>(context, listen: false)
-                        .loadProfiles();
+                  Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
                   Navigator.pop(context);
                 },
               ),
@@ -126,42 +102,12 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     });
   }
 
-  String getNick(String profile, String contact) {
-    return contact == profile ? "me" : Provider.of<FlwtchState>(context).profiles[profile].contacts[contact].nickname;
-  }
-
   Widget _buildProfileManager() {
-    final tiles = Provider.of<FlwtchState>(context).profiles.values.map(
-          (ProfileModel profile) {
-        return ListTile(
-          leading: SizedBox(
-            width: 60,
-            height: 60,
-            child: ClipOval(
-              child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/" + profile.imagePath), width:50,height:50,))),
-            ),
-          ) ,
-          trailing: IconButton(icon: Icon(Icons.create, color: Opaque.current().mainTextColor()), onPressed: () { _pushAddEditProfile(onion: profile.onion); }),//(nb: Icons.create is a pencil and we use it for "edit", not create)
-          title: Text(
-            profile.nickname,
-            style: Provider.of<FlwtchState>(context).biggerFont,
-          ),
-          subtitle: Text(profile.onion),
-          onTap: () {
-            setState(() {
-              var flwtch = Provider.of<FlwtchState>(context, listen:false);
-              flwtch.cwtch.SelectProfile(profile.onion);
-              flwtch.setState(() {
-                flwtch.selectedProfile = profile;
-                flwtch.selectedConversation = "";
-              });
-
-              switch (flwtch.columns.length) {
-                case 1: _pushContactList(profile, false); break;
-                case 2: _pushContactList(profile, true); break;
-              } // case 3: handled by TripleColumnView
-            });
-          },
+    final tiles = Provider.of<ProfileListState>(context).onions.map(
+      (ProfileInfoState profile) {
+        return ChangeNotifierProvider<ProfileInfoState>(
+          create: (context) => profile,
+          builder: (context, child) => ProfileRow(profile),
         );
       },
     );
@@ -174,4 +120,3 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     return ListView(children: divided);
   }
 }
-

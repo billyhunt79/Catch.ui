@@ -7,7 +7,7 @@ import '../opaque.dart';
 
 class MessageBubble extends StatefulWidget {
   MessageBubble({Key key, this.profile, this.contactOnion, this.messageIndex});
-  final ProfileModel profile;
+  final ProfileInfoState profile;
   final String contactOnion;
   final int messageIndex;
 

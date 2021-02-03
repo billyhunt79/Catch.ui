@@ -12,7 +12,7 @@ import '../widgets/messagelist.dart';
 
 class MessageView extends StatefulWidget {
   const MessageView({Key key, this.profile, this.conversationHandle}) : super(key: key);
-  final ProfileModel profile;
+  final ProfileInfoState profile;
   final String conversationHandle;
 
   @override

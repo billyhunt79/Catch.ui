@@ -21,6 +21,8 @@ import cwtch.Cwtch
 import io.flutter.plugin.common.EventChannel
 import kotlin.concurrent.thread
 
+import org.json.JSONObject
+
 class MainActivity: FlutterActivity() {
 
     // Channel to get app info
@@ -71,15 +73,14 @@ class MainActivity: FlutterActivity() {
                 Log.i("MainActivity.kt", "got event chan: " + eventbus_chan + " launching corouting...")
                 GlobalScope.launch(Dispatchers.IO)  {
                     while(true) {
-                        //val jsonEvent = Cwtch.getAppBusEvent()
-                       // Log.i("MainActivity.kt", "got appbusEvent: " + jsonEvent)
-                       // launch(Dispatchers.Main) {
-                       //     //eventbus_chan.invokeMethod("AppbusEvent", jsonEvent)
-                        //}
+                        val evt = AppbusEvent(Cwtch.getAppBusEvent())
+                        Log.i("MainActivity.kt", "got appbusEvent: " + evt)
+                        launch(Dispatchers.Main) {
+                            //todo: this elides evt.EventID which may be needed at some point?
+                            eventbus_chan.invokeMethod(evt.EventType, evt.Data)
+                       }
                     }
                 }
-
-
             }
             "SelectProfile" -> {
                 val onion = (call.argument("profile") as? String) ?: "";
@@ -128,5 +129,25 @@ class MainActivity: FlutterActivity() {
             }
             else -> result.notImplemented()
         }
+    }
+
+// source: https://web.archive.org/web/20210203022531/https://stackoverflow.com/questions/41928803/how-to-parse-json-in-kotlin/50468095
+// for reference:
+//
+//    class Response(json: String) : JSONObject(json) {
+//        val type: String? = this.optString("type")
+//        val data = this.optJSONArray("data")
+//                ?.let { 0.until(it.length()).map { i -> it.optJSONObject(i) } } // returns an array of JSONObject
+//                ?.map { Foo(it.toString()) } // transforms each JSONObject of the array into Foo
+//    }
+//
+//    class Foo(json: String) : JSONObject(json) {
+//        val id = this.optInt("id")
+//        val title: String? = this.optString("title")
+//    }
+    class AppbusEvent(json: String) : JSONObject(json) {
+        val EventType = this.optString("EventType")
+        val EventID = this.optString("EventID")
+        val Data = this.optString("Data")
     }
 }

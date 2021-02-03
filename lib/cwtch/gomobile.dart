@@ -1,9 +1,12 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_app/model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:async';
 import 'package:path/path.dart' as path;
+import 'package:provider/provider.dart';
 
 import 'cwtch.dart';
 
@@ -26,14 +29,16 @@ class CwtchGomobile implements Cwtch {
 
   Future<String> androidLibraryDir;
   Future<Directory> androidHomeDirectory;
+  ProfileListState profileCN;
 
-  CwtchGomobile() {
+  CwtchGomobile(ProfileListState profs) {
     print("gomobile.dart: CwtchGomobile()");
+    profileCN = profs;
     androidHomeDirectory = getApplicationDocumentsDirectory();
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
 
-   // final appbusEventChannel = MethodChannel(appbusEventChannelName);
-  //  appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
+    final appbusEventChannel = MethodChannel(appbusEventChannelName);
+    appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
   }
 
   Future<void> Start() async {
@@ -46,7 +51,13 @@ class CwtchGomobile implements Cwtch {
 
   Future<void> _handleAppbusEvent(MethodCall call) async {
     final String json = call.arguments;
-    print("appbus event: ${call.method} $json");
+    var obj = jsonDecode(json);
+    switch (call.method) {
+      case "NewPeer":
+        profileCN.add(ProfileInfoState(onion: obj["Identity"], nickname: obj["ProfileName"], imagePath: obj["Path"]));
+        break;
+      default: print("unhandled gomobile appbus event: $call");
+    }
   }
 
   void SelectProfile(String onion) {
