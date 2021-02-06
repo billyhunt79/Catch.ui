@@ -40,7 +40,7 @@ class FlwtchState extends State<Flwtch> {
     if (Platform.isAndroid) {
       cwtch = CwtchGomobile(profs);
     } else {
-      cwtch = CwtchFfi();
+      cwtch = CwtchFfi(profs);
     }
 
     cwtch.Start().then((val) {
@@ -50,6 +50,31 @@ class FlwtchState extends State<Flwtch> {
     });
 
     appStatus = AppModel(cwtch: cwtch);
+
+/*    // Timing issue? Start may not have inited cwtch yet when we ask for getProfiles...
+  }
+
+  void loadProfiles() {
+    cwtch.GetProfiles().then((profilesJson) {
+      if (profilesJson != null) {
+        setState(() {
+          jsonDecode(profilesJson).forEach((profile) {
+            ProfileModel profile1 = new ProfileModel();
+            profile1.onion = profile['onion'];
+            profile1.nickname = profile['name'];
+            profile1.creationDate = "4 jan 2020";
+            profile1.contacts = new HashMap<String, ContactModel>();
+            profile1.imagePath = profile['imagePath'];
+
+            profiles.putIfAbsent(profile1.onion, () => profile1);
+          });
+        });
+      }
+    });
+  }
+
+  ChangeNotifierProvider<OpaqueTheme> getOpaqueProvider() {
+    return  ChangeNotifierProvider(create: (context) => OpaqueTheme(Opaque.dark)); */
   }
 
   ChangeNotifierProvider<OpaqueTheme> getOpaqueProvider() => ChangeNotifierProvider(create: (context) => OpaqueTheme(Opaque.dark));

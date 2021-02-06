@@ -1,9 +1,13 @@
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
+import 'dart:isolate';
 import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter_app/cwtch/cwtch.dart';
+
+import '../model.dart';
 
 /////////////////////
 ///   Cwtch API   ///
@@ -42,11 +46,18 @@ typedef GetJsonBlobFromStrStrIntIntFn = Pointer<Utf8> Function(Pointer<Utf8>, in
 typedef acn_events_function = Pointer<Utf8> Function();
 typedef ACNEventsFn =  Pointer<Utf8> Function();
 
+typedef repaint_event_function = Int8 Function();
+typedef RepaintEventFn = int Function();
+
+
 class CwtchFfi implements Cwtch {
   DynamicLibrary library;
+  Stream<bool> repaintProfileStream;
+  ProfileListState profileCN;
 
-  CwtchFfi() {
+  CwtchFfi(ProfileListState profs) {
     library = DynamicLibrary.open("libCwtch.so");
+    profileCN = profs;
   }
 
   Future<void> Start() async {
@@ -64,6 +75,65 @@ class CwtchFfi implements Cwtch {
     // ignore: non_constant_identifier_names
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
     StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length, Utf8.toUtf8(""), 0);
+
+    // Test non timer getting events from libcwtch-go
+    var _receivePort = ReceivePort();
+    var _isolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
+    _receivePort.listen((message) {
+      var env = jsonDecode(message);
+      var obj = env["Data"];
+      switch (env["EventType"]) {
+        case "NewPeer":
+          print(env["Data"]);
+          profileCN.add(ProfileInfoState(onion: obj["Identity"], nickname: obj["name"], imagePath: obj["picture"]));
+          break;
+        default: print("unhandled gomobile appbus event: ${env["EventType"]}");
+      }
+    });
+
+    //repaintProfileStream = pollRepaintProfileEvents();
+  }
+/*
+  Stream<bool> GetRepaintProfileStream() {
+    return repaintProfileStream;
+  }
+
+   Stream<bool> pollRepaintProfileEvents() async* {
+     var getProfileRepaintEventC = library.lookup<NativeFunction<repaint_event_function>>("c_GetProfileRepaintEvent");
+     final GetProfileRepaintEvent = getProfileRepaintEventC.asFunction<RepaintEventFn>();
+     while (true) {
+       GetProfileRepaintEvent();
+       yield true;
+     }
+
+
+
+
+   }*/
+
+  // Test reader of a potential method for libcwtch-go to "push" methods into dart
+  // statis so it can be an isolate
+  static void _checkAppbusEvents(SendPort sendPort) async {
+    var stream = pollAppbusEvents();
+    await for (var value in stream) {
+      //print("_checkAppbuss events: $value");
+      sendPort.send(value);
+    }
+  }
+
+  // Steam of appbus events. should block in libcwtch-go GetAppbusEvent
+  // currently statis so the isolate tester can use it, shouldn't need to be static
+  //   for other uses
+  static Stream<String> pollAppbusEvents() async* {
+    var library = DynamicLibrary.open("libCwtch.so");
+    var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
+    final GetAppbusEvent = getAppbusEventC.asFunction<ACNEventsFn>();
+
+    while (true) {
+      Pointer<Utf8> result = GetAppbusEvent();
+      String event = Utf8.fromUtf8(result);
+      yield event;
+    }
   }
 
   // ignore: non_constant_identifier_names
