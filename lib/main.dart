@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/views/triplecolview.dart';
 import 'package:provider/provider.dart';
 import 'cwtch/cwtch.dart';
+import 'cwtch/cwtchNotifier.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
@@ -36,11 +37,12 @@ class FlwtchState extends State<Flwtch> {
     super.initState();
     cwtchInit = false;
     profs = ProfileListState();
+    var cwtchNotifier = new CwtchNotifier(profs);
 
     if (Platform.isAndroid) {
-      cwtch = CwtchGomobile(profs);
+      cwtch = CwtchGomobile(cwtchNotifier);
     } else {
-      cwtch = CwtchFfi(profs);
+      cwtch = CwtchFfi(cwtchNotifier);
     }
 
     cwtch.Start().then((val) {
@@ -50,31 +52,6 @@ class FlwtchState extends State<Flwtch> {
     });
 
     appStatus = AppModel(cwtch: cwtch);
-
-/*    // Timing issue? Start may not have inited cwtch yet when we ask for getProfiles...
-  }
-
-  void loadProfiles() {
-    cwtch.GetProfiles().then((profilesJson) {
-      if (profilesJson != null) {
-        setState(() {
-          jsonDecode(profilesJson).forEach((profile) {
-            ProfileModel profile1 = new ProfileModel();
-            profile1.onion = profile['onion'];
-            profile1.nickname = profile['name'];
-            profile1.creationDate = "4 jan 2020";
-            profile1.contacts = new HashMap<String, ContactModel>();
-            profile1.imagePath = profile['imagePath'];
-
-            profiles.putIfAbsent(profile1.onion, () => profile1);
-          });
-        });
-      }
-    });
-  }
-
-  ChangeNotifierProvider<OpaqueTheme> getOpaqueProvider() {
-    return  ChangeNotifierProvider(create: (context) => OpaqueTheme(Opaque.dark)); */
   }
 
   ChangeNotifierProvider<OpaqueTheme> getOpaqueProvider() => ChangeNotifierProvider(create: (context) => OpaqueTheme(Opaque.dark));

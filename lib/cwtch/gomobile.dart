@@ -30,17 +30,15 @@ class CwtchGomobile implements Cwtch {
 
   Future<String> androidLibraryDir;
   Future<Directory> androidHomeDirectory;
-  ProfileListState profileCN;
   CwtchNotifier cwtchNotifier;
 
-
-  CwtchGomobile(ProfileListState profs) {
+  CwtchGomobile(CwtchNotifier _cwtchNotifier) {
     print("gomobile.dart: CwtchGomobile()");
-    profileCN = profs;
-    cwtchNotifier = new CwtchNotifier(profs);
+    cwtchNotifier = _cwtchNotifier;
     androidHomeDirectory = getApplicationDocumentsDirectory();
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
 
+    // Method channel to receive libcwtch-go events via Kotlin and dispatch them to _handleAppbusEvent (sends to cwtchNotifier)
     final appbusEventChannel = MethodChannel(appbusEventChannelName);
     appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
   }
@@ -53,6 +51,7 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
   }
 
+  // Handle libcwtch-go events (received via kotlin) and dispatch to the cwtchNotifier
   Future<void> _handleAppbusEvent(MethodCall call) async {
     final String json = call.arguments;
     var obj = jsonDecode(json);

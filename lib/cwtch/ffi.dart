@@ -47,22 +47,14 @@ typedef GetJsonBlobFromStrStrIntIntFn = Pointer<Utf8> Function(Pointer<Utf8>, in
 typedef acn_events_function = Pointer<Utf8> Function();
 typedef ACNEventsFn =  Pointer<Utf8> Function();
 
-typedef repaint_event_function = Int8 Function();
-typedef RepaintEventFn = int Function();
-
-
 class CwtchFfi implements Cwtch {
   DynamicLibrary library;
-  Stream<bool> repaintProfileStream;
-  ProfileListState profileCN;
   CwtchNotifier cwtchNotifier;
-
   Isolate cwtchIsolate;
 
-  CwtchFfi(ProfileListState profs) {
+  CwtchFfi(CwtchNotifier _cwtchNotifier) {
     library = DynamicLibrary.open("libCwtch.so");
-    profileCN = profs;
-    cwtchNotifier = new CwtchNotifier(profs);
+    cwtchNotifier = _cwtchNotifier;
   }
 
   Future<void> Start() async {
@@ -81,54 +73,32 @@ class CwtchFfi implements Cwtch {
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
     StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length, Utf8.toUtf8(""), 0);
 
-    // Test non timer getting events from libcwtch-go
+    // Spawn an isolate to listen to events from libcwtch-go and then dispatch them when received on main thread to cwtchNotifier
     var _receivePort = ReceivePort();
     cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
     _receivePort.listen((message) {
       var env = jsonDecode(message);
       cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
     });
-
-    //repaintProfileStream = pollRepaintProfileEvents();
   }
 
+  // Called on object being disposed to (presumably on app close) to close the isolate that's listening to libcwtch-go events
   @override
   void dispose() {
     if (cwtchIsolate != null) {
       cwtchIsolate.kill();
     }
   }
-/*
-  Stream<bool> GetRepaintProfileStream() {
-    return repaintProfileStream;
-  }
 
-   Stream<bool> pollRepaintProfileEvents() async* {
-     var getProfileRepaintEventC = library.lookup<NativeFunction<repaint_event_function>>("c_GetProfileRepaintEvent");
-     final GetProfileRepaintEvent = getProfileRepaintEventC.asFunction<RepaintEventFn>();
-     while (true) {
-       GetProfileRepaintEvent();
-       yield true;
-     }
-
-
-
-
-   }*/
-
-  // Test reader of a potential method for libcwtch-go to "push" methods into dart
-  // statis so it can be an isolate
+  // Entry point for an isolate to listen to a stream of events pulled from libcwtch-go and return them on the sendPort
   static void _checkAppbusEvents(SendPort sendPort) async {
     var stream = pollAppbusEvents();
     await for (var value in stream) {
-      //print("_checkAppbuss events: $value");
       sendPort.send(value);
     }
   }
 
-  // Steam of appbus events. should block in libcwtch-go GetAppbusEvent
-  // currently statis so the isolate tester can use it, shouldn't need to be static
-  //   for other uses
+  // Steam of appbus events. Call blocks in libcwtch-go GetAppbusEvent.  Static so the isolate can use it
   static Stream<String> pollAppbusEvents() async* {
     var library = DynamicLibrary.open("libCwtch.so");
     var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
