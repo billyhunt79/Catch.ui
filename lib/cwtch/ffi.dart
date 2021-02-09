@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
+import 'package:flutter_app/cwtch/cwtchNotifier.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
@@ -54,10 +55,12 @@ class CwtchFfi implements Cwtch {
   DynamicLibrary library;
   Stream<bool> repaintProfileStream;
   ProfileListState profileCN;
+  CwtchNotifier cwtchNotifier;
 
   CwtchFfi(ProfileListState profs) {
     library = DynamicLibrary.open("libCwtch.so");
     profileCN = profs;
+    cwtchNotifier = new CwtchNotifier(profs);
   }
 
   Future<void> Start() async {
@@ -81,14 +84,7 @@ class CwtchFfi implements Cwtch {
     var _isolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
     _receivePort.listen((message) {
       var env = jsonDecode(message);
-      var obj = env["Data"];
-      switch (env["EventType"]) {
-        case "NewPeer":
-          print(env["Data"]);
-          profileCN.add(ProfileInfoState(onion: obj["Identity"], nickname: obj["name"], imagePath: obj["picture"]));
-          break;
-        default: print("unhandled gomobile appbus event: ${env["EventType"]}");
-      }
+      cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
     });
 
     //repaintProfileStream = pollRepaintProfileEvents();
