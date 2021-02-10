@@ -87,6 +87,8 @@ class ContactListState extends ChangeNotifier {
 
   ContactListState(Cwtch cwtch, String profileOnion) {
     cwtch.GetContacts(profileOnion).then((jsonStr) {
+      if (jsonStr == null) return;
+
       print("contacts: " + jsonStr);
       List<dynamic> contacts = jsonDecode(jsonStr);
       contacts.forEach((c) {

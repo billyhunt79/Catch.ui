@@ -35,7 +35,7 @@ class _MessageListState extends State<MessageList> {
         itemCount: conversationNumMessages,
         itemBuilder: (context, index) {
           return MessageBubble(
-            profile: widget.profile,
+            profile: Provider.of<ProfileInfoState>(context),
             contactOnion: widget.conversationHandle,
             messageIndex: index,
           );
@@ -50,7 +50,7 @@ class _MessageListState extends State<MessageList> {
       return;
     }
 
-    Provider.of<FlwtchState>(context, listen: false).cwtch.NumMessages(widget.profile.onion, widget.conversationHandle).then((n) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.NumMessages(Provider.of<ProfileInfoState>(context).onion, widget.conversationHandle).then((n) {
       if (n != conversationNumMessages) setState(() => conversationNumMessages = n);
     });
   }
