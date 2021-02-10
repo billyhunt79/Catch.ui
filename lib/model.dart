@@ -87,16 +87,17 @@ class ContactListState extends ChangeNotifier {
 
   ContactListState(Cwtch cwtch, String profileOnion) {
     cwtch.GetContacts(profileOnion).then((jsonStr) {
+      print("contacts: " + jsonStr);
       List<dynamic> contacts = jsonDecode(jsonStr);
-      contacts.forEach((onion) {
+      contacts.forEach((c) {
         add(ContactInfoState(
           profileOnion: profileOnion,
-          onion: onion,
-          nickname: "fay quen",
+          onion: c["onion"],
+          nickname: c["name"],
           isGroup: false,
           isInvitation: false,
           isBlocked: false,
-          status: "",
+          status: c["status"],
           imagePath: "",
         ));
       });

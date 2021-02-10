@@ -24,7 +24,7 @@ class _TripleColumnViewState extends State<TripleColumnView> {
         ),
         Flexible(
           flex: flwtch.columns[1],
-          child: flwtch.selectedProfile == null ? Center(child:Text("pick a profile")) : ContactsView(profile:flwtch.selectedProfile),
+          child: flwtch.selectedProfile == null ? Center(child:Text("pick a profile")) : ContactsView(),
         ),
         Flexible(
           flex: flwtch.columns[2],

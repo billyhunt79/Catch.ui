@@ -41,7 +41,7 @@ class _ContactsViewState extends State<ContactsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(Provider.of<ProfileInfoState>(context).nickname + '\'s contacts'),
+        title: Text(Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '' + '\'s contacts'),
         actions: [
           IconButton(icon: Icon(Icons.copy), onPressed: _copyOnion,),
         ],
@@ -102,10 +102,10 @@ class _ContactsViewState extends State<ContactsView> {
   void _pushMessageView(String handle) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (BuildContext context) {
-          return Provider(
-              create: (_) => Provider.of<FlwtchState>(context),
-              child: MessageView(profile: Provider.of<ProfileInfoState>(context), conversationHandle: handle),
+        builder: (BuildContext builderContext) {
+          return MultiProvider(
+              providers: [ChangeNotifierProvider<ProfileInfoState>(create: (_) => Provider.of<ProfileInfoState>(context)),],
+              child: MessageView(conversationHandle: handle),
           );
         },
       ),
