@@ -1,9 +1,14 @@
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
+import 'dart:isolate';
+import 'package:flutter_app/cwtch/cwtchNotifier.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter_app/cwtch/cwtch.dart';
+
+import '../model.dart';
 
 /////////////////////
 ///   Cwtch API   ///
@@ -44,9 +49,12 @@ typedef ACNEventsFn =  Pointer<Utf8> Function();
 
 class CwtchFfi implements Cwtch {
   DynamicLibrary library;
+  CwtchNotifier cwtchNotifier;
+  Isolate cwtchIsolate;
 
-  CwtchFfi() {
+  CwtchFfi(CwtchNotifier _cwtchNotifier) {
     library = DynamicLibrary.open("libCwtch.so");
+    cwtchNotifier = _cwtchNotifier;
   }
 
   Future<void> Start() async {
@@ -64,6 +72,43 @@ class CwtchFfi implements Cwtch {
     // ignore: non_constant_identifier_names
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
     StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length, Utf8.toUtf8(""), 0);
+
+    // Spawn an isolate to listen to events from libcwtch-go and then dispatch them when received on main thread to cwtchNotifier
+    var _receivePort = ReceivePort();
+    cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
+    _receivePort.listen((message) {
+      var env = jsonDecode(message);
+      cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
+    });
+  }
+
+  // Called on object being disposed to (presumably on app close) to close the isolate that's listening to libcwtch-go events
+  @override
+  void dispose() {
+    if (cwtchIsolate != null) {
+      cwtchIsolate.kill();
+    }
+  }
+
+  // Entry point for an isolate to listen to a stream of events pulled from libcwtch-go and return them on the sendPort
+  static void _checkAppbusEvents(SendPort sendPort) async {
+    var stream = pollAppbusEvents();
+    await for (var value in stream) {
+      sendPort.send(value);
+    }
+  }
+
+  // Steam of appbus events. Call blocks in libcwtch-go GetAppbusEvent.  Static so the isolate can use it
+  static Stream<String> pollAppbusEvents() async* {
+    var library = DynamicLibrary.open("libCwtch.so");
+    var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
+    final GetAppbusEvent = getAppbusEventC.asFunction<ACNEventsFn>();
+
+    while (true) {
+      Pointer<Utf8> result = GetAppbusEvent();
+      String event = Utf8.fromUtf8(result);
+      yield event;
+    }
   }
 
   // ignore: non_constant_identifier_names

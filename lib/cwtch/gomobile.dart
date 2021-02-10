@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:path/path.dart' as path;
 
 import 'cwtch.dart';
+import 'cwtchNotifier.dart';
 
 /*
 TODO: make a reusable plugin for other flutter apps
@@ -28,14 +29,15 @@ class CwtchGomobile implements Cwtch {
 
   Future<String> androidLibraryDir;
   Future<Directory> androidHomeDirectory;
-  ProfileListState profileCN;
+  CwtchNotifier cwtchNotifier;
 
-  CwtchGomobile(ProfileListState profs) {
+  CwtchGomobile(CwtchNotifier _cwtchNotifier) {
     print("gomobile.dart: CwtchGomobile()");
-    profileCN = profs;
+    cwtchNotifier = _cwtchNotifier;
     androidHomeDirectory = getApplicationDocumentsDirectory();
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
 
+    // Method channel to receive libcwtch-go events via Kotlin and dispatch them to _handleAppbusEvent (sends to cwtchNotifier)
     final appbusEventChannel = MethodChannel(appbusEventChannelName);
     appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
   }
@@ -48,15 +50,12 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
   }
 
+  // Handle libcwtch-go events (received via kotlin) and dispatch to the cwtchNotifier
   Future<void> _handleAppbusEvent(MethodCall call) async {
     final String json = call.arguments;
     var obj = jsonDecode(json);
-    switch (call.method) {
-      case "NewPeer":
-        profileCN.add(ProfileInfoState(onion: obj["Identity"], nickname: obj["ProfileName"], imagePath: obj["Path"]));
-        break;
-      default: print("unhandled gomobile appbus event: $call");
-    }
+
+    cwtchNotifier.handleMessage(call.method, obj);
   }
 
   void SelectProfile(String onion) {

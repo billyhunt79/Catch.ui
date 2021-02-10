@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app/views/triplecolview.dart';
 import 'package:provider/provider.dart';
 import 'cwtch/cwtch.dart';
+import 'cwtch/cwtchNotifier.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
@@ -36,11 +37,12 @@ class FlwtchState extends State<Flwtch> {
     super.initState();
     cwtchInit = false;
     profs = ProfileListState();
+    var cwtchNotifier = new CwtchNotifier(profs);
 
     if (Platform.isAndroid) {
-      cwtch = CwtchGomobile(profs);
+      cwtch = CwtchGomobile(cwtchNotifier);
     } else {
-      cwtch = CwtchFfi();
+      cwtch = CwtchFfi(cwtchNotifier);
     }
 
     cwtch.Start().then((val) {
