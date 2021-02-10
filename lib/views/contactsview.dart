@@ -9,8 +9,7 @@ import 'messageview.dart';
 import '../model.dart';
 
 class ContactsView extends StatefulWidget {
-  const ContactsView({Key key, this.profile}) : super(key: key);
-  final ProfileInfoState profile;
+  const ContactsView({Key key}) : super(key: key);
 
   @override
   _ContactsViewState createState() => _ContactsViewState();
@@ -18,28 +17,31 @@ class ContactsView extends StatefulWidget {
 
 class _ContactsViewState extends State<ContactsView> {
   _ContactsViewState();
-  Map<String, ContactModel> _contacts = new HashMap<String, ContactModel>();
+  // Map<String, ContactModel> _contacts = new HashMap<String, ContactModel>();
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
-    Provider.of<FlwtchState>(context).cwtch.GetContacts(widget.profile.onion).then((jsonContacts) {
-      print("got contact: $jsonContacts");
-      setState(() {
-        List<dynamic> contacts = jsonDecode(jsonContacts);
-        contacts.forEach((onion) {
-          _contacts.putIfAbsent(onion['onion'], () => ContactModel(onion: onion['onion'], nickname: onion['name'], status: onion['status']));
-        });
-      });
-    });
-  }
+  // @override
+  // void didChangeDependencies() {
+  //   super.didChangeDependencies();
+  //
+  //   Provider.of<ContactListState>(context).onions.forEach((contact) {
+  //     _contacts.putIfAbsent(contact.onion, () => ContactModel(contact);
+  //   });
+    // .cwtch.GetContacts(widget.profile.onion).then((jsonContacts) {
+    //   print("got contact: $jsonContacts");
+    //   setState(() {
+    //     List<dynamic> contacts = jsonDecode(jsonContacts);
+    //     contacts.forEach((onion) {
+    //       _contacts.putIfAbsent(onion['onion'], () => ContactModel(onion: onion['onion'], nickname: onion['name'], status: onion['status']));
+    //     });
+    //   });
+    // });
+  // }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.profile.nickname + '\'s contacts'),
+        title: Text(Provider.of<ProfileInfoState>(context).nickname + '\'s contacts'),
         actions: [
           IconButton(icon: Icon(Icons.copy), onPressed: _copyOnion,),
         ],
@@ -57,8 +59,8 @@ class _ContactsViewState extends State<ContactsView> {
     return StreamBuilder<String>(
       stream: Provider.of<FlwtchState>(context).appStatus.contactEvents(),
       builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-        final tiles = _contacts.values.map(
-              (ContactModel contact) {
+        final tiles = Provider.of<ContactListState>(context).onions.map(
+              (ContactInfoState contact) {
             return ListTile(
               leading: SizedBox(
                 width: 60,
@@ -103,7 +105,7 @@ class _ContactsViewState extends State<ContactsView> {
         builder: (BuildContext context) {
           return Provider(
               create: (_) => Provider.of<FlwtchState>(context),
-              child: MessageView(profile: widget.profile, conversationHandle: handle),
+              child: MessageView(profile: Provider.of<ProfileInfoState>(context), conversationHandle: handle),
           );
         },
       ),

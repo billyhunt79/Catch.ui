@@ -58,9 +58,12 @@ class _ProfileRowState extends State<ProfileRow> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) {
-          return Provider(
-            create: (_) => Provider.of<FlwtchState>(context),
-            child: includeDoublePane ? DoubleColumnView() : ContactsView(profile:profile),
+          return MultiProvider(
+            providers: [
+              ChangeNotifierProvider<ProfileInfoState>(create: (_) => profile),
+              ChangeNotifierProvider<ContactListState>(create: (_) => ContactListState(Provider.of<FlwtchState>(context).cwtch, profile.onion),),
+            ],
+            builder: (context, widget) => includeDoublePane ? DoubleColumnView() : ContactsView(),
           );
         },
       ),

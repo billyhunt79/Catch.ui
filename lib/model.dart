@@ -1,17 +1,16 @@
 import 'dart:convert';
-import 'dart:ffi';
-import 'package:ffi/ffi.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'dart:async';
 import 'dart:collection';
 
 import 'cwtch/cwtch.dart';
-import 'main.dart';
 
 ////////////////////
 ///   UI State   ///
 ////////////////////
 
+//todo: delete
 class ProfileModel {
   String onion;
   String nickname;
@@ -20,6 +19,7 @@ class ProfileModel {
   HashMap<String, ContactModel> contacts;
 }
 
+//todo: delete
 class ContactModel {
   String onion;
   String nickname;
@@ -32,9 +32,13 @@ class ContactModel {
   ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
 }
 
+//todo: delete
 class DanMessageModel {
+  // ignore: non_constant_identifier_names
   String Timestamp;
+  // ignore: non_constant_identifier_names
   bool Acknowledged;
+  // ignore: non_constant_identifier_names
   String Message;
 }
 
@@ -80,6 +84,24 @@ class ProfileListState extends ChangeNotifier {
 class ContactListState extends ChangeNotifier {
   List<ContactInfoState> _onions = [];
   int get num => _onions.length;
+
+  ContactListState(Cwtch cwtch, String profileOnion) {
+    cwtch.GetContacts(profileOnion).then((jsonStr) {
+      List<dynamic> contacts = jsonDecode(jsonStr);
+      contacts.forEach((onion) {
+        add(ContactInfoState(
+          profileOnion: profileOnion,
+          onion: onion,
+          nickname: "fay quen",
+          isGroup: false,
+          isInvitation: false,
+          isBlocked: false,
+          status: "",
+          imagePath: "",
+        ));
+      });
+    });
+  }
 
   void addAll(Iterable<ContactInfoState> newOnions) {
     _onions.addAll(newOnions);
@@ -155,6 +177,18 @@ class ContactInfoState extends ChangeNotifier {
   get nickname => this._nickname;
   set nickname(String newVal) {
     this._nickname = newVal;
+    notifyListeners();
+  }
+
+  get isInvitation => this._isInvitation;
+  set isInvitation(bool newVal) {
+    this._isInvitation = newVal;
+    notifyListeners();
+  }
+
+  get status => this._status;
+  set status(String newVal) {
+    this._status = newVal;
     notifyListeners();
   }
 

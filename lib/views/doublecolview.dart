@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/views/profilemgrview.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter/material.dart';
 
 import '../main.dart';
 import 'contactsview.dart';
@@ -21,7 +19,7 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
         children: <Widget>[
           Flexible(
             flex: flwtch.columns[0],
-            child: ContactsView(profile: flwtch.selectedProfile),
+            child: ContactsView(),
           ),
           Flexible(
             flex: flwtch.columns[1],
