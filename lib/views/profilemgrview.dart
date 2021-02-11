@@ -107,7 +107,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       (ProfileInfoState profile) {
         return ChangeNotifierProvider<ProfileInfoState>(
           create: (context) => profile,
-          builder: (context, child) => ProfileRow(profile),
+          builder: (context, child) => ProfileRow(),
         );
       },
     );

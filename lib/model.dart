@@ -155,6 +155,12 @@ class ProfileInfoState extends ChangeNotifier {
     this._unreadMessages = newVal;
     notifyListeners();
   }
+
+  @override
+  void dispose() {
+    super.dispose();
+    print("profileinfostate.dispose()");
+  }
 }
 
 class ContactInfoState extends ChangeNotifier {
