@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_app/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
@@ -26,8 +27,9 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   Widget build(BuildContext context) {
     return Scaffold (
       appBar: AppBar(
-        title: Text('Profiles'),
+        title: Text(AppLocalizations.of(context).profilename),
         actions: [
+          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _testChangingContactInfo),
           IconButton(icon: Icon(Icons.lock_open), onPressed: _modalUnlockProfiles,),
           IconButton(icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
         ],
@@ -39,6 +41,10 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       ),
       body: _buildProfileManager(),//_buildSuggestions(),
     );
+  }
+
+  void _testChangingContactInfo() {
+    Provider.of<ProfileListState>(context, listen:false).onions.first.nickname = "yay!";
   }
 
   void _pushGlobalSettings() {

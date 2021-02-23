@@ -140,7 +140,7 @@ class ProfileInfoState extends ChangeNotifier {
 
   String get nickname => this._nickname;
   set nickname(String newValue) {
-    this.nickname = newValue;
+    this._nickname = newValue;
     notifyListeners();
   }
 

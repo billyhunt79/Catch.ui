@@ -11,7 +11,8 @@ import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
 import 'dart:io' show Platform;
 import 'opaque.dart';
-
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 void main() => runApp(Flwtch());
 
 class Flwtch extends StatefulWidget {
@@ -72,6 +73,9 @@ class FlwtchState extends State<Flwtch> {
       builder: (context, widget) {
         return Consumer<OpaqueTheme>(
           builder: (context, opaque, child) => MaterialApp(
+            locale: Locale("es",''),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',
             theme: ThemeData(
               visualDensity: VisualDensity.adaptivePlatformDensity,
