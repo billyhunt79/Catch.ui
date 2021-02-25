@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../main.dart';
 import 'addcontactview.dart';
 import '../model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ContactsView extends StatefulWidget {
   const ContactsView({Key key}) : super(key: key);
@@ -38,14 +39,14 @@ class _ContactsViewState extends State<ContactsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '' + '\'s contacts'),
+        title: Text("%1's contacts".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '')),//todo
         actions: [
           IconButton(icon: Icon(Icons.copy), onPressed: _copyOnion,),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _pushAddContact,
-        tooltip: 'New Contact',
+        tooltip: AppLocalizations.of(context).newConnectionPaneTitle,
         child: const Icon(Icons.person_add_sharp),
       ),
       body: _buildContactList(),
@@ -89,7 +90,7 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   void _copyOnion() {
-    final snackBar = SnackBar(content: Text('NYI:( Copied profile address to clipboard'));//todo
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));//todo
     // Find the Scaffold in the widget tree and use it to show a SnackBar.
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }

@@ -1,4 +1,3 @@
-import 'dart:collection';
 import 'package:flutter_app/cwtch/ffi.dart';
 import 'package:flutter_app/cwtch/gomobile.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +10,8 @@ import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
 import 'dart:io' show Platform;
 import 'opaque.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 void main() => runApp(Flwtch());
 
 class Flwtch extends StatefulWidget {
