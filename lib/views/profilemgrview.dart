@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_app/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
@@ -26,19 +27,24 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   Widget build(BuildContext context) {
     return Scaffold (
       appBar: AppBar(
-        title: Text('Profiles'),
+        title: Text(AppLocalizations.of(context).profileName),
         actions: [
+          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _testChangingContactInfo),
           IconButton(icon: Icon(Icons.lock_open), onPressed: _modalUnlockProfiles,),
           IconButton(icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _pushAddEditProfile,
-        tooltip: 'New Profile',
+        tooltip: AppLocalizations.of(context).addNewProfileBtn,
         child: const Icon(Icons.add),
       ),
       body: _buildProfileManager(),//_buildSuggestions(),
     );
+  }
+
+  void _testChangingContactInfo() {
+    Provider.of<ProfileListState>(context, listen:false).onions.first.nickname = "yay!";
   }
 
   void _pushGlobalSettings() {
@@ -79,17 +85,17 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
-              const Text('Enter a password to view your profiles'),
+              Text(AppLocalizations.of(context).enterProfilePassword),
               TextField(
                 obscureText: true,
                 controller: ctrlrPassword,
                 decoration: InputDecoration(
                   border: OutlineInputBorder(),
-                  labelText: 'Password',
+                  labelText: AppLocalizations.of(context).password1Label,
                 ),
               ),
               ElevatedButton(
-                child: const Text('Unlock'),
+                child: Text(AppLocalizations.of(context).unlock),
                 onPressed: () {
                   Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
                   Navigator.pop(context);
@@ -105,9 +111,9 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   Widget _buildProfileManager() {
     final tiles = Provider.of<ProfileListState>(context).onions.map(
       (ProfileInfoState profile) {
-        return ChangeNotifierProvider<ProfileInfoState>(
-          create: (context) => profile,
-          builder: (context, child) => ProfileRow(profile),
+        return ChangeNotifierProvider<ProfileInfoState>.value(
+          value: profile,
+          builder: (context, child) => ProfileRow(),
         );
       },
     );

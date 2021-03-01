@@ -1,10 +1,7 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import '../main.dart';
-import '../model.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TorStatusLabel extends StatefulWidget {
   @override
@@ -22,7 +19,7 @@ class _TorStatusState extends State<TorStatusLabel> {
       builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
         return Text(
           snapshot.hasData ?
-          snapshot.data : "Tor not yet Connected",
+          snapshot.data : AppLocalizations.of(context).loadingTor,
           style: Theme
               .of(context)
               .textTheme

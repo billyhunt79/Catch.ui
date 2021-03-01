@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddContactView extends StatefulWidget {
   @override
@@ -10,7 +11,7 @@ class _AddContactViewState extends State<AddContactView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Add Contact'),
+        title: Text(AppLocalizations.of(context).newConnectionPaneTitle),
       ),
       body: _buildForm(),
     );
@@ -22,9 +23,9 @@ class _AddContactViewState extends State<AddContactView> {
       spacing: 20.0,
       runSpacing: 20.0,
       children: <Widget>[
-        Text("display name"),
-        Text("peer handle or group invite or server bundle"),
-        Text("Create/save"),
+        Text(AppLocalizations.of(context).profileName),
+        Text("peer handle or group invite or server bundle"),//todo
+        Text(AppLocalizations.of(context).createGroupBtn),
       ],
     ));
   }

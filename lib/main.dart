@@ -1,4 +1,3 @@
-import 'dart:collection';
 import 'package:flutter_app/cwtch/ffi.dart';
 import 'package:flutter_app/cwtch/gomobile.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +10,7 @@ import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
 import 'dart:io' show Platform;
 import 'opaque.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 void main() => runApp(Flwtch());
 
@@ -72,6 +72,9 @@ class FlwtchState extends State<Flwtch> {
       builder: (context, widget) {
         return Consumer<OpaqueTheme>(
           builder: (context, opaque, child) => MaterialApp(
+            locale: Locale("es",''),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',
             theme: ThemeData(
               visualDensity: VisualDensity.adaptivePlatformDensity,

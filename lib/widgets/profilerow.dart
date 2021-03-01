@@ -9,9 +9,6 @@ import '../model.dart';
 import '../opaque.dart';
 
 class ProfileRow extends StatefulWidget {
-  final ProfileInfoState profile;
-  ProfileRow(this.profile);
-
   @override
   _ProfileRowState createState() => _ProfileRowState();
 }
@@ -19,35 +16,36 @@ class ProfileRow extends StatefulWidget {
 class _ProfileRowState extends State<ProfileRow> {
   @override
   Widget build(BuildContext context) {
+    var profile = Provider.of<ProfileInfoState>(context);
     return ListTile(
       leading: SizedBox(
         width: 60,
         height: 60,
         child: ClipOval(
-          child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/" + widget.profile.imagePath), width:50,height:50,))),
+          child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/" + profile.imagePath), width:50,height:50,))),
         ),
       ) ,
       trailing: IconButton(
         icon: Icon(Icons.create, color: Provider.of<OpaqueTheme>(context).current().mainTextColor()),
-        onPressed: () { _pushAddEditProfile(onion: widget.profile.onion); },
+        onPressed: () { _pushAddEditProfile(onion: profile.onion); },
       ),//(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
-        widget.profile.nickname,
+        profile.nickname,
         style: Provider.of<FlwtchState>(context).biggerFont,
       ),
-      subtitle: Text(widget.profile.onion),
+      subtitle: Text(profile.onion),
       onTap: () {
         setState(() {
           var flwtch = Provider.of<FlwtchState>(context, listen:false);
-          flwtch.cwtch.SelectProfile(widget.profile.onion);
+          flwtch.cwtch.SelectProfile(profile.onion);
           flwtch.setState(() {
-            flwtch.selectedProfile = widget.profile;
+            flwtch.selectedProfile = profile;
             flwtch.selectedConversation = "";
           });
 
           switch (flwtch.columns.length) {
-            case 1: _pushContactList(widget.profile, false); break;
-            case 2: _pushContactList(widget.profile, true); break;
+            case 1: _pushContactList(profile, false); break;
+            case 2: _pushContactList(profile, true); break;
           } // case 3: handled by TripleColumnView
         });
       },
@@ -57,10 +55,13 @@ class _ProfileRowState extends State<ProfileRow> {
   void _pushContactList(ProfileInfoState profile, bool includeDoublePane) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (BuildContext context) {
-          return Provider(
-            create: (_) => Provider.of<FlwtchState>(context),
-            child: includeDoublePane ? DoubleColumnView() : ContactsView(profile:profile),
+        builder: (BuildContext buildcontext) {
+          return MultiProvider(
+            providers: [
+              ChangeNotifierProvider<ProfileInfoState>.value(value: profile),
+              ChangeNotifierProvider<ContactListState>(create: (_) => ContactListState(Provider.of<FlwtchState>(buildcontext).cwtch, profile.onion),),
+            ],
+            builder: (context, widget) => includeDoublePane ? DoubleColumnView() : ContactsView(),
           );
         },
       ),

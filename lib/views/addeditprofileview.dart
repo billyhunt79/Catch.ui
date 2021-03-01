@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../main.dart';
 
@@ -26,7 +27,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text((widget.profileOnion == "" ? 'Add' : 'Edit') + ' Profile'),
+        title: Text(widget.profileOnion == "" ? AppLocalizations.of(context).addProfileTitle : AppLocalizations.of(context).editProfileTitle),
       ),
       body: _buildForm(),
     );
@@ -38,15 +39,16 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
       spacing: 20.0,
       runSpacing: 20.0,
       children: <Widget>[
-        Text("Display name"),
+        Text(AppLocalizations.of(context).displayNameLabel),
         SizedBox(width:200, height: 60, child: TextField(controller: ctrlrNick,)),
-        widget.profileOnion == "" ? SizedBox(width:1,height:1,) : Text("Cwtch Address"),
+        widget.profileOnion == "" ? SizedBox(width:1,height:1,) : Text(AppLocalizations.of(context).addressLabel),
         widget.profileOnion == "" ? SizedBox(width:1,height:1,) : SizedBox(width:200,height:60,child:TextField(controller: ctrlrOnion)),
-        Text("Password/unencrypted"),
-        Text("Password"),
+        Text(AppLocalizations.of(context).radioUsePassword),
+        Text(AppLocalizations.of(context).radioNoPassword),
+        Text(AppLocalizations.of(context).password1Label),
         SizedBox(width:200, height: 60, child: TextField(controller: ctrlrPass,)),
-        Text("Confirm"),
-        ElevatedButton(onPressed: _createPressed, child: Text("do the thing"),),
+        Text(AppLocalizations.of(context).password2Label),
+        ElevatedButton(onPressed: _createPressed, child: Text(widget.profileOnion == "" ? AppLocalizations.of(context).addNewProfileBtn : AppLocalizations.of(context).saveProfileBtn),),
       ],
     ));
   }

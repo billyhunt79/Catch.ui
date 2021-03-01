@@ -6,7 +6,6 @@ import 'package:flutter_app/model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:async';
 import 'package:path/path.dart' as path;
-import 'package:provider/provider.dart';
 
 import 'cwtch.dart';
 import 'cwtchNotifier.dart';

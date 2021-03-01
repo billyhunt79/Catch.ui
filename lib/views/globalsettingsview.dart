@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/main.dart';
 import 'package:flutter_app/opaque.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class GlobalSettingsView extends StatefulWidget {
   @override
@@ -21,7 +21,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Cwtch Settings'),
+        title: Text(AppLocalizations.of(context).cwtchSettingsTitle),
       ),
       body: _buildSettingsList(),
     );
@@ -32,14 +32,14 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
         builder: (context, theme, child) {
           return Center(child: Column(
               children: [
-                Text("Language"),
+                Text(AppLocalizations.of(context).settingLanguage),
                 TextField(
                   controller: myController,
                   onChanged: (text) {
                     print("First text field: $text");
                   },
                 ),
-                Text("Zoom"),
+                Text(AppLocalizations.of(context).settingInterfaceZoom),
                 SwitchListTile(
                   title: Text('Theme',
                       style: TextStyle(color: theme.current().mainTextColor())),
@@ -54,11 +54,11 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                   secondary: Icon(Icons.lightbulb_outline,
                       color: theme.current().mainTextColor()),
                 ),
-                Text("Experiments enabled"),
-                Text("Text magnification reference"),
-                Text("Acknowledgements"),
-                Text("Version: xxx"),
-                Text("Built on: xxx"),
+                Text(AppLocalizations.of(context).experimentsEnabled),
+                Text("Text magnification reference"),//dev
+                Text("Acknowledgements"),//todo
+                Text(AppLocalizations.of(context).version),
+                Text(AppLocalizations.of(context).builddate),
               ]
           ));
         }
