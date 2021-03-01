@@ -1,9 +1,16 @@
-import 'dart:ffi';
-import 'package:ffi/ffi.dart';
+import 'package:flutter_app/cwtch/ffi.dart';
+import 'package:flutter_app/cwtch/gomobile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_app/views/triplecolview.dart';
 import 'package:provider/provider.dart';
+import 'cwtch/cwtch.dart';
+import 'cwtch/cwtchNotifier.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
+import 'views/splashView.dart';
+import 'dart:io' show Platform;
+import 'opaque.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 void main() => runApp(Flwtch());
 
@@ -16,46 +23,74 @@ class Flwtch extends StatefulWidget {
 
 class FlwtchState extends State<Flwtch> {
   final TextStyle biggerFont = const TextStyle(fontSize: 18);
-
-  DynamicLibrary library;
+  Cwtch cwtch;
+  bool cwtchInit = false;
+  ProfileInfoState selectedProfile;
+  String selectedConversation = "";
+  var columns = [1]; // default or 'single column' mode
+  //var columns = [1, 1, 2];
   AppModel appStatus;
+  ProfileListState profs;
+
+  @override
+  initState() {
+    super.initState();
+    cwtchInit = false;
+    profs = ProfileListState();
+    var cwtchNotifier = new CwtchNotifier(profs);
+
+    if (Platform.isAndroid) {
+      cwtch = CwtchGomobile(cwtchNotifier);
+    } else {
+      cwtch = CwtchFfi(cwtchNotifier);
+    }
+
+    cwtch.Start().then((val) {
+      setState(() {
+        cwtchInit = true;
+      });
+    });
+
+    appStatus = AppModel(cwtch: cwtch);
+  }
+
+  ChangeNotifierProvider<OpaqueTheme> getOpaqueProvider() => ChangeNotifierProvider(create: (context) => OpaqueTheme(Opaque.dark));
+  Provider<FlwtchState> getFlwtchStateProvider() => Provider<FlwtchState>(create: (_) => this);
+  ChangeNotifierProvider<ProfileListState> getProfileListProvider() => ChangeNotifierProvider(create: (context) => profs);
 
   @override
   Widget build(BuildContext context) {
-    library = DynamicLibrary.open("libCwtch.so");
-    appStatus = AppModel(library: library);
+    appStatus = AppModel(cwtch: cwtch);
 
-    var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("StartCwtch");
-    // ignore: non_constant_identifier_names
-    final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
+    final newTextTheme = Theme.of(context).textTheme.apply(
+      bodyColor: Opaque.current().mainTextColor(),
+      displayColor: Opaque.current().mainTextColor(),
+    );
 
-    var cwtchDir = "/home/sarah/.cwtch/dev/";
-    StartCwtch(Utf8.toUtf8(cwtchDir), cwtchDir.length);
-
-    return Provider<FlwtchState>(
-        create: (_) => this,
-        child: MaterialApp(
-          title: 'Flutter Demo',
-          theme: ThemeData(
-            // This is the theme of your application.
-            //
-            // Try running your application with "flutter run". You'll see the
-            // application has a blue toolbar. Then, without quitting the app, try
-            // changing the primarySwatch below to Colors.green and then invoke
-            // "hot reload" (press "r" in the console where you ran "flutter run",
-            // or simply save your changes to "hot reload" in a Flutter IDE).
-            // Notice that the counter didn't reset back to zero; the application
-            // is not restarted.
-            primarySwatch: Colors.blue,
-            // This makes the visual density adapt to the platform that you run
-            // the app on. For desktop platforms, the controls will be smaller and
-            // closer together (more dense) than on mobile platforms.
-            visualDensity: VisualDensity.adaptivePlatformDensity,
-            primaryColor: Color(0xFF4B3557),
-            canvasColor: Color(0xFFB09CBC),
-            accentColor: Color(0xFFD01972),
+    return MultiProvider(
+      providers: [getFlwtchStateProvider(), getProfileListProvider(), getOpaqueProvider()],
+      builder: (context, widget) {
+        return Consumer<OpaqueTheme>(
+          builder: (context, opaque, child) => MaterialApp(
+            locale: Locale("es",''),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            title: 'Cwtch',
+            theme: ThemeData(
+              visualDensity: VisualDensity.adaptivePlatformDensity,
+              primarySwatch: Colors.red,
+              primaryColor: opaque.current().backgroundMainColor(),
+              canvasColor: opaque.current().backgroundPaneColor(),
+              accentColor: opaque.current().defaultButtonColor(),
+              buttonColor: opaque.current().defaultButtonColor(),
+              textTheme: newTextTheme,
+            ),
+            // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
+            // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
+            home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),
           ),
-          home: ProfileMgrView(),
-      ));
+        );
+      },
+    );
   }
 }

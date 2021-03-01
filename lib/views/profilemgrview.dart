@@ -1,97 +1,119 @@
-import 'dart:convert';
-import 'dart:ffi';
-import 'package:ffi/ffi.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_app/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
-import 'dart:collection';
-
-import 'contactsview.dart';
+import 'addeditprofileview.dart';
+import 'globalsettingsview.dart';
 
 class ProfileMgrView extends StatefulWidget {
+  ProfileMgrView();
+
   @override
   _ProfileMgrViewState createState() => _ProfileMgrViewState();
 }
 
 class _ProfileMgrViewState extends State<ProfileMgrView> {
-  HashMap<String, ProfileModel> _profiles;
+  final ctrlrPassword = TextEditingController();
+
+  @override
+  void dispose() {
+    ctrlrPassword.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (_profiles == null) {
-      _profiles = new HashMap<String, ProfileModel>();
-    }
-
-    if (_profiles.length < 1) {
-      var getProfilesC = Provider.of<FlwtchState>(context).library.lookup<NativeFunction<get_json_blob_void_function>>("GetProfiles");
-      // ignore: non_constant_identifier_names
-      final GetProfiles = getProfilesC.asFunction<GetJsonBlobVoidFn>();
-
-      Pointer<Utf8> jsonProfilesBytes = GetProfiles();
-      String jsonProfiles = Utf8.fromUtf8(jsonProfilesBytes);
-      print(jsonProfiles);
-
-      Map<String, dynamic> profiles = jsonDecode(jsonProfiles);
-
-      profiles.forEach((onion,nick) {
-        ProfileModel profile1 = new ProfileModel();
-        profile1.onion = onion;
-        profile1.nickname = nick;
-        profile1.creationDate = "4 jan 2020";
-        profile1.contacts = new HashMap<String, ContactModel>();
-
-        _profiles.putIfAbsent(profile1.onion, () => profile1);
-      });
-    }
-
     return Scaffold (
       appBar: AppBar(
-        title: Text('Profiles'),
+        title: Text(AppLocalizations.of(context).profileName),
         actions: [
-          IconButton(icon: Icon(Icons.list), onPressed: () {  },),
+          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _testChangingContactInfo),
+          IconButton(icon: Icon(Icons.lock_open), onPressed: _modalUnlockProfiles,),
+          IconButton(icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _pushAddEditProfile,
+        tooltip: AppLocalizations.of(context).addNewProfileBtn,
+        child: const Icon(Icons.add),
       ),
       body: _buildProfileManager(),//_buildSuggestions(),
     );
   }
 
-  void _pushContactList(String profile) {
+  void _testChangingContactInfo() {
+    Provider.of<ProfileListState>(context, listen:false).onions.first.nickname = "yay!";
+  }
+
+  void _pushGlobalSettings() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) {
-          return Provider(
+          return Provider (
             create: (_) => Provider.of<FlwtchState>(context),
-            child: ContactsView(profileOnion: profile),
+            child: GlobalSettingsView(),
           );
         },
-      ),
+      )
     );
   }
 
-  String getNick(String profile, String contact) {
-    return contact == profile ? "me" : _profiles[profile].contacts[contact].nickname;
+  void _pushAddEditProfile({onion: ""}) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) {
+          return Provider (
+            create: (_) => Provider.of<FlwtchState>(context, listen: false),
+            child: AddEditProfileView(profileOnion: onion),
+          );
+        },
+      )
+    );
+  }
+
+  void _modalUnlockProfiles() {
+    showModalBottomSheet<void>(
+        context: context,
+        builder: (BuildContext context) {
+    return Container(
+      height: 200, // bespoke value courtesy of the [TextField] docs
+        color: Colors.pink[50],
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(AppLocalizations.of(context).enterProfilePassword),
+              TextField(
+                obscureText: true,
+                controller: ctrlrPassword,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: AppLocalizations.of(context).password1Label,
+                ),
+              ),
+              ElevatedButton(
+                child: Text(AppLocalizations.of(context).unlock),
+                onPressed: () {
+                  Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
+                  Navigator.pop(context);
+                },
+              ),
+            ],
+          )
+        ),
+      );
+    });
   }
 
   Widget _buildProfileManager() {
-    final tiles = _profiles.values.map(
-          (ProfileModel profile) {
-        return ListTile(
-          title: Text(
-            profile.nickname,
-            style: Provider.of<FlwtchState>(context).biggerFont,
-          ),
-          subtitle: Text(profile.onion),
-          onTap: () {
-            setState(() {
-              var selectProfileC = Provider.of<FlwtchState>(context, listen:false).library.lookup<NativeFunction<get_json_blob_string_function>>("SelectProfile");
-              // ignore: non_constant_identifier_names
-              final SelectProfile = selectProfileC.asFunction<GetJsonBlobStringFn>();
-
-              SelectProfile(Utf8.toUtf8(profile.onion), profile.onion.length);
-              _pushContactList(profile.onion);
-            });
-          },
+    final tiles = Provider.of<ProfileListState>(context).onions.map(
+      (ProfileInfoState profile) {
+        return ChangeNotifierProvider<ProfileInfoState>.value(
+          value: profile,
+          builder: (context, child) => ProfileRow(),
         );
       },
     );
@@ -104,4 +126,3 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     return ListView(children: divided);
   }
 }
-
