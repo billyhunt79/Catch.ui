@@ -8,7 +8,7 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 
 # Splash Screen
 - [ ] Android
-    - [ ] Investigate Lottie
+    - [ ] Investigate Lottie [example implementation blog](https://medium.com/swlh/native-splash-screen-in-flutter-using-lottie-121ce2b9b0a4)
 - [ ] Desktop
 
 ## Home Pane (formally Profile Pane)
