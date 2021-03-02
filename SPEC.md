@@ -6,6 +6,10 @@ Cwtch UI implementation.
 This functionality is implemented in libCwtch and so this work captures just the UI work
 required - any new Cwtch work is beyond the scope of this initial spec.
 
+# Splash Screen
+- [ ] Android
+    - [ ] Investigate Lottie
+- [ ] Desktop
 
 ## Home Pane (formally Profile Pane)
 
