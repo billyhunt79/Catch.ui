@@ -15,22 +15,27 @@ class CwtchPasswordField extends StatefulWidget {
 }
 
 class _CwtchTextFieldState extends State<CwtchPasswordField> {
-
-
   @override
   Widget build(BuildContext context) {
-    return Consumer<OpaqueTheme> (
-        builder: (context, theme, child) {
-          return TextFormField(
-            controller: widget.controller,
-            validator: widget.validator,
-            obscureText: true, enableSuggestions: false, autocorrect: false,
-            decoration: InputDecoration(
-                filled: true,
-                fillColor: theme.current().textfieldBackgroundColor(),
-                border: OutlineInputBorder(borderSide: BorderSide(color: theme.current().textfieldBorderColor()),  borderRadius: BorderRadius.circular(15))),
-            style: TextStyle(color: theme.current().mainTextColor(), backgroundColor: theme.current().textfieldBackgroundColor()),
-          );
+    return Consumer<OpaqueTheme>(builder: (context, theme, child) {
+      return TextFormField(
+        controller: widget.controller,
+        validator: widget.validator,
+        obscureText: true,
+        enableSuggestions: false,
+        autocorrect: false,
+        decoration: InputDecoration(
+            errorStyle: TextStyle(
+              color: theme.current().textfieldErrorColor(),
+              fontWeight: FontWeight.bold,
+            ),
+            focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor(), width: 3.0)),
+            errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor(), width: 3.0)),
+            filled: true,
+            fillColor: theme.current().textfieldBackgroundColor(),
+            border: OutlineInputBorder(borderSide: BorderSide(color: theme.current().textfieldBorderColor()), borderRadius: BorderRadius.circular(15))),
+        style: TextStyle(color: theme.current().mainTextColor(), backgroundColor: theme.current().textfieldBackgroundColor()),
+      );
     });
   }
 }
