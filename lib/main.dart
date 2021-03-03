@@ -72,7 +72,7 @@ class FlwtchState extends State<Flwtch> {
       builder: (context, widget) {
         return Consumer<OpaqueTheme>(
           builder: (context, opaque, child) => MaterialApp(
-            locale: Locale("es",''),
+            locale: Locale("en",''),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',

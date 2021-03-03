@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../opaque.dart';
+
+// Provides a styled Password Input Field for use in Form Widgets.
+// Callers must provide a text controller, label helper text and a validator.
+class CwtchPasswordField extends StatefulWidget {
+  CwtchPasswordField({this.controller, this.validator});
+  final TextEditingController controller;
+  final FormFieldValidator validator;
+
+  @override
+  _CwtchTextFieldState createState() => _CwtchTextFieldState();
+}
+
+class _CwtchTextFieldState extends State<CwtchPasswordField> {
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<OpaqueTheme> (
+        builder: (context, theme, child) {
+          return TextFormField(
+            controller: widget.controller,
+            validator: widget.validator,
+            obscureText: true, enableSuggestions: false, autocorrect: false,
+            decoration: InputDecoration(
+                filled: true,
+                fillColor: theme.current().textfieldBackgroundColor(),
+                border: OutlineInputBorder(borderSide: BorderSide(color: theme.current().textfieldBorderColor()),  borderRadius: BorderRadius.circular(15))),
+            style: TextStyle(color: theme.current().mainTextColor(), backgroundColor: theme.current().textfieldBackgroundColor()),
+          );
+    });
+  }
+}

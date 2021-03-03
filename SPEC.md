@@ -6,17 +6,29 @@ Cwtch UI implementation.
 This functionality is implemented in libCwtch and so this work captures just the UI work
 required - any new Cwtch work is beyond the scope of this initial spec.
 
+# Functional Requirements
+- [ ] Kill all processes / isolates on exit
+- [ ] Android Service?
+
 # Splash Screen
 - [ ] Android
     - [ ] Investigate Lottie [example implementation blog](https://medium.com/swlh/native-splash-screen-in-flutter-using-lottie-121ce2b9b0a4)
 - [ ] Desktop
 
+# Custom Styled Widgets
+- [/] Label Widget
+    - [X] Initial
+    - [ ] With Accessibility / Zoom Integration
+- [X] Text Field Widget
+- [X] Password Widget
+- [ ] Text Button Widget (for Copy)
+
 ## Home Pane (formally Profile Pane)
 
 - [X] Unlock a profile with a password
-- [ ] Create a new Profile
+- [X] Create a new Profile
     - [X] With a password
-    - [ ] Without a password
+    - [X] Without a password
 - [X] Display all unlocked profiles
     - [X] Profile Picture
         - [X] default images
