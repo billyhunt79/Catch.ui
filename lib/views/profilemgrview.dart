@@ -44,7 +44,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   void _testChangingContactInfo() {
-    Provider.of<ProfileListState>(context, listen:false).onions.first.nickname = "yay!";
+    Provider.of<ProfileListState>(context, listen:false).notifyListeners();
   }
 
   void _pushGlobalSettings() {

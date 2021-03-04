@@ -27,7 +27,7 @@ class _ProfileRowState extends State<ProfileRow> {
       ) ,
       trailing: IconButton(
         icon: Icon(Icons.create, color: Provider.of<OpaqueTheme>(context).current().mainTextColor()),
-        onPressed: () { _pushAddEditProfile(onion: profile.onion); },
+        onPressed: () { _pushAddEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath); },
       ),//(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
         profile.nickname,
@@ -68,13 +68,14 @@ class _ProfileRowState extends State<ProfileRow> {
     );
   }
 
-  void _pushAddEditProfile({onion: ""}) {
+
+  void _pushAddEditProfile({onion: "", displayName: "", profileImage: ""}) {
     Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (BuildContext context) {
             return Provider (
               create: (_) => Provider.of<FlwtchState>(context, listen: false),
-              child: AddEditProfileView(profileOnion: onion),
+              child: AddEditProfileView(profileOnion: onion, profileDisplayName: displayName, profileImage: profileImage,),
             );
           },
         )

@@ -127,6 +127,11 @@ class MainActivity: FlutterActivity() {
                 val end = (call.argument("end") as? Long) ?: 0;
                 result.success(Cwtch.getMessages(profile, handle, start, end))
             }
+            "SendProfileEvent" -> {
+                val onion = (call.argument("onion") as? String) ?: "";
+                val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
+                Cwtch.sendProfileEvent(onion, jsonEvent);
+            }
             else -> result.notImplemented()
         }
     }

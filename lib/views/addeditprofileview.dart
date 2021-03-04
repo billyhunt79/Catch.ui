@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_app/widgets/buttontextfield.dart';
 import 'package:flutter_app/widgets/cwtchlabel.dart';
 import 'package:flutter_app/widgets/passwordfield.dart';
 import 'package:flutter_app/widgets/textfield.dart';
@@ -9,8 +13,10 @@ import '../main.dart';
 import '../opaque.dart';
 
 class AddEditProfileView extends StatefulWidget {
-  const AddEditProfileView({Key key, this.profileOnion}) : super(key: key);
+  const AddEditProfileView({Key key, this.profileOnion, this.profileDisplayName, this.profileImage="profiles/001-centaur.png"}) : super(key: key);
   final String profileOnion;
+  final String profileDisplayName;
+  final String profileImage;
 
   @override
   _AddEditProfileViewState createState() => _AddEditProfileViewState();
@@ -19,7 +25,7 @@ class AddEditProfileView extends StatefulWidget {
 class _AddEditProfileViewState extends State<AddEditProfileView> {
   final _formKey = GlobalKey<FormState>();
 
-  final ctrlrNick = TextEditingController();
+  final ctrlrNick = TextEditingController(text: "");
   final ctrlrPass = TextEditingController(text: "");
   final ctrlrPass2 = TextEditingController(text: "");
   TextEditingController ctrlrOnion;
@@ -30,6 +36,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     super.initState();
     usePassword = true;
     ctrlrOnion = TextEditingController(text: widget.profileOnion);
+    ctrlrNick.text = widget.profileDisplayName;
   }
 
   @override
@@ -58,7 +65,29 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
           child: Container(
               margin: EdgeInsets.all(30),
               padding: EdgeInsets.all(20),
-              child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              child: SingleChildScrollView (child:Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Visibility(
+                    visible: widget.profileOnion.isNotEmpty,
+                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
+                      SizedBox(
+                        width: 120,
+                        height: 120,
+                        child: ClipOval(
+                          child: SizedBox(
+                              width: 120,
+                              height: 120,
+                              child: Container(
+                                  color: Colors.white,
+                                  width: 120,
+                                  height: 120,
+                                  child: Image(
+                                    image: AssetImage("assets/" + widget.profileImage),
+                                    width: 100,
+                                    height: 100,
+                                  ))),
+                        ),
+                      )
+                    ])),
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
                   SizedBox(
@@ -75,31 +104,52 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                     },
                   ),
                 ]),
-                Visibility(visible: widget.profileOnion != "", child: Text(AppLocalizations.of(context).addressLabel)),
-                Visibility(visible: widget.profileOnion != "", child: TextField(controller: ctrlrOnion)),
-                SizedBox(
-                  height: 20,
-                ),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                  Radio(
-                    value: false,
-                    groupValue: usePassword,
-                    onChanged: _handleSwitchPassword,
-                  ),
-                  Text(AppLocalizations.of(context).radioNoPassword, style: TextStyle(color: theme.current().mainTextColor()),),
-                  Radio(
-                    value: true,
-                    groupValue: usePassword,
-                    onChanged: _handleSwitchPassword,
-                  ),
-                  Text(AppLocalizations.of(context).radioUsePassword, style: TextStyle(color: theme.current().mainTextColor()),),
-                ]),
+                Visibility(
+                    visible: widget.profileOnion != "",
+                    child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      SizedBox(
+                        height: 20,
+                      ),
+                      CwtchLabel(label: AppLocalizations.of(context).addressLabel),
+                      SizedBox(
+                        height: 20,
+                      ),
+                      CwtchButtonTextField(
+                        controller: ctrlrOnion,
+                        onPressed: _copyOnion,
+                        icon: Icon(Icons.copy),
+                        tooltip: AppLocalizations.of(context).copyBtn,
+                      )
+                    ])),
+                // We only allow setting password types on profile creation
+                Visibility(
+                    visible: widget.profileOnion == "",
+                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
+                      Radio(
+                        value: false,
+                        groupValue: usePassword,
+                        onChanged: _handleSwitchPassword,
+                      ),
+                      Text(
+                        AppLocalizations.of(context).radioNoPassword,
+                        style: TextStyle(color: theme.current().mainTextColor()),
+                      ),
+                      Radio(
+                        value: true,
+                        groupValue: usePassword,
+                        onChanged: _handleSwitchPassword,
+                      ),
+                      Text(
+                        AppLocalizations.of(context).radioUsePassword,
+                        style: TextStyle(color: theme.current().mainTextColor()),
+                      ),
+                    ])),
                 SizedBox(
                   height: 20,
                 ),
                 Visibility(
                   visible: usePassword,
-                  child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start ,children: <Widget>[
+                  child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                     CwtchLabel(label: AppLocalizations.of(context).password1Label),
                     SizedBox(
                       height: 20,
@@ -107,7 +157,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                     CwtchPasswordField(
                       controller: ctrlrPass,
                       validator: (value) {
-                        if (value.isEmpty && usePassword) {
+                        // Password field can be empty when just updating the profile, not on creation
+                        if (widget.profileOnion == "" && value.isEmpty && usePassword) {
                           return AppLocalizations.of(context).passwordErrorEmpty;
                         }
                         if (value != ctrlrPass2.value.text) {
@@ -126,7 +177,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                     CwtchPasswordField(
                         controller: ctrlrPass2,
                         validator: (value) {
-                          if (value.isEmpty && usePassword) {
+                          // Password field can be empty when just updating the profile, not on creation
+                          if (widget.profileOnion == "" && value.isEmpty && usePassword) {
                             return AppLocalizations.of(context).passwordErrorEmpty;
                           }
                           if (value != ctrlrPass.value.text) {
@@ -144,8 +196,13 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                   style: ElevatedButton.styleFrom(primary: theme.current().defaultButtonColor()),
                   child: Text(widget.profileOnion == "" ? AppLocalizations.of(context).addNewProfileBtn : AppLocalizations.of(context).saveProfileBtn),
                 )
-              ])));
+              ]))));
     });
+  }
+
+  void _copyOnion() {
+    Clipboard.setData(new ClipboardData(text: widget.profileOnion));
+    // TODO Toast
   }
 
   void _createPressed() {
@@ -153,18 +210,29 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     // checking that display name is not empty, and an actual check that the passwords
     // match (and are provided if the user has requested an encrypted profile).
     if (_formKey.currentState.validate()) {
-      if (usePassword == true) {
-        Provider
-            .of<FlwtchState>(context, listen: false)
-            .cwtch
-             .CreateProfile(ctrlrNick.value.text, ctrlrPass.value.text);
-         Navigator.of(context).pop();
+      if (widget.profileOnion.isEmpty) {
+        if (usePassword == true) {
+          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, ctrlrPass.value.text);
+          Navigator.of(context).pop();
+        } else {
+          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, "be gay do crime");
+          Navigator.of(context).pop();
+        }
       } else {
-        Provider
-            .of<FlwtchState>(context, listen: false)
-            .cwtch
-            .CreateProfile(ctrlrNick.value.text, "be gay do crime");
-        Navigator.of(context).pop();
+        // Profile Editing
+        if (ctrlrPass.value.text.isEmpty) {
+          // Don't update password, only update name
+          final event = {
+            "EventType": "SetAttribute",
+            "Data": {"Key": "public.name", "Data": ctrlrNick.value.text}
+          };
+          final json = jsonEncode(event);
+
+          Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(widget.profileOnion, json);
+          Navigator.of(context).pop();
+        } else {
+          // TODO Update Password
+        }
       }
     }
   }

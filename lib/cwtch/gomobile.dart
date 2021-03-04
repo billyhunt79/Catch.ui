@@ -100,4 +100,10 @@ class CwtchGomobile implements Cwtch {
     return cwtchPlatform.invokeMethod("GetMessage",  {"profile" : profile, "contact": handle, "start": start, "end": end});
   }
 
+  @override
+  void SendProfileEvent(String onion, String jsonEvent) {
+    cwtchPlatform.invokeMethod("SendProfileEvent",  {"onion" : onion, "jsonEvent": jsonEvent});
+  }
+
+
 }
