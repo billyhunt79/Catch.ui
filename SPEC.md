@@ -55,7 +55,9 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 ## Profile Management Pane
 
 - [X] Update Profile Name
-- [ ] Update Profile Password
+- [X] Update Profile Password
+- [ ] Error Message When Attempting to Update Password with Wrong Old Password
+- [ ] Easy Transition from Unencrypted Profile -> Encrypted Profile
 - [ ] Delete a Profile
 - [X] Copy Profile Onion Address
 
