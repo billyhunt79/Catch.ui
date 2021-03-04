@@ -21,7 +21,7 @@ required - any new Cwtch work is beyond the scope of this initial spec.
     - [ ] With Accessibility / Zoom Integration
 - [X] Text Field Widget
 - [X] Password Widget
-- [ ] Text Button Widget (for Copy)
+- [X] Text Button Widget (for Copy)
 
 ## Home Pane (formally Profile Pane)
 
@@ -57,7 +57,7 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 - [X] Update Profile Name
 - [ ] Update Profile Password
 - [ ] Delete a Profile
-- [ ] Copy Profile Onion Address
+- [X] Copy Profile Onion Address
 
 ## Profile Pane (formally Contacts Pane)
 
