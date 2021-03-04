@@ -64,9 +64,11 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) {
-          return Provider (
-            create: (_) => Provider.of<FlwtchState>(context, listen: false),
-            child: AddEditProfileView(profileOnion: onion),
+          return MultiProvider (
+            providers: [
+              ChangeNotifierProvider<ProfileInfoState>(create: (_) => ProfileInfoState(onion: onion),),
+            ],
+            builder: (context, widget) => AddEditProfileView(),
           );
         },
       )

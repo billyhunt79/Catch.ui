@@ -73,9 +73,11 @@ class _ProfileRowState extends State<ProfileRow> {
     Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (BuildContext context) {
-            return Provider (
-              create: (_) => Provider.of<FlwtchState>(context, listen: false),
-              child: AddEditProfileView(profileOnion: onion, profileDisplayName: displayName, profileImage: profileImage,),
+            return MultiProvider (
+              providers: [
+                  ChangeNotifierProvider<ProfileInfoState>(create: (_) => ProfileInfoState(onion: onion, nickname:displayName, imagePath: profileImage),),
+              ],
+              builder: (context, widget) => AddEditProfileView(),
             );
           },
         )
