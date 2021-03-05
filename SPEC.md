@@ -59,6 +59,9 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 - [ ] Error Message When Attempting to Update Password with Wrong Old Password
 - [ ] Easy Transition from Unencrypted Profile -> Encrypted Profile
 - [ ] Delete a Profile
+    - [ ] Dialog Acknowledgement
+    - [ ] Require Old Password Gate
+    - [ ] Async Checking of Password
 - [X] Copy Profile Onion Address
 
 ## Profile Pane (formally Contacts Pane)
