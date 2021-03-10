@@ -15,41 +15,55 @@ import '../model.dart';
 ///   Cwtch API   ///
 /////////////////////
 
-typedef start_cwtch_function = Void Function(Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
-typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len, Pointer<Utf8> tor, int torLen);
+typedef start_cwtch_function = Void Function(
+    Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
+typedef StartCwtchFn = void Function(
+    Pointer<Utf8> dir, int len, Pointer<Utf8> tor, int torLen);
 
-typedef void_from_string_string_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
-typedef VoidFromStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
+typedef void_from_string_string_function = Void Function(
+    Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
+typedef VoidFromStringStringFn = void Function(
+    Pointer<Utf8>, int, Pointer<Utf8>, int);
 
 typedef access_cwtch_eventbus_function = Void Function();
 typedef NextEventFn = void Function();
 
-typedef string_to_void_function = Void Function(Pointer<Utf8> str, Int32 length);
+typedef string_to_void_function = Void Function(
+    Pointer<Utf8> str, Int32 length);
 typedef StringFn = void Function(Pointer<Utf8> dir, int);
 
-typedef string_string_to_void_function = Void Function(Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
+typedef string_string_to_void_function = Void Function(
+    Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
 typedef StringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
 
 typedef get_json_blob_void_function = Pointer<Utf8> Function();
 typedef GetJsonBlobVoidFn = Pointer<Utf8> Function();
 
-typedef get_json_blob_string_function = Pointer<Utf8> Function(Pointer<Utf8> str, Int32 length);
-typedef GetJsonBlobStringFn = Pointer<Utf8> Function(Pointer<Utf8> str,int len);
+typedef get_json_blob_string_function = Pointer<Utf8> Function(
+    Pointer<Utf8> str, Int32 length);
+typedef GetJsonBlobStringFn = Pointer<Utf8> Function(
+    Pointer<Utf8> str, int len);
 
 //func NumMessages(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int) (n C.int) {
-typedef get_int_from_str_str_function = Int32 Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
-typedef GetIntFromStrStrFn = int Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
+typedef get_int_from_str_str_function = Int32 Function(
+    Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
+typedef GetIntFromStrStrFn = int Function(
+    Pointer<Utf8>, int, Pointer<Utf8>, int);
 
 //func GetMessage(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int, message_index C.int) *C.char {
-typedef get_json_blob_from_str_str_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32);
-typedef GetJsonBlobFromStrStrIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int);
+typedef get_json_blob_from_str_str_int_function = Pointer<Utf8> Function(
+    Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32);
+typedef GetJsonBlobFromStrStrIntFn = Pointer<Utf8> Function(
+    Pointer<Utf8>, int, Pointer<Utf8>, int, int);
 
 //func GetMessages(profile_ptr *C.char, profile_len C.int, handle_ptr *C.char, handle_len C.int, start C.int, end C.int) *C.char {
-typedef get_json_blob_from_str_str_int_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32, Int32);
-typedef GetJsonBlobFromStrStrIntIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int, int);
+typedef get_json_blob_from_str_str_int_int_function = Pointer<Utf8> Function(
+    Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32, Int32);
+typedef GetJsonBlobFromStrStrIntIntFn = Pointer<Utf8> Function(
+    Pointer<Utf8>, int, Pointer<Utf8>, int, int, int);
 
 typedef acn_events_function = Pointer<Utf8> Function();
-typedef ACNEventsFn =  Pointer<Utf8> Function();
+typedef ACNEventsFn = Pointer<Utf8> Function();
 
 class CwtchFfi implements Cwtch {
   DynamicLibrary library;
@@ -72,17 +86,18 @@ class CwtchFfi implements Cwtch {
     var cwtchDir = path.join(home, ".cwtch/dev/");
     print("cwtchDir $cwtchDir");
 
-    var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("c_StartCwtch");
+    var startCwtchC =
+        library.lookup<NativeFunction<start_cwtch_function>>("c_StartCwtch");
     // ignore: non_constant_identifier_names
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
 
-
     final ut8CwtchDir = cwtchDir.toNativeUtf8();
-    StartCwtch(ut8CwtchDir,ut8CwtchDir.length, "".toNativeUtf8(), 0);
+    StartCwtch(ut8CwtchDir, ut8CwtchDir.length, "".toNativeUtf8(), 0);
 
     // Spawn an isolate to listen to events from libcwtch-go and then dispatch them when received on main thread to cwtchNotifier
     var _receivePort = ReceivePort();
-    cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
+    cwtchIsolate =
+        await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
     _receivePort.listen((message) {
       var env = jsonDecode(message);
       cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
@@ -108,7 +123,8 @@ class CwtchFfi implements Cwtch {
   // Steam of appbus events. Call blocks in libcwtch-go GetAppbusEvent.  Static so the isolate can use it
   static Stream<String> pollAppbusEvents() async* {
     var library = DynamicLibrary.open("libCwtch.so");
-    var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
+    var getAppbusEventC =
+        library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
     final GetAppbusEvent = getAppbusEventC.asFunction<ACNEventsFn>();
 
     while (true) {
@@ -120,7 +136,9 @@ class CwtchFfi implements Cwtch {
 
   // ignore: non_constant_identifier_names
   void SelectProfile(String onion) async {
-    var selectProfileC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_SelectProfile");
+    var selectProfileC =
+        library.lookup<NativeFunction<get_json_blob_string_function>>(
+            "c_SelectProfile");
     // ignore: non_constant_identifier_names
     final SelectProfile = selectProfileC.asFunction<GetJsonBlobStringFn>();
     final ut8Onion = onion.toNativeUtf8();
@@ -129,7 +147,9 @@ class CwtchFfi implements Cwtch {
 
   // ignore: non_constant_identifier_names
   void CreateProfile(String nick, String pass) {
-    var createProfileC = library.lookup<NativeFunction<void_from_string_string_function>>("c_CreateProfile");
+    var createProfileC =
+        library.lookup<NativeFunction<void_from_string_string_function>>(
+            "c_CreateProfile");
     // ignore: non_constant_identifier_names
     final CreateProfile = createProfileC.asFunction<VoidFromStringStringFn>();
     final utf8nick = nick.toNativeUtf8();
@@ -139,7 +159,8 @@ class CwtchFfi implements Cwtch {
 
   // ignore: non_constant_identifier_names
   void LoadProfiles(String pass) {
-    var loadProfileC = library.lookup<NativeFunction<string_to_void_function>>("c_LoadProfiles");
+    var loadProfileC = library
+        .lookup<NativeFunction<string_to_void_function>>("c_LoadProfiles");
     // ignore: non_constant_identifier_names
     final LoadProfiles = loadProfileC.asFunction<StringFn>();
     final ut8pass = pass.toNativeUtf8();
@@ -147,8 +168,8 @@ class CwtchFfi implements Cwtch {
   }
 
   Future<String> ACNEvents() async {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
-        "c_ACNEvents");
+    var acnEventsC =
+        library.lookup<NativeFunction<acn_events_function>>("c_ACNEvents");
     // ignore: non_constant_identifier_names
     final ACNEvents = acnEventsC.asFunction<ACNEventsFn>();
 
@@ -157,10 +178,9 @@ class CwtchFfi implements Cwtch {
     return event;
   }
 
-
   Future<String> ContactEvents() async {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>(
-        "c_ContactEvents");
+    var acnEventsC =
+        library.lookup<NativeFunction<acn_events_function>>("c_ContactEvents");
     // ignore: non_constant_identifier_names
     final ContactEvents = acnEventsC.asFunction<ACNEventsFn>();
 
@@ -170,7 +190,8 @@ class CwtchFfi implements Cwtch {
   }
 
   Future<String> GetProfiles() async {
-    var getProfilesC = library.lookup<NativeFunction<get_json_blob_void_function>>("c_GetProfiles");
+    var getProfilesC = library
+        .lookup<NativeFunction<get_json_blob_void_function>>("c_GetProfiles");
     // ignore: non_constant_identifier_names
     final GetProfiles = getProfilesC.asFunction<GetJsonBlobVoidFn>();
 
@@ -180,7 +201,8 @@ class CwtchFfi implements Cwtch {
   }
 
   Future<String> GetContacts(String onion) async {
-    var getContactsC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_GetContacts");
+    var getContactsC = library
+        .lookup<NativeFunction<get_json_blob_string_function>>("c_GetContacts");
     // ignore: non_constant_identifier_names
     final GetContacts = getContactsC.asFunction<GetJsonBlobStringFn>();
     final utf8onion = onion.toNativeUtf8();
@@ -190,44 +212,66 @@ class CwtchFfi implements Cwtch {
   }
 
   Future<int> NumMessages(String profile, String handle) async {
-    var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
+    var numMessagesC = library
+        .lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
     // ignore: non_constant_identifier_names
     final NumMessages = numMessagesC.asFunction<GetIntFromStrStrFn>();
     final utf8profile = profile.toNativeUtf8();
     final utf8handle = handle.toNativeUtf8();
-    int num = NumMessages(utf8profile, utf8profile.length, utf8handle, utf8handle.length);
+    int num = NumMessages(
+        utf8profile, utf8profile.length, utf8handle, utf8handle.length);
     return num;
   }
 
   Future<String> GetMessage(String profile, String handle, int index) async {
-    var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("c_GetMessage");
+    var getMessageC =
+        library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>(
+            "c_GetMessage");
     // ignore: non_constant_identifier_names
     final GetMessage = getMessageC.asFunction<GetJsonBlobFromStrStrIntFn>();
     final utf8profile = profile.toNativeUtf8();
     final utf8handle = handle.toNativeUtf8();
-    Pointer<Utf8> jsonMessageBytes =  GetMessage(utf8profile, utf8profile.length, utf8handle, utf8handle.length, index);
+    Pointer<Utf8> jsonMessageBytes = GetMessage(
+        utf8profile, utf8profile.length, utf8handle, utf8handle.length, index);
     String jsonMessage = jsonMessageBytes.toDartString();
     return jsonMessage;
   }
 
-  Future<String> GetMessages(String profile, String handle, int start, int end) async {
-    var getMessagesC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_int_function>>("c_GetMessages");
+  Future<String> GetMessages(
+      String profile, String handle, int start, int end) async {
+    var getMessagesC = library
+        .lookup<NativeFunction<get_json_blob_from_str_str_int_int_function>>(
+            "c_GetMessages");
     // ignore: non_constant_identifier_names
-    final GetMessages = getMessagesC.asFunction<GetJsonBlobFromStrStrIntIntFn>();
+    final GetMessages =
+        getMessagesC.asFunction<GetJsonBlobFromStrStrIntIntFn>();
     final utf8profile = profile.toNativeUtf8();
     final utf8handle = handle.toNativeUtf8();
-    Pointer<Utf8> jsonMessagesBytes =  GetMessages(utf8profile, utf8profile.length, utf8handle, utf8handle.length, start, end);
+    Pointer<Utf8> jsonMessagesBytes = GetMessages(utf8profile,
+        utf8profile.length, utf8handle, utf8handle.length, start, end);
     String jsonMessages = jsonMessagesBytes.toDartString();
     return jsonMessages;
   }
 
   @override
   void SendProfileEvent(String onion, String json) {
-    var sendAppBusEvent = library.lookup<NativeFunction<string_string_to_void_function>>("c_SendProfileEvent");
+    var sendAppBusEvent =
+        library.lookup<NativeFunction<string_string_to_void_function>>(
+            "c_SendProfileEvent");
     // ignore: non_constant_identifier_names
     final SendAppBusEvent = sendAppBusEvent.asFunction<StringStringFn>();
     final utf8onion = onion.toNativeUtf8();
     final utf8json = json.toNativeUtf8();
     SendAppBusEvent(utf8onion, utf8onion.length, utf8json, utf8json.length);
+  }
+
+  @override
+  void SendAppEvent(String json) {
+    var sendAppBusEvent = library
+        .lookup<NativeFunction<string_to_void_function>>("c_SendAppEvent");
+    // ignore: non_constant_identifier_names
+    final SendAppBusEvent = sendAppBusEvent.asFunction<StringFn>();
+    final utf8json = json.toNativeUtf8();
+    SendAppBusEvent(utf8json, utf8json.length);
   }
 }

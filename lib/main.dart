@@ -13,6 +13,8 @@ import 'dart:io' show Platform;
 import 'opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+var GlobalSettings = Settings(Locale("en", ''), Opaque.dark);
+
 void main() => runApp(Flwtch());
 
 class Flwtch extends StatefulWidget {
@@ -39,7 +41,7 @@ class FlwtchState extends State<Flwtch> {
     cwtchInit = false;
 
     profs = ProfileListState();
-    var cwtchNotifier = new CwtchNotifier(profs);
+    var cwtchNotifier = new CwtchNotifier(profs, GlobalSettings);
 
     if (Platform.isAndroid) {
       cwtch = CwtchGomobile(cwtchNotifier);
@@ -56,20 +58,26 @@ class FlwtchState extends State<Flwtch> {
     appStatus = AppModel(cwtch: cwtch);
   }
 
-  ChangeNotifierProvider<Settings> getSettingsProvider() => ChangeNotifierProvider(create: (context) => Settings(Locale("en", '')));
-  ChangeNotifierProvider<OpaqueTheme> getOpaqueProvider() => ChangeNotifierProvider(create: (context) => OpaqueTheme(Opaque.dark));
-  Provider<FlwtchState> getFlwtchStateProvider() => Provider<FlwtchState>(create: (_) => this);
-  ChangeNotifierProvider<ProfileListState> getProfileListProvider() => ChangeNotifierProvider(create: (context) => profs);
+  ChangeNotifierProvider<Settings> getSettingsProvider() =>
+      ChangeNotifierProvider(create: (context) => GlobalSettings);
+  Provider<FlwtchState> getFlwtchStateProvider() =>
+      Provider<FlwtchState>(create: (_) => this);
+  ChangeNotifierProvider<ProfileListState> getProfileListProvider() =>
+      ChangeNotifierProvider(create: (context) => profs);
 
   @override
   Widget build(BuildContext context) {
     appStatus = AppModel(cwtch: cwtch);
 
     return MultiProvider(
-      providers: [getFlwtchStateProvider(), getProfileListProvider(), getOpaqueProvider(), getSettingsProvider()],
+      providers: [
+        getFlwtchStateProvider(),
+        getProfileListProvider(),
+        getSettingsProvider()
+      ],
       builder: (context, widget) {
         Provider.of<Settings>(context).initPackageInfo();
-        return Consumer<OpaqueTheme>(
+        return Consumer<Settings>(
           builder: (context, opaque, child) => MaterialApp(
             locale: Provider.of<Settings>(context).locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -83,42 +91,46 @@ class FlwtchState extends State<Flwtch> {
               accentColor: opaque.current().defaultButtonColor(),
               buttonColor: opaque.current().defaultButtonColor(),
               backgroundColor: opaque.current().backgroundMainColor(),
-              iconTheme: IconThemeData (
+              iconTheme: IconThemeData(
                 color: opaque.current().mainTextColor(),
               ),
               cardColor: opaque.current().backgroundMainColor(),
-              textButtonTheme: TextButtonThemeData (
+              textButtonTheme: TextButtonThemeData(
                 style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
-                    foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
-                    overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
-                    padding: MaterialStateProperty.all(EdgeInsets.all(20))
-                ),
+                    backgroundColor: MaterialStateProperty.all(
+                        opaque.current().defaultButtonColor()),
+                    foregroundColor: MaterialStateProperty.all(
+                        opaque.current().defaultButtonTextColor()),
+                    overlayColor: MaterialStateProperty.all(
+                        opaque.current().defaultButtonActiveColor()),
+                    padding: MaterialStateProperty.all(EdgeInsets.all(20))),
               ),
-              dialogTheme: DialogTheme (
-                backgroundColor: opaque.current().backgroundPaneColor(),
-                titleTextStyle:  TextStyle( color: opaque.current().mainTextColor()),
-                contentTextStyle:  TextStyle( color: opaque.current().mainTextColor())
-              ),
+              dialogTheme: DialogTheme(
+                  backgroundColor: opaque.current().backgroundPaneColor(),
+                  titleTextStyle:
+                      TextStyle(color: opaque.current().mainTextColor()),
+                  contentTextStyle:
+                      TextStyle(color: opaque.current().mainTextColor())),
               textTheme: TextTheme(
-                headline1: TextStyle( color: opaque.current().mainTextColor()),
-                headline2: TextStyle( color: opaque.current().mainTextColor()),
-                headline3: TextStyle( color: opaque.current().mainTextColor()),
-                headline4: TextStyle( color: opaque.current().mainTextColor()),
-                headline5: TextStyle( color: opaque.current().mainTextColor()),
-                headline6: TextStyle( color: opaque.current().mainTextColor()),
-                bodyText1: TextStyle( color: opaque.current().mainTextColor()),
-                bodyText2: TextStyle( color: opaque.current().mainTextColor()),
-                subtitle1: TextStyle( color: opaque.current().mainTextColor()),
-                subtitle2: TextStyle( color: opaque.current().mainTextColor()),
-                caption:  TextStyle( color: opaque.current().mainTextColor()),
-                button: TextStyle( color: opaque.current().mainTextColor()),
-                overline:  TextStyle( color: opaque.current().mainTextColor())
-              ),
+                  headline1: TextStyle(color: opaque.current().mainTextColor()),
+                  headline2: TextStyle(color: opaque.current().mainTextColor()),
+                  headline3: TextStyle(color: opaque.current().mainTextColor()),
+                  headline4: TextStyle(color: opaque.current().mainTextColor()),
+                  headline5: TextStyle(color: opaque.current().mainTextColor()),
+                  headline6: TextStyle(color: opaque.current().mainTextColor()),
+                  bodyText1: TextStyle(color: opaque.current().mainTextColor()),
+                  bodyText2: TextStyle(color: opaque.current().mainTextColor()),
+                  subtitle1: TextStyle(color: opaque.current().mainTextColor()),
+                  subtitle2: TextStyle(color: opaque.current().mainTextColor()),
+                  caption: TextStyle(color: opaque.current().mainTextColor()),
+                  button: TextStyle(color: opaque.current().mainTextColor()),
+                  overline: TextStyle(color: opaque.current().mainTextColor())),
             ),
             // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
             // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
-            home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),
+            home: cwtchInit == true
+                ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView())
+                : SplashView(),
           ),
         );
       },

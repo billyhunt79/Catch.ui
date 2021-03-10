@@ -18,13 +18,14 @@ class _AddContactViewState extends State<AddContactView> {
   }
 
   Widget _buildForm() {
-    return Center(child:Wrap(
+    return Center(
+        child: Wrap(
       direction: Axis.vertical,
       spacing: 20.0,
       runSpacing: 20.0,
       children: <Widget>[
         Text(AppLocalizations.of(context).profileName),
-        Text("peer handle or group invite or server bundle"),//todo
+        Text("peer handle or group invite or server bundle"), //todo
         Text(AppLocalizations.of(context).createGroupBtn),
       ],
     ));

@@ -6,13 +6,8 @@ class SplashView extends StatelessWidget {
   Widget build(BuildContext context) {
     print("SplashView build()");
     return Scaffold(
-        appBar: AppBar( title: Text("Cwtch")),
-        body: Center(
-          child: Column(
-              children: <Widget>[
-                Text("Loading Cwtch...")
-          ])
-        ),
+      appBar: AppBar(title: Text("Cwtch")),
+      body: Center(child: Column(children: <Widget>[Text("Loading Cwtch...")])),
     );
   }
 }

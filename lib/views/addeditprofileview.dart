@@ -12,6 +12,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../main.dart';
 import '../opaque.dart';
+import '../settings.dart';
 
 class AddEditProfileView extends StatefulWidget {
   const AddEditProfileView({Key key}) : super(key: key);
@@ -46,7 +47,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     ctrlrOnion.text = Provider.of<ProfileInfoState>(context).onion;
     return Scaffold(
       appBar: AppBar(
-        title: Text(Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context).addProfileTitle : AppLocalizations.of(context).editProfileTitle),
+        title: Text(Provider.of<ProfileInfoState>(context).onion.isEmpty
+            ? AppLocalizations.of(context).addProfileTitle
+            : AppLocalizations.of(context).editProfileTitle),
       ),
       body: _buildForm(),
     );
@@ -62,8 +65,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   // We use Visibility to hide optional structures when they are not requested.
   // We used SizedBox for inter-widget height padding in columns, otherwise elements can render a little too close together.
   Widget _buildForm() {
-    return Consumer<OpaqueTheme>(builder: (context, theme, child) {
-      return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
+    return Consumer<Settings>(builder: (context, theme, child) {
+      return LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints viewportConstraints) {
         return Scrollbar(
             isAlwaysShown: true,
             child: SingleChildScrollView(
@@ -77,180 +81,306 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                         child: Container(
                             margin: EdgeInsets.all(30),
                             padding: EdgeInsets.all(20),
-                            child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                              Visibility(
-                                  visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty,
-                                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                                    SizedBox(
-                                      width: 120,
-                                      height: 120,
-                                      child: ClipOval(
-                                        child: SizedBox(
-                                            width: 120,
-                                            height: 120,
-                                            child: Container(
-                                                color: Colors.white,
-                                                width: 120,
-                                                height: 120,
-                                                child: Image(
-                                                  image: AssetImage("assets/" + Provider.of<ProfileInfoState>(context).imagePath),
-                                                  width: 100,
-                                                  height: 100,
-                                                ))),
-                                      ),
-                                    )
-                                  ])),
-                              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
-                                SizedBox(
-                                  height: 20,
-                                ),
-                                CwtchTextField(
-                                  controller: ctrlrNick,
-                                  labelText: AppLocalizations.of(context).yourDisplayName,
-                                  validator: (value) {
-                                    if (value.isEmpty) {
-                                      return "Please enter a display name";
-                                    }
-                                    return null;
-                                  },
-                                ),
-                              ]),
-                              Visibility(
-                                  visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty,
-                                  child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    CwtchLabel(label: AppLocalizations.of(context).addressLabel),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    CwtchButtonTextField(
-                                      controller: ctrlrOnion,
-                                      onPressed: _copyOnion,
-                                      icon: Icon(Icons.copy),
-                                      tooltip: AppLocalizations.of(context).copyBtn,
-                                    )
-                                  ])),
-                              // We only allow setting password types on profile creation
-                              Visibility(
-                                  visible: Provider.of<ProfileInfoState>(context).onion.isEmpty,
-                                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                                    Radio(
-                                      value: false,
-                                      groupValue: usePassword,
-                                      onChanged: _handleSwitchPassword,
-                                    ),
-                                    Text(
-                                      AppLocalizations.of(context).radioNoPassword,
-                                      style: TextStyle(color: theme.current().mainTextColor()),
-                                    ),
-                                    Radio(
-                                      value: true,
-                                      groupValue: usePassword,
-                                      onChanged: _handleSwitchPassword,
-                                    ),
-                                    Text(
-                                      AppLocalizations.of(context).radioUsePassword,
-                                      style: TextStyle(color: theme.current().mainTextColor()),
-                                    ),
-                                  ])),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              Visibility(
-                                visible: usePassword,
-                                child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                            child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
                                   Visibility(
-                                      visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,
-                                      child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                        CwtchLabel(label: AppLocalizations.of(context).currentPasswordLabel),
+                                      visible:
+                                          Provider.of<ProfileInfoState>(context)
+                                              .onion
+                                              .isNotEmpty,
+                                      child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: <Widget>[
+                                            SizedBox(
+                                              width: 120,
+                                              height: 120,
+                                              child: ClipOval(
+                                                child: SizedBox(
+                                                    width: 120,
+                                                    height: 120,
+                                                    child: Container(
+                                                        color: Colors.white,
+                                                        width: 120,
+                                                        height: 120,
+                                                        child: Image(
+                                                          image: AssetImage("assets/" +
+                                                              Provider.of<ProfileInfoState>(
+                                                                      context)
+                                                                  .imagePath),
+                                                          width: 100,
+                                                          height: 100,
+                                                        ))),
+                                              ),
+                                            )
+                                          ])),
+                                  Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        CwtchLabel(
+                                            label: AppLocalizations.of(context)
+                                                .displayNameLabel),
                                         SizedBox(
                                           height: 20,
                                         ),
-                                        CwtchPasswordField(
-                                          controller: ctrlrOldPass,
+                                        CwtchTextField(
+                                          controller: ctrlrNick,
+                                          labelText:
+                                              AppLocalizations.of(context)
+                                                  .yourDisplayName,
                                           validator: (value) {
-                                            // Password field can be empty when just updating the profile, not on creation
-                                            if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
-                                              return AppLocalizations.of(context).passwordErrorEmpty;
+                                            if (value.isEmpty) {
+                                              return "Please enter a display name";
                                             }
                                             return null;
                                           },
                                         ),
-                                        SizedBox(
-                                          height: 20,
-                                        ),
-                                      ])),
-                                  CwtchLabel(label: AppLocalizations.of(context).password1Label),
+                                      ]),
+                                  Visibility(
+                                      visible:
+                                          Provider.of<ProfileInfoState>(context)
+                                              .onion
+                                              .isNotEmpty,
+                                      child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            SizedBox(
+                                              height: 20,
+                                            ),
+                                            CwtchLabel(
+                                                label:
+                                                    AppLocalizations.of(context)
+                                                        .addressLabel),
+                                            SizedBox(
+                                              height: 20,
+                                            ),
+                                            CwtchButtonTextField(
+                                              controller: ctrlrOnion,
+                                              onPressed: _copyOnion,
+                                              icon: Icon(Icons.copy),
+                                              tooltip:
+                                                  AppLocalizations.of(context)
+                                                      .copyBtn,
+                                            )
+                                          ])),
+                                  // We only allow setting password types on profile creation
+                                  Visibility(
+                                      visible:
+                                          Provider.of<ProfileInfoState>(context)
+                                              .onion
+                                              .isEmpty,
+                                      child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: <Widget>[
+                                            Radio(
+                                              value: false,
+                                              groupValue: usePassword,
+                                              onChanged: _handleSwitchPassword,
+                                            ),
+                                            Text(
+                                              AppLocalizations.of(context)
+                                                  .radioNoPassword,
+                                              style: TextStyle(
+                                                  color: theme
+                                                      .current()
+                                                      .mainTextColor()),
+                                            ),
+                                            Radio(
+                                              value: true,
+                                              groupValue: usePassword,
+                                              onChanged: _handleSwitchPassword,
+                                            ),
+                                            Text(
+                                              AppLocalizations.of(context)
+                                                  .radioUsePassword,
+                                              style: TextStyle(
+                                                  color: theme
+                                                      .current()
+                                                      .mainTextColor()),
+                                            ),
+                                          ])),
                                   SizedBox(
                                     height: 20,
                                   ),
-                                  CwtchPasswordField(
-                                    controller: ctrlrPass,
-                                    validator: (value) {
-                                      // Password field can be empty when just updating the profile, not on creation
-                                      if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
-                                        return AppLocalizations.of(context).passwordErrorEmpty;
-                                      }
-                                      if (value != ctrlrPass2.value.text) {
-                                        return AppLocalizations.of(context).passwordErrorMatch;
-                                      }
-                                      return null;
-                                    },
+                                  Visibility(
+                                    visible: usePassword,
+                                    child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: <Widget>[
+                                          Visibility(
+                                              visible:
+                                                  Provider.of<ProfileInfoState>(
+                                                          context,
+                                                          listen: false)
+                                                      .onion
+                                                      .isNotEmpty,
+                                              child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    CwtchLabel(
+                                                        label: AppLocalizations
+                                                                .of(context)
+                                                            .currentPasswordLabel),
+                                                    SizedBox(
+                                                      height: 20,
+                                                    ),
+                                                    CwtchPasswordField(
+                                                      controller: ctrlrOldPass,
+                                                      validator: (value) {
+                                                        // Password field can be empty when just updating the profile, not on creation
+                                                        if (Provider.of<ProfileInfoState>(
+                                                                    context,
+                                                                    listen:
+                                                                        false)
+                                                                .onion
+                                                                .isEmpty &&
+                                                            value.isEmpty &&
+                                                            usePassword) {
+                                                          return AppLocalizations
+                                                                  .of(context)
+                                                              .passwordErrorEmpty;
+                                                        }
+                                                        return null;
+                                                      },
+                                                    ),
+                                                    SizedBox(
+                                                      height: 20,
+                                                    ),
+                                                  ])),
+                                          CwtchLabel(
+                                              label:
+                                                  AppLocalizations.of(context)
+                                                      .password1Label),
+                                          SizedBox(
+                                            height: 20,
+                                          ),
+                                          CwtchPasswordField(
+                                            controller: ctrlrPass,
+                                            validator: (value) {
+                                              // Password field can be empty when just updating the profile, not on creation
+                                              if (Provider.of<ProfileInfoState>(
+                                                          context,
+                                                          listen: false)
+                                                      .onion
+                                                      .isEmpty &&
+                                                  value.isEmpty &&
+                                                  usePassword) {
+                                                return AppLocalizations.of(
+                                                        context)
+                                                    .passwordErrorEmpty;
+                                              }
+                                              if (value !=
+                                                  ctrlrPass2.value.text) {
+                                                return AppLocalizations.of(
+                                                        context)
+                                                    .passwordErrorMatch;
+                                              }
+                                              return null;
+                                            },
+                                          ),
+                                          SizedBox(
+                                            height: 20,
+                                          ),
+                                          CwtchLabel(
+                                              label:
+                                                  AppLocalizations.of(context)
+                                                      .password2Label),
+                                          SizedBox(
+                                            height: 20,
+                                          ),
+                                          CwtchPasswordField(
+                                              controller: ctrlrPass2,
+                                              validator: (value) {
+                                                // Password field can be empty when just updating the profile, not on creation
+                                                if (Provider.of<ProfileInfoState>(
+                                                            context,
+                                                            listen: false)
+                                                        .onion
+                                                        .isEmpty &&
+                                                    value.isEmpty &&
+                                                    usePassword) {
+                                                  return AppLocalizations.of(
+                                                          context)
+                                                      .passwordErrorEmpty;
+                                                }
+                                                if (value !=
+                                                    ctrlrPass.value.text) {
+                                                  return AppLocalizations.of(
+                                                          context)
+                                                      .passwordErrorMatch;
+                                                }
+                                                return null;
+                                              }),
+                                        ]),
                                   ),
                                   SizedBox(
                                     height: 20,
                                   ),
-                                  CwtchLabel(label: AppLocalizations.of(context).password2Label),
-                                  SizedBox(
-                                    height: 20,
+                                  ElevatedButton(
+                                    onPressed: _createPressed,
+                                    style: ElevatedButton.styleFrom(
+                                        primary: theme
+                                            .current()
+                                            .defaultButtonColor()),
+                                    child: Text(
+                                        Provider.of<ProfileInfoState>(context)
+                                                .onion
+                                                .isEmpty
+                                            ? AppLocalizations.of(context)
+                                                .addNewProfileBtn
+                                            : AppLocalizations.of(context)
+                                                .saveProfileBtn),
                                   ),
-                                  CwtchPasswordField(
-                                      controller: ctrlrPass2,
-                                      validator: (value) {
-                                        // Password field can be empty when just updating the profile, not on creation
-                                        if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
-                                          return AppLocalizations.of(context).passwordErrorEmpty;
-                                        }
-                                        if (value != ctrlrPass.value.text) {
-                                          return AppLocalizations.of(context).passwordErrorMatch;
-                                        }
-                                        return null;
-                                      }),
-                                ]),
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              ElevatedButton(
-                                onPressed: _createPressed,
-                                style: ElevatedButton.styleFrom(primary: theme.current().defaultButtonColor()),
-                                child: Text(Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context).addNewProfileBtn : AppLocalizations.of(context).saveProfileBtn),
-                              ),
-                              Visibility(
-                                  visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,
-                                  child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    ElevatedButton.icon(
-                                      onPressed: () {
-                                        showAlertDialog(context);
-                                      },
-                                      style: ElevatedButton.styleFrom(primary: theme.current().defaultButtonColor()),
-                                      icon: Icon(Icons.delete_forever),
-                                      label: Text(AppLocalizations.of(context).deleteBtn),
-                                    )
-                                  ]))
-                            ]))))));
+                                  Visibility(
+                                      visible: Provider.of<ProfileInfoState>(
+                                              context,
+                                              listen: false)
+                                          .onion
+                                          .isNotEmpty,
+                                      child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            SizedBox(
+                                              height: 20,
+                                            ),
+                                            ElevatedButton.icon(
+                                              onPressed: () {
+                                                showAlertDialog(context);
+                                              },
+                                              style: ElevatedButton.styleFrom(
+                                                  primary: theme
+                                                      .current()
+                                                      .defaultButtonColor()),
+                                              icon: Icon(Icons.delete_forever),
+                                              label: Text(
+                                                  AppLocalizations.of(context)
+                                                      .deleteBtn),
+                                            )
+                                          ]))
+                                ]))))));
       });
     });
   }
 
   void _copyOnion() {
-    Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
+    Clipboard.setData(new ClipboardData(
+        text: Provider.of<ProfileInfoState>(context, listen: false).onion));
     // TODO Toast
   }
 
@@ -261,10 +391,14 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     if (_formKey.currentState.validate()) {
       if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty) {
         if (usePassword == true) {
-          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, ctrlrPass.value.text);
+          Provider.of<FlwtchState>(context, listen: false)
+              .cwtch
+              .CreateProfile(ctrlrNick.value.text, ctrlrPass.value.text);
           Navigator.of(context).pop();
         } else {
-          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, "be gay do crime");
+          Provider.of<FlwtchState>(context, listen: false)
+              .cwtch
+              .CreateProfile(ctrlrNick.value.text, "be gay do crime");
           Navigator.of(context).pop();
         }
       } else {
@@ -277,7 +411,11 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
           };
           final json = jsonEncode(event);
 
-          Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(Provider.of<ProfileInfoState>(context, listen: false).onion, json);
+          Provider.of<FlwtchState>(context, listen: false)
+              .cwtch
+              .SendProfileEvent(
+                  Provider.of<ProfileInfoState>(context, listen: false).onion,
+                  json);
           Navigator.of(context).pop();
         } else {
           // At this points passwords have been validated to be the same and not empty
@@ -288,15 +426,26 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
           };
           final updateNameEventJson = jsonEncode(updateNameEvent);
 
-          Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(Provider.of<ProfileInfoState>(context, listen: false).onion, updateNameEventJson);
+          Provider.of<FlwtchState>(context, listen: false)
+              .cwtch
+              .SendProfileEvent(
+                  Provider.of<ProfileInfoState>(context, listen: false).onion,
+                  updateNameEventJson);
 
           final updatePasswordEvent = {
             "EventType": "ChangePassword",
-            "Data": {"Password": ctrlrOldPass.text, "NewPassword": ctrlrPass.text}
+            "Data": {
+              "Password": ctrlrOldPass.text,
+              "NewPassword": ctrlrPass.text
+            }
           };
           final updatePasswordEventJson = jsonEncode(updatePasswordEvent);
 
-          Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(Provider.of<ProfileInfoState>(context, listen: false).onion, updatePasswordEventJson);
+          Provider.of<FlwtchState>(context, listen: false)
+              .cwtch
+              .SendProfileEvent(
+                  Provider.of<ProfileInfoState>(context, listen: false).onion,
+                  updatePasswordEventJson);
 
           Navigator.of(context).pop();
         }
@@ -310,9 +459,12 @@ showAlertDialog(BuildContext context) {
   Widget cancelButton = TextButton(
     child: Text("Cancel"),
     style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
-        foregroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonTextColor()),
-        overlayColor: MaterialStateProperty.all(Opaque.current().defaultButtonActiveColor()),
+        backgroundColor:
+            MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+        foregroundColor: MaterialStateProperty.all(
+            Opaque.current().defaultButtonTextColor()),
+        overlayColor: MaterialStateProperty.all(
+            Opaque.current().defaultButtonActiveColor()),
         padding: MaterialStateProperty.all(EdgeInsets.all(20))),
     onPressed: () {
       Navigator.of(context).pop(); // dismiss dialog
@@ -320,9 +472,12 @@ showAlertDialog(BuildContext context) {
   );
   Widget continueButton = TextButton(
     style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
-        foregroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonTextColor()),
-        overlayColor: MaterialStateProperty.all(Opaque.current().defaultButtonActiveColor()),
+        backgroundColor:
+            MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+        foregroundColor: MaterialStateProperty.all(
+            Opaque.current().defaultButtonTextColor()),
+        overlayColor: MaterialStateProperty.all(
+            Opaque.current().defaultButtonActiveColor()),
         padding: MaterialStateProperty.all(EdgeInsets.all(20))),
     child: Text(AppLocalizations.of(context).deleteProfileConfirmBtn),
     onPressed: () {
@@ -333,14 +488,7 @@ showAlertDialog(BuildContext context) {
 
   // set up the AlertDialog
   AlertDialog alert = AlertDialog(
-    backgroundColor: Provider.of<OpaqueTheme>(context, listen: false).current().backgroundPaneColor(),
     title: Text(AppLocalizations.of(context).deleteProfileConfirmBtn),
-    titleTextStyle: TextStyle(
-      color: Provider.of<OpaqueTheme>(context, listen: false).current().mainTextColor(),
-    ),
-    contentTextStyle: TextStyle(
-      color: Provider.of<OpaqueTheme>(context, listen: false).current().mainTextColor(),
-    ),
     actions: [
       cancelButton,
       continueButton,

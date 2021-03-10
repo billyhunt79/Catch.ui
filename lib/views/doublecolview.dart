@@ -15,19 +15,23 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
   Widget build(BuildContext context) {
     var flwtch = Provider.of<FlwtchState>(context);
     return Flex(
-        direction: Axis.horizontal,
-        children: <Widget>[
-          Flexible(
-            flex: flwtch.columns[0],
-            child: ContactsView(),
-          ),
-          Flexible(
-            flex: flwtch.columns[1],
-            child: flwtch.selectedConversation == "" ?
-            Center(child:Text("pick a contact")) : //dev
-            Container(child:MessageView(profile:flwtch.selectedProfile, conversationHandle:flwtch.selectedConversation)),
-          ),
-        ],
+      direction: Axis.horizontal,
+      children: <Widget>[
+        Flexible(
+          flex: flwtch.columns[0],
+          child: ContactsView(),
+        ),
+        Flexible(
+          flex: flwtch.columns[1],
+          child: flwtch.selectedConversation == ""
+              ? Center(child: Text("pick a contact"))
+              : //dev
+              Container(
+                  child: MessageView(
+                      profile: flwtch.selectedProfile,
+                      conversationHandle: flwtch.selectedConversation)),
+        ),
+      ],
     );
   }
 }

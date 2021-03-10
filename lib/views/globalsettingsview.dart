@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -30,27 +31,34 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
   }
 
   Widget _buildSettingsList() {
-    return Consumer<OpaqueTheme>(builder: (context, theme, child) {
+    return Consumer<Settings>(builder: (context, theme, child) {
       return Center(
           child: Column(children: [
         ListTile(
-            title: Text(AppLocalizations.of(context).settingLanguage, style: TextStyle(color: theme.current().mainTextColor())),
-            leading: Icon(Icons.language, color: theme.current().mainTextColor()),
+            title: Text(AppLocalizations.of(context).settingLanguage,
+                style: TextStyle(color: theme.current().mainTextColor())),
+            leading:
+                Icon(Icons.language, color: theme.current().mainTextColor()),
             trailing: DropdownButton(
                 value: Provider.of<Settings>(context).locale.languageCode,
                 onChanged: (String newValue) {
                   setState(() {
-                    Provider.of<Settings>(context, listen: false).switchLocale(Locale(newValue, ''));
+                    var settings =
+                        Provider.of<Settings>(context, listen: false);
+                    settings.switchLocale(Locale(newValue, ''));
+                    saveSettings(context);
                   });
                 },
-                items: AppLocalizations.supportedLocales.map<DropdownMenuItem<String>>((Locale value) {
+                items: AppLocalizations.supportedLocales
+                    .map<DropdownMenuItem<String>>((Locale value) {
                   return DropdownMenuItem<String>(
                     value: value.languageCode,
                     child: Text(getLanguageFull(context, value.languageCode)),
                   );
                 }).toList())),
         SwitchListTile(
-          title: Text(AppLocalizations.of(context).settingTheme, style: TextStyle(color: theme.current().mainTextColor())),
+          title: Text(AppLocalizations.of(context).settingTheme,
+              style: TextStyle(color: theme.current().mainTextColor())),
           value: theme.current() == Opaque.light,
           onChanged: (bool value) {
             if (value) {
@@ -58,22 +66,29 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
             } else {
               theme.setDark();
             }
+
+            // Save Settings...
+            saveSettings(context);
           },
-          secondary: Icon(Icons.lightbulb_outline, color: theme.current().mainTextColor()),
+          secondary: Icon(Icons.lightbulb_outline,
+              color: theme.current().mainTextColor()),
         ),
         AboutListTile(
-                icon: Icon(Icons.info, color: theme.current().mainTextColor()),
-                applicationIcon: Padding(
-                    padding: EdgeInsets.all(20),
-                    child: Image(
-                      image: AssetImage("assets/knott.png"),
-                      width: 128,
-                      height: 128,
-                    )),
-                applicationName: "Cwtch (Flutter UI)",
-                applicationVersion: AppLocalizations.of(context).version.replaceAll("%1", constructVersionString(Provider.of<Settings>(context).packageInfo)),
-                applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
-              ),
+          icon: Icon(Icons.info, color: theme.current().mainTextColor()),
+          applicationIcon: Padding(
+              padding: EdgeInsets.all(20),
+              child: Image(
+                image: AssetImage("assets/knott.png"),
+                width: 128,
+                height: 128,
+              )),
+          applicationName: "Cwtch (Flutter UI)",
+          applicationVersion: AppLocalizations.of(context).version.replaceAll(
+              "%1",
+              constructVersionString(
+                  Provider.of<Settings>(context).packageInfo)),
+          applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
+        ),
       ]));
     });
   }
@@ -106,4 +121,16 @@ String getLanguageFull(context, String languageCode) {
     return AppLocalizations.of(context).localeIt;
   }
   return languageCode;
+}
+
+saveSettings(context) {
+  var settings = Provider.of<Settings>(context, listen: false);
+  final updateSettingsEvent = {
+    "EventType": "UpdateGlobalSettings",
+    "Data": {"Data": jsonEncode(settings.asJson())},
+  };
+  final updateSettingsEventJson = jsonEncode(updateSettingsEvent);
+  Provider.of<FlwtchState>(context, listen: false)
+      .cwtch
+      .SendAppEvent(updateSettingsEventJson);
 }

@@ -24,24 +24,31 @@ class _ContactsViewState extends State<ContactsView> {
   //   Provider.of<ContactListState>(context).onions.forEach((contact) {
   //     _contacts.putIfAbsent(contact.onion, () => ContactModel(contact);
   //   });
-    // .cwtch.GetContacts(widget.profile.onion).then((jsonContacts) {
-    //   print("got contact: $jsonContacts");
-    //   setState(() {
-    //     List<dynamic> contacts = jsonDecode(jsonContacts);
-    //     contacts.forEach((onion) {
-    //       _contacts.putIfAbsent(onion['onion'], () => ContactModel(onion: onion['onion'], nickname: onion['name'], status: onion['status']));
-    //     });
-    //   });
-    // });
+  // .cwtch.GetContacts(widget.profile.onion).then((jsonContacts) {
+  //   print("got contact: $jsonContacts");
+  //   setState(() {
+  //     List<dynamic> contacts = jsonDecode(jsonContacts);
+  //     contacts.forEach((onion) {
+  //       _contacts.putIfAbsent(onion['onion'], () => ContactModel(onion: onion['onion'], nickname: onion['name'], status: onion['status']));
+  //     });
+  //   });
+  // });
   // }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("%1's contacts".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '')),//todo
+        title: Text("%1's contacts".replaceAll(
+            "%1",
+            Provider.of<ProfileInfoState>(context).nickname ??
+                Provider.of<ProfileInfoState>(context).onion ??
+                '')), //todo
         actions: [
-          IconButton(icon: Icon(Icons.copy), onPressed: _copyOnion,),
+          IconButton(
+            icon: Icon(Icons.copy),
+            onPressed: _copyOnion,
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -58,7 +65,7 @@ class _ContactsViewState extends State<ContactsView> {
       stream: Provider.of<FlwtchState>(context).appStatus.contactEvents(),
       builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
         final tiles = Provider.of<ContactListState>(context).onions.map(
-              (ContactInfoState contact) {
+          (ContactInfoState contact) {
             return ChangeNotifierProvider<ContactInfoState>(
               create: (context) => contact,
               builder: (context, child) => ContactRow(),
@@ -77,20 +84,20 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   void _pushAddContact() {
-    Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (BuildContext context) {
-            return Provider (
-              create: (_) => Provider.of<FlwtchState>(context),
-              child: AddContactView(),
-            );
-          },
-        )
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (BuildContext context) {
+        return Provider(
+          create: (_) => Provider.of<FlwtchState>(context),
+          child: AddContactView(),
+        );
+      },
+    ));
   }
 
   void _copyOnion() {
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));//todo
+    final snackBar = SnackBar(
+        content: Text(
+            AppLocalizations.of(context).copiedClipboardNotification)); //todo
     // Find the Scaffold in the widget tree and use it to show a SnackBar.
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }

@@ -15,17 +15,15 @@ class _TorStatusState extends State<TorStatusLabel> {
   Widget build(BuildContext context) {
     return Builder(
         builder: (context2) => StreamBuilder<String>(
-      stream: Provider.of<FlwtchState>(context).appStatus.torStatus(),
-      builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-        return Text(
-          snapshot.hasData ?
-          snapshot.data : AppLocalizations.of(context).loadingTor,
-          style: Theme
-              .of(context)
-              .textTheme
-              .headline4,
-        );
-      },
-    ));
+              stream: Provider.of<FlwtchState>(context).appStatus.torStatus(),
+              builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+                return Text(
+                  snapshot.hasData
+                      ? snapshot.data
+                      : AppLocalizations.of(context).loadingTor,
+                  style: Theme.of(context).textTheme.headline4,
+                );
+              },
+            ));
   }
 }
