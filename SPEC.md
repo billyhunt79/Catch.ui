@@ -44,13 +44,13 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 - [X] Navigate to the Settings Pane (Settings Button in Action bar)
 
 ## Settings Pane
-
+- [X] Save/Load
 - [X] Switch Dark / Light Theme
-- [ ] Switch Language
+- [X] Switch Language
 - [ ] Enable/Disable Experiments
 - [ ] Accessibility Settings (Zoom etc. - needs a deep dive into flutter)
-- [ ] Display Build & Version Info
-- [ ] Acknowledgements & Credits
+- [X] Display Build & Version Info
+- [X] Acknowledgements & Credits
 
 ## Profile Management Pane
 
