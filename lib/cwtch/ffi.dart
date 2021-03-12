@@ -78,7 +78,12 @@ class CwtchFfi implements Cwtch {
     cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
     _receivePort.listen((message) {
       var env = jsonDecode(message);
-      cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
+      if (env["EventType"] != null) {//check if env["EventType"] exists
+        cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
+      } else {//if not, use env["profile"]
+        env["Event"]["Data"]["ProfileOnion"] = env["Profile"];
+        cwtchNotifier.handleMessage(env["Event"]["EventType"], env["Event"]["Data"]);
+      }
     });
   }
 

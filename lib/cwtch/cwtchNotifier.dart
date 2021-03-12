@@ -12,10 +12,38 @@ class CwtchNotifier {
   void handleMessage(String type, dynamic data) {
     switch (type) {
       case "NewPeer":
-        profileCN.add(ProfileInfoState(onion: data["Identity"], nickname: data["name"], imagePath: data["picture"]));
+        profileCN.add(ProfileInfoState(
+            onion: data["Identity"],
+            nickname: data["name"],
+            imagePath: data["picture"],
+            contactsJson: data["ContactsJson"],
+        ));
+        break;
+      case "PeerCreated":
+        print("xx peercreated");
+        profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
+            profileOnion: data["ProfileOnion"],
+            onion: data["RemotePeer"],
+            nickname: data["nick"],
+            status: data["status"],
+        ));
+        break;
+      case "PeerStateChange":
+        ContactInfoState contact = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]);
+        if (contact == null) {
+          print("PSC -> adding "+data["ProfileOnion"]+" :: " + data["RemotePeer"]);
+          profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
+            profileOnion: data["ProfileOnion"],
+            onion: data["RemotePeer"],
+            nickname: data["nick"],
+            status: data["ConnectionState"],
+          ));
+        } else {
+          contact.status = data["ConnectionState"];
+        }
         break;
       default:
-        print("unhandled gomobile appbus event: ${type}");
+        print("unhandled event: $type");
     }
   }
 }

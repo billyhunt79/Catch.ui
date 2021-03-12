@@ -54,26 +54,16 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   Widget _buildContactList() {
-    return StreamBuilder<String>(
-      stream: Provider.of<FlwtchState>(context).appStatus.contactEvents(),
-      builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-        final tiles = Provider.of<ContactListState>(context).onions.map(
-              (ContactInfoState contact) {
-            return ChangeNotifierProvider<ContactInfoState>(
-              create: (context) => contact,
-              builder: (context, child) => ContactRow(),
-            );
-          },
-        );
-
-        final divided = ListTile.divideTiles(
-          context: context,
-          tiles: tiles,
-        ).toList();
-
+    // return StreamBuilder<String>(
+    //   stream: Provider.of<FlwtchState>(context).appStatus.contactEvents(),
+    //   builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
+        final tiles = Provider.of<ContactListState>(context).contacts.map((ContactInfoState contact) {
+            return ChangeNotifierProvider<ContactInfoState>.value(value: contact, child: ContactRow());
+        });
+        final divided = ListTile.divideTiles(context: context, tiles: tiles, ).toList();
         return ListView(children: divided);
-      },
-    );
+    //   },
+    // );
   }
 
   void _pushAddContact() {

@@ -64,78 +64,105 @@ class ChatMessage {
 ///////////////////
 
 class ProfileListState extends ChangeNotifier {
-  List<ProfileInfoState> _onions = [];
-  int get num => _onions.length;
+  List<ProfileInfoState> _profiles = [];
+  int get num => _profiles.length;
 
-  void addAll(Iterable<ProfileInfoState> newOnions) {
-    _onions.addAll(newOnions);
+  void addAll(Iterable<ProfileInfoState> newProfiles) {
+    _profiles.addAll(newProfiles);
     notifyListeners();
   }
 
-  void add(ProfileInfoState newOnion) {
-    print("ProfileListState: adding " + newOnion.onion +" and notifying");
-    _onions.add(newOnion);
+  void add(ProfileInfoState newProfile) {
+    print("ProfileListState: adding " + newProfile.onion +" and notifying");
+    _profiles.add(newProfile);
     notifyListeners();
   }
 
-  List<ProfileInfoState> get onions => _onions.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+  List<ProfileInfoState> get profiles => _profiles.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+
+  ProfileInfoState getProfile(String onion) {
+    int idx = _profiles.indexWhere((element) => element.onion == onion);
+    return idx >= 0 ? _profiles[idx] : null;
+  }
 }
 
 class ContactListState extends ChangeNotifier {
-  List<ContactInfoState> _onions = [];
-  int get num => _onions.length;
+  List<ContactInfoState> _contacts = [];
+  int get num => _contacts.length;
 
-  ContactListState(Cwtch cwtch, String profileOnion) {
-    cwtch.GetContacts(profileOnion).then((jsonStr) {
-      if (jsonStr == null) return;
+  // ContactListState(Cwtch cwtch, String profileOnion) {
+  //   cwtch.GetContacts(profileOnion).then((jsonStr) {
+  //     if (jsonStr == null) return;
+  //
+  //     print("contacts: " + jsonStr);
+  //     List<dynamic> contacts = jsonDecode(jsonStr);
+  //     contacts.forEach((c) {
+  //       add(ContactInfoState(
+  //         profileOnion: profileOnion,
+  //         onion: c["onion"],
+  //         nickname: c["name"],
+  //         isGroup: false,
+  //         isInvitation: false,
+  //         isBlocked: false,
+  //         status: c["status"],
+  //         imagePath: "",
+  //       ));
+  //     });
+  //   });
+  // }
 
-      print("contacts: " + jsonStr);
-      List<dynamic> contacts = jsonDecode(jsonStr);
-      contacts.forEach((c) {
-        add(ContactInfoState(
-          profileOnion: profileOnion,
-          onion: c["onion"],
-          nickname: c["name"],
-          isGroup: false,
-          isInvitation: false,
-          isBlocked: false,
-          status: c["status"],
-          imagePath: "",
-        ));
-      });
-    });
-  }
-
-  void addAll(Iterable<ContactInfoState> newOnions) {
-    _onions.addAll(newOnions);
+  void addAll(Iterable<ContactInfoState> newContacts) {
+    _contacts.addAll(newContacts);
     notifyListeners();
   }
 
-  void add(ContactInfoState newOnion) {
-    _onions.add(newOnion);
+  void add(ContactInfoState newContact) {
+    _contacts.add(newContact);
     notifyListeners();
   }
 
   void updateUnreadMessages(String forOnion, int newVal) {
-    _onions.sort((ContactInfoState a, ContactInfoState b) { return b.unreadMessages - a.unreadMessages; });
+    _contacts.sort((ContactInfoState a, ContactInfoState b) { return b.unreadMessages - a.unreadMessages; });
     //<todo> if(changed) {
     notifyListeners();
     //} </todo>
   }
 
-  List<ContactInfoState> get onions => _onions.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+  List<ContactInfoState> get contacts => _contacts.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+
+  ContactInfoState getContact(String onion) {
+    int idx = _contacts.indexWhere((element) => element.onion == onion);
+    return idx >= 0 ? _contacts[idx] : null;
+  }
 }
 
 class ProfileInfoState extends ChangeNotifier {
+  ContactListState _contacts = ContactListState();
   final String onion;
   String _nickname = "";
   String _imagePath = "";
   int _unreadMessages = 0;
 
-  ProfileInfoState({this.onion, nickname = "", imagePath = "", unreadMessages = 0,}){
+  ProfileInfoState({this.onion, nickname = "", imagePath = "", unreadMessages = 0, contactsJson = "",}){
     this._nickname = nickname;
     this._imagePath = imagePath;
     this._unreadMessages = unreadMessages;
+
+    if (contactsJson != null && contactsJson != "" && contactsJson != "null") {
+      print("decoding " + contactsJson);
+      List<dynamic> contacts = jsonDecode(contactsJson);
+      this._contacts.addAll(
+          contacts.map((contact){
+            return ContactInfoState(
+                profileOnion: this.onion,
+                onion: contact["onion"],
+                nickname: contact["name"],
+                status: contact["status"],
+                imagePath: contact["picture"],
+            );
+          })
+      );
+    }
   }
 
   String get nickname => this._nickname;
@@ -155,6 +182,8 @@ class ProfileInfoState extends ChangeNotifier {
     this._unreadMessages = newVal;
     notifyListeners();
   }
+
+  ContactListState get contactList => this._contacts;
 
   @override
   void dispose() {
@@ -204,6 +233,12 @@ class ContactInfoState extends ChangeNotifier {
   get unreadMessages => this._unreadMessages;
   set unreadMessages(int newVal) {
     this._unreadMessages = newVal;
+    notifyListeners();
+  }
+
+  get imagePath => this._imagePath;
+  set imagePath(String newVal) {
+    this._imagePath = newVal;
     notifyListeners();
   }
 }
