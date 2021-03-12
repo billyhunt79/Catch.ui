@@ -4,6 +4,7 @@ abstract class Cwtch {
   void SelectProfile(String onion);
   void CreateProfile(String nick, String pass);
   void LoadProfiles(String pass);
+  void SendProfileEvent(String onion, String jsonEvent);
 
   Future<String> ACNEvents();
   Future<String> ContactEvents();

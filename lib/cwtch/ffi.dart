@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_app/cwtch/cwtchNotifier.dart';
 import 'package:path/path.dart' as path;
 
@@ -25,6 +26,9 @@ typedef NextEventFn = void Function();
 
 typedef string_to_void_function = Void Function(Pointer<Utf8> str, Int32 length);
 typedef StringFn = void Function(Pointer<Utf8> dir, int);
+
+typedef string_string_to_void_function = Void Function(Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
+typedef StringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
 
 typedef get_json_blob_void_function = Pointer<Utf8> Function();
 typedef GetJsonBlobVoidFn = Pointer<Utf8> Function();
@@ -205,5 +209,13 @@ class CwtchFfi implements Cwtch {
     Pointer<Utf8> jsonMessagesBytes =  GetMessages(Utf8.toUtf8(profile), profile.length, Utf8.toUtf8(handle), handle.length, start, end);
     String jsonMessages = Utf8.fromUtf8(jsonMessagesBytes);
     return jsonMessages;
+  }
+
+  @override
+  void SendProfileEvent(String onion, String json) {
+    var sendAppBusEvent = library.lookup<NativeFunction<string_string_to_void_function>>("c_SendProfileEvent");
+    // ignore: non_constant_identifier_names
+    final SendAppBusEvent = sendAppBusEvent.asFunction<StringStringFn>();
+    SendAppBusEvent(Utf8.toUtf8(onion), onion.length, Utf8.toUtf8(json), json.length);
   }
 }
