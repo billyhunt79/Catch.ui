@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
 import '../opaque.dart';
+import '../settings.dart';
 
 class ProfileRow extends StatefulWidget {
   @override
@@ -22,13 +23,30 @@ class _ProfileRowState extends State<ProfileRow> {
         width: 60,
         height: 60,
         child: ClipOval(
-          child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/" + profile.imagePath), width:50,height:50,))),
+          child: SizedBox(
+              width: 60,
+              height: 60,
+              child: Container(
+                  color: Colors.white,
+                  width: 60,
+                  height: 60,
+                  child: Image(
+                    image: AssetImage("assets/" + profile.imagePath),
+                    width: 50,
+                    height: 50,
+                  ))),
         ),
-      ) ,
+      ),
       trailing: IconButton(
-        icon: Icon(Icons.create, color: Provider.of<OpaqueTheme>(context).current().mainTextColor()),
-        onPressed: () { _pushAddEditProfile(onion: profile.onion); },
-      ),//(nb: Icons.create is a pencil and we use it for "edit", not create)
+        icon: Icon(Icons.create,
+            color: Provider.of<Settings>(context).current().mainTextColor()),
+        onPressed: () {
+          _pushAddEditProfile(
+              onion: profile.onion,
+              displayName: profile.nickname,
+              profileImage: profile.imagePath);
+        },
+      ), //(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
         profile.nickname,
         style: Provider.of<FlwtchState>(context).biggerFont,
@@ -36,7 +54,7 @@ class _ProfileRowState extends State<ProfileRow> {
       subtitle: Text(profile.onion),
       onTap: () {
         setState(() {
-          var flwtch = Provider.of<FlwtchState>(context, listen:false);
+          var flwtch = Provider.of<FlwtchState>(context, listen: false);
           flwtch.cwtch.SelectProfile(profile.onion);
           flwtch.setState(() {
             flwtch.selectedProfile = profile;
@@ -44,8 +62,12 @@ class _ProfileRowState extends State<ProfileRow> {
           });
 
           switch (flwtch.columns.length) {
-            case 1: _pushContactList(profile, false); break;
-            case 2: _pushContactList(profile, true); break;
+            case 1:
+              _pushContactList(profile, false);
+              break;
+            case 2:
+              _pushContactList(profile, true);
+              break;
           } // case 3: handled by TripleColumnView
         });
       },
@@ -61,23 +83,27 @@ class _ProfileRowState extends State<ProfileRow> {
               ChangeNotifierProvider<ProfileInfoState>.value(value: profile),
               ChangeNotifierProvider<ContactListState>.value(value: profile.contactList),
             ],
-            builder: (context, widget) => includeDoublePane ? DoubleColumnView() : ContactsView(),
+            builder: (context, widget) =>
+                includeDoublePane ? DoubleColumnView() : ContactsView(),
           );
         },
       ),
     );
   }
 
-  void _pushAddEditProfile({onion: ""}) {
-    Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (BuildContext context) {
-            return Provider (
-              create: (_) => Provider.of<FlwtchState>(context, listen: false),
-              child: AddEditProfileView(profileOnion: onion),
-            );
-          },
-        )
-    );
+  void _pushAddEditProfile({onion: "", displayName: "", profileImage: ""}) {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (BuildContext context) {
+        return MultiProvider(
+          providers: [
+            ChangeNotifierProvider<ProfileInfoState>(
+              create: (_) => ProfileInfoState(
+                  onion: onion, nickname: displayName, imagePath: profileImage),
+            ),
+          ],
+          builder: (context, widget) => AddEditProfileView(),
+        );
+      },
+    ));
   }
 }

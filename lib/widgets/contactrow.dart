@@ -23,7 +23,13 @@ class _ContactRowState extends State<ContactRow> {
           child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/"+contact.imagePath), width:50,height:50,))),
         ),
       ),
-      trailing: contact.isInvitation != null && contact.isInvitation ? Column(children:<Widget>[Icon(Icons.favorite, color: Opaque.current().mainTextColor()),Icon(Icons.delete, color: Opaque.current().mainTextColor())]) : Text("99+"),//(nb: Icons.create is a pencil and we use it for "edit", not create)
+      trailing: contact.isInvitation != null && contact.isInvitation
+          ? Column(children: <Widget>[
+              Icon(Icons.favorite, color: Opaque.current().mainTextColor()),
+              Icon(Icons.delete, color: Opaque.current().mainTextColor())
+            ])
+          : Text(
+              "99+"), //(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
         contact.nickname,
         style: Provider.of<FlwtchState>(context).biggerFont,
@@ -31,7 +37,7 @@ class _ContactRowState extends State<ContactRow> {
       subtitle: Text(contact.status),
       onTap: () {
         setState(() {
-          var flwtch = Provider.of<FlwtchState>(context, listen:false);
+          var flwtch = Provider.of<FlwtchState>(context, listen: false);
           flwtch.setState(() => flwtch.selectedConversation = contact.onion);
 
           // case 2/3 handled by Double/TripleColumnView respectively
@@ -46,7 +52,10 @@ class _ContactRowState extends State<ContactRow> {
       MaterialPageRoute<void>(
         builder: (BuildContext builderContext) {
           return MultiProvider(
-            providers: [ChangeNotifierProvider<ProfileInfoState>(create: (_) => Provider.of<ProfileInfoState>(context)),],
+            providers: [
+              ChangeNotifierProvider<ProfileInfoState>(
+                  create: (_) => Provider.of<ProfileInfoState>(context)),
+            ],
             child: MessageView(conversationHandle: handle),
           );
         },

@@ -29,7 +29,13 @@ class ContactModel {
   String status;
   String imagePath;
 
-  ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
+  ContactModel(
+      {this.onion,
+      this.nickname,
+      this.status,
+      this.isInvitation,
+      this.isBlocked,
+      this.imagePath});
 }
 
 //todo: delete
@@ -52,8 +58,7 @@ class ChatMessage {
       : o = json['o'],
         d = json['d'];
 
-  Map<String, dynamic> toJson() =>
-      {
+  Map<String, dynamic> toJson() => {
         'o': o,
         'd': d,
       };
@@ -203,7 +208,16 @@ class ContactInfoState extends ChangeNotifier {
   String _imagePath;
   int _unreadMessages = 0;
 
-  ContactInfoState({this.profileOnion, this.onion, nickname = "", isGroup = false, isInvitation = false, isBlocked = false, status = "", imagePath = "",}) {
+  ContactInfoState({
+    this.profileOnion,
+    this.onion,
+    nickname = "",
+    isGroup = false,
+    isInvitation = false,
+    isBlocked = false,
+    status = "",
+    imagePath = "",
+  }) {
     this._nickname = nickname;
     this._isGroup = isGroup;
     this._isInvitation = isInvitation;
@@ -246,8 +260,6 @@ class ContactInfoState extends ChangeNotifier {
 /////////////
 ///  ACN  ///
 /////////////
-
-
 
 class AppModel {
   final Cwtch cwtch;

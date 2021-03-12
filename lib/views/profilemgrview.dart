@@ -25,13 +25,19 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold (
+    return Scaffold(
       appBar: AppBar(
         title: Text(AppLocalizations.of(context).profileName),
         actions: [
-          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _testChangingContactInfo),
-          IconButton(icon: Icon(Icons.lock_open), onPressed: _modalUnlockProfiles,),
-          IconButton(icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
+          IconButton(
+              icon: Icon(Icons.bug_report_outlined),
+              onPressed: _testChangingContactInfo),
+          IconButton(
+            icon: Icon(Icons.lock_open),
+            onPressed: _modalUnlockProfiles,
+          ),
+          IconButton(
+              icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -39,7 +45,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         tooltip: AppLocalizations.of(context).addNewProfileBtn,
         child: const Icon(Icons.add),
       ),
-      body: _buildProfileManager(),//_buildSuggestions(),
+      body: _buildProfileManager(), //_buildSuggestions(),
     );
   }
 
@@ -48,64 +54,65 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   void _pushGlobalSettings() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (BuildContext context) {
-          return Provider (
-            create: (_) => Provider.of<FlwtchState>(context),
-            child: GlobalSettingsView(),
-          );
-        },
-      )
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (BuildContext context) {
+        return Provider(
+          create: (_) => Provider.of<FlwtchState>(context, listen: false),
+          child: GlobalSettingsView(),
+        );
+      },
+    ));
   }
 
   void _pushAddEditProfile({onion: ""}) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (BuildContext context) {
-          return Provider (
-            create: (_) => Provider.of<FlwtchState>(context, listen: false),
-            child: AddEditProfileView(profileOnion: onion),
-          );
-        },
-      )
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (BuildContext context) {
+        return MultiProvider(
+          providers: [
+            ChangeNotifierProvider<ProfileInfoState>(
+              create: (_) => ProfileInfoState(onion: onion),
+            ),
+          ],
+          builder: (context, widget) => AddEditProfileView(),
+        );
+      },
+    ));
   }
 
   void _modalUnlockProfiles() {
     showModalBottomSheet<void>(
         context: context,
         builder: (BuildContext context) {
-    return Container(
-      height: 200, // bespoke value courtesy of the [TextField] docs
-        color: Colors.pink[50],
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(AppLocalizations.of(context).enterProfilePassword),
-              TextField(
-                obscureText: true,
-                controller: ctrlrPassword,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: AppLocalizations.of(context).password1Label,
+          return Container(
+            height: 200, // bespoke value courtesy of the [TextField] docs
+            color: Colors.pink[50],
+            child: Center(
+                child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(AppLocalizations.of(context).enterProfilePassword),
+                TextField(
+                  obscureText: true,
+                  controller: ctrlrPassword,
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(),
+                    labelText: AppLocalizations.of(context).password1Label,
+                  ),
                 ),
-              ),
-              ElevatedButton(
-                child: Text(AppLocalizations.of(context).unlock),
-                onPressed: () {
-                  Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
-                  Navigator.pop(context);
-                },
-              ),
-            ],
-          )
-        ),
-      );
-    });
+                ElevatedButton(
+                  child: Text(AppLocalizations.of(context).unlock),
+                  onPressed: () {
+                    Provider.of<FlwtchState>(context, listen: false)
+                        .cwtch
+                        .LoadProfiles(ctrlrPassword.value.text);
+                    Navigator.pop(context);
+                  },
+                ),
+              ],
+            )),
+          );
+        });
   }
 
   Widget _buildProfileManager() {

@@ -22,7 +22,8 @@ Future startCwtch() async {
  */
 
 class CwtchGomobile implements Cwtch {
-  static const appInfoPlatform = const MethodChannel('test.flutter.dev/applicationInfo');
+  static const appInfoPlatform =
+      const MethodChannel('test.flutter.dev/applicationInfo');
   static const cwtchPlatform = const MethodChannel('cwtch');
 
   final appbusEventChannelName = 'test.flutter.dev/eventBus';
@@ -47,7 +48,8 @@ class CwtchGomobile implements Cwtch {
     var cwtchDir = path.join((await androidHomeDirectory).path, ".cwtch/dev/");
     String torPath = path.join(await androidLibraryDir, "libtor.so");
     print("gomobile.dart: Start invokeMethod Start($cwtchDir, $torPath)...");
-    cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
+    cwtchPlatform
+        .invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
   }
 
   // Handle libcwtch-go events (received via kotlin) and dispatch to the cwtchNotifier
@@ -58,7 +60,7 @@ class CwtchGomobile implements Cwtch {
   }
 
   void SelectProfile(String onion) {
-    cwtchPlatform.invokeMethod("SelectProfile", {"profile" : onion});
+    cwtchPlatform.invokeMethod("SelectProfile", {"profile": onion});
   }
 
   void CreateProfile(String nick, String pass) {
@@ -83,20 +85,34 @@ class CwtchGomobile implements Cwtch {
   }
 
   Future<String> GetContacts(String onion) {
-    return cwtchPlatform.invokeMethod("GetContacts", {"profile" : onion});
+    return cwtchPlatform.invokeMethod("GetContacts", {"profile": onion});
   }
 
   Future<int> NumMessages(String profile, String handle) {
-    return cwtchPlatform.invokeMethod("NumMessages", {"profile" : profile, "contact": handle});
+    return cwtchPlatform
+        .invokeMethod("NumMessages", {"profile": profile, "contact": handle});
   }
 
   Future<String> GetMessage(String profile, String handle, int index) {
     print("gomobile.dart GetMessage " + index.toString());
-    return cwtchPlatform.invokeMethod("GetMessage",  {"profile" : profile, "contact": handle, "index": index});
+    return cwtchPlatform.invokeMethod(
+        "GetMessage", {"profile": profile, "contact": handle, "index": index});
   }
 
-  Future<String> GetMessages(String profile, String handle, int start, int end) {
-    return cwtchPlatform.invokeMethod("GetMessage",  {"profile" : profile, "contact": handle, "start": start, "end": end});
+  Future<String> GetMessages(
+      String profile, String handle, int start, int end) {
+    return cwtchPlatform.invokeMethod("GetMessage",
+        {"profile": profile, "contact": handle, "start": start, "end": end});
   }
 
+  @override
+  void SendProfileEvent(String onion, String jsonEvent) {
+    cwtchPlatform.invokeMethod(
+        "SendProfileEvent", {"onion": onion, "jsonEvent": jsonEvent});
+  }
+
+  @override
+  void SendAppEvent(String jsonEvent) {
+    cwtchPlatform.invokeMethod("SendAppEvent", {"jsonEvent": jsonEvent});
+  }
 }
