@@ -132,6 +132,10 @@ class MainActivity: FlutterActivity() {
                 val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
                 Cwtch.sendProfileEvent(onion, jsonEvent);
             }
+            "SendAppEvent" -> {
+                val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
+                Cwtch.sendAppEvent(jsonEvent);
+            }
             else -> result.notImplemented()
         }
     }

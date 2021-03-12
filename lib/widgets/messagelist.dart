@@ -10,7 +10,8 @@ class MessageList extends StatefulWidget {
   final ProfileInfoState profile;
   final String conversationHandle;
 
-  const MessageList({Key key, this.profile, this.conversationHandle}) : super(key: key);
+  const MessageList({Key key, this.profile, this.conversationHandle})
+      : super(key: key);
 
   @override
   _MessageListState createState() => _MessageListState();
@@ -30,18 +31,17 @@ class _MessageListState extends State<MessageList> {
     }
 
     return ProxyProvider0(
-      update: (_, __) => MessageCounter(conversationNumMessages),
-      child: ListView.builder(
-        itemCount: conversationNumMessages,
-        itemBuilder: (context, index) {
-          return MessageBubble(
-            profile: Provider.of<ProfileInfoState>(context),
-            contactOnion: widget.conversationHandle,
-            messageIndex: index,
-          );
-        },
-      )
-    );
+        update: (_, __) => MessageCounter(conversationNumMessages),
+        child: ListView.builder(
+          itemCount: conversationNumMessages,
+          itemBuilder: (context, index) {
+            return MessageBubble(
+              profile: Provider.of<ProfileInfoState>(context),
+              contactOnion: widget.conversationHandle,
+              messageIndex: index,
+            );
+          },
+        ));
   }
 
   Future _updateMessageCount(BuildContext context) async {
@@ -50,8 +50,14 @@ class _MessageListState extends State<MessageList> {
       return;
     }
 
-    Provider.of<FlwtchState>(context, listen: false).cwtch.NumMessages(Provider.of<ProfileInfoState>(context, listen: false).onion, widget.conversationHandle).then((n) {
-      if (n != conversationNumMessages) setState(() => conversationNumMessages = n);
+    Provider.of<FlwtchState>(context, listen: false)
+        .cwtch
+        .NumMessages(
+            Provider.of<ProfileInfoState>(context, listen: false).onion,
+            widget.conversationHandle)
+        .then((n) {
+      if (n != conversationNumMessages)
+        setState(() => conversationNumMessages = n);
     });
   }
 }

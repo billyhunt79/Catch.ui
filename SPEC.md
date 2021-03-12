@@ -44,13 +44,13 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 - [X] Navigate to the Settings Pane (Settings Button in Action bar)
 
 ## Settings Pane
-
+- [X] Save/Load
 - [X] Switch Dark / Light Theme
-- [ ] Switch Language
+- [X] Switch Language
 - [ ] Enable/Disable Experiments
 - [ ] Accessibility Settings (Zoom etc. - needs a deep dive into flutter)
-- [ ] Display Build & Version Info
-- [ ] Acknowledgements & Credits
+- [X] Display Build & Version Info
+- [X] Acknowledgements & Credits
 
 ## Profile Management Pane
 
@@ -59,6 +59,9 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 - [ ] Error Message When Attempting to Update Password with Wrong Old Password
 - [ ] Easy Transition from Unencrypted Profile -> Encrypted Profile
 - [ ] Delete a Profile
+    - [ ] Dialog Acknowledgement
+    - [ ] Require Old Password Gate
+    - [ ] Async Checking of Password
 - [X] Copy Profile Onion Address
 
 ## Profile Pane (formally Contacts Pane)

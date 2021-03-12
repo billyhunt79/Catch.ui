@@ -29,7 +29,13 @@ class ContactModel {
   String status;
   String imagePath;
 
-  ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
+  ContactModel(
+      {this.onion,
+      this.nickname,
+      this.status,
+      this.isInvitation,
+      this.isBlocked,
+      this.imagePath});
 }
 
 //todo: delete
@@ -52,8 +58,7 @@ class ChatMessage {
       : o = json['o'],
         d = json['d'];
 
-  Map<String, dynamic> toJson() =>
-      {
+  Map<String, dynamic> toJson() => {
         'o': o,
         'd': d,
       };
@@ -73,12 +78,13 @@ class ProfileListState extends ChangeNotifier {
   }
 
   void add(ProfileInfoState newOnion) {
-    print("ProfileListState: adding " + newOnion.onion +" and notifying");
+    print("ProfileListState: adding " + newOnion.onion + " and notifying");
     _onions.add(newOnion);
     notifyListeners();
   }
 
-  List<ProfileInfoState> get onions => _onions.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+  List<ProfileInfoState> get onions => _onions
+      .sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 }
 
 class ContactListState extends ChangeNotifier {
@@ -117,13 +123,16 @@ class ContactListState extends ChangeNotifier {
   }
 
   void updateUnreadMessages(String forOnion, int newVal) {
-    _onions.sort((ContactInfoState a, ContactInfoState b) { return b.unreadMessages - a.unreadMessages; });
+    _onions.sort((ContactInfoState a, ContactInfoState b) {
+      return b.unreadMessages - a.unreadMessages;
+    });
     //<todo> if(changed) {
     notifyListeners();
     //} </todo>
   }
 
-  List<ContactInfoState> get onions => _onions.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+  List<ContactInfoState> get onions => _onions
+      .sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 }
 
 class ProfileInfoState extends ChangeNotifier {
@@ -132,7 +141,12 @@ class ProfileInfoState extends ChangeNotifier {
   String _imagePath = "";
   int _unreadMessages = 0;
 
-  ProfileInfoState({this.onion, nickname = "", imagePath = "", unreadMessages = 0,}){
+  ProfileInfoState({
+    this.onion,
+    nickname = "",
+    imagePath = "",
+    unreadMessages = 0,
+  }) {
     this._nickname = nickname;
     this._imagePath = imagePath;
     this._unreadMessages = unreadMessages;
@@ -174,7 +188,16 @@ class ContactInfoState extends ChangeNotifier {
   String _imagePath;
   int _unreadMessages = 0;
 
-  ContactInfoState({this.profileOnion, this.onion, nickname = "", isGroup = false, isInvitation = false, isBlocked = false, status = "", imagePath = "",}) {
+  ContactInfoState({
+    this.profileOnion,
+    this.onion,
+    nickname = "",
+    isGroup = false,
+    isInvitation = false,
+    isBlocked = false,
+    status = "",
+    imagePath = "",
+  }) {
     this._nickname = nickname;
     this._isGroup = isGroup;
     this._isInvitation = isInvitation;
@@ -211,8 +234,6 @@ class ContactInfoState extends ChangeNotifier {
 /////////////
 ///  ACN  ///
 /////////////
-
-
 
 class AppModel {
   final Cwtch cwtch;

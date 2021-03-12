@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../model.dart';
@@ -6,7 +5,8 @@ import '../opaque.dart';
 import '../widgets/messagelist.dart';
 
 class MessageView extends StatefulWidget {
-  const MessageView({Key key, this.profile, this.conversationHandle}) : super(key: key);
+  const MessageView({Key key, this.profile, this.conversationHandle})
+      : super(key: key);
   final ProfileInfoState profile;
   final String conversationHandle;
 
@@ -25,7 +25,7 @@ class _MessageViewState extends State<MessageView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold (
+    return Scaffold(
       appBar: AppBar(
         title: Text(widget.conversationHandle),
         actions: [
@@ -35,12 +35,14 @@ class _MessageViewState extends State<MessageView> {
           IconButton(icon: Icon(Icons.settings), onPressed: _pushConvoSettings),
         ],
       ),
-        body: MessageList(profile: widget.profile, conversationHandle: widget.conversationHandle),
+      body: MessageList(
+          profile: widget.profile,
+          conversationHandle: widget.conversationHandle),
       bottomSheet: _buildComposeBox(),
     );
   }
 
-  void _pushConvoSettings(){}
+  void _pushConvoSettings() {}
 
   void _sendMessage() {
     ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
@@ -49,37 +51,38 @@ class _MessageViewState extends State<MessageView> {
   }
 
   Widget _buildComposeBox() {
-    return Container (
+    return Container(
       color: Opaque.current().backgroundMainColor(),
       height: 100,
       child: Row(
         children: <Widget>[
-          Expanded (
-            child:TextField(controller:ctrlrCompose)
-          ),
+          Expanded(child: TextField(controller: ctrlrCompose)),
           SizedBox(
             width: 100,
             height: 80,
-            child: Column(
-              children: <Widget>[
-                ElevatedButton(
-                  child: Icon(Icons.send, color: Opaque.current().mainTextColor()),
-                  style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
-                  ), onPressed: _sendMessage,
+            child: Column(children: <Widget>[
+              ElevatedButton(
+                child:
+                    Icon(Icons.send, color: Opaque.current().mainTextColor()),
+                style: ButtonStyle(
+                  backgroundColor: MaterialStateProperty.all(
+                      Opaque.current().defaultButtonColor()),
                 ),
-                Row (
-                  children: <Widget>[
-                    SizedBox(width:45, child:ElevatedButton(
-                      child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor())
-                    )),
-                    SizedBox(width:45, child:ElevatedButton(
-                      child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor())
-                    )),
-                  ]
-                )
-              ]
-            ),
+                onPressed: _sendMessage,
+              ),
+              Row(children: <Widget>[
+                SizedBox(
+                    width: 45,
+                    child: ElevatedButton(
+                        child: Icon(Icons.emoji_emotions_outlined,
+                            color: Opaque.current().mainTextColor()))),
+                SizedBox(
+                    width: 45,
+                    child: ElevatedButton(
+                        child: Icon(Icons.attach_file,
+                            color: Opaque.current().mainTextColor()))),
+              ])
+            ]),
           ),
         ],
       ),
