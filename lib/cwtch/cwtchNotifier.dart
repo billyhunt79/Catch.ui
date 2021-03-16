@@ -23,13 +23,38 @@ class CwtchNotifier {
         profileCN.add(ProfileInfoState(
             onion: data["Identity"],
             nickname: data["name"],
-            imagePath: data["picture"]));
+            imagePath: data["picture"],
+            contactsJson: data["ContactsJson"],
+        ));
+        break;
+      case "PeerCreated":
+        print("xx peercreated");
+        profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
+            profileOnion: data["ProfileOnion"],
+            onion: data["RemotePeer"],
+            nickname: data["nick"],
+            status: data["status"],
+        ));
+        break;
+      case "PeerStateChange":
+        ContactInfoState contact = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]);
+        if (contact == null) {//todo: stopgap, as lc-g is supposed to handle this
+          print("PSC -> adding "+data["ProfileOnion"]+" :: " + data["RemotePeer"]);
+          profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
+            profileOnion: data["ProfileOnion"],
+            onion: data["RemotePeer"],
+            nickname: data["nick"],
+            status: data["ConnectionState"],
+          ));
+        } else {
+          contact.status = data["ConnectionState"];
+        }
         break;
       case "UpdateGlobalSettings":
         settings.handleUpdate(jsonDecode(data["Data"]));
         break;
       default:
-        print("unhandled gomobile appbus event: ${type}");
+        print("unhandled event: $type");
     }
   }
 }

@@ -56,7 +56,6 @@ class CwtchGomobile implements Cwtch {
   Future<void> _handleAppbusEvent(MethodCall call) async {
     final String json = call.arguments;
     var obj = jsonDecode(json);
-
     cwtchNotifier.handleMessage(call.method, obj);
   }
 

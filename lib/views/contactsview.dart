@@ -14,27 +14,6 @@ class ContactsView extends StatefulWidget {
 }
 
 class _ContactsViewState extends State<ContactsView> {
-  _ContactsViewState();
-  // Map<String, ContactModel> _contacts = new HashMap<String, ContactModel>();
-
-  // @override
-  // void didChangeDependencies() {
-  //   super.didChangeDependencies();
-  //
-  //   Provider.of<ContactListState>(context).onions.forEach((contact) {
-  //     _contacts.putIfAbsent(contact.onion, () => ContactModel(contact);
-  //   });
-  // .cwtch.GetContacts(widget.profile.onion).then((jsonContacts) {
-  //   print("got contact: $jsonContacts");
-  //   setState(() {
-  //     List<dynamic> contacts = jsonDecode(jsonContacts);
-  //     contacts.forEach((onion) {
-  //       _contacts.putIfAbsent(onion['onion'], () => ContactModel(onion: onion['onion'], nickname: onion['name'], status: onion['status']));
-  //     });
-  //   });
-  // });
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -61,26 +40,11 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   Widget _buildContactList() {
-    return StreamBuilder<String>(
-      stream: Provider.of<FlwtchState>(context).appStatus.contactEvents(),
-      builder: (BuildContext context, AsyncSnapshot<String> snapshot) {
-        final tiles = Provider.of<ContactListState>(context).onions.map(
-          (ContactInfoState contact) {
-            return ChangeNotifierProvider<ContactInfoState>(
-              create: (context) => contact,
-              builder: (context, child) => ContactRow(),
-            );
-          },
-        );
-
-        final divided = ListTile.divideTiles(
-          context: context,
-          tiles: tiles,
-        ).toList();
-
-        return ListView(children: divided);
-      },
-    );
+    final tiles = Provider.of<ContactListState>(context).contacts.map((ContactInfoState contact) {
+        return ChangeNotifierProvider<ContactInfoState>.value(value: contact, child: ContactRow());
+    });
+    final divided = ListTile.divideTiles(context: context, tiles: tiles, ).toList();
+    return ListView(children: divided);
   }
 
   void _pushAddContact() {

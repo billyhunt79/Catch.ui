@@ -50,7 +50,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   void _testChangingContactInfo() {
-    Provider.of<ProfileListState>(context, listen: false).notifyListeners();
+    Provider.of<ProfileListState>(context, listen:false).profiles.first.nickname = "yay!";
   }
 
   void _pushGlobalSettings() {
@@ -116,7 +116,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   Widget _buildProfileManager() {
-    final tiles = Provider.of<ProfileListState>(context).onions.map(
+    final tiles = Provider.of<ProfileListState>(context).profiles.map(
       (ProfileInfoState profile) {
         return ChangeNotifierProvider<ProfileInfoState>.value(
           value: profile,

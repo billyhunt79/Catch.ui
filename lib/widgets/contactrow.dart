@@ -20,19 +20,7 @@ class _ContactRowState extends State<ContactRow> {
         width: 60,
         height: 60,
         child: ClipOval(
-          child: SizedBox(
-              width: 60,
-              height: 60,
-              child: Container(
-                  color: Colors.white,
-                  width: 60,
-                  height: 60,
-                  child: Image(
-                    image: AssetImage("assets/profiles/001-centaur.png"),
-                    width: 50,
-                    height: 50,
-                  ))),
-          //child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage(contact.imagePath), width:50,height:50,))),
+          child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/"+contact.imagePath), width:50,height:50,))),
         ),
       ),
       trailing: contact.isInvitation != null && contact.isInvitation

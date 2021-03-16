@@ -81,11 +81,7 @@ class _ProfileRowState extends State<ProfileRow> {
           return MultiProvider(
             providers: [
               ChangeNotifierProvider<ProfileInfoState>.value(value: profile),
-              ChangeNotifierProvider<ContactListState>(
-                create: (_) => ContactListState(
-                    Provider.of<FlwtchState>(buildcontext).cwtch,
-                    profile.onion),
-              ),
+              ChangeNotifierProvider<ContactListState>.value(value: profile.contactList),
             ],
             builder: (context, widget) =>
                 includeDoublePane ? DoubleColumnView() : ContactsView(),
