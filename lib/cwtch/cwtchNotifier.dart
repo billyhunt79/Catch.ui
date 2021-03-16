@@ -38,7 +38,7 @@ class CwtchNotifier {
         break;
       case "PeerStateChange":
         ContactInfoState contact = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]);
-        if (contact == null) {
+        if (contact == null) {//todo: stopgap, as lc-g is supposed to handle this
           print("PSC -> adding "+data["ProfileOnion"]+" :: " + data["RemotePeer"]);
           profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
             profileOnion: data["ProfileOnion"],
