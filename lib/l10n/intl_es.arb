@@ -47,6 +47,7 @@
   "dontSavePeerHistory": "Eliminar historial de contacto",
   "editProfile": "Editar perfil",
   "editProfileTitle": "Editar perfil",
+  "enableGroups": "",
   "enterProfilePassword": "Ingresa tu contraseña para ver tus perfiles",
   "error0ProfilesLoadedForPassword": "0 perfiles cargados con esa contraseña",
   "experimentsEnabled": "Experimentos habilitados",

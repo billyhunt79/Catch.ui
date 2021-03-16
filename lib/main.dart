@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_app/cwtch/ffi.dart';
 import 'package:flutter_app/cwtch/gomobile.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_app/views/triplecolview.dart';
 import 'package:provider/provider.dart';
 import 'cwtch/cwtch.dart';
 import 'cwtch/cwtchNotifier.dart';
+import 'licenses.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
@@ -15,7 +17,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 var GlobalSettings = Settings(Locale("en", ''), Opaque.dark);
 
-void main() => runApp(Flwtch());
+
+void main() {
+  LicenseRegistry.addLicense(() => licenses());
+  runApp(Flwtch());
+}
 
 class Flwtch extends StatefulWidget {
   final Key flwtch = GlobalKey();

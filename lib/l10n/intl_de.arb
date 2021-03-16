@@ -47,6 +47,7 @@
   "dontSavePeerHistory": "Peer-Verlauf löschen",
   "editProfile": "Profil bearbeiten",
   "editProfileTitle": "Profil bearbeiten",
+  "enableGroups": "",
   "enterProfilePassword": "Geben Sie ein Passwort ein, um Ihre Profile anzuzeigen",
   "error0ProfilesLoadedForPassword": "0 Profile mit diesem Passwort geladen",
   "experimentsEnabled": "Experimente aktiviert",
