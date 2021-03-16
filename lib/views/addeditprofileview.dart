@@ -359,8 +359,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                             SizedBox(
                                               height: 20,
                                             ),
+                                            Tooltip(message:  AppLocalizations.of(context).enterCurrentPasswordForDelete, child:
                                             ElevatedButton.icon(
-                                              onPressed: () {
+                                              onPressed: checkCurrentPassword() ? null : () {
                                                 showAlertDialog(context);
                                               },
                                               style: ElevatedButton.styleFrom(
@@ -368,10 +369,11 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                       .current()
                                                       .defaultButtonColor()),
                                               icon: Icon(Icons.delete_forever),
+
                                               label: Text(
                                                   AppLocalizations.of(context)
                                                       .deleteBtn),
-                                            )
+                                            ))
                                           ]))
                                 ]))))));
       });
@@ -452,6 +454,12 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
       }
     }
   }
+
+  // TODO Stub - wire this into a libCwtch call.
+  bool checkCurrentPassword() {
+    return ctrlrOldPass.value.text.isEmpty;
+  }
+
 }
 
 showAlertDialog(BuildContext context) {
@@ -503,3 +511,4 @@ showAlertDialog(BuildContext context) {
     },
   );
 }
+

@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 
 import '../main.dart';
 import '../model.dart';
-import '../opaque.dart';
 import '../settings.dart';
 
 class ProfileRow extends StatefulWidget {
