@@ -15,7 +15,7 @@ import 'dart:io' show Platform;
 import 'opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-var GlobalSettings = Settings(Locale("en", ''), Opaque.dark);
+var globalSettings = Settings(Locale("en", ''), Opaque.dark);
 
 
 void main() {
@@ -47,7 +47,7 @@ class FlwtchState extends State<Flwtch> {
     cwtchInit = false;
 
     profs = ProfileListState();
-    var cwtchNotifier = new CwtchNotifier(profs, GlobalSettings);
+    var cwtchNotifier = new CwtchNotifier(profs, globalSettings);
 
     if (Platform.isAndroid) {
       cwtch = CwtchGomobile(cwtchNotifier);
@@ -65,7 +65,7 @@ class FlwtchState extends State<Flwtch> {
   }
 
   ChangeNotifierProvider<Settings> getSettingsProvider() =>
-      ChangeNotifierProvider(create: (context) => GlobalSettings);
+      ChangeNotifierProvider(create: (context) => globalSettings);
   Provider<FlwtchState> getFlwtchStateProvider() =>
       Provider<FlwtchState>(create: (_) => this);
   ChangeNotifierProvider<ProfileListState> getProfileListProvider() =>

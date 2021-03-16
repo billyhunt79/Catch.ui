@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../opaque.dart';
 import '../settings.dart';
 
 // Provides a styled Text Field for use in Form Widgets.
