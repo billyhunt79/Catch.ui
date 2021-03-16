@@ -48,6 +48,7 @@
   "editProfile": "Edit Profille",
   "editProfileTitle": "Edit Profile",
   "enableGroups": "Enable Group Chat",
+  "enterCurrentPasswordForDelete": "Please enter current password to delete this profile.",
   "enterProfilePassword": "Enter a password to view your profiles",
   "error0ProfilesLoadedForPassword": "0 profiles loaded with that password",
   "experimentsEnabled": "Enable Experiments",

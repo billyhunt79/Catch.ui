@@ -48,6 +48,7 @@
   "editProfile": "",
   "editProfileTitle": "",
   "enableGroups": "",
+  "enterCurrentPasswordForDelete": "",
   "enterProfilePassword": "",
   "error0ProfilesLoadedForPassword": "",
   "experimentsEnabled": "",
