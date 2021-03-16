@@ -37,13 +37,9 @@ class _ProfileRowState extends State<ProfileRow> {
         ),
       ),
       trailing: IconButton(
-        icon: Icon(Icons.create,
-            color: Provider.of<Settings>(context).current().mainTextColor()),
+        icon: Icon(Icons.create, color: Provider.of<Settings>(context).current().mainTextColor()),
         onPressed: () {
-          _pushAddEditProfile(
-              onion: profile.onion,
-              displayName: profile.nickname,
-              profileImage: profile.imagePath);
+          _pushAddEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath);
         },
       ), //(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
@@ -82,8 +78,7 @@ class _ProfileRowState extends State<ProfileRow> {
               ChangeNotifierProvider<ProfileInfoState>.value(value: profile),
               ChangeNotifierProvider<ContactListState>.value(value: profile.contactList),
             ],
-            builder: (context, widget) =>
-                includeDoublePane ? DoubleColumnView() : ContactsView(),
+            builder: (context, widget) => includeDoublePane ? DoubleColumnView() : ContactsView(),
           );
         },
       ),
@@ -96,8 +91,7 @@ class _ProfileRowState extends State<ProfileRow> {
         return MultiProvider(
           providers: [
             ChangeNotifierProvider<ProfileInfoState>(
-              create: (_) => ProfileInfoState(
-                  onion: onion, nickname: displayName, imagePath: profileImage),
+              create: (_) => ProfileInfoState(onion: onion, nickname: displayName, imagePath: profileImage),
             ),
           ],
           builder: (context, widget) => AddEditProfileView(),

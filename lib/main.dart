@@ -17,7 +17,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 var globalSettings = Settings(Locale("en", ''), Opaque.dark);
 
-
 void main() {
   LicenseRegistry.addLicense(() => licenses());
   runApp(Flwtch());
@@ -64,23 +63,16 @@ class FlwtchState extends State<Flwtch> {
     appStatus = AppModel(cwtch: cwtch);
   }
 
-  ChangeNotifierProvider<Settings> getSettingsProvider() =>
-      ChangeNotifierProvider(create: (context) => globalSettings);
-  Provider<FlwtchState> getFlwtchStateProvider() =>
-      Provider<FlwtchState>(create: (_) => this);
-  ChangeNotifierProvider<ProfileListState> getProfileListProvider() =>
-      ChangeNotifierProvider(create: (context) => profs);
+  ChangeNotifierProvider<Settings> getSettingsProvider() => ChangeNotifierProvider(create: (context) => globalSettings);
+  Provider<FlwtchState> getFlwtchStateProvider() => Provider<FlwtchState>(create: (_) => this);
+  ChangeNotifierProvider<ProfileListState> getProfileListProvider() => ChangeNotifierProvider(create: (context) => profs);
 
   @override
   Widget build(BuildContext context) {
     appStatus = AppModel(cwtch: cwtch);
 
     return MultiProvider(
-      providers: [
-        getFlwtchStateProvider(),
-        getProfileListProvider(),
-        getSettingsProvider()
-      ],
+      providers: [getFlwtchStateProvider(), getProfileListProvider(), getSettingsProvider()],
       builder: (context, widget) {
         Provider.of<Settings>(context).initPackageInfo();
         return Consumer<Settings>(
@@ -103,20 +95,15 @@ class FlwtchState extends State<Flwtch> {
               cardColor: opaque.current().backgroundMainColor(),
               textButtonTheme: TextButtonThemeData(
                 style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(
-                        opaque.current().defaultButtonColor()),
-                    foregroundColor: MaterialStateProperty.all(
-                        opaque.current().defaultButtonTextColor()),
-                    overlayColor: MaterialStateProperty.all(
-                        opaque.current().defaultButtonActiveColor()),
+                    backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
+                    foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
+                    overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
                     padding: MaterialStateProperty.all(EdgeInsets.all(20))),
               ),
               dialogTheme: DialogTheme(
                   backgroundColor: opaque.current().backgroundPaneColor(),
-                  titleTextStyle:
-                      TextStyle(color: opaque.current().mainTextColor()),
-                  contentTextStyle:
-                      TextStyle(color: opaque.current().mainTextColor())),
+                  titleTextStyle: TextStyle(color: opaque.current().mainTextColor()),
+                  contentTextStyle: TextStyle(color: opaque.current().mainTextColor())),
               textTheme: TextTheme(
                   headline1: TextStyle(color: opaque.current().mainTextColor()),
                   headline2: TextStyle(color: opaque.current().mainTextColor()),
@@ -134,9 +121,7 @@ class FlwtchState extends State<Flwtch> {
             ),
             // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
             // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
-            home: cwtchInit == true
-                ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView())
-                : SplashView(),
+            home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),
           ),
         );
       },

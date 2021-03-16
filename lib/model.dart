@@ -29,13 +29,7 @@ class ContactModel {
   String status;
   String imagePath;
 
-  ContactModel(
-      {this.onion,
-      this.nickname,
-      this.status,
-      this.isInvitation,
-      this.isBlocked,
-      this.imagePath});
+  ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
 }
 
 //todo: delete
@@ -78,12 +72,12 @@ class ProfileListState extends ChangeNotifier {
   }
 
   void add(ProfileInfoState newProfile) {
-    print("ProfileListState: adding " + newProfile.onion +" and notifying");
+    print("ProfileListState: adding " + newProfile.onion + " and notifying");
     _profiles.add(newProfile);
     notifyListeners();
   }
 
-  List<ProfileInfoState> get profiles => _profiles.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+  List<ProfileInfoState> get profiles => _profiles.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 
   ProfileInfoState getProfile(String onion) {
     int idx = _profiles.indexWhere((element) => element.onion == onion);
@@ -106,13 +100,15 @@ class ContactListState extends ChangeNotifier {
   }
 
   void updateUnreadMessages(String forOnion, int newVal) {
-    _contacts.sort((ContactInfoState a, ContactInfoState b) { return b.unreadMessages - a.unreadMessages; });
+    _contacts.sort((ContactInfoState a, ContactInfoState b) {
+      return b.unreadMessages - a.unreadMessages;
+    });
     //<todo> if(changed) {
     notifyListeners();
     //} </todo>
   }
 
-  List<ContactInfoState> get contacts => _contacts.sublist(0);//todo: copy?? dont want caller able to bypass changenotifier
+  List<ContactInfoState> get contacts => _contacts.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 
   ContactInfoState getContact(String onion) {
     int idx = _contacts.indexWhere((element) => element.onion == onion);
@@ -127,7 +123,13 @@ class ProfileInfoState extends ChangeNotifier {
   String _imagePath = "";
   int _unreadMessages = 0;
 
-  ProfileInfoState({this.onion, nickname = "", imagePath = "", unreadMessages = 0, contactsJson = "",}){
+  ProfileInfoState({
+    this.onion,
+    nickname = "",
+    imagePath = "",
+    unreadMessages = 0,
+    contactsJson = "",
+  }) {
     this._nickname = nickname;
     this._imagePath = imagePath;
     this._unreadMessages = unreadMessages;
@@ -135,17 +137,15 @@ class ProfileInfoState extends ChangeNotifier {
     if (contactsJson != null && contactsJson != "" && contactsJson != "null") {
       print("decoding " + contactsJson);
       List<dynamic> contacts = jsonDecode(contactsJson);
-      this._contacts.addAll(
-          contacts.map((contact){
-            return ContactInfoState(
-                profileOnion: this.onion,
-                onion: contact["onion"],
-                nickname: contact["name"],
-                status: contact["status"],
-                imagePath: contact["picture"],
-            );
-          })
-      );
+      this._contacts.addAll(contacts.map((contact) {
+        return ContactInfoState(
+          profileOnion: this.onion,
+          onion: contact["onion"],
+          nickname: contact["name"],
+          status: contact["status"],
+          imagePath: contact["picture"],
+        );
+      }));
     }
   }
 

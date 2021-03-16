@@ -24,15 +24,8 @@ class _MessageBubbleState extends State<MessageBubble> {
     super.didChangeDependencies();
 
     print("requesting message " + widget.messageIndex.toString());
-    Provider.of<FlwtchState>(context)
-        .cwtch
-        .GetMessage(
-            widget.profile.onion, widget.contactOnion, widget.messageIndex)
-        .then((jsonMessage) {
-      print("got message: " +
-          widget.messageIndex.toString() +
-          ": " +
-          jsonMessage);
+    Provider.of<FlwtchState>(context).cwtch.GetMessage(widget.profile.onion, widget.contactOnion, widget.messageIndex).then((jsonMessage) {
+      print("got message: " + widget.messageIndex.toString() + ": " + jsonMessage);
       dynamic messageWrapper = jsonDecode(jsonMessage);
       dynamic message = jsonDecode(messageWrapper['Message']);
       setState(() {
@@ -50,9 +43,7 @@ class _MessageBubbleState extends State<MessageBubble> {
       child: Container(
         decoration: BoxDecoration(
           color: Opaque.current().messageFromOtherBackgroundColor(),
-          border: Border.all(
-              color: Opaque.current().messageFromOtherBackgroundColor(),
-              width: 1),
+          border: Border.all(color: Opaque.current().messageFromOtherBackgroundColor(), width: 1),
           borderRadius: BorderRadius.all(
             Radius.circular(15.0),
           ),
@@ -65,11 +56,7 @@ class _MessageBubbleState extends State<MessageBubble> {
           subtitle: Row(
             children: [
               Text("" + widget.messageIndex.toString()),
-              ack
-                  ? Icon(Icons.check_circle_outline,
-                      color: Opaque.current().mainTextColor())
-                  : Icon(Icons.hourglass_bottom_outlined,
-                      color: Opaque.current().mainTextColor())
+              ack ? Icon(Icons.check_circle_outline, color: Opaque.current().mainTextColor()) : Icon(Icons.hourglass_bottom_outlined, color: Opaque.current().mainTextColor())
             ],
           ),
         ),
