@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_app/widgets/profilerow.dart';
@@ -29,7 +31,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       appBar: AppBar(
         title: Text(AppLocalizations.of(context).profileName),
         actions: [
-          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _testChangingContactInfo),
+          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
           IconButton(
             icon: Icon(Icons.lock_open),
             onPressed: _modalUnlockProfiles,
@@ -46,8 +48,13 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     );
   }
 
-  void _testChangingContactInfo() {
-    Provider.of<ProfileListState>(context, listen: false).profiles.first.nickname = "yay!";
+  void _setLoggingLevelDebug() {
+    final setLoggingLevel = {
+      "EventType": "SetLoggingLevel",
+      "Data": {"Debug": "true"},
+    };
+    final setLoggingLevelJson = jsonEncode(setLoggingLevel);
+    Provider.of<FlwtchState>(context, listen: false).cwtch.SendAppEvent(setLoggingLevelJson);
   }
 
   void _pushGlobalSettings() {

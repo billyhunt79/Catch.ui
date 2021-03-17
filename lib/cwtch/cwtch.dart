@@ -11,7 +11,6 @@ abstract class Cwtch {
   Future<String> ContactEvents();
 
   Future<String> GetProfiles();
-  Future<String> GetContacts(String onion);
 
   Future<int> NumMessages(String profile, String handle);
   Future<String> GetMessage(String profile, String handle, int index);

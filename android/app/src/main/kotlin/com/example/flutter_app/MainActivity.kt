@@ -102,10 +102,6 @@ class MainActivity: FlutterActivity() {
             "GetProfiles" -> result.success(Cwtch.getProfiles())
            // "ACNEvents" -> result.success(Cwtch.acnEvents())
             "ContactEvents" -> result.success(Cwtch.contactEvents())
-            "GetContacts" -> {
-                val onion = (call.argument("profile") as? String) ?: "";
-                result.success(Cwtch.getContacts(onion))
-            }
             "NumMessages" -> {
                 val profile = (call.argument("profile") as? String) ?: "";
                 val handle = (call.argument("contact") as? String) ?: "";

@@ -175,16 +175,6 @@ class CwtchFfi implements Cwtch {
     return jsonProfiles;
   }
 
-  Future<String> GetContacts(String onion) async {
-    var getContactsC = library.lookup<NativeFunction<get_json_blob_string_function>>("c_GetContacts");
-    // ignore: non_constant_identifier_names
-    final GetContacts = getContactsC.asFunction<GetJsonBlobStringFn>();
-    final utf8onion = onion.toNativeUtf8();
-    Pointer<Utf8> jsonContactBytes = GetContacts(utf8onion, utf8onion.length);
-    String jsonContacts = jsonContactBytes.toDartString();
-    return jsonContacts;
-  }
-
   Future<int> NumMessages(String profile, String handle) async {
     var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
     // ignore: non_constant_identifier_names
