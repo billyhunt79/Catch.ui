@@ -36,14 +36,14 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   void initState() {
     super.initState();
     usePassword = true;
+    final nickname = Provider.of<ProfileInfoState>(context, listen: false).nickname;
+    if (nickname.isNotEmpty) {
+      ctrlrNick.text = nickname;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final nickname = Provider.of<ProfileInfoState>(context).nickname;
-    if (nickname.isNotEmpty) {
-      ctrlrNick.text = nickname;
-    }
     ctrlrOnion.text = Provider.of<ProfileInfoState>(context).onion;
     return Scaffold(
       appBar: AppBar(
