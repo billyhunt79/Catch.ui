@@ -25,9 +25,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations
-            .of(context)
-            .cwtchSettingsTitle),
+        title: Text(AppLocalizations.of(context).cwtchSettingsTitle),
       ),
       body: _buildSettingsList(),
     );
@@ -35,122 +33,97 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
 
   Widget _buildSettingsList() {
     return Consumer<Settings>(builder: (context, settings, child) {
-      return LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints viewportConstraints) {
-            return Scrollbar(
-                isAlwaysShown: true,
-                child: SingleChildScrollView(
-                    clipBehavior: Clip.antiAlias,
-                    child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: viewportConstraints.maxHeight,
-                        ),
-                        child: Column(children: [
-                          ListTile(
-                              title: Text(AppLocalizations
-                                  .of(context)
-                                  .settingLanguage,
-                                  style: TextStyle(color: settings.current().mainTextColor())),
-                              leading:
-                              Icon(Icons.language, color: settings.current().mainTextColor()),
-                              trailing: DropdownButton(
-                                  value: Provider
-                                      .of<Settings>(context)
-                                      .locale
-                                      .languageCode,
-                                  onChanged: (String newValue) {
-                                    setState(() {
-                                      settings.switchLocale(Locale(newValue, ''));
-                                      saveSettings(context);
-                                    });
-                                  },
-                                  items: AppLocalizations.supportedLocales
-                                      .map<DropdownMenuItem<String>>((Locale value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value.languageCode,
-                                      child: Text(getLanguageFull(context, value.languageCode)),
-                                    );
-                                  }).toList())),
-                          SwitchListTile(
-                            title: Text(AppLocalizations
-                                .of(context)
-                                .settingTheme,
-                                style: TextStyle(color: settings.current().mainTextColor())),
-                            value: settings.current() == Opaque.light,
-                            onChanged: (bool value) {
-                              if (value) {
-                                settings.setLight();
-                              } else {
-                                settings.setDark();
-                              }
-
-                              // Save Settings...
-                              saveSettings(context);
-                            },
-                            secondary: Icon(Icons.lightbulb_outline,
-                                color: settings.current().mainTextColor()),
-                          ),
-                          SwitchListTile(
-                            title: Text(AppLocalizations
-                                .of(context)
-                                .experimentsEnabled,
-                                style: TextStyle(color: settings.current().mainTextColor())),
-                            value: settings.experimentsEnabled,
-                            onChanged: (bool value) {
-                              if (value) {
-                                settings.enableExperiments();
-                              } else {
-                                settings.disableExperiments();
-                              }
-                              // Save Settings...
-                              saveSettings(context);
-                            },
-                            secondary: Icon(Icons.science,
-                                color: settings.current().mainTextColor()),
-                          ),
-                          Visibility(visible: settings.experimentsEnabled, child: Column(children: [
-                            SwitchListTile(
-                              title: Text(AppLocalizations
-                                  .of(context)
-                                  .enableGroups,
-                                  style: TextStyle(color: settings.current().mainTextColor())),
-                              value: settings.experiments.containsKey("tapir-groups-experiment") && settings.experiments["tapir-groups-experiment"],
-                              onChanged: (bool value) {
-                                if (value) {
-                                  settings.enableExperiment("tapir-groups-experiment");
-                                } else {
-                                  settings.disableExperiment("tapir-groups-experiment");
-                                }
-                                // Save Settings...
-                                saveSettings(context);
+      return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
+        return Scrollbar(
+            isAlwaysShown: true,
+            child: SingleChildScrollView(
+                clipBehavior: Clip.antiAlias,
+                child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: viewportConstraints.maxHeight,
+                    ),
+                    child: Column(children: [
+                      ListTile(
+                          title: Text(AppLocalizations.of(context).settingLanguage, style: TextStyle(color: settings.current().mainTextColor())),
+                          leading: Icon(Icons.language, color: settings.current().mainTextColor()),
+                          trailing: DropdownButton(
+                              value: Provider.of<Settings>(context).locale.languageCode,
+                              onChanged: (String newValue) {
+                                setState(() {
+                                  settings.switchLocale(Locale(newValue, ''));
+                                  saveSettings(context);
+                                });
                               },
-                              secondary: Icon(Icons.group_sharp,
-                                  color: settings.current().mainTextColor()),
-                            ),
-                          ],)),
-                          AboutListTile(
-                            icon: Icon(Icons.info, color: settings.current().mainTextColor()),
-                            applicationIcon: Padding(
-                                padding: EdgeInsets.all(20),
-                                child: Image(
-                                  image: AssetImage("assets/knott.png"),
-                                  width: 128,
-                                  height: 128,
-                                )),
-                            applicationName: "Cwtch (Flutter UI)",
-                            applicationVersion: AppLocalizations
-                                .of(context)
-                                .version
-                                .replaceAll(
-                                "%1",
-                                constructVersionString(
-                                    Provider
-                                        .of<Settings>(context)
-                                        .packageInfo)),
-                            applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
-                          ),
-                        ]))));
-          });
+                              items: AppLocalizations.supportedLocales.map<DropdownMenuItem<String>>((Locale value) {
+                                return DropdownMenuItem<String>(
+                                  value: value.languageCode,
+                                  child: Text(getLanguageFull(context, value.languageCode)),
+                                );
+                              }).toList())),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context).settingTheme, style: TextStyle(color: settings.current().mainTextColor())),
+                        value: settings.current() == Opaque.light,
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.setLight();
+                          } else {
+                            settings.setDark();
+                          }
+
+                          // Save Settings...
+                          saveSettings(context);
+                        },
+                        secondary: Icon(Icons.lightbulb_outline, color: settings.current().mainTextColor()),
+                      ),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context).experimentsEnabled, style: TextStyle(color: settings.current().mainTextColor())),
+                        value: settings.experimentsEnabled,
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.enableExperiments();
+                          } else {
+                            settings.disableExperiments();
+                          }
+                          // Save Settings...
+                          saveSettings(context);
+                        },
+                        secondary: Icon(Icons.science, color: settings.current().mainTextColor()),
+                      ),
+                      Visibility(
+                          visible: settings.experimentsEnabled,
+                          child: Column(
+                            children: [
+                              SwitchListTile(
+                                title: Text(AppLocalizations.of(context).enableGroups, style: TextStyle(color: settings.current().mainTextColor())),
+                                value: settings.experiments.containsKey("tapir-groups-experiment") && settings.experiments["tapir-groups-experiment"],
+                                onChanged: (bool value) {
+                                  if (value) {
+                                    settings.enableExperiment("tapir-groups-experiment");
+                                  } else {
+                                    settings.disableExperiment("tapir-groups-experiment");
+                                  }
+                                  // Save Settings...
+                                  saveSettings(context);
+                                },
+                                secondary: Icon(Icons.group_sharp, color: settings.current().mainTextColor()),
+                              ),
+                            ],
+                          )),
+                      AboutListTile(
+                        icon: Icon(Icons.info, color: settings.current().mainTextColor()),
+                        applicationIcon: Padding(
+                            padding: EdgeInsets.all(20),
+                            child: Image(
+                              image: AssetImage("assets/knott.png"),
+                              width: 128,
+                              height: 128,
+                            )),
+                        applicationName: "Cwtch (Flutter UI)",
+                        applicationVersion: AppLocalizations.of(context).version.replaceAll("%1", constructVersionString(Provider.of<Settings>(context).packageInfo)),
+                        applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
+                      ),
+                    ]))));
+      });
     });
   }
 }
@@ -195,7 +168,5 @@ saveSettings(context) {
     "Data": {"Data": jsonEncode(settings.asJson())},
   };
   final updateSettingsEventJson = jsonEncode(updateSettingsEvent);
-  Provider.of<FlwtchState>(context, listen: false)
-      .cwtch
-      .SendAppEvent(updateSettingsEventJson);
+  Provider.of<FlwtchState>(context, listen: false).cwtch.SendAppEvent(updateSettingsEventJson);
 }

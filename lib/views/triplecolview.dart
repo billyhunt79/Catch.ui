@@ -22,19 +22,14 @@ class _TripleColumnViewState extends State<TripleColumnView> {
       ),
       Flexible(
         flex: flwtch.columns[1],
-        child: flwtch.selectedProfile == null
-            ? Center(child: Text("pick a profile"))
-            : ContactsView(), //dev
+        child: flwtch.selectedProfile == null ? Center(child: Text("pick a profile")) : ContactsView(), //dev
       ),
       Flexible(
         flex: flwtch.columns[2],
         child: flwtch.selectedConversation == ""
             ? Center(child: Text("pick a contact"))
             : //dev
-            Container(
-                child: MessageView(
-                    profile: flwtch.selectedProfile,
-                    conversationHandle: flwtch.selectedConversation)),
+            Container(child: MessageView(profile: flwtch.selectedProfile, conversationHandle: flwtch.selectedConversation)),
       ),
     ]);
   }

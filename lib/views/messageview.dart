@@ -5,8 +5,7 @@ import '../opaque.dart';
 import '../widgets/messagelist.dart';
 
 class MessageView extends StatefulWidget {
-  const MessageView({Key key, this.profile, this.conversationHandle})
-      : super(key: key);
+  const MessageView({Key key, this.profile, this.conversationHandle}) : super(key: key);
   final ProfileInfoState profile;
   final String conversationHandle;
 
@@ -35,9 +34,7 @@ class _MessageViewState extends State<MessageView> {
           IconButton(icon: Icon(Icons.settings), onPressed: _pushConvoSettings),
         ],
       ),
-      body: MessageList(
-          profile: widget.profile,
-          conversationHandle: widget.conversationHandle),
+      body: MessageList(profile: widget.profile, conversationHandle: widget.conversationHandle),
       bottomSheet: _buildComposeBox(),
     );
   }
@@ -62,25 +59,15 @@ class _MessageViewState extends State<MessageView> {
             height: 80,
             child: Column(children: <Widget>[
               ElevatedButton(
-                child:
-                    Icon(Icons.send, color: Opaque.current().mainTextColor()),
+                child: Icon(Icons.send, color: Opaque.current().mainTextColor()),
                 style: ButtonStyle(
-                  backgroundColor: MaterialStateProperty.all(
-                      Opaque.current().defaultButtonColor()),
+                  backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
                 ),
                 onPressed: _sendMessage,
               ),
               Row(children: <Widget>[
-                SizedBox(
-                    width: 45,
-                    child: ElevatedButton(
-                        child: Icon(Icons.emoji_emotions_outlined,
-                            color: Opaque.current().mainTextColor()))),
-                SizedBox(
-                    width: 45,
-                    child: ElevatedButton(
-                        child: Icon(Icons.attach_file,
-                            color: Opaque.current().mainTextColor()))),
+                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor()))),
+                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor()))),
               ])
             ]),
           ),

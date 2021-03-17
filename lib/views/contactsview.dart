@@ -18,11 +18,7 @@ class _ContactsViewState extends State<ContactsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("%1's contacts".replaceAll(
-            "%1",
-            Provider.of<ProfileInfoState>(context).nickname ??
-                Provider.of<ProfileInfoState>(context).onion ??
-                '')), //todo
+        title: Text("%1's contacts".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '')), //todo
         actions: [
           IconButton(
             icon: Icon(Icons.copy),
@@ -41,9 +37,12 @@ class _ContactsViewState extends State<ContactsView> {
 
   Widget _buildContactList() {
     final tiles = Provider.of<ContactListState>(context).contacts.map((ContactInfoState contact) {
-        return ChangeNotifierProvider<ContactInfoState>.value(value: contact, child: ContactRow());
+      return ChangeNotifierProvider<ContactInfoState>.value(value: contact, child: ContactRow());
     });
-    final divided = ListTile.divideTiles(context: context, tiles: tiles, ).toList();
+    final divided = ListTile.divideTiles(
+      context: context,
+      tiles: tiles,
+    ).toList();
     return ListView(children: divided);
   }
 
@@ -59,9 +58,7 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   void _copyOnion() {
-    final snackBar = SnackBar(
-        content: Text(
-            AppLocalizations.of(context).copiedClipboardNotification)); //todo
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification)); //todo
     // Find the Scaffold in the widget tree and use it to show a SnackBar.
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }

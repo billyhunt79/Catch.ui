@@ -29,15 +29,12 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       appBar: AppBar(
         title: Text(AppLocalizations.of(context).profileName),
         actions: [
-          IconButton(
-              icon: Icon(Icons.bug_report_outlined),
-              onPressed: _testChangingContactInfo),
+          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _testChangingContactInfo),
           IconButton(
             icon: Icon(Icons.lock_open),
             onPressed: _modalUnlockProfiles,
           ),
-          IconButton(
-              icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
+          IconButton(icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -50,7 +47,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   void _testChangingContactInfo() {
-    Provider.of<ProfileListState>(context, listen:false).profiles.first.nickname = "yay!";
+    Provider.of<ProfileListState>(context, listen: false).profiles.first.nickname = "yay!";
   }
 
   void _pushGlobalSettings() {
@@ -103,9 +100,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                 ElevatedButton(
                   child: Text(AppLocalizations.of(context).unlock),
                   onPressed: () {
-                    Provider.of<FlwtchState>(context, listen: false)
-                        .cwtch
-                        .LoadProfiles(ctrlrPassword.value.text);
+                    Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
                     Navigator.pop(context);
                   },
                 ),

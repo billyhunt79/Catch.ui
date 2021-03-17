@@ -26,10 +26,7 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
           child: flwtch.selectedConversation == ""
               ? Center(child: Text("pick a contact"))
               : //dev
-              Container(
-                  child: MessageView(
-                      profile: flwtch.selectedProfile,
-                      conversationHandle: flwtch.selectedConversation)),
+              Container(child: MessageView(profile: flwtch.selectedProfile, conversationHandle: flwtch.selectedConversation)),
         ),
       ],
     );
