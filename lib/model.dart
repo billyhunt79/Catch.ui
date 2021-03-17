@@ -139,7 +139,13 @@ class ProfileInfoState extends ChangeNotifier {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
         return ContactInfoState(
-            profileOnion: this.onion, onion: contact["onion"], nickname: contact["name"], status: contact["status"], imagePath: contact["picture"], isBlocked: contact["authorization"] == "blocked");
+            profileOnion: this.onion,
+            onion: contact["onion"],
+            nickname: contact["name"],
+            status: contact["status"],
+            imagePath: contact["picture"],
+            isBlocked: contact["authorization"] == "blocked",
+            savePeerHistory: contact["saveConversationHistory"]);
       }));
     }
   }
@@ -180,27 +186,27 @@ class ContactInfoState extends ChangeNotifier {
   bool _isBlocked;
   String _status;
   String _imagePath;
+  String _savePeerHistory;
   int _unreadMessages = 0;
 
-  ContactInfoState({
-    this.profileOnion,
-    this.onion,
-    nickname = "",
-    isGroup = false,
-    isInvitation = false,
-    isBlocked = false,
-    status = "",
-    imagePath = "",
-  }) {
+  ContactInfoState({this.profileOnion, this.onion, nickname = "", isGroup = false, isInvitation = false, isBlocked = false, status = "", imagePath = "", savePeerHistory = "DeleteHistoryConfirmed"}) {
     this._nickname = nickname;
     this._isGroup = isGroup;
     this._isInvitation = isInvitation;
     this._isBlocked = isBlocked;
     this._status = status;
     this._imagePath = imagePath;
+    this._savePeerHistory = savePeerHistory;
   }
 
   get nickname => this._nickname;
+
+  get savePeerHistory => this._savePeerHistory;
+  set savePeerHistory(String newVal) {
+    this._savePeerHistory = newVal;
+    notifyListeners();
+  }
+
   set nickname(String newVal) {
     this._nickname = newVal;
     notifyListeners();

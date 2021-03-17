@@ -143,6 +143,49 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                               },
                               secondary: Icon(Icons.block, color: settings.current().mainTextColor()),
                             ),
+                            ListTile(
+                                title: Text(AppLocalizations.of(context).savePeerHistory, style: TextStyle(color: settings.current().mainTextColor())),
+                                subtitle: Text(AppLocalizations.of(context).savePeerHistoryDescription),
+                                leading: Icon(Icons.history_sharp, color: settings.current().mainTextColor()),
+                                trailing: DropdownButton(
+                                    value: Provider.of<ContactInfoState>(context).savePeerHistory == "DefaultDeleteHistory"
+                                        ? AppLocalizations.of(context).dontSavePeerHistory
+                                        : (Provider.of<ContactInfoState>(context).savePeerHistory == "SaveHistory"
+                                            ? AppLocalizations.of(context).savePeerHistory
+                                            : AppLocalizations.of(context).dontSavePeerHistory),
+                                    onChanged: (newValue) {
+                                      setState(() {
+                                        // Set whether or not to dave the Contact History...
+                                        var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
+                                        var onion = Provider.of<ContactInfoState>(context, listen: false).onion;
+                                        const SaveHistoryKey = "SavePeerHistory";
+
+                                        if (newValue == AppLocalizations.of(context).savePeerHistory) {
+                                          Provider.of<ContactInfoState>(context, listen: false).savePeerHistory = "SaveHistory";
+                                          final setPeerAttribute = {
+                                            "EventType": "SetPeerAttribute",
+                                            "Data": {"RemotePeer": onion, "Key": SaveHistoryKey, "Data": "SaveHistory"},
+                                          };
+                                          final setPeerAttributeJson = jsonEncode(setPeerAttribute);
+                                          Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
+                                        } else {
+                                          Provider.of<ContactInfoState>(context, listen: false).savePeerHistory = "DeleteHistoryConfirmed";
+                                          final setPeerAttribute = {
+                                            "EventType": "SetPeerAttribute",
+                                            "Data": {"RemotePeer": onion, "Key": SaveHistoryKey, "Data": "DeleteHistoryConfirmed"},
+                                          };
+
+                                          final setPeerAttributeJson = jsonEncode(setPeerAttribute);
+                                          Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
+                                        }
+                                      });
+                                    },
+                                    items: [AppLocalizations.of(context).savePeerHistory, AppLocalizations.of(context).dontSavePeerHistory].map<DropdownMenuItem<String>>((String value) {
+                                      return DropdownMenuItem<String>(
+                                        value: value,
+                                        child: Text(value),
+                                      );
+                                    }).toList())),
                           ]),
                         ])))));
       });
