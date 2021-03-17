@@ -145,7 +145,9 @@ class ProfileInfoState extends ChangeNotifier {
             status: contact["status"],
             imagePath: contact["picture"],
             isBlocked: contact["authorization"] == "blocked",
-            savePeerHistory: contact["saveConversationHistory"]);
+            savePeerHistory: contact["saveConversationHistory"],
+            numMessages: contact["numMessages"],
+            numUnread: contact["numUnread"]);
       }));
     }
   }
@@ -188,14 +190,17 @@ class ContactInfoState extends ChangeNotifier {
   String _imagePath;
   String _savePeerHistory;
   int _unreadMessages = 0;
+  int _totalMessages = 0;
 
-  ContactInfoState({this.profileOnion, this.onion, nickname = "", isGroup = false, isInvitation = false, isBlocked = false, status = "", imagePath = "", savePeerHistory = "DeleteHistoryConfirmed"}) {
+  ContactInfoState({this.profileOnion, this.onion, nickname = "", isGroup = false, isInvitation = false, isBlocked = false, status = "", imagePath = "", savePeerHistory = "DeleteHistoryConfirmed", numMessages = 0, numUnread = 0,}) {
     this._nickname = nickname;
     this._isGroup = isGroup;
     this._isInvitation = isInvitation;
     this._isBlocked = isBlocked;
     this._status = status;
     this._imagePath = imagePath;
+    this._totalMessages = numMessages;
+    this._unreadMessages = numUnread;
     this._savePeerHistory = savePeerHistory;
   }
 
@@ -233,6 +238,12 @@ class ContactInfoState extends ChangeNotifier {
   get unreadMessages => this._unreadMessages;
   set unreadMessages(int newVal) {
     this._unreadMessages = newVal;
+    notifyListeners();
+  }
+
+  get totalMessages => this._totalMessages;
+  set totalMessages(int newVal) {
+    this._totalMessages = newVal;
     notifyListeners();
   }
 

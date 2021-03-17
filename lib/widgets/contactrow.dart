@@ -63,7 +63,7 @@ class _ContactRowState extends State<ContactRow> {
               ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
               ChangeNotifierProvider.value(value: Provider.of<ContactInfoState>(context)),
             ],
-            child: MessageView(conversationHandle: handle),
+            child: MessageView(),
           );
         },
       ),
