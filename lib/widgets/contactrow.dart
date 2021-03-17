@@ -60,7 +60,8 @@ class _ContactRowState extends State<ContactRow> {
         builder: (BuildContext builderContext) {
           return MultiProvider(
             providers: [
-              Provider.value(value: Provider.of<ProfileInfoState>(context)),
+              ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
+              ChangeNotifierProvider.value(value: Provider.of<ContactInfoState>(context)),
             ],
             child: MessageView(conversationHandle: handle),
           );
