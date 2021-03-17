@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/views/peersettingsview.dart';
+import 'package:provider/provider.dart';
 
+import '../main.dart';
 import '../model.dart';
 import '../opaque.dart';
 import '../widgets/messagelist.dart';
@@ -28,10 +31,10 @@ class _MessageViewState extends State<MessageView> {
       appBar: AppBar(
         title: Text(widget.conversationHandle),
         actions: [
-          IconButton(icon: Icon(Icons.chat), onPressed: _pushConvoSettings),
-          IconButton(icon: Icon(Icons.list), onPressed: _pushConvoSettings),
-          IconButton(icon: Icon(Icons.push_pin), onPressed: _pushConvoSettings),
-          IconButton(icon: Icon(Icons.settings), onPressed: _pushConvoSettings),
+          IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),
+          IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
+          IconButton(icon: Icon(Icons.push_pin), onPressed: _pushContactSettings),
+          IconButton(icon: Icon(Icons.settings), onPressed: _pushContactSettings),
         ],
       ),
       body: MessageList(profile: widget.profile, conversationHandle: widget.conversationHandle),
@@ -39,7 +42,23 @@ class _MessageViewState extends State<MessageView> {
     );
   }
 
-  void _pushConvoSettings() {}
+  void _pushContactSettings() {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (BuildContext bcontext) {
+        if (Provider.of<FlwtchState>(context, listen: false).selectedConversation.length == 32) {
+          return MultiProvider(
+            providers: [ChangeNotifierProvider.value(value: Provider.of<ContactInfoState>(context))],
+            child: PeerSettingsView(),
+          );
+        } else {
+          return MultiProvider(
+            providers: [ChangeNotifierProvider.value(value: Provider.of<ContactInfoState>(context))],
+            child: PeerSettingsView(),
+          );
+        }
+      },
+    ));
+  }
 
   void _sendMessage() {
     ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
