@@ -144,6 +144,8 @@ class ProfileInfoState extends ChangeNotifier {
           nickname: contact["name"],
           status: contact["status"],
           imagePath: contact["picture"],
+          numMessages: contact["numMessages"],
+          numUnread: contact["numUnread"],
         );
       }));
     }
@@ -185,6 +187,7 @@ class ContactInfoState extends ChangeNotifier {
   bool _isBlocked;
   String _status;
   String _imagePath;
+  int _totalMessages = 0;
   int _unreadMessages = 0;
 
   ContactInfoState({
@@ -196,6 +199,8 @@ class ContactInfoState extends ChangeNotifier {
     isBlocked = false,
     status = "",
     imagePath = "",
+    numMessages = 0,
+    numUnread = 0,
   }) {
     this._nickname = nickname;
     this._isGroup = isGroup;
@@ -203,6 +208,8 @@ class ContactInfoState extends ChangeNotifier {
     this._isBlocked = isBlocked;
     this._status = status;
     this._imagePath = imagePath;
+    this._totalMessages = numMessages;
+    this._unreadMessages = numUnread;
   }
 
   get nickname => this._nickname;
@@ -226,6 +233,12 @@ class ContactInfoState extends ChangeNotifier {
   get unreadMessages => this._unreadMessages;
   set unreadMessages(int newVal) {
     this._unreadMessages = newVal;
+    notifyListeners();
+  }
+
+  get totalMessages => this._totalMessages;
+  set totalMessages(int newVal) {
+    this._totalMessages = newVal;
     notifyListeners();
   }
 

@@ -8,10 +8,6 @@ import '../opaque.dart';
 import '../widgets/messagelist.dart';
 
 class MessageView extends StatefulWidget {
-  const MessageView({Key key, this.profile, this.conversationHandle}) : super(key: key);
-  final ProfileInfoState profile;
-  final String conversationHandle;
-
   @override
   _MessageViewState createState() => _MessageViewState();
 }
@@ -29,7 +25,7 @@ class _MessageViewState extends State<MessageView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.conversationHandle),
+        title: Text(Provider.of<ContactInfoState>(context).onion),
         actions: [
           IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),
           IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
@@ -37,7 +33,7 @@ class _MessageViewState extends State<MessageView> {
           IconButton(icon: Icon(Icons.settings), onPressed: _pushContactSettings),
         ],
       ),
-      body: MessageList(profile: widget.profile, conversationHandle: widget.conversationHandle),
+      body: MessageList(),
       bottomSheet: _buildComposeBox(),
     );
   }
