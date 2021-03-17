@@ -82,10 +82,6 @@ class CwtchGomobile implements Cwtch {
     return cwtchPlatform.invokeMethod("GetProfiles");
   }
 
-  Future<String> GetContacts(String onion) {
-    return cwtchPlatform.invokeMethod("GetContacts", {"profile": onion});
-  }
-
   Future<int> NumMessages(String profile, String handle) {
     return cwtchPlatform.invokeMethod("NumMessages", {"profile": profile, "contact": handle});
   }

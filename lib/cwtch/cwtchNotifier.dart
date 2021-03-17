@@ -41,12 +41,8 @@ class CwtchNotifier {
         if (contact == null) {
           //todo: stopgap, as lc-g is supposed to handle this
           print("PSC -> adding " + data["ProfileOnion"] + " :: " + data["RemotePeer"]);
-          profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
-                profileOnion: data["ProfileOnion"],
-                onion: data["RemotePeer"],
-                nickname: data["nick"],
-                status: data["ConnectionState"],
-              ));
+          profileCN.getProfile(data["ProfileOnion"]).contactList.add(
+              ContactInfoState(profileOnion: data["ProfileOnion"], onion: data["RemotePeer"], nickname: data["name"], status: data["ConnectionState"], isBlocked: data["authorization"] == "blocked"));
         } else {
           contact.status = data["ConnectionState"];
         }

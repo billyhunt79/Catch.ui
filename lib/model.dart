@@ -139,12 +139,7 @@ class ProfileInfoState extends ChangeNotifier {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
         return ContactInfoState(
-          profileOnion: this.onion,
-          onion: contact["onion"],
-          nickname: contact["name"],
-          status: contact["status"],
-          imagePath: contact["picture"],
-        );
+            profileOnion: this.onion, onion: contact["onion"], nickname: contact["name"], status: contact["status"], imagePath: contact["picture"], isBlocked: contact["authorization"] == "blocked");
       }));
     }
   }
@@ -208,6 +203,12 @@ class ContactInfoState extends ChangeNotifier {
   get nickname => this._nickname;
   set nickname(String newVal) {
     this._nickname = newVal;
+    notifyListeners();
+  }
+
+  get isBlocked => this._isBlocked;
+  set isBlocked(bool newVal) {
+    this._isBlocked = newVal;
     notifyListeners();
   }
 
