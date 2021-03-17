@@ -10,8 +10,7 @@ class MessageList extends StatefulWidget {
   final ProfileInfoState profile;
   final String conversationHandle;
 
-  const MessageList({Key key, this.profile, this.conversationHandle})
-      : super(key: key);
+  const MessageList({Key key, this.profile, this.conversationHandle}) : super(key: key);
 
   @override
   _MessageListState createState() => _MessageListState();
@@ -50,14 +49,8 @@ class _MessageListState extends State<MessageList> {
       return;
     }
 
-    Provider.of<FlwtchState>(context, listen: false)
-        .cwtch
-        .NumMessages(
-            Provider.of<ProfileInfoState>(context, listen: false).onion,
-            widget.conversationHandle)
-        .then((n) {
-      if (n != conversationNumMessages)
-        setState(() => conversationNumMessages = n);
+    Provider.of<FlwtchState>(context, listen: false).cwtch.NumMessages(Provider.of<ProfileInfoState>(context, listen: false).onion, widget.conversationHandle).then((n) {
+      if (n != conversationNumMessages) setState(() => conversationNumMessages = n);
     });
   }
 }

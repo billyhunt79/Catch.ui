@@ -47,7 +47,7 @@ required - any new Cwtch work is beyond the scope of this initial spec.
 - [X] Save/Load
 - [X] Switch Dark / Light Theme
 - [X] Switch Language
-- [ ] Enable/Disable Experiments
+- [X] Enable/Disable Experiments
 - [ ] Accessibility Settings (Zoom etc. - needs a deep dive into flutter)
 - [X] Display Build & Version Info
 - [X] Acknowledgements & Credits

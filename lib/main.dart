@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_app/cwtch/ffi.dart';
 import 'package:flutter_app/cwtch/gomobile.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_app/views/triplecolview.dart';
 import 'package:provider/provider.dart';
 import 'cwtch/cwtch.dart';
 import 'cwtch/cwtchNotifier.dart';
+import 'licenses.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
@@ -13,9 +15,12 @@ import 'dart:io' show Platform;
 import 'opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-var GlobalSettings = Settings(Locale("en", ''), Opaque.dark);
+var globalSettings = Settings(Locale("en", ''), Opaque.dark);
 
-void main() => runApp(Flwtch());
+void main() {
+  LicenseRegistry.addLicense(() => licenses());
+  runApp(Flwtch());
+}
 
 class Flwtch extends StatefulWidget {
   final Key flwtch = GlobalKey();
@@ -41,7 +46,7 @@ class FlwtchState extends State<Flwtch> {
     cwtchInit = false;
 
     profs = ProfileListState();
-    var cwtchNotifier = new CwtchNotifier(profs, GlobalSettings);
+    var cwtchNotifier = new CwtchNotifier(profs, globalSettings);
 
     if (Platform.isAndroid) {
       cwtch = CwtchGomobile(cwtchNotifier);
@@ -58,23 +63,16 @@ class FlwtchState extends State<Flwtch> {
     appStatus = AppModel(cwtch: cwtch);
   }
 
-  ChangeNotifierProvider<Settings> getSettingsProvider() =>
-      ChangeNotifierProvider(create: (context) => GlobalSettings);
-  Provider<FlwtchState> getFlwtchStateProvider() =>
-      Provider<FlwtchState>(create: (_) => this);
-  ChangeNotifierProvider<ProfileListState> getProfileListProvider() =>
-      ChangeNotifierProvider(create: (context) => profs);
+  ChangeNotifierProvider<Settings> getSettingsProvider() => ChangeNotifierProvider(create: (context) => globalSettings);
+  Provider<FlwtchState> getFlwtchStateProvider() => Provider<FlwtchState>(create: (_) => this);
+  ChangeNotifierProvider<ProfileListState> getProfileListProvider() => ChangeNotifierProvider(create: (context) => profs);
 
   @override
   Widget build(BuildContext context) {
     appStatus = AppModel(cwtch: cwtch);
 
     return MultiProvider(
-      providers: [
-        getFlwtchStateProvider(),
-        getProfileListProvider(),
-        getSettingsProvider()
-      ],
+      providers: [getFlwtchStateProvider(), getProfileListProvider(), getSettingsProvider()],
       builder: (context, widget) {
         Provider.of<Settings>(context).initPackageInfo();
         return Consumer<Settings>(
@@ -97,20 +95,15 @@ class FlwtchState extends State<Flwtch> {
               cardColor: opaque.current().backgroundMainColor(),
               textButtonTheme: TextButtonThemeData(
                 style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.all(
-                        opaque.current().defaultButtonColor()),
-                    foregroundColor: MaterialStateProperty.all(
-                        opaque.current().defaultButtonTextColor()),
-                    overlayColor: MaterialStateProperty.all(
-                        opaque.current().defaultButtonActiveColor()),
+                    backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
+                    foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
+                    overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
                     padding: MaterialStateProperty.all(EdgeInsets.all(20))),
               ),
               dialogTheme: DialogTheme(
                   backgroundColor: opaque.current().backgroundPaneColor(),
-                  titleTextStyle:
-                      TextStyle(color: opaque.current().mainTextColor()),
-                  contentTextStyle:
-                      TextStyle(color: opaque.current().mainTextColor())),
+                  titleTextStyle: TextStyle(color: opaque.current().mainTextColor()),
+                  contentTextStyle: TextStyle(color: opaque.current().mainTextColor())),
               textTheme: TextTheme(
                   headline1: TextStyle(color: opaque.current().mainTextColor()),
                   headline2: TextStyle(color: opaque.current().mainTextColor()),
@@ -128,9 +121,7 @@ class FlwtchState extends State<Flwtch> {
             ),
             // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
             // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
-            home: cwtchInit == true
-                ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView())
-                : SplashView(),
+            home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),
           ),
         );
       },

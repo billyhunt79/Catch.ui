@@ -1,5 +1,6 @@
 package com.example.flutter_app
 
+import SplashView
 import androidx.annotation.NonNull
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -10,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
+import io.flutter.embedding.android.SplashScreen
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -24,6 +26,8 @@ import kotlin.concurrent.thread
 import org.json.JSONObject
 
 class MainActivity: FlutterActivity() {
+
+    override fun provideSplashScreen(): SplashScreen? = SplashView()
 
     // Channel to get app info
     private val CHANNEL_APP_INFO = "test.flutter.dev/applicationInfo"

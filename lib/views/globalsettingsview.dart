@@ -9,6 +9,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../main.dart';
 
+/// Global Settings View provides access to modify all the Globally Relevant Settings including Locale, Theme and Experiments.
 class GlobalSettingsView extends StatefulWidget {
   @override
   _GlobalSettingsViewState createState() => _GlobalSettingsViewState();
@@ -31,69 +32,103 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
   }
 
   Widget _buildSettingsList() {
-    return Consumer<Settings>(builder: (context, theme, child) {
-      return Center(
-          child: Column(children: [
-        ListTile(
-            title: Text(AppLocalizations.of(context).settingLanguage,
-                style: TextStyle(color: theme.current().mainTextColor())),
-            leading:
-                Icon(Icons.language, color: theme.current().mainTextColor()),
-            trailing: DropdownButton(
-                value: Provider.of<Settings>(context).locale.languageCode,
-                onChanged: (String newValue) {
-                  setState(() {
-                    var settings =
-                        Provider.of<Settings>(context, listen: false);
-                    settings.switchLocale(Locale(newValue, ''));
-                    saveSettings(context);
-                  });
-                },
-                items: AppLocalizations.supportedLocales
-                    .map<DropdownMenuItem<String>>((Locale value) {
-                  return DropdownMenuItem<String>(
-                    value: value.languageCode,
-                    child: Text(getLanguageFull(context, value.languageCode)),
-                  );
-                }).toList())),
-        SwitchListTile(
-          title: Text(AppLocalizations.of(context).settingTheme,
-              style: TextStyle(color: theme.current().mainTextColor())),
-          value: theme.current() == Opaque.light,
-          onChanged: (bool value) {
-            if (value) {
-              theme.setLight();
-            } else {
-              theme.setDark();
-            }
+    return Consumer<Settings>(builder: (context, settings, child) {
+      return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
+        return Scrollbar(
+            isAlwaysShown: true,
+            child: SingleChildScrollView(
+                clipBehavior: Clip.antiAlias,
+                child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: viewportConstraints.maxHeight,
+                    ),
+                    child: Column(children: [
+                      ListTile(
+                          title: Text(AppLocalizations.of(context).settingLanguage, style: TextStyle(color: settings.current().mainTextColor())),
+                          leading: Icon(Icons.language, color: settings.current().mainTextColor()),
+                          trailing: DropdownButton(
+                              value: Provider.of<Settings>(context).locale.languageCode,
+                              onChanged: (String newValue) {
+                                setState(() {
+                                  settings.switchLocale(Locale(newValue, ''));
+                                  saveSettings(context);
+                                });
+                              },
+                              items: AppLocalizations.supportedLocales.map<DropdownMenuItem<String>>((Locale value) {
+                                return DropdownMenuItem<String>(
+                                  value: value.languageCode,
+                                  child: Text(getLanguageFull(context, value.languageCode)),
+                                );
+                              }).toList())),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context).settingTheme, style: TextStyle(color: settings.current().mainTextColor())),
+                        value: settings.current() == Opaque.light,
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.setLight();
+                          } else {
+                            settings.setDark();
+                          }
 
-            // Save Settings...
-            saveSettings(context);
-          },
-          secondary: Icon(Icons.lightbulb_outline,
-              color: theme.current().mainTextColor()),
-        ),
-        AboutListTile(
-          icon: Icon(Icons.info, color: theme.current().mainTextColor()),
-          applicationIcon: Padding(
-              padding: EdgeInsets.all(20),
-              child: Image(
-                image: AssetImage("assets/knott.png"),
-                width: 128,
-                height: 128,
-              )),
-          applicationName: "Cwtch (Flutter UI)",
-          applicationVersion: AppLocalizations.of(context).version.replaceAll(
-              "%1",
-              constructVersionString(
-                  Provider.of<Settings>(context).packageInfo)),
-          applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
-        ),
-      ]));
+                          // Save Settings...
+                          saveSettings(context);
+                        },
+                        secondary: Icon(Icons.lightbulb_outline, color: settings.current().mainTextColor()),
+                      ),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context).experimentsEnabled, style: TextStyle(color: settings.current().mainTextColor())),
+                        value: settings.experimentsEnabled,
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.enableExperiments();
+                          } else {
+                            settings.disableExperiments();
+                          }
+                          // Save Settings...
+                          saveSettings(context);
+                        },
+                        secondary: Icon(Icons.science, color: settings.current().mainTextColor()),
+                      ),
+                      Visibility(
+                          visible: settings.experimentsEnabled,
+                          child: Column(
+                            children: [
+                              SwitchListTile(
+                                title: Text(AppLocalizations.of(context).enableGroups, style: TextStyle(color: settings.current().mainTextColor())),
+                                value: settings.experiments.containsKey("tapir-groups-experiment") && settings.experiments["tapir-groups-experiment"],
+                                onChanged: (bool value) {
+                                  if (value) {
+                                    settings.enableExperiment("tapir-groups-experiment");
+                                  } else {
+                                    settings.disableExperiment("tapir-groups-experiment");
+                                  }
+                                  // Save Settings...
+                                  saveSettings(context);
+                                },
+                                secondary: Icon(Icons.group_sharp, color: settings.current().mainTextColor()),
+                              ),
+                            ],
+                          )),
+                      AboutListTile(
+                        icon: Icon(Icons.info, color: settings.current().mainTextColor()),
+                        applicationIcon: Padding(
+                            padding: EdgeInsets.all(20),
+                            child: Image(
+                              image: AssetImage("assets/knott.png"),
+                              width: 128,
+                              height: 128,
+                            )),
+                        applicationName: "Cwtch (Flutter UI)",
+                        applicationVersion: AppLocalizations.of(context).version.replaceAll("%1", constructVersionString(Provider.of<Settings>(context).packageInfo)),
+                        applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
+                      ),
+                    ]))));
+      });
     });
   }
 }
 
+/// Construct a version string from Package Info
 String constructVersionString(PackageInfo pinfo) {
   if (pinfo == null) {
     return "";
@@ -101,6 +136,8 @@ String constructVersionString(PackageInfo pinfo) {
   return pinfo.version + "." + pinfo.buildNumber;
 }
 
+/// A slightly verbose way to extract the full language name from
+/// an individual language code. There might be a more efficient way of doing this.
 String getLanguageFull(context, String languageCode) {
   if (languageCode == "en") {
     return AppLocalizations.of(context).localeEn;
@@ -123,6 +160,7 @@ String getLanguageFull(context, String languageCode) {
   return languageCode;
 }
 
+/// Send an UpdateGlobalSettings to the Event Bus
 saveSettings(context) {
   var settings = Provider.of<Settings>(context, listen: false);
   final updateSettingsEvent = {
@@ -130,7 +168,5 @@ saveSettings(context) {
     "Data": {"Data": jsonEncode(settings.asJson())},
   };
   final updateSettingsEventJson = jsonEncode(updateSettingsEvent);
-  Provider.of<FlwtchState>(context, listen: false)
-      .cwtch
-      .SendAppEvent(updateSettingsEventJson);
+  Provider.of<FlwtchState>(context, listen: false).cwtch.SendAppEvent(updateSettingsEventJson);
 }

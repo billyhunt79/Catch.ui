@@ -20,16 +20,23 @@ class _ContactRowState extends State<ContactRow> {
         width: 60,
         height: 60,
         child: ClipOval(
-          child: SizedBox(width:60, height:60, child:Container(color:Colors.white, width: 60, height: 60, child: Image(image: AssetImage("assets/"+contact.imagePath), width:50,height:50,))),
+          child: SizedBox(
+              width: 60,
+              height: 60,
+              child: Container(
+                  color: Colors.white,
+                  width: 60,
+                  height: 60,
+                  child: Image(
+                    image: AssetImage("assets/" + contact.imagePath),
+                    width: 50,
+                    height: 50,
+                  ))),
         ),
       ),
       trailing: contact.isInvitation != null && contact.isInvitation
-          ? Column(children: <Widget>[
-              Icon(Icons.favorite, color: Opaque.current().mainTextColor()),
-              Icon(Icons.delete, color: Opaque.current().mainTextColor())
-            ])
-          : Text(
-              "99+"), //(nb: Icons.create is a pencil and we use it for "edit", not create)
+          ? Column(children: <Widget>[Icon(Icons.favorite, color: Opaque.current().mainTextColor()), Icon(Icons.delete, color: Opaque.current().mainTextColor())])
+          : Text("99+"), //(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
         contact.nickname,
         style: Provider.of<FlwtchState>(context).biggerFont,

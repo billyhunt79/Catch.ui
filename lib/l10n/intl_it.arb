@@ -47,6 +47,8 @@
   "dontSavePeerHistory": "Elimina cronologia dei peer",
   "editProfile": "Modifica profilo",
   "editProfileTitle": "Modifica profilo",
+  "enableGroups": "",
+  "enterCurrentPasswordForDelete": "",
   "enterProfilePassword": "Inserisci una password per visualizzare i tuoi profili",
   "error0ProfilesLoadedForPassword": "0 profili caricati con quella password",
   "experimentsEnabled": "Esperimenti abilitati",
