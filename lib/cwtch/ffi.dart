@@ -53,7 +53,6 @@ class CwtchFfi implements Cwtch {
   DynamicLibrary library;
   CwtchNotifier cwtchNotifier;
   Isolate cwtchIsolate;
-  ReceivePort rp;
 
   CwtchFfi(CwtchNotifier _cwtchNotifier) {
     library = DynamicLibrary.open("libCwtch.so");
@@ -80,10 +79,9 @@ class CwtchFfi implements Cwtch {
     StartCwtch(ut8CwtchDir, ut8CwtchDir.length, "".toNativeUtf8(), 0);
 
     // Spawn an isolate to listen to events from libcwtch-go and then dispatch them when received on main thread to cwtchNotifier
-    //var _receivePort = ReceivePort();
-    rp = ReceivePort();
-    cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, rp.sendPort);//_receivePort.sendPort);
-    /*_receivePort*/rp.listen((message) {
+    var _receivePort = ReceivePort();
+    cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
+    _receivePort.listen((message) {
       var env = jsonDecode(message);
       cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
     });
@@ -92,10 +90,6 @@ class CwtchFfi implements Cwtch {
   // Called on object being disposed to (presumably on app close) to close the isolate that's listening to libcwtch-go events
   @override
   void dispose() {
-    if (rp != null) {
-      rp.close();
-    }
-
     if (cwtchIsolate != null) {
       cwtchIsolate.kill(priority: Isolate.immediate);
     }
