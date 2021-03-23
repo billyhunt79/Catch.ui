@@ -99,7 +99,6 @@ class CwtchFfi implements Cwtch {
   static void _checkAppbusEvents(SendPort sendPort) async {
     var stream = pollAppbusEvents();
     await for (var value in stream) {
-      print("_checkAppbusEvent: " + value);
       sendPort.send(value);
     }
   }
