@@ -2,14 +2,12 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_app/cwtch/cwtchNotifier.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
 import 'package:flutter_app/cwtch/cwtch.dart';
 
-import '../model.dart';
 
 /////////////////////
 ///   Cwtch API   ///
@@ -55,12 +53,14 @@ class CwtchFfi implements Cwtch {
   DynamicLibrary library;
   CwtchNotifier cwtchNotifier;
   Isolate cwtchIsolate;
+  ReceivePort rp;
 
   CwtchFfi(CwtchNotifier _cwtchNotifier) {
     library = DynamicLibrary.open("libCwtch.so");
     cwtchNotifier = _cwtchNotifier;
   }
 
+  // ignore: non_constant_identifier_names
   Future<void> Start() async {
     String home = "";
     Map<String, String> envVars = Platform.environment;
@@ -80,9 +80,10 @@ class CwtchFfi implements Cwtch {
     StartCwtch(ut8CwtchDir, ut8CwtchDir.length, "".toNativeUtf8(), 0);
 
     // Spawn an isolate to listen to events from libcwtch-go and then dispatch them when received on main thread to cwtchNotifier
-    var _receivePort = ReceivePort();
-    cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
-    _receivePort.listen((message) {
+    //var _receivePort = ReceivePort();
+    rp = ReceivePort();
+    cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, rp.sendPort);//_receivePort.sendPort);
+    /*_receivePort*/rp.listen((message) {
       var env = jsonDecode(message);
       cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
     });
@@ -91,8 +92,12 @@ class CwtchFfi implements Cwtch {
   // Called on object being disposed to (presumably on app close) to close the isolate that's listening to libcwtch-go events
   @override
   void dispose() {
+    if (rp != null) {
+      rp.close();
+    }
+
     if (cwtchIsolate != null) {
-      cwtchIsolate.kill();
+      cwtchIsolate.kill(priority: Isolate.immediate);
     }
   }
 
@@ -100,6 +105,7 @@ class CwtchFfi implements Cwtch {
   static void _checkAppbusEvents(SendPort sendPort) async {
     var stream = pollAppbusEvents();
     await for (var value in stream) {
+      print("_checkAppbusEvent: " + value);
       sendPort.send(value);
     }
   }
@@ -108,6 +114,7 @@ class CwtchFfi implements Cwtch {
   static Stream<String> pollAppbusEvents() async* {
     var library = DynamicLibrary.open("libCwtch.so");
     var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
+    // ignore: non_constant_identifier_names
     final GetAppbusEvent = getAppbusEventC.asFunction<ACNEventsFn>();
 
     while (true) {
@@ -145,6 +152,7 @@ class CwtchFfi implements Cwtch {
     LoadProfiles(ut8pass, ut8pass.length);
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> ACNEvents() async {
     var acnEventsC = library.lookup<NativeFunction<acn_events_function>>("c_ACNEvents");
     // ignore: non_constant_identifier_names
@@ -155,6 +163,7 @@ class CwtchFfi implements Cwtch {
     return event;
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> ContactEvents() async {
     var acnEventsC = library.lookup<NativeFunction<acn_events_function>>("c_ContactEvents");
     // ignore: non_constant_identifier_names
@@ -165,6 +174,7 @@ class CwtchFfi implements Cwtch {
     return event;
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> GetProfiles() async {
     var getProfilesC = library.lookup<NativeFunction<get_json_blob_void_function>>("c_GetProfiles");
     // ignore: non_constant_identifier_names
@@ -175,6 +185,7 @@ class CwtchFfi implements Cwtch {
     return jsonProfiles;
   }
 
+  // ignore: non_constant_identifier_names
   Future<int> NumMessages(String profile, String handle) async {
     var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
     // ignore: non_constant_identifier_names
@@ -185,6 +196,7 @@ class CwtchFfi implements Cwtch {
     return num;
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> GetMessage(String profile, String handle, int index) async {
     var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("c_GetMessage");
     // ignore: non_constant_identifier_names
@@ -196,6 +208,7 @@ class CwtchFfi implements Cwtch {
     return jsonMessage;
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> GetMessages(String profile, String handle, int start, int end) async {
     var getMessagesC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_int_function>>("c_GetMessages");
     // ignore: non_constant_identifier_names
@@ -208,6 +221,7 @@ class CwtchFfi implements Cwtch {
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void SendProfileEvent(String onion, String json) {
     var sendAppBusEvent = library.lookup<NativeFunction<string_string_to_void_function>>("c_SendProfileEvent");
     // ignore: non_constant_identifier_names
@@ -218,6 +232,7 @@ class CwtchFfi implements Cwtch {
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void SendAppEvent(String json) {
     var sendAppBusEvent = library.lookup<NativeFunction<string_to_void_function>>("c_SendAppEvent");
     // ignore: non_constant_identifier_names

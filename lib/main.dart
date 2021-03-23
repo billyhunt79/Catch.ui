@@ -69,7 +69,7 @@ class FlwtchState extends State<Flwtch> {
 
   @override
   Widget build(BuildContext context) {
-    appStatus = AppModel(cwtch: cwtch);
+    //appStatus = AppModel(cwtch: cwtch);
 
     return MultiProvider(
       providers: [getFlwtchStateProvider(), getProfileListProvider(), getSettingsProvider()],
@@ -126,5 +126,11 @@ class FlwtchState extends State<Flwtch> {
         );
       },
     );
+  }
+
+  @override
+  void dispose() {
+    cwtch.dispose();
+    super.dispose();
   }
 }
