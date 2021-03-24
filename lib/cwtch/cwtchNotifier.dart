@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../errorHandler.dart';
 import '../model.dart';
 import '../settings.dart';
 
@@ -8,10 +9,12 @@ import '../settings.dart';
 class CwtchNotifier {
   ProfileListState profileCN;
   Settings settings;
+  ErrorHandler error;
 
-  CwtchNotifier(ProfileListState pcn, Settings settingsCN) {
+  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN) {
     profileCN = pcn;
     settings = settingsCN;
+    error = errorCN;
   }
 
   void handleMessage(String type, dynamic data) {
@@ -25,12 +28,13 @@ class CwtchNotifier {
         ));
         break;
       case "PeerCreated":
-        print("xx peercreated");
+        print("xx peercreated $data");
         profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
               profileOnion: data["ProfileOnion"],
               onion: data["RemotePeer"],
               nickname: data["nick"],
               status: data["status"],
+              imagePath: data["picture"],
             ));
         break;
       case "PeerStateChange":
@@ -43,6 +47,10 @@ class CwtchNotifier {
         } else {
           contact.status = data["ConnectionState"];
         }
+        break;
+      case "AppError":
+        print("New App Error: $data");
+        error.handleUpdate(data["Data"]);
         break;
       case "UpdateGlobalSettings":
         settings.handleUpdate(jsonDecode(data["Data"]));
