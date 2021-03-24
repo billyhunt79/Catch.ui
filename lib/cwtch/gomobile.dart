@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:flutter_app/model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:async';
 import 'package:path/path.dart' as path;
@@ -42,6 +41,7 @@ class CwtchGomobile implements Cwtch {
     appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
   }
 
+  // ignore: non_constant_identifier_names
   Future<void> Start() async {
     print("gomobile.dart: Start()...");
     var cwtchDir = path.join((await androidHomeDirectory).path, ".cwtch/dev/");
@@ -57,51 +57,65 @@ class CwtchGomobile implements Cwtch {
     cwtchNotifier.handleMessage(call.method, obj);
   }
 
+  // ignore: non_constant_identifier_names
   void SelectProfile(String onion) {
     cwtchPlatform.invokeMethod("SelectProfile", {"profile": onion});
   }
 
+  // ignore: non_constant_identifier_names
   void CreateProfile(String nick, String pass) {
     cwtchPlatform.invokeMethod("CreateProfile", {"nick": nick, "pass": pass});
   }
 
+  // ignore: non_constant_identifier_names
   void LoadProfiles(String pass) {
     cwtchPlatform.invokeMethod("LoadProfiles", {"pass": pass});
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> ACNEvents() {
     return cwtchPlatform.invokeMethod("ACNEvents");
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> ContactEvents() {
     return cwtchPlatform.invokeMethod("ContactEvents");
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> GetProfiles() {
     print("gomobile.dart: GetProfiles()");
     return cwtchPlatform.invokeMethod("GetProfiles");
   }
 
+  // ignore: non_constant_identifier_names
   Future<int> NumMessages(String profile, String handle) {
     return cwtchPlatform.invokeMethod("NumMessages", {"profile": profile, "contact": handle});
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> GetMessage(String profile, String handle, int index) {
     print("gomobile.dart GetMessage " + index.toString());
     return cwtchPlatform.invokeMethod("GetMessage", {"profile": profile, "contact": handle, "index": index});
   }
 
+  // ignore: non_constant_identifier_names
   Future<String> GetMessages(String profile, String handle, int start, int end) {
     return cwtchPlatform.invokeMethod("GetMessage", {"profile": profile, "contact": handle, "start": start, "end": end});
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void SendProfileEvent(String onion, String jsonEvent) {
     cwtchPlatform.invokeMethod("SendProfileEvent", {"onion": onion, "jsonEvent": jsonEvent});
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void SendAppEvent(String jsonEvent) {
     cwtchPlatform.invokeMethod("SendAppEvent", {"jsonEvent": jsonEvent});
   }
+
+  @override
+  void dispose() => {};
 }

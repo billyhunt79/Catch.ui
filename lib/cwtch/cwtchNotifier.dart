@@ -1,8 +1,5 @@
 import 'dart:convert';
 
-import 'package:provider/provider.dart';
-import 'package:provider/provider.dart';
-
 import '../model.dart';
 import '../settings.dart';
 

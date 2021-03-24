@@ -57,7 +57,7 @@ class _MessageViewState extends State<MessageView> {
   }
 
   void _sendMessage() {
-    ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
+    //ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
     //todo: merge: Provider.of<FlwtchState>(context).cwtch.SendMessage(widget.profile.onion, widget.conversationHandle, jsonEncode(cm));
     ctrlrCompose.clear();
   }
@@ -81,8 +81,8 @@ class _MessageViewState extends State<MessageView> {
                 onPressed: _sendMessage,
               ),
               Row(children: <Widget>[
-                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor()))),
-                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor()))),
+                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor()), onPressed: placeHolder,)),
+                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor()), onPressed: placeHolder,)),
               ])
             ]),
           ),
@@ -90,4 +90,6 @@ class _MessageViewState extends State<MessageView> {
       ),
     );
   }
+
+  void placeHolder() => {};
 }

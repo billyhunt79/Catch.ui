@@ -1,12 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_app/model.dart';
 import 'package:flutter_app/widgets/buttontextfield.dart';
 import 'package:flutter_app/widgets/cwtchlabel.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/opaque.dart';
 import 'package:flutter_app/settings.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';

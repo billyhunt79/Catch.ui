@@ -217,6 +217,12 @@ class ContactInfoState extends ChangeNotifier {
     notifyListeners();
   }
 
+  get isGroup => this._isGroup;
+  set isGroup(bool newVal) {
+    this._isGroup = newVal;
+    notifyListeners();
+  }
+
   get isBlocked => this._isBlocked;
   set isBlocked(bool newVal) {
     this._isBlocked = newVal;
