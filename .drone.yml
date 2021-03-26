@@ -75,11 +75,13 @@ steps:
     when:
       event: pull_request
       status: [ success, changed, failure ]
-    secrets: [gogs_account_token]
+    environment:
+      GOGS_ACCOUNT_TOKEN:
+        from_secret: gogs_account_token
     gogs_url: https://git.openprivacy.ca
 
 trigger:
-  repo: flutter/flutter-app
+  repo: flutter/flutter_app
   branch: trunk
   event:
     - push
