@@ -1,0 +1,86 @@
+---
+kind: pipeline
+type: docker
+name: default
+
+steps:
+  - name: fetch
+    image: cirrusci/flutter:stable
+    commands:
+      - wget https://git.openprivacy.ca/openprivacy/buildfiles/raw/master/tor/tor
+      - wget https://git.openprivacy.ca/openprivacy/buildfiles/raw/master/tor/torrc
+      - chmod a+x tor
+      - git fetch --tags
+      - echo `git describe --tags` > VERSION
+      - echo `date +%G-%m-%d-%H-%M` > BUILDDATE
+
+  #- name: quality
+  #  image: golang
+  #  volumes:
+  #    - name: deps
+  #      path: /go
+  #  commands:
+  #    - go list ./... | xargs go vet
+  #    - go list ./... | xargs golint
+  #    #Todo: fix all the lint errors and add `-set_exit_status` above to enforce linting
+
+  - name: build-linux
+    image: cirrusci/flutter:stable
+    commands:
+      - flutter build linux
+
+  - name: build-android
+    image: cirrusci/flutter:stable
+    commands:
+      - flutter build android
+
+  - name: build-windows
+    image: cirrusci/flutter:stable
+    commands:
+      - flutter build windows
+
+  - name: deploy-buildfiles
+    image: kroniak/ssh-client
+    environment:
+      BUILDFILES_KEY:
+        from_secret: buildfiles_key
+    secrets: [gogs_account_token]
+    when:
+      event: push
+      status: [ success ]
+    commands:
+      - echo $BUILDFILES_KEY > ~/id_rsab64
+      - base64 -d ~/id_rsab64 > ~/id_rsa
+      - chmod 400 ~/id_rsa
+      - export DIR=libCwtch-go-`cat VERSION`-`cat BUILDDATE`
+      - mkdir $DIR
+      #- mv libCwtch.so libCwtch.dll cwtch.aar cwtch-sources.jar libCwtch.h  $DIR/
+      - cd $DIR
+      - find . -type f -exec sha256sum {} \; > sha256s.txt
+      - cd ..
+      # TODO: do deployment once files actaully compile
+      #- scp -r -o StrictHostKeyChecking=no -i ~/id_rsa $DIR buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
+
+  - name: notify-email
+    image: drillster/drone-email
+    host: build.openprivacy.ca
+    port: 25
+    skip_verify: true
+    from: drone@openprivacy.ca
+    when:
+      status: [ failure ]
+
+  - name: notify-gogs
+    image: openpriv/drone-gogs
+    when:
+      event: pull_request
+      status: [ success, changed, failure ]
+    secrets: [gogs_account_token]
+    gogs_url: https://git.openprivacy.ca
+
+trigger:
+  repo: flutter/flutter-app
+  branch: trunk
+  event:
+    - push
+    - pull_request
