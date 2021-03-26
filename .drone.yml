@@ -29,7 +29,7 @@ steps:
     commands:
       - flutter config --enable-linux-desktop
       - apt-get update
-      - apt-get install -y --no-install-recommends cmake ninja-build clang build-essential pkg-config
+      - apt-get install -y --no-install-recommends cmake ninja-build clang build-essential pkg-config libgtk-3-dev liblzma-dev
       # pkg-config
       # pkgconf
       - flutter build linux -v
