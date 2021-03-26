@@ -28,7 +28,11 @@ steps:
     image: cirrusci/flutter:stable
     commands:
       - flutter config --enable-linux-desktop
-      - flutter build linux
+      - apt-get update
+      - apt-get install -y --no-install-recommends cmake ninja-build clang build-essential pkg-config
+      # pkg-config
+      # pkgconf
+      - flutter build linux -v
 
   - name: build-android
     image: cirrusci/flutter:stable
@@ -36,11 +40,14 @@ steps:
       - flutter build appbundle
       # or build apk --split-per-abi ?
 
-  - name: build-windows
-    image: cirrusci/flutter:stable
-    commands:
-      - flutter config --enable-windows-desktop
-      - flutter build windows
+  # Todo: gonna need more work on container
+  #   https://flutter.dev/desktop
+  #   requirements: Visual Studio 2019 (not to be confused with Visual Studio Code) with the “Desktop development with C++” workload installed, including all of its default components
+  #- name: build-windows
+  #  image: cirrusci/flutter:stable
+  #  commands:
+  #    - flutter config --enable-windows-desktop
+  #    - flutter build windows
 
   - name: deploy-buildfiles
     image: kroniak/ssh-client
