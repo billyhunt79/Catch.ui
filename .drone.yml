@@ -27,12 +27,13 @@ steps:
   - name: build-linux
     image: cirrusci/flutter:stable
     commands:
-      - flutter build linux
+      - flutter build
 
   - name: build-android
     image: cirrusci/flutter:stable
     commands:
-      - flutter build android
+      - flutter build appbundle
+      # or build apk --split-per-abi ?
 
   - name: build-windows
     image: cirrusci/flutter:stable
