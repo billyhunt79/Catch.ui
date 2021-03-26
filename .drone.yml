@@ -5,7 +5,7 @@ name: default
 
 steps:
   - name: fetch
-    image: cirrusci/flutter:stable
+    image: cirrusci/flutter:dev
     commands:
       - wget https://git.openprivacy.ca/openprivacy/buildfiles/raw/master/tor/tor
       - wget https://git.openprivacy.ca/openprivacy/buildfiles/raw/master/tor/torrc
@@ -25,17 +25,17 @@ steps:
   #    #Todo: fix all the lint errors and add `-set_exit_status` above to enforce linting
 
   - name: build-linux
-    image: cirrusci/flutter:stable
+    image: cirrusci/flutter:dev
     commands:
       - flutter config --enable-linux-desktop
       - apt-get update
       - apt-get install -y --no-install-recommends cmake ninja-build clang build-essential pkg-config libgtk-3-dev liblzma-dev
       # pkg-config
       # pkgconf
-      - flutter build linux -v
+      - flutter build linux
 
   - name: build-android
-    image: cirrusci/flutter:stable
+    image: cirrusci/flutter:dev
     commands:
       - flutter build appbundle
       # or build apk --split-per-abi ?
@@ -44,7 +44,7 @@ steps:
   #   https://flutter.dev/desktop
   #   requirements: Visual Studio 2019 (not to be confused with Visual Studio Code) with the “Desktop development with C++” workload installed, including all of its default components
   #- name: build-windows
-  #  image: cirrusci/flutter:stable
+  #  image: cirrusci/flutter:dev
   #  commands:
   #    - flutter config --enable-windows-desktop
   #    - flutter build windows
