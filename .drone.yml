@@ -17,6 +17,7 @@ steps:
       - echo `git describe --tags` > VERSION
       - echo `date +%G-%m-%d-%H-%M` > BUILDDATE
       - flutter pub get
+      - mkdir deploy
 
   #- name: quality
   #  image: golang
@@ -38,6 +39,9 @@ steps:
       - apt-get update
       - apt-get install -y --no-install-recommends cmake ninja-build clang build-essential pkg-config libgtk-3-dev liblzma-dev
       - flutter build linux
+      - mkdir deploy/linux
+      - cp -r build/linux/x64/release/bundle/* deploy/linux
+      - cp /sdks/flutter/bin/cache/artifacts/engine/linux-x64/icudtl.dat deploy/linux
 
   - name: build-android
     image: cirrusci/flutter:dev
@@ -47,6 +51,8 @@ steps:
     commands:
       - flutter build appbundle
       # or build apk --split-per-abi ?
+      - mkdir deploy/android
+      - cp build/app/outputs/bundle/release/app-release.aab deploy/android
 
   # Todo: gonna need more work on container
   #   https://flutter.dev/desktop
@@ -73,14 +79,14 @@ steps:
       - echo $BUILDFILES_KEY > ~/id_rsab64
       - base64 -d ~/id_rsab64 > ~/id_rsa
       - chmod 400 ~/id_rsa
-      - export DIR=libCwtch-go-`cat VERSION`-`cat BUILDDATE`
-      - mkdir $DIR
-      #- mv libCwtch.so libCwtch.dll cwtch.aar cwtch-sources.jar libCwtch.h  $DIR/
+      - export DIR=flwtch-`cat VERSION`-`cat BUILDDATE`
+      - mv deploy $DIR
       - cd $DIR
-      - find . -type f -exec sha256sum {} \; > sha256s.txt
+      - find . -type f -exec sha256sum {} \; > ./../sha256s.txt
+      - mv ./../sha256s.txt .
       - cd ..
       # TODO: do deployment once files actaully compile
-      #- scp -r -o StrictHostKeyChecking=no -i ~/id_rsa $DIR buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
+      - scp -r -o StrictHostKeyChecking=no -i ~/id_rsa $DIR buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
 
   - name: notify-email
     image: drillster/drone-email
