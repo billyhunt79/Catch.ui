@@ -13,6 +13,7 @@ steps:
       - git fetch --tags
       - echo `git describe --tags` > VERSION
       - echo `date +%G-%m-%d-%H-%M` > BUILDDATE
+      - flutter pub get
 
   #- name: quality
   #  image: golang
@@ -30,8 +31,6 @@ steps:
       - flutter config --enable-linux-desktop
       - apt-get update
       - apt-get install -y --no-install-recommends cmake ninja-build clang build-essential pkg-config libgtk-3-dev liblzma-dev
-      # pkg-config
-      # pkgconf
       - flutter build linux
 
   - name: build-android
