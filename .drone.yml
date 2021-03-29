@@ -105,7 +105,8 @@ steps:
     environment:
       GOGS_ACCOUNT_TOKEN:
         from_secret: gogs_account_token
-    gogs_url: https://git.openprivacy.ca
+    settings:
+      gogs_url: https://git.openprivacy.ca
 
 volumes:
   - name: deps
