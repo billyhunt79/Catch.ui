@@ -94,12 +94,12 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                             children: [
                               SwitchListTile(
                                 title: Text(AppLocalizations.of(context).enableGroups, style: TextStyle(color: settings.current().mainTextColor())),
-                                value: settings.experiments.containsKey("tapir-groups-experiment") && settings.experiments["tapir-groups-experiment"],
+                                value: settings.experiments.containsKey(TapirGroupsExperiment) && settings.experiments[TapirGroupsExperiment],
                                 onChanged: (bool value) {
                                   if (value) {
-                                    settings.enableExperiment("tapir-groups-experiment");
+                                    settings.enableExperiment(TapirGroupsExperiment);
                                   } else {
-                                    settings.disableExperiment("tapir-groups-experiment");
+                                    settings.disableExperiment(TapirGroupsExperiment);
                                   }
                                   // Save Settings...
                                   saveSettings(context);

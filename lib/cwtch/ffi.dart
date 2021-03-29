@@ -8,7 +8,6 @@ import 'package:path/path.dart' as path;
 import 'package:ffi/ffi.dart';
 import 'package:flutter_app/cwtch/cwtch.dart';
 
-
 /////////////////////
 ///   Cwtch API   ///
 /////////////////////

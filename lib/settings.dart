@@ -7,6 +7,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'opaque.dart';
 
+const TapirGroupsExperiment = "tapir-groups-experiment";
+
 /// Settings govern the *Globally* relevant settings like Locale, Theme and Experiments.
 /// We also provide access to the version information here as it is also accessed from the
 /// Settings Pane.

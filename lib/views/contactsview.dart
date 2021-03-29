@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/widgets/contactrow.dart';
 import 'package:provider/provider.dart';
+import '../errorHandler.dart';
 import '../main.dart';
 import 'addcontactview.dart';
 import '../model.dart';
@@ -48,9 +49,11 @@ class _ContactsViewState extends State<ContactsView> {
 
   void _pushAddContact() {
     Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (BuildContext context) {
-        return Provider(
-          create: (_) => Provider.of<FlwtchState>(context),
+      builder: (BuildContext bcontext) {
+        return MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
+          ],
           child: AddContactView(),
         );
       },
