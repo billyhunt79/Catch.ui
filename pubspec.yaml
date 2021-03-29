@@ -35,10 +35,18 @@ dependencies:
   ffi: ^1.0.0
   path_provider: ^2.0.0
 
+# todo: flutter_driver causes version conflict. eg https://github.com/flutter/flutter/issues/44829
+  # testing-related deps
+  integration_test: ^1.0.0
+  flutter_test:
+    sdk: flutter
+  flutter_driver:
+    sdk: flutter
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lokalise: any
+#  flutter_lokalise: any
 
 # alternatively: flutter pub run intl_translation:generate_from_arb --output-dir=lib/l10n --no-use-deferred-loading lib/intl/app_localizations.dart lib/l10n/intl_*.arb --api-token X --project-id Y
 #flutter_lokalise:
