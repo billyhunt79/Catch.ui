@@ -77,7 +77,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
               create: (_) => ProfileInfoState(onion: onion),
             ),
           ],
-          builder: (context, widget) => AddEditProfileView(),
+          builder: (context, widget) => AddEditProfileView(key: Key('addprofile')),
         );
       },
     ));
