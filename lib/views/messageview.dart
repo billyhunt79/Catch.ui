@@ -81,8 +81,18 @@ class _MessageViewState extends State<MessageView> {
                 onPressed: _sendMessage,
               ),
               Row(children: <Widget>[
-                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor()), onPressed: placeHolder,)),
-                SizedBox(width: 45, child: ElevatedButton(child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor()), onPressed: placeHolder,)),
+                SizedBox(
+                    width: 45,
+                    child: ElevatedButton(
+                      child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor()),
+                      onPressed: placeHolder,
+                    )),
+                SizedBox(
+                    width: 45,
+                    child: ElevatedButton(
+                      child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor()),
+                      onPressed: placeHolder,
+                    )),
               ])
             ]),
           ),
