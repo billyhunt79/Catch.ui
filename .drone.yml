@@ -89,7 +89,7 @@ steps:
       - export DIR=flwtch-`cat VERSION`-`cat BUILDDATE`
       - mv deploy $DIR
       - cp -r coverage/html $DIR/coverage-tests
-      - cp -r test/failures $DIR/test-failures
+      - cp -r test/failures $DIR/test-failures || true
       - cd $DIR
       - find . -type f -exec sha256sum {} \; > ./../sha256s.txt
       - mv ./../sha256s.txt .
