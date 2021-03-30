@@ -57,10 +57,8 @@ steps:
       - name: deps
         path: /root/.pub-cache
     commands:
-      - flutter config --enable-linux-desktop
+  #    - flutter config --enable-linux-desktop
       - flutter test --coverage
-      - apt-get update
-      - apt-get install -y --no-install-recommends lcov
       - genhtml coverage/lcov.info -o coverage/html
 
   # Todo: gonna need more work on container
