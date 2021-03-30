@@ -99,10 +99,11 @@ steps:
 
   - name: notify-email
     image: drillster/drone-email
-    host: build.openprivacy.ca
-    port: 25
-    skip_verify: true
-    from: drone@openprivacy.ca
+    settings:
+      host: build.openprivacy.ca
+      port: 25
+      skip_verify: true
+      from: drone@openprivacy.ca
     when:
       status: [ failure ]
 
