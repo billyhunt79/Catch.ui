@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:io' show Platform;
 import 'package:flutter_app/cwtch/cwtchNotifier.dart';
 import 'package:path/path.dart' as path;
 
@@ -54,18 +55,28 @@ class CwtchFfi implements Cwtch {
   Isolate cwtchIsolate;
 
   CwtchFfi(CwtchNotifier _cwtchNotifier) {
-    library = DynamicLibrary.open("libCwtch.so");
+    if (Platform.isWindows) {
+      library = DynamicLibrary.open("libCwtch.dll");
+    } else if (Platform.isLinux) {
+      library = DynamicLibrary.open("libCwtch.so");
+    } else {
+      print("OS ${Platform.operatingSystem} not supported by cwtch/ffi");
+      // emergency, ideally the app stays on splash and just posts the error till user closes
+      exit(0);
+    }
     cwtchNotifier = _cwtchNotifier;
   }
 
   // ignore: non_constant_identifier_names
   Future<void> Start() async {
     String home = "";
+    String bundledTor = "";
     Map<String, String> envVars = Platform.environment;
     if (Platform.isLinux) {
       home = envVars['HOME'];
     } else if (Platform.isWindows) {
       home = envVars['UserProfile'];
+      bundledTor = "windows\\Tor\\tor.exe";
     }
     var cwtchDir = path.join(home, ".cwtch/dev/");
     print("cwtchDir $cwtchDir");
@@ -75,7 +86,7 @@ class CwtchFfi implements Cwtch {
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
 
     final ut8CwtchDir = cwtchDir.toNativeUtf8();
-    StartCwtch(ut8CwtchDir, ut8CwtchDir.length, "".toNativeUtf8(), 0);
+    StartCwtch(ut8CwtchDir, ut8CwtchDir.length, bundledTor.toNativeUtf8(), bundledTor.length);
 
     // Spawn an isolate to listen to events from libcwtch-go and then dispatch them when received on main thread to cwtchNotifier
     var _receivePort = ReceivePort();
@@ -104,7 +115,13 @@ class CwtchFfi implements Cwtch {
 
   // Steam of appbus events. Call blocks in libcwtch-go GetAppbusEvent.  Static so the isolate can use it
   static Stream<String> pollAppbusEvents() async* {
-    var library = DynamicLibrary.open("libCwtch.so");
+    DynamicLibrary library;
+    if (Platform.isWindows) {
+      library = DynamicLibrary.open("libCwtch.dll");
+    } else if (Platform.isLinux) {
+      library = DynamicLibrary.open("libCwtch.so");
+    }
+
     var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
     // ignore: non_constant_identifier_names
     final GetAppbusEvent = getAppbusEventC.asFunction<ACNEventsFn>();
