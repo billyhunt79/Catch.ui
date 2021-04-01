@@ -26,6 +26,7 @@ String file(String slug) {
 
 void main() {
   testWidgets('Textfield widget test', (WidgetTester tester) async {
+    tester.binding.window.physicalSizeTestValue = Size(800, 300);
     final TextEditingController ctrlr1 = TextEditingController();
 
     Widget testWidget = CwtchTextField(controller: ctrlr1);
@@ -61,6 +62,7 @@ void main() {
   //=\\
 
   testWidgets('Textfield form validation test', (WidgetTester tester) async {
+    tester.binding.window.physicalSizeTestValue = Size(800, 300);
     final formKey = GlobalKey<FormState>();
     final TextEditingController ctrlr1 = TextEditingController();
     final String strLabel1 = "Age (*Required)";
