@@ -6,6 +6,16 @@ A new Flutter application.
 
 click the play button in android studio
 
+### Linux
+
+- libCwtch-go: the result of `make linux`, `libCwtch.so` should be in the link path
+- `tor` should be in the PATH
+
+### Windows
+
+- libCwtch-go: the result of `make windows`, `libCwtch.dll` should be placed in the source root
+- tor is bundled in `windors/Tor`
+
 ## l10n
 
 ### Adding a new string
