@@ -29,20 +29,24 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).profileName),
+        title: Text(AppLocalizations.of(context).titleManageProfiles),
         actions: [
           IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
           IconButton(
             icon: Icon(Icons.lock_open),
+            tooltip: AppLocalizations.of(context).tooltipUnlockProfiles,
             onPressed: _modalUnlockProfiles,
           ),
-          IconButton(icon: Icon(Icons.settings), onPressed: _pushGlobalSettings),
+          IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context).tooltipOpenSettings, onPressed: _pushGlobalSettings),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _pushAddEditProfile,
         tooltip: AppLocalizations.of(context).addNewProfileBtn,
-        child: const Icon(Icons.add),
+        child: Icon(
+          Icons.add,
+          semanticLabel: AppLocalizations.of(context).addNewProfileBtn,
+        ),
       ),
       body: _buildProfileManager(), //_buildSuggestions(),
     );
@@ -105,7 +109,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                   ),
                 ),
                 ElevatedButton(
-                  child: Text(AppLocalizations.of(context).unlock),
+                  child: Text(AppLocalizations.of(context).unlock, semanticsLabel: AppLocalizations.of(context).unlock),
                   onPressed: () {
                     Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
                     Navigator.pop(context);

@@ -32,7 +32,7 @@ class _AddContactViewState extends State<AddContactView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).newConnectionPaneTitle),
+        title: Text(AppLocalizations.of(context).titleManageContacts),
       ),
       body: _buildForm(),
     );
@@ -40,6 +40,7 @@ class _AddContactViewState extends State<AddContactView> {
 
   Widget _buildForm() {
     ctrlrOnion.text = Provider.of<ProfileInfoState>(context).onion;
+
     /// We display a different number of tabs dependening on the experiment setup
     bool groupsEnabled = Provider.of<Settings>(context).experimentsEnabled && Provider.of<Settings>(context).experiments[TapirGroupsExperiment];
     return Consumer<ErrorHandler>(builder: (context, globalErrorHandler, child) {
@@ -116,14 +117,14 @@ class _AddContactViewState extends State<AddContactView> {
               CwtchTextField(
                 controller: ctrlrContact,
                 validator: (value) {
-                  if (value  == "") {
+                  if (value == "") {
                     return null;
-                  } if (globalErrorHandler.invalidImportStringError) {
+                  }
+                  if (globalErrorHandler.invalidImportStringError) {
                     return AppLocalizations.of(context).invalidImportString;
                   } else if (globalErrorHandler.contactAlreadyExistsError) {
                     return AppLocalizations.of(context).contactAlreadyExists;
-                  } else if (globalErrorHandler.explicitAddContactSuccess) {
-                  }
+                  } else if (globalErrorHandler.explicitAddContactSuccess) {}
                   return null;
                 },
                 onChanged: (String peerAddr) async {
