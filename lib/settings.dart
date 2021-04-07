@@ -19,6 +19,8 @@ class Settings extends ChangeNotifier {
   bool experimentsEnabled;
   HashMap<String, bool> experiments = HashMap.identity();
 
+  bool blockUnknownConnections;
+
   /// Set the dark theme.
   void setDark() {
     theme = Opaque.dark;
@@ -50,6 +52,9 @@ class Settings extends ChangeNotifier {
     switchLocale(Locale(settings["Locale"]));
 
     // Decide whether to enable Experiments
+    blockUnknownConnections = settings["BlockUnknownConnections"];
+
+    // Decide whether to enable Experiments
     experimentsEnabled = settings["ExperimentsEnabled"];
 
     // Set the internal experiments map. Casting from the Map<dynamic, dynamic> that we get from JSON
@@ -67,9 +72,25 @@ class Settings extends ChangeNotifier {
     });
   }
 
-  // Switch the Locale of the App
+  /// Switch the Locale of the App
   switchLocale(Locale newLocale) {
     locale = newLocale;
+    notifyListeners();
+  }
+
+  /// Block Unknown Connections will autoblock connections if they authenticate with public key not in our contacts list.
+  /// This is one of the best tools we have to combat abuse, while it isn't ideal it does allow a user to curate their contacts
+  /// list without being bothered by spurious requests (either permanently, or as a short term measure).
+  /// Note: This is not an *appear offline* setting which would explicitly close the listen port, rather than simply auto disconnecting unknown attempts.
+  forbidUnknownConnections() {
+    blockUnknownConnections = true;
+    notifyListeners();
+  }
+
+  /// Allow Unknown Connections will allow new contact requires from unknown public keys
+  /// See above for more information.
+  allowUnknownConnections() {
+    blockUnknownConnections = false;
     notifyListeners();
   }
 
@@ -113,6 +134,7 @@ class Settings extends ChangeNotifier {
       "Locale": this.locale.languageCode,
       "Theme": themeString,
       "PreviousPid": -1,
+      "BlockUnknownConnections": blockUnknownConnections,
       "ExperimentsEnabled": this.experimentsEnabled,
       "Experiments": experiments,
       "StateRootPane": 0,

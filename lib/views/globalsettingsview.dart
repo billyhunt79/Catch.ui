@@ -75,7 +75,24 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                         secondary: Icon(Icons.lightbulb_outline, color: settings.current().mainTextColor()),
                       ),
                       SwitchListTile(
+                        title: Text(AppLocalizations.of(context).blockUnknownLabel, style: TextStyle(color: settings.current().mainTextColor())),
+                        subtitle: Text(AppLocalizations.of(context).descriptionBlockUnknownConnections),
+                        value:  settings.blockUnknownConnections,
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.forbidUnknownConnections();
+                          } else {
+                            settings.allowUnknownConnections();
+                          }
+
+                          // Save Settings...
+                          saveSettings(context);
+                        },
+                        secondary: Icon(Icons.app_blocking, color: settings.current().mainTextColor()),
+                      ),
+                      SwitchListTile(
                         title: Text(AppLocalizations.of(context).experimentsEnabled, style: TextStyle(color: settings.current().mainTextColor())),
+                        subtitle: Text(AppLocalizations.of(context).descriptionExperiments),
                         value: settings.experimentsEnabled,
                         onChanged: (bool value) {
                           if (value) {
@@ -94,6 +111,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                             children: [
                               SwitchListTile(
                                 title: Text(AppLocalizations.of(context).enableGroups, style: TextStyle(color: settings.current().mainTextColor())),
+                                subtitle: Text(AppLocalizations.of(context).descriptionExperimentsGroups),
                                 value: settings.experiments.containsKey(TapirGroupsExperiment) && settings.experiments[TapirGroupsExperiment],
                                 onChanged: (bool value) {
                                   if (value) {

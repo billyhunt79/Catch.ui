@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_app/views/addeditprofileview.dart';
 import 'package:flutter_app/views/contactsview.dart';
 import 'package:flutter_app/views/doublecolview.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../main.dart';
 import '../model.dart';
@@ -30,23 +32,30 @@ class _ProfileRowState extends State<ProfileRow> {
                   width: 60,
                   height: 60,
                   child: Image(
+                    excludeFromSemantics: true,
                     image: AssetImage("assets/" + profile.imagePath),
                     width: 50,
                     height: 50,
                   ))),
         ),
       ),
+
+      title: Text(
+        profile.nickname,
+        semanticsLabel: profile.nickname,
+        style: Provider.of<FlwtchState>(context).biggerFont,
+      ),
+      subtitle: ExcludeSemantics(child: Text(profile.onion)),
+
       trailing: IconButton(
+        enableFeedback: true,
+        tooltip: AppLocalizations.of(context).editProfile + " " + profile.nickname,
         icon: Icon(Icons.create, color: Provider.of<Settings>(context).current().mainTextColor()),
         onPressed: () {
           _pushAddEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath);
         },
       ), //(nb: Icons.create is a pencil and we use it for "edit", not create)
-      title: Text(
-        profile.nickname,
-        style: Provider.of<FlwtchState>(context).biggerFont,
-      ),
-      subtitle: Text(profile.onion),
+
       onTap: () {
         setState(() {
           var flwtch = Provider.of<FlwtchState>(context, listen: false);
