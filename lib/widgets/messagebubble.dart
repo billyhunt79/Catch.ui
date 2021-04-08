@@ -24,7 +24,7 @@ class _MessageBubbleState extends State<MessageBubble> {
     super.didChangeDependencies();
 
     print("requesting message " + widget.messageIndex.toString());
-    Provider.of<FlwtchState>(context).cwtch.GetMessage(widget.profile.onion, widget.contactOnion, widget.messageIndex).then((jsonMessage) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.GetMessage(widget.profile.onion, widget.contactOnion, widget.messageIndex).then((jsonMessage) {
       print("got message: " + widget.messageIndex.toString() + ": " + jsonMessage);
       dynamic messageWrapper = jsonDecode(jsonMessage);
       dynamic message = jsonDecode(messageWrapper['Message']);

@@ -40,7 +40,7 @@ class _ContactRowState extends State<ContactRow> {
             IconButton(padding: EdgeInsets.zero, iconSize: 16, icon: Icon(Icons.delete, color: Opaque.current().mainTextColor()), onPressed: _btnReject,)])
           : Text(contact.unreadMessages.toString()), //(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
-        (contact.isInvitation ? "invite " : "non-invite ") + (contact.isBlocked ? "blokt" : "nonblokt"),//contact.nickname,
+        contact.nickname,//(contact.isInvitation ? "invite " : "non-invite ") + (contact.isBlocked ? "blokt" : "nonblokt"),//
         style: Provider.of<FlwtchState>(context).biggerFont,
       ),
       subtitle: Text(contact.status),
