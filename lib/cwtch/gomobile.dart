@@ -118,4 +118,24 @@ class CwtchGomobile implements Cwtch {
 
   @override
   void dispose() => {};
+
+  @override
+  void AcceptContact(String profileOnion, String contactHandle) {
+    cwtchPlatform.invokeMethod("AcceptContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
+  }
+
+  @override
+  void BlockContact(String profileOnion, String contactHandle) {
+    cwtchPlatform.invokeMethod("BlockContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
+  }
+
+  @override
+  void DebugResetContact(String profileOnion, String contactHandle) {
+    cwtchPlatform.invokeMethod("DebugResetContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
+  }
+
+  @override
+  void SendMessage(String profileOnion, String contactHandle, String message) {
+    cwtchPlatform.invokeMethod("SendMessage", {"ProfileOnion": profileOnion, "handle": contactHandle, "message": message});
+  }
 }

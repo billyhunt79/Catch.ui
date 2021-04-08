@@ -35,10 +35,12 @@ class _ContactRowState extends State<ContactRow> {
         ),
       ),
       trailing: contact.isInvitation != null && contact.isInvitation
-          ? Column(children: <Widget>[Icon(Icons.favorite, color: Opaque.current().mainTextColor()), Icon(Icons.delete, color: Opaque.current().mainTextColor())])
-          : Text("99+"), //(nb: Icons.create is a pencil and we use it for "edit", not create)
+          ? Wrap(direction: Axis.vertical, children: <Widget>[
+            IconButton(padding: EdgeInsets.zero, iconSize: 16, icon: Icon(Icons.favorite, color: Opaque.current().mainTextColor()), onPressed: _btnApprove,),
+            IconButton(padding: EdgeInsets.zero, iconSize: 16, icon: Icon(Icons.delete, color: Opaque.current().mainTextColor()), onPressed: _btnReject,)])
+          : Text(contact.unreadMessages.toString()), //(nb: Icons.create is a pencil and we use it for "edit", not create)
       title: Text(
-        contact.nickname,
+        (contact.isInvitation ? "invite " : "non-invite ") + (contact.isBlocked ? "blokt" : "nonblokt"),//contact.nickname,
         style: Provider.of<FlwtchState>(context).biggerFont,
       ),
       subtitle: Text(contact.status),
@@ -68,5 +70,17 @@ class _ContactRowState extends State<ContactRow> {
         },
       ),
     );
+  }
+
+  void _btnApprove() {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.AcceptContact(
+        Provider.of<ContactInfoState>(context, listen: false).profileOnion,
+        Provider.of<ContactInfoState>(context, listen: false).onion);
+  }
+
+  void _btnReject() {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.BlockContact(
+        Provider.of<ContactInfoState>(context, listen: false).profileOnion,
+        Provider.of<ContactInfoState>(context, listen: false).onion);
   }
 }

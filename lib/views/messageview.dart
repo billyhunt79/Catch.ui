@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_app/views/peersettingsview.dart';
 import 'package:provider/provider.dart';
@@ -31,11 +33,18 @@ class _MessageViewState extends State<MessageView> {
           IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
           IconButton(icon: Icon(Icons.push_pin), onPressed: _pushContactSettings),
           IconButton(icon: Icon(Icons.settings), onPressed: _pushContactSettings),
+          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _debugResetContact),
         ],
       ),
-      body: MessageList(),
+      body: Padding(padding: EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 108.0), child: MessageList()),
       bottomSheet: _buildComposeBox(),
     );
+  }
+
+  void _debugResetContact() {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.DebugResetContact(
+        Provider.of<ContactInfoState>(context, listen: false).profileOnion,
+        Provider.of<ContactInfoState>(context, listen: false).onion);
   }
 
   void _pushContactSettings() {
@@ -57,9 +66,13 @@ class _MessageViewState extends State<MessageView> {
   }
 
   void _sendMessage() {
-    //ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
-    //todo: merge: Provider.of<FlwtchState>(context).cwtch.SendMessage(widget.profile.onion, widget.conversationHandle, jsonEncode(cm));
+    ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
+    Provider.of<FlwtchState>(context, listen:false).cwtch.SendMessage(
+        Provider.of<ContactInfoState>(context, listen:false).profileOnion,
+        Provider.of<ContactInfoState>(context, listen:false).onion,
+        jsonEncode(cm));
     ctrlrCompose.clear();
+    Provider.of<ContactInfoState>(context, listen:false).totalMessages++;
   }
 
   Widget _buildComposeBox() {
