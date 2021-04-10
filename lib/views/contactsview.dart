@@ -27,7 +27,7 @@ class _ContactsViewState extends State<ContactsView> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _pushAddContact,
-        tooltip: AppLocalizations.of(context).newConnectionPaneTitle,
+        tooltip: AppLocalizations.of(context).tooltipAddContact,
         child: const Icon(Icons.person_add_sharp),
       ),
       body: _buildContactList(),
