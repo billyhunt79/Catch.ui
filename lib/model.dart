@@ -140,7 +140,6 @@ class ProfileInfoState extends ChangeNotifier {
       print("decoding " + contactsJson);
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
-        print(contact["onion"]+" "+contact["picture"]+": "+contact["authorization"]+" -> " + (contact["authorization"] == "unknown" ? "invite" : "non-invite"));
         return ContactInfoState(
             profileOnion: this.onion,
             onion: contact["onion"],
