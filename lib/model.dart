@@ -124,6 +124,7 @@ class ProfileInfoState extends ChangeNotifier {
   String _nickname = "";
   String _imagePath = "";
   int _unreadMessages = 0;
+  bool _online = false;
 
   ProfileInfoState({
     this.onion,
@@ -131,10 +132,12 @@ class ProfileInfoState extends ChangeNotifier {
     imagePath = "",
     unreadMessages = 0,
     contactsJson = "",
+    online = false,
   }) {
     this._nickname = nickname;
     this._imagePath = imagePath;
     this._unreadMessages = unreadMessages;
+    this._online = online;
 
     if (contactsJson != null && contactsJson != "" && contactsJson != "null") {
       print("decoding " + contactsJson);
@@ -153,6 +156,13 @@ class ProfileInfoState extends ChangeNotifier {
             numUnread: contact["numUnread"]);
       }));
     }
+  }
+
+  //  Getters and Setters for Online Status
+  bool get isOnline => this._online;
+  set isOnline(bool newValue) {
+    this._online = newValue;
+    notifyListeners();
   }
 
   String get nickname => this._nickname;
@@ -275,7 +285,6 @@ class ContactInfoState extends ChangeNotifier {
   }
 }
 
-
 class MessageState extends ChangeNotifier {
   final String profileOnion;
   final String contactHandle;
@@ -308,7 +317,6 @@ class MessageState extends ChangeNotifier {
     notifyListeners();
   }
 }
-
 
 /////////////
 ///  ACN  ///

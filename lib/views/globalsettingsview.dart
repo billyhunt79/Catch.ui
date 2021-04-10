@@ -77,7 +77,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                       SwitchListTile(
                         title: Text(AppLocalizations.of(context).blockUnknownLabel, style: TextStyle(color: settings.current().mainTextColor())),
                         subtitle: Text(AppLocalizations.of(context).descriptionBlockUnknownConnections),
-                        value:  settings.blockUnknownConnections,
+                        value: settings.blockUnknownConnections,
                         onChanged: (bool value) {
                           if (value) {
                             settings.forbidUnknownConnections();

@@ -29,7 +29,9 @@ class _MessageBubbleState extends State<MessageBubble> {
           subtitle: Row(
             children: [
               Text(Provider.of<MessageState>(context).timestamp),
-              Provider.of<MessageState>(context).ackd ? Icon(Icons.check_circle_outline, color: Opaque.current().mainTextColor()) : Icon(Icons.hourglass_bottom_outlined, color: Opaque.current().mainTextColor())
+              Provider.of<MessageState>(context).ackd
+                  ? Icon(Icons.check_circle_outline, color: Opaque.current().mainTextColor())
+                  : Icon(Icons.hourglass_bottom_outlined, color: Opaque.current().mainTextColor())
             ],
           ),
         ),
