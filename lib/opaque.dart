@@ -1350,6 +1350,7 @@ ThemeData mkThemeData(Settings opaque) {
     accentColor: opaque.current().defaultButtonColor(),
     buttonColor: opaque.current().defaultButtonColor(),
     backgroundColor: opaque.current().backgroundMainColor(),
+    highlightColor: opaque.current().hilightElementTextColor(),
     iconTheme: IconThemeData(
       color: opaque.current().mainTextColor(),
     ),

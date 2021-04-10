@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:collection';
 
 import 'cwtch/cwtch.dart';
+import 'main.dart';
 
 ////////////////////
 ///   UI State   ///
@@ -145,6 +147,7 @@ class ProfileInfoState extends ChangeNotifier {
             status: contact["status"],
             imagePath: contact["picture"],
             isBlocked: contact["authorization"] == "blocked",
+            isInvitation: contact["authorization"] == "unknown",
             savePeerHistory: contact["saveConversationHistory"],
             numMessages: contact["numMessages"],
             numUnread: contact["numUnread"]);
@@ -271,6 +274,41 @@ class ContactInfoState extends ChangeNotifier {
     notifyListeners();
   }
 }
+
+
+class MessageState extends ChangeNotifier {
+  final String profileOnion;
+  final String contactHandle;
+  final int messageIndex;
+  String _message;
+  String _timestamp;
+  bool _ackd = false;
+
+  MessageState({
+    BuildContext context,
+    this.profileOnion,
+    this.contactHandle,
+    this.messageIndex,
+  }) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.GetMessage(profileOnion, contactHandle, messageIndex).then((jsonMessage) {
+      dynamic messageWrapper = jsonDecode(jsonMessage);
+      dynamic message = jsonDecode(messageWrapper['Message']);
+      this._message = message['d'];
+      this._timestamp = messageWrapper['Timestamp'];
+      this._ackd = messageWrapper['Acknowledged'];
+    });
+  }
+
+  get message => this._message;
+  get timestamp => this._timestamp;
+  get ackd => this._ackd;
+
+  set ackd(bool newVal) {
+    this._ackd = newVal;
+    notifyListeners();
+  }
+}
+
 
 /////////////
 ///  ACN  ///

@@ -10,17 +10,51 @@ class MessageList extends StatefulWidget {
 }
 
 class _MessageListState extends State<MessageList> {
+  ScrollController ctrlr1 = ScrollController();
+  int lastMessageCount = 0;
+  double lastMaxScroll = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom(true));
+  }
+
+  void _scrollToBottom(bool force) {
+    if (ctrlr1.hasClients) {
+      if (force || Provider.of<ContactInfoState>(context, listen: false).totalMessages > lastMessageCount) {
+        if (ctrlr1.position.pixels == lastMaxScroll) {
+          ctrlr1.jumpTo(ctrlr1.position.maxScrollExtent);
+        }
+
+        setState(() {
+          lastMessageCount = Provider.of<ContactInfoState>(context, listen: false).totalMessages;
+          lastMaxScroll = ctrlr1.position.maxScrollExtent;
+        });
+      }
+    } else {
+      setState(() => null);
+    }
+  }
+
   @override
   Widget build(BuildContext outerContext) {
-    return ListView.builder(
-      itemCount: Provider.of<ContactInfoState>(context).totalMessages,
-      itemBuilder: (context, index) {
-        return MessageBubble(
-          profile: Provider.of<ProfileInfoState>(outerContext),
-          contactOnion: Provider.of<ContactInfoState>(outerContext).onion,
-          messageIndex: index,
-        );
-      },
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom(false));
+    return Card(child: Scrollbar(
+      isAlwaysShown: true,
+      controller: ctrlr1,
+      child: ListView.builder(
+        controller: ctrlr1,
+        itemCount: Provider.of<ContactInfoState>(context).totalMessages,
+        itemBuilder: (context, index) {
+          return ChangeNotifierProvider(create: (_) => MessageState(
+              context: context,
+              profileOnion: Provider.of<ProfileInfoState>(outerContext).onion,
+              contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
+              messageIndex: index,
+          ), child: MessageBubble());
+        },
+      ),
+    ));
   }
 }

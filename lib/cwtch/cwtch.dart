@@ -8,10 +8,19 @@ abstract class Cwtch {
   void CreateProfile(String nick, String pass);
   // ignore: non_constant_identifier_names
   void LoadProfiles(String pass);
+
+  // todo: remove these
   // ignore: non_constant_identifier_names
   void SendProfileEvent(String onion, String jsonEvent);
   // ignore: non_constant_identifier_names
   void SendAppEvent(String jsonEvent);
+
+  // ignore: non_constant_identifier_names
+  void AcceptContact(String profileOnion, String contactHandle);
+  // ignore: non_constant_identifier_names
+  void BlockContact(String profileOnion, String contactHandle);
+  // ignore: non_constant_identifier_names
+  void DebugResetContact(String profileOnion, String contactHandle);
 
   // ignore: non_constant_identifier_names
   Future<String> ACNEvents();
@@ -27,6 +36,8 @@ abstract class Cwtch {
   Future<String> GetMessage(String profile, String handle, int index);
   // ignore: non_constant_identifier_names
   Future<String> GetMessages(String profile, String handle, int start, int end);
+  // ignore: non_constant_identifier_names
+  void SendMessage(String profile, String handle, String message);
 
   void dispose();
 }

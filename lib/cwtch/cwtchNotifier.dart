@@ -28,25 +28,34 @@ class CwtchNotifier {
         ));
         break;
       case "PeerCreated":
-        print("xx peercreated $data");
         profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
               profileOnion: data["ProfileOnion"],
               onion: data["RemotePeer"],
               nickname: data["nick"],
               status: data["status"],
               imagePath: data["picture"],
+              isBlocked: data["authorization"] == "blocked",
+              isInvitation: data["authorization"] == "unknown",
+              savePeerHistory: data["saveConversationHistory"],
+              numMessages: int.parse(data["numMessages"]),
+              numUnread: int.parse(data["unread"]),
             ));
         break;
       case "PeerStateChange":
         ContactInfoState contact = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]);
-        if (contact == null) {
-          //todo: stopgap, as lc-g is supposed to handle this
-          print("PSC -> adding " + data["ProfileOnion"] + " :: " + data["RemotePeer"]);
-          profileCN.getProfile(data["ProfileOnion"]).contactList.add(
-              ContactInfoState(profileOnion: data["ProfileOnion"], onion: data["RemotePeer"], nickname: data["name"], status: data["ConnectionState"], isBlocked: data["authorization"] == "blocked"));
-        } else {
-          contact.status = data["ConnectionState"];
+        if (contact != null) {
+          if (data["ConnectionState"] != null) {
+            contact.status = data["ConnectionState"];
+          }
+          if (data["authorization"] != null) {
+            contact.isInvitation = data["authorization"] == "unknown";
+            contact.isBlocked = data["authorization"] == "blocked";
+          }
         }
+        break;
+      case "NewMessageFromPeer":
+        profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).unreadMessages++;
+        profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
         break;
       case "AppError":
         print("New App Error: $data");

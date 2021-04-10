@@ -19,6 +19,9 @@ typedef StartCwtchFn = void Function(Pointer<Utf8> dir, int len, Pointer<Utf8> t
 typedef void_from_string_string_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
 typedef VoidFromStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
 
+typedef void_from_string_string_string_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
+typedef VoidFromStringStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int, Pointer<Utf8>, int);
+
 typedef access_cwtch_eventbus_function = Void Function();
 typedef NextEventFn = void Function();
 
@@ -248,5 +251,50 @@ class CwtchFfi implements Cwtch {
     final SendAppBusEvent = sendAppBusEvent.asFunction<StringFn>();
     final utf8json = json.toNativeUtf8();
     SendAppBusEvent(utf8json, utf8json.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void AcceptContact(String profileOnion, String contactHandle) {
+    var acceptContact = library.lookup<NativeFunction<string_string_to_void_function>>("c_AcceptContact");
+    // ignore: non_constant_identifier_names
+    final AcceptContact = acceptContact.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = contactHandle.toNativeUtf8();
+    AcceptContact(u1, u1.length, u2, u2.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void BlockContact(String profileOnion, String contactHandle) {
+    var blockContact = library.lookup<NativeFunction<string_string_to_void_function>>("c_BlockContact");
+    // ignore: non_constant_identifier_names
+    final BlockContact = blockContact.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = contactHandle.toNativeUtf8();
+    BlockContact(u1, u1.length, u2, u2.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void DebugResetContact(String profileOnion, String contactHandle) {
+    var debugResetContact = library.lookup<NativeFunction<string_string_to_void_function>>("c_DebugResetContact");
+    // ignore: non_constant_identifier_names
+    final DebugResetContact = debugResetContact.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = contactHandle.toNativeUtf8();
+    DebugResetContact(u1, u1.length, u2, u2.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void SendMessage(String profileOnion, String contactHandle, String message) {
+    var sendMessage = library.lookup<NativeFunction<void_from_string_string_string_function>>("c_SendMessage");
+    // ignore: non_constant_identifier_names
+    final SendMessage = sendMessage.asFunction<VoidFromStringStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = contactHandle.toNativeUtf8();
+    final u3 = message.toNativeUtf8();
+    SendMessage(u1, u1.length, u2, u2.length, u3, u3.length);
   }
 }

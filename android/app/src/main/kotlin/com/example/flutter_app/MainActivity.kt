@@ -127,6 +127,27 @@ class MainActivity: FlutterActivity() {
                 val end = (call.argument("end") as? Long) ?: 0;
                 result.success(Cwtch.getMessages(profile, handle, start, end))
             }
+            "AcceptContact" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val handle = (call.argument("handle") as? String) ?: "";
+                Cwtch.acceptContact(profile, handle);
+            }
+            "BlockContact" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val handle = (call.argument("handle") as? String) ?: "";
+                Cwtch.blockContact(profile, handle);
+            }
+            "DebugResetContact" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val handle = (call.argument("handle") as? String) ?: "";
+                Cwtch.debugResetContact(profile, handle);
+            }
+            "SendMessage" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val handle = (call.argument("handle") as? String) ?: "";
+                val message = (call.argument("message") as? String) ?: "";
+                Cwtch.sendMessage(profile, handle, message);
+            }
             "SendProfileEvent" -> {
                 val onion = (call.argument("onion") as? String) ?: "";
                 val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
