@@ -16,9 +16,11 @@ class MessageView extends StatefulWidget {
 
 class _MessageViewState extends State<MessageView> {
   final ctrlrCompose = TextEditingController();
+  final focusNode = FocusNode();
 
   @override
   void dispose() {
+    focusNode.dispose();
     ctrlrCompose.dispose();
     super.dispose();
   }
@@ -65,13 +67,14 @@ class _MessageViewState extends State<MessageView> {
     ));
   }
 
-  void _sendMessage() {
+  void _sendMessage([String ignoredParam]) {
     ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
     Provider.of<FlwtchState>(context, listen:false).cwtch.SendMessage(
         Provider.of<ContactInfoState>(context, listen:false).profileOnion,
         Provider.of<ContactInfoState>(context, listen:false).onion,
         jsonEncode(cm));
     ctrlrCompose.clear();
+    focusNode.requestFocus();
     Provider.of<ContactInfoState>(context, listen:false).totalMessages++;
   }
 
@@ -79,33 +82,48 @@ class _MessageViewState extends State<MessageView> {
     return Container(
       color: Opaque.current().backgroundMainColor(),
       height: 100,
+      padding: EdgeInsets.all(8.0),
       child: Row(
         children: <Widget>[
-          Expanded(child: TextField(controller: ctrlrCompose)),
+          Expanded(child: TextField(
+              controller: ctrlrCompose,
+              focusNode: focusNode,
+              textInputAction: TextInputAction.send,
+              onSubmitted: _sendMessage,
+          )),
           SizedBox(
-            width: 100,
+            width: 90,
             height: 80,
             child: Column(children: <Widget>[
-              ElevatedButton(
+              Padding(padding: EdgeInsets.fromLTRB(2, 2, 2, 2), child: ElevatedButton(
                 child: Icon(Icons.send, color: Opaque.current().mainTextColor()),
                 style: ButtonStyle(
+                  fixedSize: MaterialStateProperty.all(Size(86, 40)),
                   backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
                 ),
                 onPressed: _sendMessage,
-              ),
+              )),
               Row(children: <Widget>[
-                SizedBox(
-                    width: 45,
+                Padding(padding: EdgeInsets.all(2), child: SizedBox(
+                    width: 41,
                     child: ElevatedButton(
                       child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor()),
+                      style: ButtonStyle(
+                        fixedSize: MaterialStateProperty.all(Size(41, 40)),
+                        backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+                      ),
                       onPressed: placeHolder,
-                    )),
-                SizedBox(
-                    width: 45,
+                    ))),
+                Padding(padding: EdgeInsets.all(2), child: SizedBox(
+                    width: 41,
                     child: ElevatedButton(
                       child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor()),
+                      style: ButtonStyle(
+                        fixedSize: MaterialStateProperty.all(Size(41, 40)),
+                        backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+                      ),
                       onPressed: placeHolder,
-                    )),
+                    ))),
               ])
             ]),
           ),

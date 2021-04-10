@@ -120,21 +120,25 @@ class CwtchGomobile implements Cwtch {
   void dispose() => {};
 
   @override
+  // ignore: non_constant_identifier_names
   void AcceptContact(String profileOnion, String contactHandle) {
     cwtchPlatform.invokeMethod("AcceptContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void BlockContact(String profileOnion, String contactHandle) {
     cwtchPlatform.invokeMethod("BlockContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void DebugResetContact(String profileOnion, String contactHandle) {
     cwtchPlatform.invokeMethod("DebugResetContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void SendMessage(String profileOnion, String contactHandle, String message) {
     cwtchPlatform.invokeMethod("SendMessage", {"ProfileOnion": profileOnion, "handle": contactHandle, "message": message});
   }
