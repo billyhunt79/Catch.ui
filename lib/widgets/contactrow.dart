@@ -72,6 +72,7 @@ class _ContactRowState extends State<ContactRow> {
     );
   }
 
+
   void _btnApprove() {
     Provider.of<FlwtchState>(context, listen: false).cwtch.AcceptContact(
         Provider.of<ContactInfoState>(context, listen: false).profileOnion,
