@@ -73,6 +73,7 @@ class _MessageViewState extends State<MessageView> {
         .cwtch
         .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, jsonEncode(cm));
     ctrlrCompose.clear();
+    focusNode.requestFocus();
     Provider.of<ContactInfoState>(context, listen: false).totalMessages++;
   }
 
