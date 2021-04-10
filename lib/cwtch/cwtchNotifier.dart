@@ -20,12 +20,7 @@ class CwtchNotifier {
   void handleMessage(String type, dynamic data) {
     switch (type) {
       case "NewPeer":
-        profileCN.add(ProfileInfoState(
-          onion: data["Identity"],
-          nickname: data["name"],
-          imagePath: data["picture"],
-          contactsJson: data["ContactsJson"],
-        ));
+        profileCN.add(ProfileInfoState(onion: data["Identity"], nickname: data["name"], imagePath: data["picture"], contactsJson: data["ContactsJson"], online: data["Online"] == "true"));
         break;
       case "PeerCreated":
         profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
@@ -63,6 +58,17 @@ class CwtchNotifier {
         break;
       case "UpdateGlobalSettings":
         settings.handleUpdate(jsonDecode(data["Data"]));
+        break;
+      case "SetAttribute":
+        if (data["Key"] == "public.name") {
+          profileCN.getProfile(data["ProfileOnion"]).nickname = data["Data"];
+        } else {
+          print("unhandled set attribute event: $type");
+        }
+        break;
+      case "NetworkError":
+        var isOnline = data["Status"] == "Success";
+        profileCN.getProfile(data["ProfileOnion"]).isOnline = isOnline;
         break;
       default:
         print("unhandled event: $type");

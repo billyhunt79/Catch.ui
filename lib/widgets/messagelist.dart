@@ -40,19 +40,22 @@ class _MessageListState extends State<MessageList> {
   @override
   Widget build(BuildContext outerContext) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom(false));
-    return Card(child: Scrollbar(
+    return Card(
+        child: Scrollbar(
       isAlwaysShown: true,
       controller: ctrlr1,
       child: ListView.builder(
         controller: ctrlr1,
         itemCount: Provider.of<ContactInfoState>(context).totalMessages,
         itemBuilder: (context, index) {
-          return ChangeNotifierProvider(create: (_) => MessageState(
-              context: context,
-              profileOnion: Provider.of<ProfileInfoState>(outerContext).onion,
-              contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
-              messageIndex: index,
-          ), child: MessageBubble());
+          return ChangeNotifierProvider(
+              create: (_) => MessageState(
+                    context: context,
+                    profileOnion: Provider.of<ProfileInfoState>(outerContext).onion,
+                    contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
+                    messageIndex: index,
+                  ),
+              child: MessageBubble());
         },
       ),
     ));

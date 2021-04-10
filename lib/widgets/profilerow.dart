@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_app/views/addeditprofileview.dart';
 import 'package:flutter_app/views/contactsview.dart';
 import 'package:flutter_app/views/doublecolview.dart';
+import 'package:flutter_app/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -19,63 +20,66 @@ class _ProfileRowState extends State<ProfileRow> {
   @override
   Widget build(BuildContext context) {
     var profile = Provider.of<ProfileInfoState>(context);
-    return ListTile(
-      leading: SizedBox(
-        width: 60,
-        height: 60,
-        child: ClipOval(
-          child: SizedBox(
-              width: 60,
-              height: 60,
-              child: Container(
-                  color: Colors.white,
-                  width: 60,
-                  height: 60,
-                  child: Image(
-                    excludeFromSemantics: true,
-                    image: AssetImage("assets/" + profile.imagePath),
-                    width: 50,
-                    height: 50,
-                  ))),
-        ),
-      ),
+    return Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Padding(
+                  padding: const EdgeInsets.all(2.0), //border size
+                  child: ProfileImage(
+                      diameter: 64.0,
+                      imagePath: profile.imagePath,
+                      border: profile.isOnline ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor())),
+              Expanded(
+                  child: Column(
+                children: [
+                  Text(
+                    profile.nickname,
+                    semanticsLabel: profile.nickname,
+                    style: Provider.of<FlwtchState>(context).biggerFont,
+                    softWrap: true,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  ExcludeSemantics(
+                      child: Text(
+                    profile.onion,
+                    softWrap: true,
+                    overflow: TextOverflow.ellipsis,
+                  ))
+                ],
+              )),
+              IconButton(
+                enableFeedback: true,
+                tooltip: AppLocalizations.of(context).editProfile + " " + profile.nickname,
+                icon: Icon(Icons.create, color: Provider.of<Settings>(context).current().mainTextColor()),
+                onPressed: () {
+                  _pushAddEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath);
+                },
+              )
+            ],
+          ),
+          onTap: () {
+            setState(() {
+              var flwtch = Provider.of<FlwtchState>(context, listen: false);
+              flwtch.cwtch.SelectProfile(profile.onion);
+              flwtch.setState(() {
+                flwtch.selectedProfile = profile;
+                flwtch.selectedConversation = "";
+              });
 
-      title: Text(
-        profile.nickname,
-        semanticsLabel: profile.nickname,
-        style: Provider.of<FlwtchState>(context).biggerFont,
-      ),
-      subtitle: ExcludeSemantics(child: Text(profile.onion)),
-
-      trailing: IconButton(
-        enableFeedback: true,
-        tooltip: AppLocalizations.of(context).editProfile + " " + profile.nickname,
-        icon: Icon(Icons.create, color: Provider.of<Settings>(context).current().mainTextColor()),
-        onPressed: () {
-          _pushAddEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath);
-        },
-      ), //(nb: Icons.create is a pencil and we use it for "edit", not create)
-
-      onTap: () {
-        setState(() {
-          var flwtch = Provider.of<FlwtchState>(context, listen: false);
-          flwtch.cwtch.SelectProfile(profile.onion);
-          flwtch.setState(() {
-            flwtch.selectedProfile = profile;
-            flwtch.selectedConversation = "";
-          });
-
-          switch (flwtch.columns.length) {
-            case 1:
-              _pushContactList(profile, false);
-              break;
-            case 2:
-              _pushContactList(profile, true);
-              break;
-          } // case 3: handled by TripleColumnView
-        });
-      },
-    );
+              switch (flwtch.columns.length) {
+                case 1:
+                  _pushContactList(profile, false);
+                  break;
+                case 2:
+                  _pushContactList(profile, true);
+                  break;
+              } // case 3: handled by TripleColumnView
+            });
+          },
+        ));
   }
 
   void _pushContactList(ProfileInfoState profile, bool includeDoublePane) {
