@@ -5,13 +5,14 @@ import 'package:provider/provider.dart';
 import '../settings.dart';
 
 class ProfileImage extends StatefulWidget {
-  ProfileImage({this.imagePath, this.diameter, this.border, this.badgeCount, this.badgeColor, this.badgeTextColor});
+  ProfileImage({this.imagePath, this.diameter, this.border, this.badgeCount, this.badgeColor, this.badgeTextColor, this.maskOut = false});
   final double diameter;
   final String imagePath;
   final Color border;
   final int badgeCount;
   final Color badgeColor;
   final Color badgeTextColor;
+  final bool maskOut;
 
   @override
   _ProfileImageState createState() => _ProfileImageState();
@@ -35,7 +36,11 @@ class _ProfileImageState extends State<ProfileImage> {
                         image: AssetImage("assets/" + widget.imagePath),
                         filterQuality: FilterQuality.medium,
                         // We need some theme specific blending here...we might want to consider making this a theme level attribute
-                        colorBlendMode: Provider.of<Settings>(context).theme == Opaque.dark ? BlendMode.softLight : BlendMode.darken,
+                        colorBlendMode: !widget.maskOut
+                            ? Provider.of<Settings>(context).theme == Opaque.dark
+                                ? BlendMode.softLight
+                                : BlendMode.darken
+                            : BlendMode.srcOut,
                         color: Provider.of<Settings>(context).theme.backgroundHilightElementColor(),
                         isAntiAlias: true,
                         width: widget.diameter,
