@@ -24,6 +24,9 @@ class _ContactRowState extends State<ContactRow> {
             Padding(
               padding: const EdgeInsets.all(2.0), //border size
               child: ProfileImage(
+                  badgeCount: contact.unreadMessages,
+                  badgeColor: Provider.of<Settings>(context).theme.portraitContactBadgeColor(),
+                  badgeTextColor: Provider.of<Settings>(context).theme.portraitContactBadgeTextColor(),
                   diameter: 64.0,
                   imagePath: contact.imagePath,
                   border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor()),
@@ -58,14 +61,13 @@ class _ContactRowState extends State<ContactRow> {
                       )
                     ])
                   : (contact.isBlocked != null && contact.isBlocked
-                  ? IconButton(
-                    padding: EdgeInsets.zero,
-                    iconSize: 16,
-                    icon: Icon(Icons.block, color: Opaque.current().mainTextColor()),
-                    onPressed: (){},
-                  )
-                  : Text(contact.unreadMessages.toString())
-                  ),
+                      ? IconButton(
+                          padding: EdgeInsets.zero,
+                          iconSize: 16,
+                          icon: Icon(Icons.block, color: Opaque.current().mainTextColor()),
+                          onPressed: () {},
+                        )
+                      : Text(contact.unreadMessages.toString())),
             ),
           ]),
           onTap: () {

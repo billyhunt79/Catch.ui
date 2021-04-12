@@ -29,6 +29,9 @@ class _ProfileRowState extends State<ProfileRow> {
               Padding(
                   padding: const EdgeInsets.all(2.0), //border size
                   child: ProfileImage(
+                      badgeCount: 0,
+                      badgeColor: Provider.of<Settings>(context).theme.portraitProfileBadgeColor(),
+                      badgeTextColor: Provider.of<Settings>(context).theme.portraitProfileBadgeTextColor(),
                       diameter: 64.0,
                       imagePath: profile.imagePath,
                       border: profile.isOnline ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor())),
