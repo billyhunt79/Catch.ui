@@ -1362,6 +1362,13 @@ ThemeData mkThemeData(Settings opaque) {
           overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
           padding: MaterialStateProperty.all(EdgeInsets.all(20))),
     ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ButtonStyle(
+          backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
+          foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
+          overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
+          padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+    ),
     dialogTheme: DialogTheme(
         backgroundColor: opaque.current().backgroundPaneColor(),
         titleTextStyle: TextStyle(color: opaque.current().mainTextColor()),

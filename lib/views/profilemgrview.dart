@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_app/settings.dart';
+import 'package:flutter_app/widgets/passwordfield.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_app/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
@@ -94,32 +95,35 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         context: context,
         builder: (BuildContext context) {
           return Container(
-            height: 200, // bespoke value courtesy of the [TextField] docs
-            color: Colors.pink[50],
-            child: Center(
-                child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(AppLocalizations.of(context).enterProfilePassword),
-                TextField(
-                  obscureText: true,
-                  controller: ctrlrPassword,
-                  decoration: InputDecoration(
-                    border: OutlineInputBorder(),
-                    labelText: AppLocalizations.of(context).password1Label,
-                  ),
-                ),
-                ElevatedButton(
-                  child: Text(AppLocalizations.of(context).unlock, semanticsLabel: AppLocalizations.of(context).unlock),
-                  onPressed: () {
-                    Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
-                    Navigator.pop(context);
-                  },
-                ),
-              ],
-            )),
-          );
+              height: 200, // bespoke value courtesy of the [TextField] docs
+              child: Center(
+                child: Padding(
+                    padding: EdgeInsets.all(10.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(AppLocalizations.of(context).enterProfilePassword),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        CwtchPasswordField(
+                          controller: ctrlrPassword,
+                        ),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        ElevatedButton(
+                          child: Text(AppLocalizations.of(context).unlock, semanticsLabel: AppLocalizations.of(context).unlock),
+                          onPressed: () {
+                            Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
+                            ctrlrPassword.text = "";
+                            Navigator.pop(context);
+                          },
+                        ),
+                      ],
+                    )),
+              ));
         });
   }
 
