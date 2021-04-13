@@ -145,7 +145,7 @@ steps:
     commands:
       - git fetch --tags
       - git describe --tags > VERSION
-      - date +%G-%m-%d-%H-%M > BUILDDATE
+      - powershell -command "Get-Date -Format 'yyyy-MM-dd-HH-mm' >.\BUILDDATE"
   - name: build-windows
     image: openpriv/flutter-desktop:windows-dev
     commands:
