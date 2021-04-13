@@ -22,7 +22,7 @@ class _MessageBubbleState extends State<MessageBubble> {
           ),
         ),
         child: ListTile(
-          title: Text(
+          title: SelectableText(
             Provider.of<MessageState>(context).message,
             textAlign: TextAlign.left,
           ),
