@@ -83,6 +83,7 @@ flutter:
 
   assets:
     - assets/
+    - assets/core/
     - assets/profiles/
 
   # To add custom fonts to your application, add a fonts section here,

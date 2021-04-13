@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter_app/torstatus.dart';
+
 import '../errorHandler.dart';
 import '../model.dart';
 import '../settings.dart';
@@ -11,11 +13,13 @@ class CwtchNotifier {
   ProfileListState profileCN;
   Settings settings;
   ErrorHandler error;
+  TorStatus torStatus;
 
-  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN) {
+  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN) {
     profileCN = pcn;
     settings = settingsCN;
     error = errorCN;
+    torStatus = torStatusCN;
   }
 
   void handleMessage(String type, dynamic data) {
@@ -75,6 +79,7 @@ class CwtchNotifier {
         break;
       case "ACNStatus":
         print("acn status: $data");
+        torStatus.handleUpdate(int.parse(data["Progress"]), data["Status"]);
         break;
       default:
         print("unhandled event: $type");

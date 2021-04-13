@@ -297,4 +297,11 @@ class CwtchFfi implements Cwtch {
     final u3 = message.toNativeUtf8();
     SendMessage(u1, u1.length, u2, u2.length, u3, u3.length);
   }
+
+  @override
+  void ResetTor() {
+    var resetTor = library.lookup<NativeFunction<Void Function()>>("c_ResetTor");
+    final ResetTor = resetTor.asFunction<void Function()>();
+    ResetTor();
+  }
 }

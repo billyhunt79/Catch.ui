@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_app/settings.dart';
+import 'package:flutter_app/views/torstatusview.dart';
 import 'package:flutter_app/widgets/passwordfield.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_app/widgets/profilerow.dart';
@@ -34,6 +35,13 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       appBar: AppBar(
         title: Text(AppLocalizations.of(context).titleManageProfiles),
         actions: [
+          IconButton(
+              icon: Image(
+                image: AssetImage("assets/core/Tor_icon.png"),
+                filterQuality: FilterQuality.low,
+                isAntiAlias: false,
+              ),
+              onPressed: _pushTorStatus),
           IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
           IconButton(
             icon: Icon(Icons.lock_open),
@@ -70,6 +78,17 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         return Provider(
           create: (_) => Provider.of<FlwtchState>(context, listen: false),
           child: GlobalSettingsView(),
+        );
+      },
+    ));
+  }
+
+  void _pushTorStatus() {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (BuildContext context) {
+        return Provider(
+          create: (_) => Provider.of<FlwtchState>(context, listen: false),
+          child: TorStatusView(),
         );
       },
     ));

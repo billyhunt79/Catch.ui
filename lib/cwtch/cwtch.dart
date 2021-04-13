@@ -9,6 +9,9 @@ abstract class Cwtch {
   // ignore: non_constant_identifier_names
   void LoadProfiles(String pass);
 
+  // ignore: non_constant_identifier_names
+  void ResetTor();
+
   // todo: remove these
   // ignore: non_constant_identifier_names
   void SendProfileEvent(String onion, String jsonEvent);
