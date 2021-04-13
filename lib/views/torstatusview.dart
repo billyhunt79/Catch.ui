@@ -45,7 +45,12 @@ class _TorStatusView extends State<TorStatusView> {
                     child: Column(children: [
                       ListTile(
                         leading: Image(
-                          image: AssetImage("assets/core/Tor_icon.png"),
+                          image: AssetImage(torStatus.progress == 100 ? "assets/core/Tor_icon.png" : "assets/core/Tor_icon_error.png"),
+                          filterQuality: FilterQuality.low,
+                          isAntiAlias: false,
+                          // Color the onion per the text color...
+                          color: Provider.of<Settings>(context).theme.mainTextColor(),
+                          colorBlendMode: BlendMode.srcIn,
                         ),
                         title: Text("Tor Status"),
                         subtitle: Text(torStatus.progress == 100 ? AppLocalizations.of(context).networkStatusOnline : torStatus.status),

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_app/settings.dart';
+import 'package:flutter_app/torstatus.dart';
 import 'package:flutter_app/views/torstatusview.dart';
 import 'package:flutter_app/widgets/passwordfield.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -37,9 +38,11 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         actions: [
           IconButton(
               icon: Image(
-                image: AssetImage("assets/core/Tor_icon.png"),
+                image: AssetImage(Provider.of<TorStatus>(context).progress == 100 ? "assets/core/Tor_icon.png" : "assets/core/Tor_icon_error.png"),
                 filterQuality: FilterQuality.low,
                 isAntiAlias: false,
+                color: Provider.of<Settings>(context).theme.mainTextColor(),
+                colorBlendMode: BlendMode.srcIn,
               ),
               onPressed: _pushTorStatus),
           IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
@@ -86,8 +89,8 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   void _pushTorStatus() {
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (BuildContext context) {
-        return Provider(
-          create: (_) => Provider.of<FlwtchState>(context, listen: false),
+        return MultiProvider(
+          providers: [Provider.value(value: Provider.of<FlwtchState>(context))],
           child: TorStatusView(),
         );
       },

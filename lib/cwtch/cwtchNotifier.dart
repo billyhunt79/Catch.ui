@@ -39,7 +39,7 @@ class CwtchNotifier {
               savePeerHistory: data["saveConversationHistory"],
               numMessages: int.parse(data["numMessages"]),
               numUnread: int.parse(data["unread"]),
-              lastMessageTime: DateTime.now(),//show at the top of the contact list even if no messages yet
+              lastMessageTime: DateTime.now(), //show at the top of the contact list even if no messages yet
             ));
         break;
       case "PeerStateChange":
