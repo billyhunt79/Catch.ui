@@ -106,7 +106,7 @@ class ContactListState extends ChangeNotifier {
       if (a.lastMessageTime == null && b.lastMessageTime == null) return 0;
       if (a.lastMessageTime == null) return 1;
       if (b.lastMessageTime == null) return -1;
-      return a.lastMessageTime.compareTo(b.lastMessageTime);
+      return b.lastMessageTime.compareTo(a.lastMessageTime);
     });
     //<todo> if(changed) {
     notifyListeners();
@@ -145,7 +145,6 @@ class ProfileInfoState extends ChangeNotifier {
     if (contactsJson != null && contactsJson != "" && contactsJson != "null") {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
-        print(contact["lastMsgTime"]);
         return ContactInfoState(
             profileOnion: this.onion,
             onion: contact["onion"],
@@ -157,7 +156,7 @@ class ProfileInfoState extends ChangeNotifier {
             savePeerHistory: contact["saveConversationHistory"],
             numMessages: contact["numMessages"],
             numUnread: contact["numUnread"],
-            lastMessageTime: DateTime.tryParse(contact["lastMsgTime"]));
+            lastMessageTime: DateTime.fromMillisecondsSinceEpoch(1000 * int.parse(contact["lastMsgTime"])));
       }));
 
       // dummy set to invoke sort-on-load
