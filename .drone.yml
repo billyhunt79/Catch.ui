@@ -1,7 +1,7 @@
 ---
 kind: pipeline
 type: docker
-name: default
+name: linux-android-test
 
 steps:
   - name: fetch
@@ -128,3 +128,33 @@ trigger:
   event:
     - push
     - pull_request
+
+
+---
+kind: pipeline
+type: docker
+name: windows
+
+platform:
+  os: windows
+  version: 1809
+
+steps:
+  - name: fetch
+      image: openpriv/flutter-desktop:windows-dev
+      commands:
+        - git fetch --tags
+        - git describe --tags > VERSION
+        - date +%G-%m-%d-%H-%M > BUILDDATE
+  - name: build-windows
+      image: openpriv/flutter-desktop:windows-dev
+      commands:
+        - flutter pub get
+        - mkdir deploy
+        - flutter build windows
+
+trigger:
+  repo: flutter/flutter_app
+  branch: trunk
+  event:
+    - push
