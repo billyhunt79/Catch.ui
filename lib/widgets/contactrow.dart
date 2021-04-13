@@ -89,7 +89,7 @@ class _ContactRowState extends State<ContactRow> {
           return MultiProvider(
             providers: [
               ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
-              ChangeNotifierProvider.value(value: Provider.of<ContactInfoState>(context)),
+              ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(handle)),
             ],
             child: MessageView(),
           );

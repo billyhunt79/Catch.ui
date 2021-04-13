@@ -19,6 +19,14 @@ class _MessageViewState extends State<MessageView> {
   final focusNode = FocusNode();
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Provider.of<ContactInfoState>(context, listen: false).unreadMessages > 0) {
+      Provider.of<ContactInfoState>(context, listen: false).unreadMessages = 0;
+    }
+  }
+
+  @override
   void dispose() {
     focusNode.dispose();
     ctrlrCompose.dispose();

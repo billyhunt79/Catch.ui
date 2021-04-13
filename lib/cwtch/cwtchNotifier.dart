@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import '../errorHandler.dart';
 import '../model.dart';
@@ -34,6 +35,7 @@ class CwtchNotifier {
               savePeerHistory: data["saveConversationHistory"],
               numMessages: int.parse(data["numMessages"]),
               numUnread: int.parse(data["unread"]),
+              lastMessageTime: DateTime.now(),//show at the top of the contact list even if no messages yet
             ));
         break;
       case "PeerStateChange":
@@ -51,6 +53,7 @@ class CwtchNotifier {
       case "NewMessageFromPeer":
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).unreadMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
+        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
         break;
       case "AppError":
         print("New App Error: $data");
@@ -69,6 +72,9 @@ class CwtchNotifier {
       case "NetworkError":
         var isOnline = data["Status"] == "Success";
         profileCN.getProfile(data["ProfileOnion"]).isOnline = isOnline;
+        break;
+      case "ACNStatus":
+        print("acn status: $data");
         break;
       default:
         print("unhandled event: $type");
