@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_app/views/messageview.dart';
 import 'package:flutter_app/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../main.dart';
 import '../model.dart';
-import '../opaque.dart';
 import '../settings.dart';
+import 'package:intl/intl.dart';
 
 class ContactRow extends StatefulWidget {
   @override
@@ -33,17 +34,20 @@ class _ContactRowState extends State<ContactRow> {
                   border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor()),
             ),
             Expanded(
-                child: Column(
-              children: [
-                Text(
-                  contact.nickname, //(contact.isInvitation ? "invite " : "non-invite ") + (contact.isBlocked ? "blokt" : "nonblokt"),//
-                  style: Provider.of<FlwtchState>(context).biggerFont,
-                  softWrap: true,
-                  overflow: TextOverflow.visible,
-                ),
-                Text(contact.status),
-              ],
-            )),
+                child: Padding(
+                    padding: EdgeInsets.all(10.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          contact.nickname, //(contact.isInvitation ? "invite " : "non-invite ") + (contact.isBlocked ? "blokt" : "nonblokt"),//
+                          style: Provider.of<FlwtchState>(context).biggerFont,
+                          softWrap: true,
+                          overflow: TextOverflow.visible,
+                        ),
+                        Text(contact.onion),
+                      ],
+                    ))),
             Padding(
               padding: const EdgeInsets.all(5.0),
               child: contact.isInvitation != null && contact.isInvitation
@@ -51,13 +55,13 @@ class _ContactRowState extends State<ContactRow> {
                       IconButton(
                         padding: EdgeInsets.zero,
                         iconSize: 16,
-                        icon: Icon(Icons.favorite, color: Opaque.current().mainTextColor()),
+                        icon: Icon(Icons.favorite, color: Provider.of<Settings>(context).theme.mainTextColor()),
                         onPressed: _btnApprove,
                       ),
                       IconButton(
                         padding: EdgeInsets.zero,
                         iconSize: 16,
-                        icon: Icon(Icons.delete, color: Opaque.current().mainTextColor()),
+                        icon: Icon(Icons.delete, color: Provider.of<Settings>(context).theme.mainTextColor()),
                         onPressed: _btnReject,
                       )
                     ])
@@ -65,10 +69,10 @@ class _ContactRowState extends State<ContactRow> {
                       ? IconButton(
                           padding: EdgeInsets.zero,
                           iconSize: 16,
-                          icon: Icon(Icons.block, color: Opaque.current().mainTextColor()),
+                          icon: Icon(Icons.block, color: Provider.of<Settings>(context).theme.mainTextColor()),
                           onPressed: () {},
                         )
-                      : Text(contact.unreadMessages.toString())),
+                      : Text(dateToNiceString(contact.lastMessageTime))),
             ),
           ]),
           onTap: () {
@@ -108,5 +112,12 @@ class _ContactRowState extends State<ContactRow> {
     Provider.of<FlwtchState>(context, listen: false)
         .cwtch
         .BlockContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion);
+  }
+
+  String dateToNiceString(DateTime date) {
+    if (date.millisecondsSinceEpoch == 0) {
+      return AppLocalizations.of(context).dateNever;
+    }
+    return DateFormat.yMd().add_jm().format(date.toLocal());
   }
 }
