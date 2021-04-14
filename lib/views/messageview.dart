@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
 import '../opaque.dart';
+import '../settings.dart';
 import '../widgets/messagelist.dart';
 
 class MessageView extends StatefulWidget {
@@ -87,7 +88,7 @@ class _MessageViewState extends State<MessageView> {
 
   Widget _buildComposeBox() {
     return Container(
-      color: Opaque.current().backgroundMainColor(),
+      color: Provider.of<Settings>(context).theme.backgroundMainColor(),
       height: 100,
       padding: EdgeInsets.all(8.0),
       child: Row(
@@ -106,10 +107,10 @@ class _MessageViewState extends State<MessageView> {
               Padding(
                   padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
                   child: ElevatedButton(
-                    child: Icon(Icons.send, color: Opaque.current().mainTextColor()),
+                    child: Icon(Icons.send, color: Provider.of<Settings>(context).theme.mainTextColor()),
                     style: ButtonStyle(
                       fixedSize: MaterialStateProperty.all(Size(86, 40)),
-                      backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+                      backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
                     ),
                     onPressed: _sendMessage,
                   )),
@@ -119,10 +120,10 @@ class _MessageViewState extends State<MessageView> {
                     child: SizedBox(
                         width: 41,
                         child: ElevatedButton(
-                          child: Icon(Icons.emoji_emotions_outlined, color: Opaque.current().mainTextColor()),
+                          child: Icon(Icons.emoji_emotions_outlined, color: Provider.of<Settings>(context).theme.mainTextColor()),
                           style: ButtonStyle(
                             fixedSize: MaterialStateProperty.all(Size(41, 40)),
-                            backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+                            backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
                           ),
                           onPressed: placeHolder,
                         ))),
@@ -131,10 +132,10 @@ class _MessageViewState extends State<MessageView> {
                     child: SizedBox(
                         width: 41,
                         child: ElevatedButton(
-                          child: Icon(Icons.attach_file, color: Opaque.current().mainTextColor()),
+                          child: Icon(Icons.attach_file, color: Provider.of<Settings>(context).theme.mainTextColor()),
                           style: ButtonStyle(
                             fixedSize: MaterialStateProperty.all(Size(41, 40)),
-                            backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
+                            backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
                           ),
                           onPressed: placeHolder,
                         ))),

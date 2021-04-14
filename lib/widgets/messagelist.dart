@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../model.dart';
-import 'messagebubble.dart';
+import '../settings.dart';
 import 'messagerow.dart';
 
 class MessageList extends StatefulWidget {
@@ -43,22 +43,31 @@ class _MessageListState extends State<MessageList> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom(false));
     return Card(
         child: Scrollbar(
-      isAlwaysShown: true,
-      controller: ctrlr1,
-      child: ListView.builder(
-        controller: ctrlr1,
-        itemCount: Provider.of<ContactInfoState>(context).totalMessages,
-        itemBuilder: (context, index) {
-          return ChangeNotifierProvider(
-              create: (_) => MessageState(
-                    context: context,
-                    profileOnion: Provider.of<ProfileInfoState>(outerContext).onion,
-                    contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
-                    messageIndex: index,
-                  ),
-              child: MessageRow());
-        },
-      ),
-    ));
+            isAlwaysShown: true,
+            controller: ctrlr1,
+            child: Container(
+              // Only show broken heart is the contact is offline...
+              decoration: Provider.of<ContactInfoState>(outerContext).status == "Authenticated"
+                  ? null
+                  : BoxDecoration(
+                      image: DecorationImage(
+                          fit: BoxFit.contain,
+                          image: AssetImage("assets/core/negative_heart_512px.png"),
+                          colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
+              child: ListView.builder(
+                controller: ctrlr1,
+                itemCount: Provider.of<ContactInfoState>(context).totalMessages,
+                itemBuilder: (context, index) {
+                  return ChangeNotifierProvider(
+                      create: (_) => MessageState(
+                            context: context,
+                            profileOnion: Provider.of<ProfileInfoState>(outerContext).onion,
+                            contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
+                            messageIndex: index,
+                          ),
+                      child: MessageRow());
+                },
+              ),
+            )));
   }
 }

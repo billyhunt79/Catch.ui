@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 
 import '../main.dart';
 import '../model.dart';
-import '../opaque.dart';
 import '../settings.dart';
 import 'messagebubble.dart';
 
@@ -20,8 +19,8 @@ class _MessageRowState extends State<MessageRow> {
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
 
     Widget wdgBubble = MessageBubble();
-    Widget wdgIcons = Icon(Icons.delete_forever_outlined, color: Opaque.current().dropShadowColor());
-    Widget wdgSpacer = Expanded(child:SizedBox(width: 60, height: 10));
+    Widget wdgIcons = Icon(Icons.delete_forever_outlined, color: Provider.of<Settings>(context).theme.dropShadowColor());
+    Widget wdgSpacer = Expanded(child: SizedBox(width: 60, height: 10));
     var widgetRow = <Widget>[];
 
     if (fromMe) {
@@ -36,8 +35,7 @@ class _MessageRowState extends State<MessageRow> {
           diameter: 48.0,
           imagePath: contact.imagePath,
           maskOut: contact.status != "Authenticated",
-          border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor()
-      );
+          border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor());
 
       widgetRow = <Widget>[
         wdgPortrait,
