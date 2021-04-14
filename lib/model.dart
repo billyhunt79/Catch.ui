@@ -307,7 +307,8 @@ class MessageState extends ChangeNotifier {
   final String contactHandle;
   final int messageIndex;
   String _message;
-  String _timestamp;
+  DateTime _timestamp;
+  String _senderOnion;
   bool _ackd = false;
 
   MessageState({
@@ -320,7 +321,9 @@ class MessageState extends ChangeNotifier {
       dynamic messageWrapper = jsonDecode(jsonMessage);
       dynamic message = jsonDecode(messageWrapper['Message']);
       this._message = message['d'];
-      this._timestamp = messageWrapper['Timestamp'];
+      this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
+      this._senderOnion = messageWrapper['PeerID'];
+      //update ackd last as it's changenotified
       this._ackd = messageWrapper['Acknowledged'];
     });
   }
@@ -328,6 +331,7 @@ class MessageState extends ChangeNotifier {
   get message => this._message;
   get timestamp => this._timestamp;
   get ackd => this._ackd;
+  get senderOnion => this._senderOnion;
 
   set ackd(bool newVal) {
     this._ackd = newVal;
