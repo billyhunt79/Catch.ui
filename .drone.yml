@@ -150,8 +150,8 @@ steps:
     image: openpriv/flutter-desktop:windows-dev
     commands:
       - flutter pub get
-      - mkdir deploy
       - flutter build windows
+      - mkdir deploy
 
 trigger:
   repo: flutter/flutter_app
