@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../model.dart';
 import 'messagebubble.dart';
+import 'messagerow.dart';
 
 class MessageList extends StatefulWidget {
   @override
@@ -55,7 +56,7 @@ class _MessageListState extends State<MessageList> {
                     contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
                     messageIndex: index,
                   ),
-              child: MessageBubble());
+              child: MessageRow());
         },
       ),
     ));
