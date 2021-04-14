@@ -157,6 +157,9 @@ class MainActivity: FlutterActivity() {
                 val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
                 Cwtch.sendAppEvent(jsonEvent);
             }
+            "ResetTor" -> {
+                Cwtch.resetTor();
+            }
             else -> result.notImplemented()
         }
     }

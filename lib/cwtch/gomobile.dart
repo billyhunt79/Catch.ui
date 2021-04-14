@@ -142,4 +142,10 @@ class CwtchGomobile implements Cwtch {
   void SendMessage(String profileOnion, String contactHandle, String message) {
     cwtchPlatform.invokeMethod("SendMessage", {"ProfileOnion": profileOnion, "handle": contactHandle, "message": message});
   }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void ResetTor() {
+    cwtchPlatform.invokeMethod("ResetTor", {});
+  }
 }
