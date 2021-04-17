@@ -144,7 +144,7 @@ steps:
     image: openpriv/flutter-desktop:windows-dev
     commands:
       - git fetch --tags
-      - git describe --tags > VERSION
+      - powershell -command "git describe --tags > VERSION"
       - powershell -command "Get-Date -Format 'yyyy-MM-dd-HH-mm' >.\BUILDDATE"
   - name: build-windows
     image: openpriv/flutter-desktop:windows-dev
