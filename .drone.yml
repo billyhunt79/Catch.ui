@@ -155,7 +155,7 @@ steps:
       - $Env:builddir = 'deploy\flwtch-win-'
       - $Env:builddir += type .\VERSION
       - $Env:builddir += '-'
-      - $Env:builddir += type .\BUILDDATA
+      - $Env:builddir += type .\BUILDDATE
       - mkdir deploy
       - move windows/runner/Release/ $Env:builddir
   - name: deploy-windows
