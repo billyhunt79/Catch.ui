@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_app/models/servers.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:collection';
@@ -32,16 +33,6 @@ class ContactModel {
   String imagePath;
 
   ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
-}
-
-//todo: delete
-class DanMessageModel {
-  // ignore: non_constant_identifier_names
-  String Timestamp;
-  // ignore: non_constant_identifier_names
-  bool Acknowledged;
-  // ignore: non_constant_identifier_names
-  String Message;
 }
 
 class ChatMessage {
@@ -123,6 +114,7 @@ class ContactListState extends ChangeNotifier {
 
 class ProfileInfoState extends ChangeNotifier {
   ContactListState _contacts = ContactListState();
+  ServerListState _servers = ServerListState();
   final String onion;
   String _nickname = "";
   String _imagePath = "";
@@ -135,6 +127,7 @@ class ProfileInfoState extends ChangeNotifier {
     imagePath = "",
     unreadMessages = 0,
     contactsJson = "",
+    serversJson = "",
     online = false,
   }) {
     this._nickname = nickname;
@@ -164,6 +157,20 @@ class ProfileInfoState extends ChangeNotifier {
         this._contacts.updateLastMessageTime(this._contacts._contacts.first.onion, this._contacts._contacts.first.lastMessageTime);
       }
     }
+
+    this.replaceServers(serversJson);
+  }
+
+  // Parse out the server list json into our server info state struct...
+  void replaceServers(String serversJson) {
+    if (serversJson != null && serversJson != "" && serversJson != "null") {
+      print("got servers $serversJson");
+      List<dynamic> servers = jsonDecode(serversJson);
+      this._servers.replace(servers.map((server) {
+        // TODO Keys...
+        return ServerInfoState(onion: server["onion"], status: server["status"]);
+      }));
+    }
   }
 
   //  Getters and Setters for Online Status
@@ -192,6 +199,7 @@ class ProfileInfoState extends ChangeNotifier {
   }
 
   ContactListState get contactList => this._contacts;
+  ServerListState get serverList => this._servers;
 
   @override
   void dispose() {
