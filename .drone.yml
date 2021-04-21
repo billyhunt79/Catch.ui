@@ -192,7 +192,7 @@ steps:
       port: 22
       target: /home/buildfiles/buildfiles/
       source:
-        - deploy/*
+        - deploy\\*
       strip_components: 1
 
 trigger:
