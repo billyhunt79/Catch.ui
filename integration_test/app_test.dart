@@ -5,11 +5,13 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
-import 'package:flutter_app/main.dart' as app;
+import 'package:flutter_app/main_test.dart' as app;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -17,21 +19,35 @@ void main() {
 }
 
 void _testMain() {
-  testWidgets('New profile pane smoke test', (WidgetTester tester) async {
+  testWidgets('Blocked message rejection test', (WidgetTester tester) async {
+    final String testerProfile = "mr roboto";
+    final String blockedProfile = "rudey";
+
+    // start the app and render a few frames
     app.main();
+    await tester.pump(); await tester.pump(); await tester.pump();
+    //await tester.pumpAndSettle();
 
-    await tester.pump();
-    await tester.pump();
-    await tester.pump();
-    //await tester.pumpAndSettle(Duration(seconds: 3), EnginePhase.sendSemanticsUpdate, Duration(seconds: 30));
+    for (var i = 0; i < 30; i++) {
+      print("$i pump");
+      await tester.pump();
+    }
 
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-    await tester.pump();
-    await tester.pump();
+    // log in to a profile with a blocked contact
+    await tester.tap(find.text(testerProfile));
+    await tester.pump(); await tester.pump(); await tester.pump();
+    expect(find.byIcon(Icons.block), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    // expect(find.text('0'), findsNothing);
-    expect(find.byKey(Key('addprofile')), findsOneWidget);
+    // use the debug control to inject a message from the contact
+    await tester.tap(find.byIcon(Icons.bug_report));
+    await tester.pump(); await tester.pump(); await tester.pump();
+
+
+    // screenshot test
+    print(Directory.current);
+    //Directory.current = "/home/erinn/AndroidStudioProjects/flwtch/integration_test";
+    await expectLater(find.byKey(Key('app')), matchesGoldenFile('blockedcontact.png'));
+    // any active message badges?
+    expect(find.text('1'), findsNothing);
   });
 }

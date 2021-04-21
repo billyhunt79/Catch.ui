@@ -125,8 +125,10 @@ void main() {
     await tester.pumpAndSettle();
 
     // empty string
-    formKey.currentState.validate();
+    formKey.currentState.validate(); //(ctrlr1.clear() doesn't trigger validate like keypress does)
     await tester.pumpAndSettle();
     await expectLater(find.byWidget(testHarness), matchesGoldenFile(file('form_final')));
+    expect(find.text(strFail1), findsOneWidget);
+    expect(find.text(strFail2), findsNothing);
   });
 }
