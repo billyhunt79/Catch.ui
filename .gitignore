@@ -44,3 +44,4 @@ libCwtch.so
 android/cwtch/cwtch.aar
 coverage
 test/failures
+.gradle

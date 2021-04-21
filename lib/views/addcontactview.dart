@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_app/errorHandler.dart';
+import 'package:flutter_app/models/servers.dart';
 import 'package:flutter_app/settings.dart';
 import 'package:flutter_app/widgets/buttontextfield.dart';
 import 'package:flutter_app/widgets/cwtchlabel.dart';
@@ -24,8 +25,11 @@ class AddContactView extends StatefulWidget {
 
 class _AddContactViewState extends State<AddContactView> {
   final _formKey = GlobalKey<FormState>();
+  final _createGroupFormKey = GlobalKey<FormState>();
   final ctrlrOnion = TextEditingController(text: "");
   final ctrlrContact = TextEditingController(text: "");
+  final ctrlrGroupName = TextEditingController(text: "");
+  String server = "";
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +53,7 @@ class _AddContactViewState extends State<AddContactView> {
             (groupsEnabled ? getTabBarWithGroups() : getTabBarWithAddPeerOnly()),
             Expanded(
                 child: TabBarView(
-              children: (groupsEnabled ? [addPeerTab(), addGroupTab(), joinGroupTab()] : [addPeerTab()]),
+              children: (groupsEnabled ? [addPeerTab(), manageServersTab(), addGroupTab(), joinGroupTab()] : [addPeerTab()]),
             )),
           ]));
     });
@@ -57,7 +61,8 @@ class _AddContactViewState extends State<AddContactView> {
 
   void _copyOnion() {
     Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
-    // TODO Toast
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
   /// A Tab Bar with only the Add Peer Tab
@@ -80,6 +85,7 @@ class _AddContactViewState extends State<AddContactView> {
           icon: Icon(Icons.person_add_rounded),
           text: AppLocalizations.of(context).addPeer,
         ),
+        Tab(icon: Icon(Icons.backup), text: AppLocalizations.of(context).titleManageServers),
         Tab(icon: Icon(Icons.group), text: AppLocalizations.of(context).createGroup),
         Tab(icon: Icon(Icons.group_add), text: AppLocalizations.of(context).joinGroup),
       ],
@@ -137,6 +143,8 @@ class _AddContactViewState extends State<AddContactView> {
 
                   Future.delayed(const Duration(milliseconds: 500), () {
                     if (globalErrorHandler.explicitAddContactSuccess) {
+                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact + peerAddr));
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
                       Navigator.pop(context);
                     }
                   });
@@ -147,11 +155,78 @@ class _AddContactViewState extends State<AddContactView> {
 
   /// TODO Add Group Pane
   Widget addGroupTab() {
-    return Icon(Icons.group_add);
+    // TODO We should replace with with a "Paste in Server Key Bundle"
+    if (Provider.of<ProfileInfoState>(context).serverList.servers.isEmpty) {
+      return Text("You need to add a server before you can create a group.");
+    }
+
+    //  if we haven't picked a server yet, pick the first one in the list...
+    if (server.isEmpty) {
+      server = Provider.of<ProfileInfoState>(context).serverList.servers.first.onion;
+    }
+
+    return Container(
+        margin: EdgeInsets.all(30),
+        padding: EdgeInsets.all(20),
+        child: Form(
+            autovalidateMode: AutovalidateMode.always,
+            key: _createGroupFormKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CwtchLabel(label: AppLocalizations.of(context).server),
+                SizedBox(
+                  height: 20,
+                ),
+                DropdownButton(
+                    onChanged: (newServer) {
+                      server = newServer;
+                    },
+                    value: server,
+                    items: Provider.of<ProfileInfoState>(context).serverList.servers.map<DropdownMenuItem<String>>((ServerInfoState serverInfo) {
+                      return DropdownMenuItem<String>(
+                        value: serverInfo.onion,
+                        child: Text(serverInfo.onion),
+                      );
+                    }).toList()),
+                SizedBox(
+                  height: 20,
+                ),
+                CwtchLabel(label: AppLocalizations.of(context).groupName),
+                SizedBox(
+                  height: 20,
+                ),
+                CwtchTextField(controller: ctrlrGroupName, labelText: AppLocalizations.of(context).groupNameLabel, onChanged: (newValue) {}),
+                SizedBox(
+                  height: 20,
+                ),
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Text(AppLocalizations.of(context).createGroupBtn),
+                ),
+              ],
+            )));
   }
 
   /// TODO Join Group Pane
   Widget joinGroupTab() {
     return Icon(Icons.group);
+  }
+
+  /// TODO Manage Servers Tab
+  Widget manageServersTab() {
+    final tiles = Provider.of<ProfileInfoState>(context).serverList.servers.map((ServerInfoState server) {
+      return ChangeNotifierProvider<ServerInfoState>.value(
+          value: server,
+          child: ListTile(
+            title: Text(server.onion),
+          ));
+    });
+    final divided = ListTile.divideTiles(
+      context: context,
+      tiles: tiles,
+    ).toList();
+    return ListView(children: divided);
   }
 }
