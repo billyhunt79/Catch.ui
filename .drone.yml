@@ -171,11 +171,12 @@ steps:
       - $Env:builddir += type .\BUILDDATE
       - echo $Env:builddir
       - dir
-      - dir windows
-      - dir windows\\runner
-      - dir windows\\runner\\Release
+      - dir build
+      - dir build\\windows
+      - dir build\\windows\\runner
+      - dir build\\windows\\runner\\Release
       - mkdir deploy
-      - move windows\\runner\\Release $Env:builddir
+      - move build\\windows\\runner\\Release $Env:builddir
   - name: deploy-windows
     image: appleboy/drone-scp:v1.4.0-windows
     when: 
