@@ -25,7 +25,8 @@ class CwtchNotifier {
   void handleMessage(String type, dynamic data) {
     switch (type) {
       case "NewPeer":
-        profileCN.add(ProfileInfoState(onion: data["Identity"], nickname: data["name"], imagePath: data["picture"], contactsJson: data["ContactsJson"], online: data["Online"] == "true"));
+        profileCN.add(ProfileInfoState(
+            onion: data["Identity"], nickname: data["name"], imagePath: data["picture"], contactsJson: data["ContactsJson"], serversJson: data["ServerList"], online: data["Online"] == "true"));
         break;
       case "PeerCreated":
         profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
@@ -39,6 +40,7 @@ class CwtchNotifier {
               savePeerHistory: data["saveConversationHistory"],
               numMessages: int.parse(data["numMessages"]),
               numUnread: int.parse(data["unread"]),
+              isGroup: data["isGroup"],
               lastMessageTime: DateTime.now(), //show at the top of the contact list even if no messages yet
             ));
         break;
@@ -80,6 +82,9 @@ class CwtchNotifier {
       case "ACNStatus":
         print("acn status: $data");
         torStatus.handleUpdate(int.parse(data["Progress"]), data["Status"]);
+        break;
+      case "UpdateServerInfo":
+        profileCN.getProfile(data["ProfileOnion"]).replaceServers(data["ServerList"]);
         break;
       default:
         print("unhandled event: $type");
