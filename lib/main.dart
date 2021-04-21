@@ -80,6 +80,7 @@ class FlwtchState extends State<Flwtch> {
         Provider.of<Settings>(context).initPackageInfo();
         return Consumer<Settings>(
           builder: (context, opaque, child) => MaterialApp(
+            key: Key('app'),
             locale: Provider.of<Settings>(context).locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,

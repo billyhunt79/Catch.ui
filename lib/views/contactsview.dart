@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/widgets/contactrow.dart';
 import 'package:provider/provider.dart';
+import '../main.dart';
 import 'addcontactview.dart';
 import '../model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -23,6 +24,10 @@ class _ContactsViewState extends State<ContactsView> {
             icon: Icon(Icons.copy),
             onPressed: _copyOnion,
           ),
+          IconButton(
+            icon: Icon(Icons.bug_report),
+            onPressed: _debugFakeMessage,
+          )
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -62,5 +67,9 @@ class _ContactsViewState extends State<ContactsView> {
     final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification)); //todo
     // Find the Scaffold in the widget tree and use it to show a SnackBar.
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+
+  void _debugFakeMessage() {
+    Provider.of<ProfileInfoState>(context, listen:false).contactList.getContact("44pknjvf4ju46nbuyn5getuayb6dj6z6zoppl56syn7pmscptoahlaid").unreadMessages++;
   }
 }
