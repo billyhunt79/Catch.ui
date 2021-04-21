@@ -178,7 +178,7 @@ steps:
       - mkdir deploy
       - move build\\windows\\runner\\Release $Env:builddir
   - name: deploy-windows
-    image: appleboy/drone-scp:v1.4.0-windows
+    image: appleboy/drone-scp:1.5
     when: 
         event: push
         status: [ success ]
