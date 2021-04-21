@@ -189,8 +189,9 @@ steps:
         from_secret: buildfiles_key
       port: 22
       target: /home/buildfiles/buildfiles/
-      #/var/www/deploy/${DRONE_REPO_OWNER}/${DRONE_REPO_NAME}
-      source: deploy/*
+      source:
+        - deploy/*
+      strip_components: 1
 
 trigger:
   repo: flutter/flutter_app
