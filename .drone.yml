@@ -192,8 +192,7 @@ steps:
       port: 22
       target: /home/buildfiles/buildfiles/
       source:
-        - deploy\\*
-      strip_components: 1
+        - deploy
 
 trigger:
   repo: flutter/flutter_app
