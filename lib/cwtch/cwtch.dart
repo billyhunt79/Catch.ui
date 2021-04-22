@@ -42,5 +42,8 @@ abstract class Cwtch {
   // ignore: non_constant_identifier_names
   void SendMessage(String profile, String handle, String message);
 
+  // ignore: non_constant_identifier_names
+  void ImportBundle(String profile, String bundle);
+
   void dispose();
 }

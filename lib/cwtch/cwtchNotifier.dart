@@ -41,6 +41,7 @@ class CwtchNotifier {
               numMessages: int.parse(data["numMessages"]),
               numUnread: int.parse(data["unread"]),
               isGroup: data["isGroup"],
+              server: data["groupServer"],
               lastMessageTime: DateTime.now(), //show at the top of the contact list even if no messages yet
             ));
         break;
@@ -59,6 +60,12 @@ class CwtchNotifier {
       case "NewMessageFromPeer":
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).unreadMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
+        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
+        break;
+      case "NewMessageFromGroup":
+        profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).unreadMessages++;
+        profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).totalMessages++;
+        // TODO exception is called in the case of groups.
         profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
         break;
       case "AppError":
@@ -85,6 +92,20 @@ class CwtchNotifier {
         break;
       case "UpdateServerInfo":
         profileCN.getProfile(data["ProfileOnion"]).replaceServers(data["ServerList"]);
+        break;
+      case "NewGroupInvite":
+        print("new group invite: $data");
+        // TODO Add Group Dynamically
+        //profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(isGroup: true))
+        break;
+      case "ServerStateChange":
+        print("server state change: $data");
+        profileCN.getProfile(data["ProfileOnion"]).contactList.contacts.forEach((contact) {
+          if (contact.isGroup && contact.server == data["GroupServer"]) {
+            print("server state change: $data " + contact.server);
+            contact.status = data["ConnectionState"];
+          }
+        });
         break;
       default:
         print("unhandled event: $type");

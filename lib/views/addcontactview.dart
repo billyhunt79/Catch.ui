@@ -26,6 +26,7 @@ class AddContactView extends StatefulWidget {
 class _AddContactViewState extends State<AddContactView> {
   final _formKey = GlobalKey<FormState>();
   final _createGroupFormKey = GlobalKey<FormState>();
+  final _joinGroupFormKey = GlobalKey<FormState>();
   final ctrlrOnion = TextEditingController(text: "");
   final ctrlrContact = TextEditingController(text: "");
   final ctrlrGroupName = TextEditingController(text: "");
@@ -211,7 +212,42 @@ class _AddContactViewState extends State<AddContactView> {
 
   /// TODO Join Group Pane
   Widget joinGroupTab() {
-    return Icon(Icons.group);
+    return Container(
+        margin: EdgeInsets.all(30),
+        padding: EdgeInsets.all(20),
+        child: Form(
+            autovalidateMode: AutovalidateMode.always,
+            key: _joinGroupFormKey,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              CwtchLabel(label: AppLocalizations.of(context).joinGroupTab),
+              SizedBox(
+                height: 20,
+              ),
+              CwtchTextField(
+                controller: ctrlrContact,
+                validator: (value) {
+                  if (value == "") {
+                    return null;
+                  }
+                  if (globalErrorHandler.importBundleError) {
+                    return AppLocalizations.of(context).invalidImportString;
+                  } else if (globalErrorHandler.explicitAddContactSuccess) {}
+                  return null;
+                },
+                onChanged: (String importBundle) async {
+                  var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
+                  Provider.of<FlwtchState>(context, listen: false).cwtch.ImportBundle(profileOnion, importBundle);
+
+                  Future.delayed(const Duration(milliseconds: 500), () {
+                    if (globalErrorHandler.importBundleSuccess) {
+                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact + importBundle));
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      Navigator.pop(context);
+                    }
+                  });
+                },
+              )
+            ])));
   }
 
   /// TODO Manage Servers Tab

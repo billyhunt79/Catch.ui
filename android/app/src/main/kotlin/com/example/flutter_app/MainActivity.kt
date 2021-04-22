@@ -160,6 +160,11 @@ class MainActivity: FlutterActivity() {
             "ResetTor" -> {
                 Cwtch.resetTor();
             }
+            "ImportBundle" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val bundle = (call.argument("bundle") as? String) ?: "";
+                Cwtch.blockContact(profile, bundle);
+            }
             else -> result.notImplemented()
         }
     }

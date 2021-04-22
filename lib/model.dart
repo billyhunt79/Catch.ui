@@ -149,6 +149,8 @@ class ProfileInfoState extends ChangeNotifier {
             savePeerHistory: contact["saveConversationHistory"],
             numMessages: contact["numMessages"],
             numUnread: contact["numUnread"],
+            isGroup: contact["isGroup"],
+            server: contact["groupServer"],
             lastMessageTime: DateTime.fromMillisecondsSinceEpoch(1000 * int.parse(contact["lastMsgTime"])));
       }));
 
@@ -212,7 +214,7 @@ class ContactInfoState extends ChangeNotifier {
   final String profileOnion;
   final String onion;
   String _nickname;
-  bool _isGroup;
+
   bool _isInvitation;
   bool _isBlocked;
   String _status;
@@ -221,6 +223,10 @@ class ContactInfoState extends ChangeNotifier {
   int _unreadMessages = 0;
   int _totalMessages = 0;
   DateTime _lastMessageTime;
+
+  // todo: a nicer way to mdoel contats, groups and other "entities"
+  bool _isGroup;
+  String _server;
 
   ContactInfoState({
     this.profileOnion,
@@ -235,6 +241,7 @@ class ContactInfoState extends ChangeNotifier {
     numMessages = 0,
     numUnread = 0,
     lastMessageTime = null,
+    server = "",
   }) {
     this._nickname = nickname;
     this._isGroup = isGroup;
@@ -246,6 +253,7 @@ class ContactInfoState extends ChangeNotifier {
     this._unreadMessages = numUnread;
     this._savePeerHistory = savePeerHistory;
     this._lastMessageTime = lastMessageTime;
+    this._server = server;
   }
 
   get nickname => this._nickname;
@@ -307,6 +315,17 @@ class ContactInfoState extends ChangeNotifier {
   set lastMessageTime(DateTime newVal) {
     this._lastMessageTime = newVal;
     notifyListeners();
+  }
+
+  // we only allow callers to fetch the server
+  get server => this._server;
+
+  bool isOnline() {
+    if (this.isGroup) {
+      return this.status == "Synced";
+    } else {
+      return this.status == "Authenticated";
+    }
   }
 }
 

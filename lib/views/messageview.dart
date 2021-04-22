@@ -83,7 +83,9 @@ class _MessageViewState extends State<MessageView> {
         .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, jsonEncode(cm));
     ctrlrCompose.clear();
     focusNode.requestFocus();
-    Provider.of<ContactInfoState>(context, listen: false).totalMessages++;
+    if (Provider.of<ContactInfoState>(context, listen: false).isGroup == false) {
+      Provider.of<ContactInfoState>(context, listen: false).totalMessages++;
+    }
   }
 
   Widget _buildComposeBox() {

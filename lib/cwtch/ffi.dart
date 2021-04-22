@@ -299,9 +299,21 @@ class CwtchFfi implements Cwtch {
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void ResetTor() {
     var resetTor = library.lookup<NativeFunction<Void Function()>>("c_ResetTor");
     final ResetTor = resetTor.asFunction<void Function()>();
     ResetTor();
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void ImportBundle(String profileOnion, String bundle) {
+    var importBundle = library.lookup<NativeFunction<string_string_to_void_function>>("c_ImportBundle");
+    // ignore: non_constant_identifier_names
+    final ImportBundle = importBundle.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = bundle.toNativeUtf8();
+    ImportBundle(u1, u1.length, u2, u2.length);
   }
 }
