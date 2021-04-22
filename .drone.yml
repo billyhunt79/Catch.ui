@@ -180,7 +180,7 @@ steps:
       - dir
       - dir deploy
   - name: deploy-windows
-    image: openpriv/docker-scp
+    image: openpriv/docker-scp:1
     when: 
         event: push
         status: [ success ]
