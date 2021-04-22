@@ -180,19 +180,16 @@ steps:
       - dir
       - dir deploy
   - name: deploy-windows
-    image: appleboy/drone-scp:1.5
+    image: openpriv/docker-scp
     when: 
         event: push
         status: [ success ]
-    settings:
-      host: openprivacy.ca
-      username: buildfiles
-      key: 
-        from_secret: buildfiles_key
-      port: 22
-      target: /home/buildfiles/buildfiles/
-      source:
-        - deploy
+    environment:
+      BUILDFILES_KEY:
+        from_secret: buildfiles_key_txt
+    commands:
+      - echo $Env:BUILDFILES_KEY > id_rsa
+      - pscp -r -o StrictHostKeyChecking=no -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
 
 trigger:
   repo: flutter/flutter_app
