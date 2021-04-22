@@ -148,4 +148,10 @@ class CwtchGomobile implements Cwtch {
   void ResetTor() {
     cwtchPlatform.invokeMethod("ResetTor", {});
   }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void ImportBundle(String profileOnion, String bundle) {
+    cwtchPlatform.invokeMethod("ImportBundle", {"ProfileOnion": profileOnion, "bundle": bundle});
+  }
 }

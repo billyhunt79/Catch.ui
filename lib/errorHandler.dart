@@ -12,6 +12,11 @@ class ErrorHandler extends ChangeNotifier {
   bool contactAlreadyExistsError = false;
   bool explicitAddContactSuccess = false;
 
+  // Import Bundle Specific Errors
+  static const String importBundleErrorPrefix = "importBundle";
+  bool importBundleError = false;
+  bool importBundleSuccess = false;
+
   /// Called by the event bus.
   handleUpdate(String error) {
     var parts = error.split(".");
@@ -22,6 +27,8 @@ class ErrorHandler extends ChangeNotifier {
       case addContactErrorPrefix:
         handleAddContactError(errorType);
         break;
+      case importBundleErrorPrefix:
+        handleImportBundleError(errorType);
     }
 
     notifyListeners();
@@ -42,6 +49,21 @@ class ErrorHandler extends ChangeNotifier {
         break;
       case successErrorType:
         explicitAddContactSuccess = true;
+        break;
+    }
+  }
+
+  handleImportBundleError(String errorType) {
+    // Reset add contact errors
+    importBundleError = false;
+    importBundleSuccess = false;
+
+    switch (errorType) {
+      case successErrorType:
+        importBundleSuccess = true;
+        break;
+      default:
+        importBundleError = true;
         break;
     }
   }

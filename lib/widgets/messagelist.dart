@@ -47,7 +47,7 @@ class _MessageListState extends State<MessageList> {
             controller: ctrlr1,
             child: Container(
               // Only show broken heart is the contact is offline...
-              decoration: Provider.of<ContactInfoState>(outerContext).status == "Authenticated"
+              decoration: Provider.of<ContactInfoState>(outerContext).isOnline()
                   ? null
                   : BoxDecoration(
                       image: DecorationImage(
