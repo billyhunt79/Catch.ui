@@ -129,7 +129,20 @@ trigger:
     - push
     - pull_request
 
+---
+kind: pipeline
+type: docker
+name: delay-windows
 
+clone:
+  disable: true
+
+steps:  
+  - name: sleep
+    image: cirrusci/flutter:dev
+    commands:
+      - sleep 90
+ 
 ---
 kind: pipeline
 type: docker
@@ -156,25 +169,36 @@ steps:
       - $Env:builddir += type .\VERSION
       - $Env:builddir += '-'
       - $Env:builddir += type .\BUILDDATE
+      - echo $Env:builddir
+      - dir
+      - dir build
+      - dir build\\windows
+      - dir build\\windows\\runner
+      - dir build\\windows\\runner\\Release
       - mkdir deploy
-      - move windows/runner/Release/ $Env:builddir
+      - move build\\windows\\runner\\Release $Env:builddir
+      - dir
+      - dir deploy
   - name: deploy-windows
-    image: appleboy/drone-scp:v1.4.0-windows
+    image: openpriv/docker-scp:1
     when: 
         event: push
         status: [ success ]
-    settings:
-      host: openprivacy.ca
-      username: buildfiles
-      key: 
-        from_secret: buildfiles_key
-      port: 22
-      target: /home/buildfiles/buildfiles/
-      #/var/www/deploy/${DRONE_REPO_OWNER}/${DRONE_REPO_NAME}
-      source: deploy/*
+    #environment:
+    #  BUILDFILES_KEY:
+    #    from_secret: buildfiles_key_txt
+    commands:
+      - echo "hello"
+      - dir
+     # - echo $Env:BUILDFILES_KEY > id_rsa
+     # - dir
+      - pscp -r -o StrictHostKeyChecking=no -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
 
 trigger:
   repo: flutter/flutter_app
   branch: trunk
   event:
     - push
+
+depends_on:
+  - delay-windows

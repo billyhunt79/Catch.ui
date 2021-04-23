@@ -97,11 +97,12 @@ class _MessageViewState extends State<MessageView> {
       child: Row(
         children: <Widget>[
           Expanded(
-              child: TextField(
-            controller: ctrlrCompose,
-            focusNode: focusNode,
-            textInputAction: TextInputAction.send,
-            onSubmitted: _sendMessage,
+            child: TextField(
+              key: Key('txtCompose'),
+              controller: ctrlrCompose,
+              focusNode: focusNode,
+              textInputAction: TextInputAction.send,
+              onSubmitted: _sendMessage,
           )),
           SizedBox(
             width: 90,
