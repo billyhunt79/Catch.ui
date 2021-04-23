@@ -49,7 +49,7 @@ class _AddContactViewState extends State<AddContactView> {
     bool groupsEnabled = Provider.of<Settings>(context).experimentsEnabled && Provider.of<Settings>(context).experiments[TapirGroupsExperiment];
     return Consumer<ErrorHandler>(builder: (context, globalErrorHandler, child) {
       return DefaultTabController(
-          length: groupsEnabled ? 3 : 1,
+          length: groupsEnabled ? 4 : 1,
           child: Column(children: [
             (groupsEnabled ? getTabBarWithGroups() : getTabBarWithAddPeerOnly()),
             Expanded(
