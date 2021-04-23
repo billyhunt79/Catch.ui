@@ -154,4 +154,9 @@ class CwtchGomobile implements Cwtch {
   void ImportBundle(String profileOnion, String bundle) {
     cwtchPlatform.invokeMethod("ImportBundle", {"ProfileOnion": profileOnion, "bundle": bundle});
   }
+
+  @override
+  void SetGroupAttribute(String profileOnion, String groupHandle, String key, String value) {
+    cwtchPlatform.invokeMethod("SetGroupAttribute", {"ProfileOnion": profileOnion, "groupHandle": groupHandle, "key": key, "value": value});
+  }
 }

@@ -9,6 +9,7 @@ import '../model.dart';
 import '../opaque.dart';
 import '../settings.dart';
 import '../widgets/messagelist.dart';
+import 'groupsettingsview.dart';
 
 class MessageView extends StatefulWidget {
   @override
@@ -38,7 +39,7 @@ class _MessageViewState extends State<MessageView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(Provider.of<ContactInfoState>(context).onion),
+        title: Text(Provider.of<ContactInfoState>(context).nickname),
         actions: [
           IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),
           IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
@@ -61,10 +62,10 @@ class _MessageViewState extends State<MessageView> {
   void _pushContactSettings() {
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (BuildContext bcontext) {
-        if (Provider.of<FlwtchState>(context, listen: false).selectedConversation.length == 32) {
+        if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
           return MultiProvider(
             providers: [ChangeNotifierProvider.value(value: Provider.of<ContactInfoState>(context))],
-            child: PeerSettingsView(),
+            child: GroupSettingsView(),
           );
         } else {
           return MultiProvider(

@@ -165,6 +165,13 @@ class MainActivity: FlutterActivity() {
                 val bundle = (call.argument("bundle") as? String) ?: "";
                 Cwtch.blockContact(profile, bundle);
             }
+            "SetGroupAttribute" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
+                val key = (call.argument("key") as? String) ?: "";
+                val value = (call.argument("value") as? String) ?: "";
+                Cwtch.setGroupAttribute(profile, groupHandle, key, value);
+            }
             else -> result.notImplemented()
         }
     }
