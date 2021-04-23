@@ -22,6 +22,9 @@ typedef VoidFromStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>
 typedef void_from_string_string_string_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
 typedef VoidFromStringStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int, Pointer<Utf8>, int);
 
+typedef void_from_string_string_string_string_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
+typedef VoidFromStringStringStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int, Pointer<Utf8>, int, Pointer<Utf8>, int);
+
 typedef access_cwtch_eventbus_function = Void Function();
 typedef NextEventFn = void Function();
 
@@ -315,5 +318,18 @@ class CwtchFfi implements Cwtch {
     final u1 = profileOnion.toNativeUtf8();
     final u2 = bundle.toNativeUtf8();
     ImportBundle(u1, u1.length, u2, u2.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void SetGroupAttribute(String profileOnion, String groupHandle, String key, String value) {
+    var setGroupAttribute = library.lookup<NativeFunction<void_from_string_string_string_string_function>>("c_SetGroupAttribute");
+    // ignore: non_constant_identifier_names
+    final SetGroupAttribute = setGroupAttribute.asFunction<VoidFromStringStringStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = groupHandle.toNativeUtf8();
+    final u3 = key.toNativeUtf8();
+    final u4 = value.toNativeUtf8();
+    SetGroupAttribute(u1, u1.length, u2, u2.length, u3, u3.length, u4, u4.length);
   }
 }

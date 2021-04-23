@@ -1,0 +1,117 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import 'package:flutter_app/model.dart';
+import 'package:flutter_app/widgets/buttontextfield.dart';
+import 'package:flutter_app/widgets/cwtchlabel.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_app/settings.dart';
+import 'package:flutter_app/widgets/textfield.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../main.dart';
+
+/// Group Settings View Provides way to Configure group settings
+class GroupSettingsView extends StatefulWidget {
+  @override
+  _GroupSettingsViewState createState() => _GroupSettingsViewState();
+}
+
+class _GroupSettingsViewState extends State<GroupSettingsView> {
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  final ctrlrNick = TextEditingController(text: "");
+
+  @override
+  void initState() {
+    super.initState();
+    final nickname = Provider.of<ContactInfoState>(context, listen: false).nickname;
+    if (nickname.isNotEmpty) {
+      ctrlrNick.text = nickname;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(Provider.of<ContactInfoState>(context).nickname + " " + AppLocalizations.of(context).conversationSettings),
+      ),
+      body: _buildSettingsList(),
+    );
+  }
+
+  Widget _buildSettingsList() {
+    return Consumer<Settings>(builder: (context, settings, child) {
+      return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
+        return Scrollbar(
+            isAlwaysShown: true,
+            child: SingleChildScrollView(
+                clipBehavior: Clip.antiAlias,
+                child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: viewportConstraints.maxHeight,
+                    ),
+                    child: Container(
+                        margin: EdgeInsets.all(30),
+                        padding: EdgeInsets.all(20),
+                        child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                          // Address Copy Button
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchLabel(label: AppLocalizations.of(context).groupAddr),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchTextField(
+                              controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).onion),
+                            )
+                          ]),
+                          // Nickname Save Button
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchButtonTextField(
+                              controller: ctrlrNick,
+                              readonly: false,
+                              onPressed: () {
+                                var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
+                                var handle = Provider.of<ContactInfoState>(context, listen: false).onion;
+                                Provider.of<ContactInfoState>(context, listen: false).nickname = ctrlrNick.text;
+                                Provider.of<FlwtchState>(context, listen: false).cwtch.SetGroupAttribute(profileOnion, handle, "local.name", ctrlrNick.text);
+                              },
+                              icon: Icon(Icons.save),
+                              tooltip: AppLocalizations.of(context).saveBtn,
+                            )
+                          ]),
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchLabel(label: AppLocalizations.of(context).conversationSettings),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            // TODO
+                          ]),
+                        ])))));
+      });
+    });
+  }
+
+  void _copyOnion() {
+    Clipboard.setData(new ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+}
