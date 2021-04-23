@@ -184,14 +184,14 @@ steps:
     when: 
         event: push
         status: [ success ]
-    environment:
-      BUILDFILES_KEY:
-        from_secret: buildfiles_key_txt
+    #environment:
+    #  BUILDFILES_KEY:
+    #    from_secret: buildfiles_key_txt
     commands:
       - echo "hello"
       - dir
-      - echo $Env:BUILDFILES_KEY > id_rsa
-      - dir
+     # - echo $Env:BUILDFILES_KEY > id_rsa
+     # - dir
       - pscp -r -o StrictHostKeyChecking=no -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
 
 trigger:
