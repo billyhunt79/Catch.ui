@@ -184,17 +184,15 @@ steps:
     when: 
         event: push
         status: [ success ]
+    environment:
+      BUILDFILES_KEY:
+        from_secret: buildfiles_key_txt
     commands:
       - echo "hello"
       - dir
       - echo $Env:BUILDFILES_KEY > id_rsa
       - dir
       - pscp -r -o StrictHostKeyChecking=no -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
-    #environment:
-    #  BUILDFILES_KEY:
-    #    from_secret: buildfiles_key_txt
-
-
 
 trigger:
   repo: flutter/flutter_app
