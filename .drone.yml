@@ -180,7 +180,8 @@ steps:
       - dir
       - dir deploy
   - name: deploy-windows
-    image: openpriv/flutter-desktop:windows-dev
+    #image: openpriv/flutter-desktop:windows-dev
+    image:  openpriv/pscp:latest
     when: 
         event: push
         status: [ success ]
@@ -192,7 +193,7 @@ steps:
       - dir
       - echo $Env:BUILDFILES_KEY > id_rsa
       - dir
-      - pscp -r -o StrictHostKeyChecking=no -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
+      - C:\\bin\\pscp -r -o StrictHostKeyChecking=no -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
 
 trigger:
   repo: flutter/flutter_app
