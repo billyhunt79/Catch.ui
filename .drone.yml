@@ -193,7 +193,7 @@ steps:
       - dir
       - echo $Env:BUILDFILES_KEY > id_rsa
       - dir
-      - C:\\bin\\pscp -p 22 -r -batch -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
+      - C:\\bin\\pscp -P 22 -r -batch -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
 
 trigger:
   repo: flutter/flutter_app
