@@ -97,13 +97,8 @@ class CwtchNotifier {
         print("new group invite: $data");
         // TODO Add Group Dynamically
         dynamic groupInvite = jsonDecode(data["GroupInvite"]);
-        profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
-            onion: groupInvite["GroupID"],
-            isInvitation: true,
-            imagePath: data["PicturePath"],
-            nickname:  groupInvite["GroupName"],
-            server: groupInvite["ServerHost"],
-            isGroup: true));
+        profileCN.getProfile(data["ProfileOnion"]).contactList.add(
+            ContactInfoState(onion: groupInvite["GroupID"], isInvitation: true, imagePath: data["PicturePath"], nickname: groupInvite["GroupName"], server: groupInvite["ServerHost"], isGroup: true));
         break;
       case "ServerStateChange":
         print("server state change: $data");

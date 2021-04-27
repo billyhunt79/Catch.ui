@@ -6,6 +6,7 @@ import 'package:flutter_app/model.dart';
 import 'package:flutter_app/widgets/buttontextfield.dart';
 import 'package:flutter_app/widgets/cwtchlabel.dart';
 import 'package:flutter_app/widgets/passwordfield.dart';
+import 'package:flutter_app/widgets/profileimage.dart';
 import 'package:flutter_app/widgets/textfield.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -82,23 +83,11 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty,
                                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                                    SizedBox(
-                                      width: 120,
-                                      height: 120,
-                                      child: ClipOval(
-                                        child: SizedBox(
-                                            width: 120,
-                                            height: 120,
-                                            child: Container(
-                                                color: Colors.white,
-                                                width: 120,
-                                                height: 120,
-                                                child: Image(
-                                                  image: AssetImage("assets/" + Provider.of<ProfileInfoState>(context).imagePath),
-                                                  width: 100,
-                                                  height: 100,
-                                                ))),
-                                      ),
+                                    ProfileImage(
+                                      imagePath: Provider.of<ProfileInfoState>(context).imagePath,
+                                      diameter: 120,
+                                      maskOut: false,
+                                      border: theme.theme.portraitOnlineBorderColor(),
                                     )
                                   ])),
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

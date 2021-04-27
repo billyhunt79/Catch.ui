@@ -231,7 +231,7 @@ class _AddContactViewState extends State<AddContactView> {
                   }
                   if (globalErrorHandler.importBundleError) {
                     return AppLocalizations.of(context).invalidImportString;
-                  } else if (globalErrorHandler.explicitAddContactSuccess) {}
+                  } else if (globalErrorHandler.importBundleSuccess) {}
                   return null;
                 },
                 onChanged: (String importBundle) async {
