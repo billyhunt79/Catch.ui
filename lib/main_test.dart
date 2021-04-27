@@ -36,9 +36,9 @@ class DiskAssetBundle extends CachingAssetBundle {
 
   /// Creates a [DiskAssetBundle] by loading [globs] of assets under `assets/`.
   static Future<AssetBundle> loadGlob(
-      Iterable<String> globs, {
-        String from = 'assets',
-      }) async {
+    Iterable<String> globs, {
+    String from = 'assets',
+  }) async {
     final cache = <String, ByteData>{};
     for (final pattern in globs) {
       await for (final path in Glob(pattern).list(root: from)) {
