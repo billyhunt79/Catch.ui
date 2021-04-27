@@ -51,16 +51,15 @@ class _MessageBubbleState extends State<MessageBubble> {
                 ),
                 textAlign: TextAlign.left,
                 textWidthBasis: TextWidthBasis.longestLine,
-              )
-              ,
+              ),
               // Row(
               //   children: [
-              //     Text(prettyDate,
-              //         style: TextStyle(
-              //           fontSize: 9.0,
-              //           color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
-              //         ),
-              //         textAlign: fromMe ? TextAlign.right : TextAlign.left),
+                  Text(prettyDate,
+                      style: TextStyle(
+                        fontSize: 9.0,
+                        color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
+                      ),
+                      textAlign: fromMe ? TextAlign.right : TextAlign.left),
               //     Provider.of<MessageState>(context).ackd
               //         ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
               //         : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
