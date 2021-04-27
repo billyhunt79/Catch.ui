@@ -224,7 +224,7 @@ class ContactInfoState extends ChangeNotifier {
   int _totalMessages = 0;
   DateTime _lastMessageTime;
 
-  // todo: a nicer way to mdoel contats, groups and other "entities"
+  // todo: a nicer way to model contacts, groups and other "entities"
   bool _isGroup;
   String _server;
 
@@ -321,7 +321,7 @@ class ContactInfoState extends ChangeNotifier {
   get server => this._server;
 
   bool isOnline() {
-    if (this.isGroup) {
+    if (this.isGroup == true) {
       return this.status == "Synced";
     } else {
       return this.status == "Authenticated";
