@@ -163,7 +163,7 @@ class MainActivity: FlutterActivity() {
             "ImportBundle" -> {
                 val profile = (call.argument("ProfileOnion") as? String) ?: "";
                 val bundle = (call.argument("bundle") as? String) ?: "";
-                Cwtch.blockContact(profile, bundle);
+                Cwtch.importBundle(profile, bundle);
             }
             "SetGroupAttribute" -> {
                 val profile = (call.argument("ProfileOnion") as? String) ?: "";
