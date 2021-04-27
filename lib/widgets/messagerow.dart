@@ -18,7 +18,7 @@ class _MessageRowState extends State<MessageRow> {
   Widget build(BuildContext context) {
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
 
-    Widget wdgBubble = MessageBubble();
+    Widget wdgBubble = Flexible(fit: FlexFit.loose, child: MessageBubble());
     Widget wdgIcons = Icon(Icons.delete_forever_outlined, color: Provider.of<Settings>(context).theme.dropShadowColor());
     Widget wdgSpacer = Expanded(child: SizedBox(width: 60, height: 10));
     var widgetRow = <Widget>[];
@@ -34,7 +34,7 @@ class _MessageRowState extends State<MessageRow> {
       Widget wdgPortrait = ProfileImage(
           diameter: 48.0,
           imagePath: contact.imagePath,
-          maskOut: contact.status != "Authenticated",
+          //maskOut: contact.status != "Authenticated",
           border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor());
 
       widgetRow = <Widget>[
@@ -45,34 +45,6 @@ class _MessageRowState extends State<MessageRow> {
       ];
     }
 
-    return Padding(padding: EdgeInsets.all(2), child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: widgetRow));
-  }
-
-  void _pushMessageView(String handle) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (BuildContext builderContext) {
-          return MultiProvider(
-            providers: [
-              ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
-              ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(handle)),
-            ],
-            child: MessageView(),
-          );
-        },
-      ),
-    );
-  }
-
-  void _btnApprove() {
-    Provider.of<FlwtchState>(context, listen: false)
-        .cwtch
-        .AcceptContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion);
-  }
-
-  void _btnReject() {
-    Provider.of<FlwtchState>(context, listen: false)
-        .cwtch
-        .BlockContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion);
+    return Padding(padding: EdgeInsets.all(2), child: Row(children: widgetRow));
   }
 }

@@ -92,7 +92,10 @@ class ContactListState extends ChangeNotifier {
   }
 
   void updateLastMessageTime(String forOnion, DateTime newVal) {
-    getContact(forOnion).lastMessageTime = newVal;
+    var contact = getContact(forOnion);
+    if (contact == null) return;
+
+    contact.lastMessageTime = newVal;
     _contacts.sort((ContactInfoState a, ContactInfoState b) {
       if (a.lastMessageTime == null && b.lastMessageTime == null) return 0;
       if (a.lastMessageTime == null) return 1;
