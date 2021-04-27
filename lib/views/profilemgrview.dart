@@ -5,6 +5,7 @@ import 'package:flutter_app/settings.dart';
 import 'package:flutter_app/torstatus.dart';
 import 'package:flutter_app/views/torstatusview.dart';
 import 'package:flutter_app/widgets/passwordfield.dart';
+import 'package:flutter_app/widgets/tor_icon.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_app/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
@@ -36,15 +37,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       appBar: AppBar(
         title: Text(AppLocalizations.of(context).titleManageProfiles),
         actions: [
-          IconButton(
-              icon: Image(
-                image: AssetImage(Provider.of<TorStatus>(context).progress == 100 ? "assets/core/Tor_icon.png" : "assets/core/Tor_icon_error.png"),
-                filterQuality: FilterQuality.low,
-                isAntiAlias: false,
-                color: Provider.of<Settings>(context).theme.mainTextColor(),
-                colorBlendMode: BlendMode.srcIn,
-              ),
-              onPressed: _pushTorStatus),
+          IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
           IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
           IconButton(
             icon: Icon(Icons.lock_open),

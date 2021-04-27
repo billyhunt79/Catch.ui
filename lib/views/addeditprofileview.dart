@@ -83,7 +83,12 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty,
                                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                                    ProfileImage(imagePath: Provider.of<ProfileInfoState>(context).imagePath, diameter: 120, maskOut: false, border: theme.theme.portraitOnlineBorderColor(),)
+                                    ProfileImage(
+                                      imagePath: Provider.of<ProfileInfoState>(context).imagePath,
+                                      diameter: 120,
+                                      maskOut: false,
+                                      border: theme.theme.portraitOnlineBorderColor(),
+                                    )
                                   ])),
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),

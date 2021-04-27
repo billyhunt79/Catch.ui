@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_app/settings.dart';
 import 'package:flutter_app/torstatus.dart';
+import 'package:flutter_app/widgets/tor_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -44,14 +45,7 @@ class _TorStatusView extends State<TorStatusView> {
                     ),
                     child: Column(children: [
                       ListTile(
-                        leading: Image(
-                          image: AssetImage(torStatus.progress == 100 ? "assets/core/Tor_icon.png" : "assets/core/Tor_icon_error.png"),
-                          filterQuality: FilterQuality.low,
-                          isAntiAlias: false,
-                          // Color the onion per the text color...
-                          color: Provider.of<Settings>(context).theme.mainTextColor(),
-                          colorBlendMode: BlendMode.srcIn,
-                        ),
+                        leading: TorIcon(),
                         title: Text("Tor Status"),
                         subtitle: Text(torStatus.progress == 100 ? AppLocalizations.of(context).networkStatusOnline : torStatus.status),
                         trailing: ElevatedButton(
