@@ -25,10 +25,8 @@ class _MessageBubbleState extends State<MessageBubble> {
       prettyDate = DateFormat.yMd().add_jm().format(Provider.of<MessageState>(context).timestamp);
     }
     return LayoutBuilder(builder: (context, constraints) {
-      print(constraints.toString()+", "+constraints.maxWidth.toString());
+      //print(constraints.toString()+", "+constraints.maxWidth.toString());
       return Container(child:Container(
-
-        //width: constraints.maxWidth/4.0,// constraints,
         decoration: BoxDecoration(
           color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(),
           border: Border.all(color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(), width: 1),

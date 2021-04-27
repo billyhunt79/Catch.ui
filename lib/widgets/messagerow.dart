@@ -18,7 +18,7 @@ class _MessageRowState extends State<MessageRow> {
   Widget build(BuildContext context) {
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
 
-    Widget wdgBubble = Flexible(fit: FlexFit.loose, child: MessageBubble());
+    Widget wdgBubble = Flexible(flex: 3, fit: FlexFit.loose, child: MessageBubble());
     Widget wdgIcons = Icon(Icons.delete_forever_outlined, color: Provider.of<Settings>(context).theme.dropShadowColor());
     Widget wdgSpacer = Expanded(child: SizedBox(width: 60, height: 10));
     var widgetRow = <Widget>[];
@@ -45,6 +45,6 @@ class _MessageRowState extends State<MessageRow> {
       ];
     }
 
-    return Padding(padding: EdgeInsets.all(2), child: Row(children: widgetRow));
+    return Padding(padding: EdgeInsets.all(2), child: Row(mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start, children: widgetRow));
   }
 }
