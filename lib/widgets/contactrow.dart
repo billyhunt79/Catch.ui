@@ -109,9 +109,13 @@ class _ContactRowState extends State<ContactRow> {
   }
 
   void _btnReject() {
-    Provider.of<FlwtchState>(context, listen: false)
-        .cwtch
-        .BlockContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion);
+    ContactInfoState contact = Provider.of<ContactInfoState>(context, listen: false);
+    if (contact.isGroup == true) {
+      Provider.of<FlwtchState>(context, listen: false).cwtch.RejectInvite(Provider.of<ContactInfoState>(context, listen: false).profileOnion, contact.onion);
+      Provider.of<ProfileInfoState>(context, listen: false).removeContact(contact.onion);
+    } else {
+      Provider.of<FlwtchState>(context, listen: false).cwtch.BlockContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, contact.onion);
+    }
   }
 
   String dateToNiceString(DateTime date) {

@@ -141,9 +141,7 @@ class ProfileInfoState extends ChangeNotifier {
     if (contactsJson != null && contactsJson != "" && contactsJson != "null") {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
-        return ContactInfoState(
-            this.onion,
-            contact["onion"],
+        return ContactInfoState(this.onion, contact["onion"],
             nickname: contact["name"],
             status: contact["status"],
             imagePath: contact["picture"],
@@ -203,6 +201,14 @@ class ProfileInfoState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Remove a contact from a list. Currently only used when rejecting a group invitation.
+  // Eventually will also be used for other removals.
+  void removeContact(String handle) {
+    int idx = this.contactList._contacts.indexWhere((element) => element.onion == handle);
+    this.contactList._contacts.removeAt(idx);
+    notifyListeners();
+  }
+
   ContactListState get contactList => this._contacts;
   ServerListState get serverList => this._servers;
 
@@ -233,7 +239,7 @@ class ContactInfoState extends ChangeNotifier {
 
   ContactInfoState(
     this.profileOnion,
-    this.onion,{
+    this.onion, {
     nickname = "",
     isGroup = false,
     isInvitation = false,

@@ -46,6 +46,8 @@ abstract class Cwtch {
   void ImportBundle(String profile, String bundle);
   // ignore: non_constant_identifier_names
   void SetGroupAttribute(String profile, String groupHandle, String key, String value);
+  // ignore: non_constant_identifier_names
+  void RejectInvite(String profileOnion, String groupHandle);
 
   void dispose();
 }
