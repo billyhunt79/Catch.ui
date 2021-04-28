@@ -18,6 +18,7 @@ steps:
       - echo `date +%G-%m-%d-%H-%M` > BUILDDATE
       - flutter pub get
       - mkdir deploy
+      - ./fetch-libcwtch-go.sh
 
   #- name: quality
   #  image: golang
