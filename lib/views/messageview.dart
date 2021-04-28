@@ -105,20 +105,18 @@ class _MessageViewState extends State<MessageView> {
             onSubmitted: _sendMessage,
           )),
           SizedBox(
-            width: 100,
-            height: 90,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
-              child: ElevatedButton(
-                child: Icon(Icons.send, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                style: ButtonStyle(
-                  fixedSize: MaterialStateProperty.all(Size(86, 40)),
-                  backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
-                ),
-                onPressed: _sendMessage,
-              )
-            )
-          ),
+              width: 100,
+              height: 90,
+              child: Padding(
+                  padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
+                  child: ElevatedButton(
+                    child: Icon(Icons.send, color: Provider.of<Settings>(context).theme.mainTextColor()),
+                    style: ButtonStyle(
+                      fixedSize: MaterialStateProperty.all(Size(86, 40)),
+                      backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
+                    ),
+                    onPressed: _sendMessage,
+                  ))),
         ],
       ),
     );

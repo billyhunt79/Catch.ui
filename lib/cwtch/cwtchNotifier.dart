@@ -65,8 +65,7 @@ class CwtchNotifier {
       case "NewMessageFromGroup":
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).unreadMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).totalMessages++;
-        // TODO exception is called in the case of groups.
-        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
+        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
         break;
       case "AppError":
         print("New App Error: $data");
@@ -95,16 +94,15 @@ class CwtchNotifier {
         break;
       case "NewGroupInvite":
         print("new group invite: $data");
-        // TODO Add Group Dynamically
         dynamic groupInvite = jsonDecode(data["GroupInvite"]);
-        profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
-            "",
-            groupInvite["GroupID"],
-            isInvitation: true,
-            imagePath: data["PicturePath"],
-            nickname:  groupInvite["GroupName"],
-            server: groupInvite["ServerHost"],
-            isGroup: true));
+        profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(data["ProfileOnion"], groupInvite["GroupID"],
+            isInvitation: true, imagePath: data["PicturePath"], nickname: groupInvite["GroupName"], server: groupInvite["ServerHost"], isGroup: true, lastMessageTime: DateTime.now()));
+        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(groupInvite["GroupID"], DateTime.now());
+        break;
+      case "AcceptGroupInvite":
+        print("accept group invite: $data");
+        profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).isInvitation = false;
+        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
         break;
       case "ServerStateChange":
         print("server state change: $data");

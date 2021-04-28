@@ -172,6 +172,11 @@ class MainActivity: FlutterActivity() {
                 val value = (call.argument("value") as? String) ?: "";
                 Cwtch.setGroupAttribute(profile, groupHandle, key, value);
             }
+            "RejectInvite" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
+                Cwtch.rejectInvite(profile, groupHandle);
+            }
             else -> result.notImplemented()
         }
     }

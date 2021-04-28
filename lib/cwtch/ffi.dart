@@ -332,4 +332,15 @@ class CwtchFfi implements Cwtch {
     final u4 = value.toNativeUtf8();
     SetGroupAttribute(u1, u1.length, u2, u2.length, u3, u3.length, u4, u4.length);
   }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void RejectInvite(String profileOnion, String groupHandle) {
+    var rejectInvite = library.lookup<NativeFunction<string_string_to_void_function>>("c_RejectInvite");
+    // ignore: non_constant_identifier_names
+    final RejectInvite = rejectInvite.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = groupHandle.toNativeUtf8();
+    RejectInvite(u1, u1.length, u2, u2.length);
+  }
 }
