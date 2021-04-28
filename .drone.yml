@@ -18,6 +18,7 @@ steps:
       - echo `date +%G-%m-%d-%H-%M` > BUILDDATE
       - flutter pub get
       - mkdir deploy
+      - ./fetch-libcwtch-go.sh
 
   #- name: quality
   #  image: golang
@@ -142,6 +143,12 @@ steps:
     image: cirrusci/flutter:dev
     commands:
       - sleep 90
+
+trigger:
+  repo: flutter/flutter_app
+  branch: trunk
+  event:
+    - push
  
 ---
 kind: pipeline
@@ -193,7 +200,8 @@ steps:
       - dir
       - echo $Env:BUILDFILES_KEY > id_rsa
       - dir
-      - C:\\bin\\pscp -P 22 -r -batch -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
+      # TODO: make pscp load a profile with the server key accepted
+      #- C:\\bin\\pscp -P 22 -r -batch -i id_rsa deploy\\* buildfiles@openprivacy.ca:/home/buildfiles/buildfiles/
 
 trigger:
   repo: flutter/flutter_app
