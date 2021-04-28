@@ -34,7 +34,7 @@ class _MessageListState extends State<MessageList> {
         });
       }
     } else {
-      setState(() => null);
+      //setState(() => null);
     }
   }
 

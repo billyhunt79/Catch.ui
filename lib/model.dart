@@ -142,8 +142,8 @@ class ProfileInfoState extends ChangeNotifier {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
         return ContactInfoState(
-            profileOnion: this.onion,
-            onion: contact["onion"],
+            this.onion,
+            contact["onion"],
             nickname: contact["name"],
             status: contact["status"],
             imagePath: contact["picture"],
@@ -231,9 +231,9 @@ class ContactInfoState extends ChangeNotifier {
   bool _isGroup;
   String _server;
 
-  ContactInfoState({
+  ContactInfoState(
     this.profileOnion,
-    this.onion,
+    this.onion,{
     nickname = "",
     isGroup = false,
     isInvitation = false,

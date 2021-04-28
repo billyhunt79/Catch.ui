@@ -30,8 +30,8 @@ class CwtchNotifier {
         break;
       case "PeerCreated":
         profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
-              profileOnion: data["ProfileOnion"],
-              onion: data["RemotePeer"],
+              data["ProfileOnion"],
+              data["RemotePeer"],
               nickname: data["nick"],
               status: data["status"],
               imagePath: data["picture"],
@@ -98,7 +98,8 @@ class CwtchNotifier {
         // TODO Add Group Dynamically
         dynamic groupInvite = jsonDecode(data["GroupInvite"]);
         profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(
-            onion: groupInvite["GroupID"],
+            "",
+            groupInvite["GroupID"],
             isInvitation: true,
             imagePath: data["PicturePath"],
             nickname:  groupInvite["GroupName"],
