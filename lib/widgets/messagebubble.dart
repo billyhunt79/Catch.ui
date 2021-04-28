@@ -39,7 +39,11 @@ class _MessageBubbleState extends State<MessageBubble> {
         ),
         child: Padding(
             padding: EdgeInsets.all(9.0),
-            child: Column(crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            child: Column(
+                crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
               //Flexible(
               //fit: BoxFit.contain,
               SelectableText(
@@ -52,7 +56,8 @@ class _MessageBubbleState extends State<MessageBubble> {
                 textAlign: TextAlign.left,
                 textWidthBasis: TextWidthBasis.longestLine,
               ),
-              Align(alignment: fromMe ? Alignment.bottomLeft : Alignment.bottomRight,child: Row(
+             Center(widthFactor: 1.0, child: Row(
+               mainAxisSize: MainAxisSize.min,
                  children: [
                   Text(prettyDate,
                       style: TextStyle(
