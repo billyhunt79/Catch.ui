@@ -20,13 +20,13 @@ class _MessageViewState extends State<MessageView> {
   final ctrlrCompose = TextEditingController();
   final focusNode = FocusNode();
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (Provider.of<ContactInfoState>(context, listen: false).unreadMessages > 0) {
-      Provider.of<ContactInfoState>(context, listen: false).unreadMessages = 0;
-    }
-  }
+  // @override
+  // void didChangeDependencies() {
+  //   super.didChangeDependencies();
+  //   if (Provider.of<ContactInfoState>(context, listen: false).unreadMessages > 0) {
+  //     Provider.of<ContactInfoState>(context, listen: false).unreadMessages = 0;
+  //   }
+  // }
 
   @override
   void dispose() {
@@ -105,46 +105,19 @@ class _MessageViewState extends State<MessageView> {
             onSubmitted: _sendMessage,
           )),
           SizedBox(
-            width: 90,
-            height: 80,
-            child: Column(children: <Widget>[
-              Padding(
-                  padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
-                  child: ElevatedButton(
-                    child: Icon(Icons.send, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                    style: ButtonStyle(
-                      fixedSize: MaterialStateProperty.all(Size(86, 40)),
-                      backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
-                    ),
-                    onPressed: _sendMessage,
-                  )),
-              Row(children: <Widget>[
-                Padding(
-                    padding: EdgeInsets.all(2),
-                    child: SizedBox(
-                        width: 41,
-                        child: ElevatedButton(
-                          child: Icon(Icons.emoji_emotions_outlined, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                          style: ButtonStyle(
-                            fixedSize: MaterialStateProperty.all(Size(41, 40)),
-                            backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
-                          ),
-                          onPressed: placeHolder,
-                        ))),
-                Padding(
-                    padding: EdgeInsets.all(2),
-                    child: SizedBox(
-                        width: 41,
-                        child: ElevatedButton(
-                          child: Icon(Icons.attach_file, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                          style: ButtonStyle(
-                            fixedSize: MaterialStateProperty.all(Size(41, 40)),
-                            backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
-                          ),
-                          onPressed: placeHolder,
-                        ))),
-              ])
-            ]),
+            width: 100,
+            height: 90,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
+              child: ElevatedButton(
+                child: Icon(Icons.send, color: Provider.of<Settings>(context).theme.mainTextColor()),
+                style: ButtonStyle(
+                  fixedSize: MaterialStateProperty.all(Size(86, 40)),
+                  backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
+                ),
+                onPressed: _sendMessage,
+              )
+            )
           ),
         ],
       ),

@@ -11,51 +11,67 @@ class MessageBubble extends StatefulWidget {
 }
 
 class _MessageBubbleState extends State<MessageBubble> {
+  FocusNode _focus = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
     var prettyDate = "";
     var borderRadiousEh = 15.0;
+    var myKey = Provider.of<MessageState>(context).profileOnion + "::" + Provider.of<MessageState>(context).contactHandle + "::" + Provider.of<MessageState>(context).messageIndex.toString();
 
     if (Provider.of<MessageState>(context).timestamp != null) {
       // user-configurable timestamps prolly ideal? #todo
       prettyDate = DateFormat.yMd().add_jm().format(Provider.of<MessageState>(context).timestamp);
     }
-    return Container(
-      decoration: BoxDecoration(
-        color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(),
-        border: Border.all(color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(), width: 1),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(borderRadiousEh),
-          topRight: Radius.circular(borderRadiousEh),
-          bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
-          bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
+    return LayoutBuilder(builder: (context, constraints) {
+      //print(constraints.toString()+", "+constraints.maxWidth.toString());
+      return Container(child:Container(
+        decoration: BoxDecoration(
+          color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(),
+          border: Border.all(color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(), width: 1),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(borderRadiousEh),
+            topRight: Radius.circular(borderRadiousEh),
+            bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
+            bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
+          ),
         ),
-      ),
-      child: Padding(
-          padding: EdgeInsets.all(9.0),
-          child: Column(crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
-            SelectableText(
-              Provider.of<MessageState>(context).message,
-              style: TextStyle(
-                color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
+        child: Padding(
+            padding: EdgeInsets.all(9.0),
+            child: Column(
+                crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+              //Flexible(
+              //fit: BoxFit.contain,
+              SelectableText(
+                (Provider.of<MessageState>(context).message ?? "") + '\u202F',
+                key: Key(myKey),
+                focusNode: _focus,
+                style: TextStyle(
+                  color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
+                ),
+                textAlign: TextAlign.left,
+                textWidthBasis: TextWidthBasis.longestLine,
               ),
-              textAlign: TextAlign.left,
-            ),
-            Row(
-              children: [
-                Text(prettyDate,
-                    style: TextStyle(
-                      fontSize: 9.0,
-                      color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
-                    ),
-                    textAlign: fromMe ? TextAlign.right : TextAlign.left),
-                Provider.of<MessageState>(context).ackd
-                    ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
-                    : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
-              ],
-            )
-          ])),
-    );
+             Center(widthFactor: 1.0, child: Row(
+               mainAxisSize: MainAxisSize.min,
+                 children: [
+                  Text(prettyDate,
+                      style: TextStyle(
+                        fontSize: 9.0,
+                        color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
+                      ),
+                      textAlign: fromMe ? TextAlign.right : TextAlign.left),
+                  Provider.of<MessageState>(context).ackd
+                      ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
+                      : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
+                ],
+              )
+              )])),
+      ));
+    });
   }
 }

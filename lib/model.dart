@@ -92,7 +92,10 @@ class ContactListState extends ChangeNotifier {
   }
 
   void updateLastMessageTime(String forOnion, DateTime newVal) {
-    getContact(forOnion).lastMessageTime = newVal;
+    var contact = getContact(forOnion);
+    if (contact == null) return;
+
+    contact.lastMessageTime = newVal;
     _contacts.sort((ContactInfoState a, ContactInfoState b) {
       if (a.lastMessageTime == null && b.lastMessageTime == null) return 0;
       if (a.lastMessageTime == null) return 1;
@@ -139,8 +142,8 @@ class ProfileInfoState extends ChangeNotifier {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
         return ContactInfoState(
-            profileOnion: this.onion,
-            onion: contact["onion"],
+            this.onion,
+            contact["onion"],
             nickname: contact["name"],
             status: contact["status"],
             imagePath: contact["picture"],
@@ -228,9 +231,9 @@ class ContactInfoState extends ChangeNotifier {
   bool _isGroup;
   String _server;
 
-  ContactInfoState({
+  ContactInfoState(
     this.profileOnion,
-    this.onion,
+    this.onion,{
     nickname = "",
     isGroup = false,
     isInvitation = false,
