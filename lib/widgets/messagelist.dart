@@ -53,7 +53,6 @@ class _MessageListState extends State<MessageList> {
                           image: AssetImage("assets/core/negative_heart_512px.png"),
                           colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
               child: ListView.builder(
-                cacheExtent: 10000,
                 controller: ctrlr1,
                 itemCount: Provider.of<ContactInfoState>(context).totalMessages,
                 itemBuilder: (context, index) {
