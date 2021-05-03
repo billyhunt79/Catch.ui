@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/views/messageview.dart';
 import 'package:flutter_app/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
 
-import '../main.dart';
 import '../model.dart';
 import '../settings.dart';
 import 'messagebubble.dart';
 
 class MessageRow extends StatefulWidget {
+  MessageRow({Key key}): super(key: key);
+
   @override
   _MessageRowState createState() => _MessageRowState();
 }
@@ -33,7 +33,7 @@ class _MessageRowState extends State<MessageRow> {
       var contact = Provider.of<ContactInfoState>(context);
       Widget wdgPortrait = ProfileImage(
           diameter: 48.0,
-          imagePath: contact.imagePath,
+          imagePath: Provider.of<MessageState>(context).senderImage ?? contact.imagePath,
           //maskOut: contact.status != "Authenticated",
           border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor());
 

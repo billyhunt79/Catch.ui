@@ -26,6 +26,7 @@ class _MessageListState extends State<MessageList> {
       if (force || Provider.of<ContactInfoState>(context, listen: false).totalMessages > lastMessageCount) {
         if (ctrlr1.position.pixels == lastMaxScroll) {
           ctrlr1.jumpTo(ctrlr1.position.maxScrollExtent);
+          Provider.of<ContactInfoState>(context, listen: false).unreadMessages = 0;
         }
 
         setState(() {
@@ -63,7 +64,7 @@ class _MessageListState extends State<MessageList> {
                             contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
                             messageIndex: index,
                           ),
-                      child: MessageRow());
+                      child: MessageRow(key: Provider.of<ContactInfoState>(outerContext).getMessageKey(index)));
                 },
               ),
             )));

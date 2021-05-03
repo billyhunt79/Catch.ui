@@ -8,7 +8,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/opaque.dart';
 import 'package:flutter_app/settings.dart';
-import 'package:flutter_app/widgets/cwtchlabel.dart';
 import 'package:flutter_app/widgets/profileimage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';

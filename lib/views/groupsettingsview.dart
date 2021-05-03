@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_app/model.dart';
 import 'package:flutter_app/widgets/buttontextfield.dart';
@@ -70,6 +69,18 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                             ),
                             CwtchTextField(
                               controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).onion),
+                            )
+                          ]),
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchLabel(label: AppLocalizations.of(context).server),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchTextField(
+                              controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).server),
                             )
                           ]),
                           // Nickname Save Button

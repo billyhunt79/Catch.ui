@@ -156,6 +156,7 @@ class CwtchGomobile implements Cwtch {
   }
 
   @override
+  // ignore: non_constant_identifier_names
   void SetGroupAttribute(String profileOnion, String groupHandle, String key, String value) {
     cwtchPlatform.invokeMethod("SetGroupAttribute", {"ProfileOnion": profileOnion, "groupHandle": groupHandle, "key": key, "value": value});
   }
