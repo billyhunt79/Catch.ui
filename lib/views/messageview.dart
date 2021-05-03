@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 
 import '../main.dart';
 import '../model.dart';
-import '../opaque.dart';
 import '../settings.dart';
 import '../widgets/messagelist.dart';
 import 'groupsettingsview.dart';
@@ -84,9 +83,9 @@ class _MessageViewState extends State<MessageView> {
         .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, jsonEncode(cm));
     ctrlrCompose.clear();
     focusNode.requestFocus();
-    if (Provider.of<ContactInfoState>(context, listen: false).isGroup == false) {
+    Future.delayed(const Duration(milliseconds: 80), () {
       Provider.of<ContactInfoState>(context, listen: false).totalMessages++;
-    }
+    });
   }
 
   Widget _buildComposeBox() {

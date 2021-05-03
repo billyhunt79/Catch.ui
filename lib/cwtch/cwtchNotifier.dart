@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:developer';
+import 'package:provider/provider.dart';
 
 import 'package:flutter_app/torstatus.dart';
 
@@ -62,10 +62,21 @@ class CwtchNotifier {
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
         break;
+      case "IndexedAcknowledgement":
+        var idx = int.parse(data["Index"]);
+        if (idx < 0) break;
+        var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).getMessageKey(idx);
+        if (key == null) break;
+        Provider.of<MessageState>(key.currentContext, listen: false).ackd = true;
+        break;
       case "NewMessageFromGroup":
-        profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).unreadMessages++;
-        profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).totalMessages++;
-        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
+        if (data["ProfileOnion"] != data["RemotePeer"]) {//not from me
+          profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).unreadMessages++;
+          profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).totalMessages++;
+          profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
+        } else {// from me (already displayed - do not update counter)
+          //todo: update ack - once group messages
+        }
         break;
       case "AppError":
         print("New App Error: $data");
