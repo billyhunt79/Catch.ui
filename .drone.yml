@@ -3,7 +3,22 @@ kind: pipeline
 type: docker
 name: linux-android-test
 
+clone:
+  disable: true
+
+
 steps:
+  - name: clone
+    image: alpine/git
+    environment:
+      buildbot_key:
+          from_secret: buildbot_key
+    commands:
+      - mkdir ~/.ssh
+      - echo $buildbot_key > ~/.ssh/id_rsa
+      - git clone gogs@git.openprivacy.ca:flutter/flutter_app.git .
+      - git checkout $DRONE_COMMIT
+      
   - name: fetch
     image: cirrusci/flutter:dev
     volumes:
