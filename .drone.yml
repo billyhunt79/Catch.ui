@@ -9,7 +9,7 @@ clone:
 
 steps:
   - name: clone
-    image: alpine/git
+    image: cirrusci/flutter:dev
     environment:
       buildbot_key:
           from_secret: buildbot_key
