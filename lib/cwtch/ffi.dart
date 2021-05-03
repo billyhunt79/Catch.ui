@@ -305,6 +305,7 @@ class CwtchFfi implements Cwtch {
   // ignore: non_constant_identifier_names
   void ResetTor() {
     var resetTor = library.lookup<NativeFunction<Void Function()>>("c_ResetTor");
+    // ignore: non_constant_identifier_names
     final ResetTor = resetTor.asFunction<void Function()>();
     ResetTor();
   }

@@ -1,7 +1,4 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_app/settings.dart';
 import 'package:flutter_app/torstatus.dart';
 import 'package:flutter_app/widgets/tor_icon.dart';
 import 'package:provider/provider.dart';

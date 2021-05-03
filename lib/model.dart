@@ -251,7 +251,7 @@ class ContactInfoState extends ChangeNotifier {
     savePeerHistory = "DeleteHistoryConfirmed",
     numMessages = 0,
     numUnread = 0,
-    lastMessageTime = null,
+    lastMessageTime,
     server = "",
   }) {
     this._nickname = nickname;
@@ -355,7 +355,9 @@ class MessageState extends ChangeNotifier {
   String _message;
   DateTime _timestamp;
   String _senderOnion;
+  String _senderImage;
   bool _ackd = false;
+  bool _loaded = false;
 
   MessageState({
     BuildContext context,
@@ -363,25 +365,42 @@ class MessageState extends ChangeNotifier {
     this.contactHandle,
     this.messageIndex,
   }) {
-    Provider.of<FlwtchState>(context, listen: false).cwtch.GetMessage(profileOnion, contactHandle, messageIndex).then((jsonMessage) {
-      dynamic messageWrapper = jsonDecode(jsonMessage);
-      dynamic message = jsonDecode(messageWrapper['Message']);
-      this._message = message['d'];
-      this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
-      this._senderOnion = messageWrapper['PeerID'];
-      //update ackd last as it's changenotified
-      this._ackd = messageWrapper['Acknowledged'];
-    });
+    tryLoad(context);
   }
 
   get message => this._message;
   get timestamp => this._timestamp;
   get ackd => this._ackd;
   get senderOnion => this._senderOnion;
+  get senderImage => this._senderImage;
+  get loaded => this._loaded;
 
   set ackd(bool newVal) {
     this._ackd = newVal;
     notifyListeners();
+  }
+
+  void tryLoad(BuildContext context) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.GetMessage(profileOnion, contactHandle, messageIndex).then((jsonMessage) {
+      dynamic messageWrapper = jsonDecode(jsonMessage);
+      if (messageWrapper['Message'] == null || messageWrapper['Message'] == '' || messageWrapper['Message'] == '{}') {
+        this._senderOnion = profileOnion;
+        //todo: remove once sent group messages are prestored
+        Future.delayed(const Duration(milliseconds: 200), () {
+          tryLoad(context);
+        });
+        return;
+      }
+
+      dynamic message = jsonDecode(messageWrapper['Message']);
+      this._message = message['d'];
+      this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
+      this._senderOnion = messageWrapper['PeerID'];
+      this._senderImage = messageWrapper['ContactImage'];
+      this._loaded = true;
+      //update ackd last as it's changenotified
+      this._ackd = messageWrapper['Acknowledged'];
+    });
   }
 }
 
