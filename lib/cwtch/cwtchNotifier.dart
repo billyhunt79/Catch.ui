@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:provider/provider.dart';
 
 import 'package:flutter_app/torstatus.dart';
+import 'package:flutter_app/widgets/messagebubble.dart';
 
 import '../errorHandler.dart';
 import '../model.dart';
@@ -61,6 +63,13 @@ class CwtchNotifier {
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).unreadMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
+        break;
+      case "IndexedAcknowledgement":
+        var idx = int.parse(data["Index"]);
+        if (idx < 0) break;
+        var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).getMessageKey(idx);
+        if (key == null) break;
+        Provider.of<MessageState>(key.currentContext, listen: false).ackd = true;
         break;
       case "NewMessageFromGroup":
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).unreadMessages++;

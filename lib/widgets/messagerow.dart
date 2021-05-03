@@ -9,6 +9,8 @@ import '../settings.dart';
 import 'messagebubble.dart';
 
 class MessageRow extends StatefulWidget {
+  MessageRow({Key key}): super(key: key);
+
   @override
   _MessageRowState createState() => _MessageRowState();
 }

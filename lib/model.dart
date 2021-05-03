@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_app/models/servers.dart';
+import 'package:flutter_app/widgets/messagebubble.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:collection';
@@ -232,6 +233,7 @@ class ContactInfoState extends ChangeNotifier {
   int _unreadMessages = 0;
   int _totalMessages = 0;
   DateTime _lastMessageTime;
+  Map<int, GlobalKey> keys;
 
   // todo: a nicer way to model contacts, groups and other "entities"
   bool _isGroup;
@@ -263,6 +265,7 @@ class ContactInfoState extends ChangeNotifier {
     this._savePeerHistory = savePeerHistory;
     this._lastMessageTime = lastMessageTime;
     this._server = server;
+    keys = Map<int, GlobalKey>();
   }
 
   get nickname => this._nickname;
@@ -335,6 +338,13 @@ class ContactInfoState extends ChangeNotifier {
     } else {
       return this.status == "Authenticated";
     }
+  }
+
+  GlobalKey<MessageBubbleState> getMessageKey(int index) {
+    if (keys[index] == null) {
+      keys[index] = GlobalKey<MessageBubbleState>();
+    }
+    return keys[index];
   }
 }
 

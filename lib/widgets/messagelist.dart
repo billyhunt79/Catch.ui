@@ -64,7 +64,7 @@ class _MessageListState extends State<MessageList> {
                             contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
                             messageIndex: index,
                           ),
-                      child: MessageRow());
+                      child: MessageRow(key: Provider.of<ContactInfoState>(outerContext).getMessageKey(index)));
                 },
               ),
             )));

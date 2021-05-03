@@ -7,10 +7,10 @@ import '../settings.dart';
 
 class MessageBubble extends StatefulWidget {
   @override
-  _MessageBubbleState createState() => _MessageBubbleState();
+  MessageBubbleState createState() => MessageBubbleState();
 }
 
-class _MessageBubbleState extends State<MessageBubble> {
+class MessageBubbleState extends State<MessageBubble> {
   FocusNode _focus = FocusNode();
 
   @override
