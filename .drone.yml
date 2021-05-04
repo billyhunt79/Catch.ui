@@ -19,7 +19,7 @@ steps:
       - ls -lh ~/.ssh
       - base64 -d ~/.ssh/id_rsa.b64 > ~/.ssh/id_rsa
       # force by pass of ssh host key check, less secure
-      - ssh-keyscan -H build.openprivacy.ca >> ~/.ssh/known_hosts
+      - ssh-keyscan -H git.openprivacy.ca >> ~/.ssh/known_hosts
       - git clone gogs@git.openprivacy.ca:flutter/flutter_app.git .
       - git checkout $DRONE_COMMIT
 
