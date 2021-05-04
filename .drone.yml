@@ -49,7 +49,7 @@ steps:
   #    #Todo: fix all the lint errors and add `-set_exit_status` above to enforce linting
 
   - name: build-linux
-    image: openpriv/flutter-desktop:dev
+    image: openpriv/flutter-desktop:linux-dev
     volumes:
       - name: deps
         path: /root/.pub-cache
