@@ -11,11 +11,12 @@ steps:
   - name: clone
     image: cirrusci/flutter:dev
     environment:
-      buildfiles_key_b64:
-          from_secret: buildfiles_key_b64
+      buildbot_key_b64:
+          from_secret: buildbot_key_b64
     commands:
       - mkdir ~/.ssh
-      - echo buildfiles_key_b64 > ~/.ssh/id_rsa.b64
+      - echo buildbot_key_b64 > ~/.ssh/id_rsa.b64
+      - ls -s -h ~/.ssh
       - base64 --decode ~/.ssh/id_rsa.b64 > ~/.ssh/id_rsa
       # force by pass of ssh host key check, less secure
       - ssh-keyscan -H build.openprivacy.ca >> ~/.ssh/known_hosts
