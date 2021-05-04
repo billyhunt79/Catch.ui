@@ -15,7 +15,7 @@ steps:
           from_secret: buildbot_key_b64
     commands:
       - mkdir ~/.ssh
-      - echo buildbot_key_b64 > ~/.ssh/id_rsa.b64
+      - echo $buildbot_key_b64 > ~/.ssh/id_rsa.b64
       - ls -lh ~/.ssh
       - base64 -d ~/.ssh/id_rsa.b64 > ~/.ssh/id_rsa
       # force by pass of ssh host key check, less secure
