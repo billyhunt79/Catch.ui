@@ -66,7 +66,12 @@ class _MessageListState extends State<MessageList> {
                             contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
                             messageIndex: index,
                           ),
-                      child: MessageRow(key: Provider.of<ContactInfoState>(outerContext).getMessageKey(index)));
+                      builder: (bcontext, child) {
+                        String idx = Provider.of<ContactInfoState>(outerContext).isGroup == true && Provider.of<MessageState>(bcontext).signature.isEmpty == false
+                            ? Provider.of<MessageState>(bcontext).signature
+                            : index.toString();
+                        return MessageRow(key: Provider.of<ContactInfoState>(bcontext).getMessageKey(idx));
+                      });
                 },
               ),
             )));

@@ -62,12 +62,23 @@ class CwtchNotifier {
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
         break;
+      case "PeerAcknowledgement":
+        // We don't use these anymore, IndexedAcknowledgement is more suited to the UI front end...
+        break;
       case "IndexedAcknowledgement":
-        var idx = int.parse(data["Index"]);
-        if (idx < 0) break;
+        var idx = data["Index"];
+        // We return -1 for protocol message acks if there is no message
+        if (idx == "-1") break;
         var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).getMessageKey(idx);
         if (key == null) break;
-        Provider.of<MessageState>(key.currentContext, listen: false).ackd = true;
+        try {
+          var message = Provider.of<MessageState>(key.currentContext, listen: false);
+          if (message == null) break;
+          message.ackd = true;
+        } catch (e) {
+          // ignore, we received an ack for a message that hasn't loaded onto the screen yet...
+          // the protocol was faster than the ui....yay?
+        }
         break;
       case "NewMessageFromGroup":
         if (data["ProfileOnion"] != data["RemotePeer"]) {
@@ -77,7 +88,16 @@ class CwtchNotifier {
           profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
         } else {
           // from me (already displayed - do not update counter)
-          //todo: update ack - once group messages
+          var idx = data["Signature"];
+          var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).getMessageKey(idx);
+          if (key == null) break;
+          try {
+            var message = Provider.of<MessageState>(key.currentContext, listen: false);
+            if (message == null) break;
+            message.ackd = true;
+          } catch (e) {
+            // ignore, we likely have an old key that has been replaced with an actual signature
+          }
         }
         break;
       case "AppError":
