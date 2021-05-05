@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +40,7 @@ class DiskAssetBundle extends CachingAssetBundle {
     for (final pattern in globs) {
       await for (final path in Glob(pattern).list(root: from)) {
         if (path is File) {
-          final bytes = await (path as File).readAsBytes()/* as Uint8List*/;
+          final bytes = await (path as File).readAsBytes() /* as Uint8List*/;
           cache[path.path] = ByteData.view(bytes.buffer);
         }
       }

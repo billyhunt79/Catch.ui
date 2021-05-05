@@ -49,7 +49,9 @@ class _MessageListState extends State<MessageList> {
             child: Container(
               // Only show broken heart is the contact is offline...
               decoration: BoxDecoration(
-                      image: Provider.of<ContactInfoState>(outerContext).isOnline() ? null : DecorationImage(
+                  image: Provider.of<ContactInfoState>(outerContext).isOnline()
+                      ? null
+                      : DecorationImage(
                           fit: BoxFit.contain,
                           image: AssetImage("assets/core/negative_heart_512px.png"),
                           colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
