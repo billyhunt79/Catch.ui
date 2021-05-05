@@ -233,7 +233,7 @@ class ContactInfoState extends ChangeNotifier {
   int _unreadMessages = 0;
   int _totalMessages = 0;
   DateTime _lastMessageTime;
-  Map<int, GlobalKey> keys;
+  Map<String, GlobalKey> keys;
 
   // todo: a nicer way to model contacts, groups and other "entities"
   bool _isGroup;
@@ -265,7 +265,7 @@ class ContactInfoState extends ChangeNotifier {
     this._savePeerHistory = savePeerHistory;
     this._lastMessageTime = lastMessageTime;
     this._server = server;
-    keys = Map<int, GlobalKey>();
+    keys = Map<String, GlobalKey>();
   }
 
   get nickname => this._nickname;
@@ -340,7 +340,7 @@ class ContactInfoState extends ChangeNotifier {
     }
   }
 
-  GlobalKey<MessageBubbleState> getMessageKey(int index) {
+  GlobalKey<MessageBubbleState> getMessageKey(String index) {
     if (keys[index] == null) {
       keys[index] = GlobalKey<MessageBubbleState>();
     }
@@ -356,6 +356,7 @@ class MessageState extends ChangeNotifier {
   DateTime _timestamp;
   String _senderOnion;
   String _senderImage;
+  String _signature = "";
   bool _ackd = false;
   bool _loaded = false;
 
@@ -374,6 +375,7 @@ class MessageState extends ChangeNotifier {
   get senderOnion => this._senderOnion;
   get senderImage => this._senderImage;
   get loaded => this._loaded;
+  get signature => this._signature;
 
   set ackd(bool newVal) {
     this._ackd = newVal;
@@ -397,6 +399,12 @@ class MessageState extends ChangeNotifier {
       this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
       this._senderOnion = messageWrapper['PeerID'];
       this._senderImage = messageWrapper['ContactImage'];
+
+      // If this is a group, store the signature
+      if (contactHandle.length == 32) {
+        this._signature = messageWrapper['Signature'];
+      }
+
       this._loaded = true;
       //update ackd last as it's changenotified
       this._ackd = messageWrapper['Acknowledged'];
