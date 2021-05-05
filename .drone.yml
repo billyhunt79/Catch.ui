@@ -6,7 +6,6 @@ name: linux-android-test
 clone:
   disable: true
 
-
 steps:
   - name: clone
     image: cirrusci/flutter:dev
@@ -152,42 +151,29 @@ trigger:
 
 ---
 kind: pipeline
-type: docker
-name: delay-windows
-
-clone:
-  disable: true
-
-steps:  
-  - name: sleep
-    image: cirrusci/flutter:dev
-    commands:
-      - sleep 90
-
-trigger:
-  repo: flutter/flutter_app
-  branch: trunk
-  event:
-    - push
- 
----
-kind: pipeline
-type: docker
+type: exec
 name: windows
 
 platform:
   os: windows
   version: 1809
 
+clone:
+  disable: true
+
 steps:
+  - name: clone
+    commands:
+      - git clone gogs@git.openprivacy.ca:flutter/flutter_app.git .
+      - git checkout $DRONE_COMMIT
+
   - name: fetch
-    image: openpriv/flutter-desktop:windows-dev
     commands:
       - git fetch --tags
       - powershell -command "git describe --tags > VERSION"
       - powershell -command "Get-Date -Format 'yyyy-MM-dd-HH-mm' >.\BUILDDATE"
+      - .\fetch-libcwtch-go.ps1
   - name: build-windows
-    image: openpriv/flutter-desktop:windows-dev
     commands:
       - flutter pub get
       - flutter build windows
@@ -207,9 +193,7 @@ steps:
       - dir
       - dir deploy
   - name: deploy-windows
-    #image: openpriv/flutter-desktop:windows-dev
-    image:  openpriv/pscp:latest
-    when: 
+    when:
         event: push
         status: [ success ]
     environment:
@@ -228,6 +212,3 @@ trigger:
   branch: trunk
   event:
     - push
-
-depends_on:
-  - delay-windows
