@@ -49,7 +49,9 @@ class _MessageListState extends State<MessageList> {
             child: Container(
               // Only show broken heart is the contact is offline...
               decoration: BoxDecoration(
-                      image: Provider.of<ContactInfoState>(outerContext).isOnline() ? null : DecorationImage(
+                  image: Provider.of<ContactInfoState>(outerContext).isOnline()
+                      ? null
+                      : DecorationImage(
                           fit: BoxFit.contain,
                           image: AssetImage("assets/core/negative_heart_512px.png"),
                           colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
@@ -64,7 +66,12 @@ class _MessageListState extends State<MessageList> {
                             contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
                             messageIndex: index,
                           ),
-                      child: MessageRow(key: Provider.of<ContactInfoState>(outerContext).getMessageKey(index)));
+                      builder: (bcontext, child) {
+                        String idx = Provider.of<ContactInfoState>(outerContext).isGroup == true && Provider.of<MessageState>(bcontext).signature.isEmpty == false
+                            ? Provider.of<MessageState>(bcontext).signature
+                            : index.toString();
+                        return MessageRow(key: Provider.of<ContactInfoState>(bcontext).getMessageKey(idx));
+                      });
                 },
               ),
             )));

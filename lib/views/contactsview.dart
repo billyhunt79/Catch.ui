@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/widgets/contactrow.dart';
+import 'package:flutter_app/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
+import '../settings.dart';
 import 'addcontactview.dart';
 import '../model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -17,7 +19,21 @@ class _ContactsViewState extends State<ContactsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("%1's contacts".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '')), //todo
+        title: Row(children: [
+          ProfileImage(
+            imagePath: Provider.of<ProfileInfoState>(context).imagePath,
+            diameter: 42,
+            border: Provider.of<Settings>(context).theme.portraitOnlineBorderColor(),
+          ),
+          SizedBox(
+            width: 10,
+          ),
+          Expanded(
+              child: Text(
+            "%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '').replaceAll("%2", "Contacts"),
+            overflow: TextOverflow.ellipsis,
+          )), //todo
+        ]),
         actions: [
           IconButton(
             icon: Icon(Icons.copy),

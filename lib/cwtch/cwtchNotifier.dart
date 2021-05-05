@@ -62,20 +62,42 @@ class CwtchNotifier {
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());
         break;
+      case "PeerAcknowledgement":
+        // We don't use these anymore, IndexedAcknowledgement is more suited to the UI front end...
+        break;
       case "IndexedAcknowledgement":
-        var idx = int.parse(data["Index"]);
-        if (idx < 0) break;
+        var idx = data["Index"];
+        // We return -1 for protocol message acks if there is no message
+        if (idx == "-1") break;
         var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).getMessageKey(idx);
         if (key == null) break;
-        Provider.of<MessageState>(key.currentContext, listen: false).ackd = true;
+        try {
+          var message = Provider.of<MessageState>(key.currentContext, listen: false);
+          if (message == null) break;
+          message.ackd = true;
+        } catch (e) {
+          // ignore, we received an ack for a message that hasn't loaded onto the screen yet...
+          // the protocol was faster than the ui....yay?
+        }
         break;
       case "NewMessageFromGroup":
-        if (data["ProfileOnion"] != data["RemotePeer"]) {//not from me
+        if (data["ProfileOnion"] != data["RemotePeer"]) {
+          //not from me
           profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).unreadMessages++;
           profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).totalMessages++;
           profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
-        } else {// from me (already displayed - do not update counter)
-          //todo: update ack - once group messages
+        } else {
+          // from me (already displayed - do not update counter)
+          var idx = data["Signature"];
+          var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).getMessageKey(idx);
+          if (key == null) break;
+          try {
+            var message = Provider.of<MessageState>(key.currentContext, listen: false);
+            if (message == null) break;
+            message.ackd = true;
+          } catch (e) {
+            // ignore, we likely have an old key that has been replaced with an actual signature
+          }
         }
         break;
       case "AppError":
@@ -103,12 +125,19 @@ class CwtchNotifier {
       case "UpdateServerInfo":
         profileCN.getProfile(data["ProfileOnion"]).replaceServers(data["ServerList"]);
         break;
-      case "NewGroupInvite":
+      case "NewGroup":
         print("new group invite: $data");
-        dynamic groupInvite = jsonDecode(data["GroupInvite"]);
-        profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(data["ProfileOnion"], groupInvite["GroupID"],
-            isInvitation: true, imagePath: data["PicturePath"], nickname: groupInvite["GroupName"], server: groupInvite["ServerHost"], isGroup: true, lastMessageTime: DateTime.now()));
-        profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(groupInvite["GroupID"], DateTime.now());
+        String invite = data["GroupInvite"].toString();
+        if (invite.startsWith("torv3")) {
+          String inviteJson = new String.fromCharCodes(base64Decode(invite.substring(5)));
+          dynamic groupInvite = jsonDecode(inviteJson);
+          print("new group invite: $groupInvite");
+          if (profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(groupInvite["GroupID"]) == null) {
+            profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(data["ProfileOnion"], groupInvite["GroupID"],
+                isInvitation: true, imagePath: data["PicturePath"], nickname: groupInvite["GroupName"], server: groupInvite["ServerHost"], isGroup: true, lastMessageTime: DateTime.now()));
+            profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(groupInvite["GroupID"], DateTime.now());
+          }
+        }
         break;
       case "AcceptGroupInvite":
         print("accept group invite: $data");
