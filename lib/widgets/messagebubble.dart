@@ -25,7 +25,16 @@ class MessageBubbleState extends State<MessageBubble> {
       prettyDate = DateFormat.yMd().add_jm().format(Provider.of<MessageState>(context).timestamp);
     }
 
-    var wdgSender = Text(Provider.of<MessageState>(context).senderOnion ?? "",
+    var senderDisplayStr = "";
+    if (Provider.of<MessageState>(context).senderOnion != null) {
+      var contact = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).senderOnion);
+      if (contact == null) {
+        senderDisplayStr = Provider.of<MessageState>(context).senderOnion;
+      } else {
+        senderDisplayStr = contact.nickname ?? contact.onion;
+      }
+    }
+    var wdgSender = SelectableText(senderDisplayStr,
         style: TextStyle(fontSize: 9.0, color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor()));
 
     var wdgMessage = SelectableText(
