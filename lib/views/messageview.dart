@@ -61,7 +61,7 @@ class _MessageViewState extends State<MessageView> {
   void _pushContactSettings() {
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (BuildContext bcontext) {
-        if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
+        if (Provider.of<ContactInfoState>(context, listen: false).isGroup == true) {
           return MultiProvider(
             providers: [ChangeNotifierProvider.value(value: Provider.of<ContactInfoState>(context))],
             child: GroupSettingsView(),

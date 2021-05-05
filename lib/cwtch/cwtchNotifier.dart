@@ -147,7 +147,7 @@ class CwtchNotifier {
       case "ServerStateChange":
         print("server state change: $data");
         profileCN.getProfile(data["ProfileOnion"]).contactList.contacts.forEach((contact) {
-          if (contact.isGroup && contact.server == data["GroupServer"]) {
+          if (contact.isGroup == true && contact.server == data["GroupServer"]) {
             print("server state change: $data " + contact.server);
             contact.status = data["ConnectionState"];
           }
