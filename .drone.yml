@@ -65,11 +65,13 @@ steps:
         path: /root/.pub-cache
     commands:
       - flutter build appbundle
-      - flutter build apk
+      # cant do debug for final release, this is just a stop gap
+      - flutter build apk --debug
       # or build apk --split-per-abi ?
       - mkdir deploy/android
       - cp build/app/outputs/bundle/release/app-release.aab deploy/android
-      - cp build/app/outputs/apk/release/app-release.apk deploy/android
+      # - cp build/app/outputs/apk/release/app-release.apk deploy/android
+      - cp build/app/outputs/flutter-apk/app-debug.apk deploy/android
 
   - name: widget-tests
     image: cirrusci/flutter:dev
