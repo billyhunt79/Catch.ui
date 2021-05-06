@@ -173,8 +173,9 @@ steps:
       - # force by pass of ssh host key check, less secure
       - ssh-keyscan -H git.openprivacy.ca >> ..\known_hosts
       - echo $buildbot_key_b64 > ..\id_rsa.b64
+      - dir ..
       - certutil -decode ..\id_rsa.b64 ..\id_rsa
-      - git config core.sshCommand "ssh -o UserKnownHostsFile=..\known_hosts -i ..\id_rsa"
+      - git config core.sshCommand 'ssh -o UserKnownHostsFile=..\known_hosts -i ..\id_rsa'
       - git clone gogs@git.openprivacy.ca:flutter/flutter_app.git .
       - git checkout $DRONE_COMMIT
 
