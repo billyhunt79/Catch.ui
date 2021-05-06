@@ -176,7 +176,7 @@ steps:
       - dir ..
       - certutil -decode ..\id_rsa.b64 ..\id_rsa
       - git init
-      - git config core.sshCommand 'ssh -o UserKnownHostsFile=..\known_hosts -i ..\id_rsa'
+      - git config core.sshCommand 'ssh -o UserKnownHostsFile=..\\known_hosts -i ..\\id_rsa'
       - git remote add origin gogs@git.openprivacy.ca:flutter/flutter_app.git
       - git pull origin
       - git checkout $DRONE_COMMIT
