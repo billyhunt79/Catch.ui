@@ -179,6 +179,7 @@ steps:
       - git config core.sshCommand 'ssh -o StrictHostKeyChecking=no -i ../id_rsa'
       - git remote add origin gogs@git.openprivacy.ca:flutter/flutter_app.git
       - git pull origin trunk
+      - git fetch --tags
       - git checkout $DRONE_COMMIT
 
   - name: fetch
