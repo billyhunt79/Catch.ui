@@ -183,7 +183,6 @@ steps:
 
   - name: fetch
     commands:
-      - git fetch --tags
       - powershell -command "git describe --tags > VERSION"
       - powershell -command "Get-Date -Format 'yyyy-MM-dd-HH-mm' >.\BUILDDATE"
       - .\fetch-libcwtch-go.ps1
