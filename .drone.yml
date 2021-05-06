@@ -169,8 +169,8 @@ steps:
       #- ssh-keyscan -H git.openprivacy.ca >> ~/.ssh/known_hosts
       - echo $DRONE_UI_USERNAME
       - echo $Env:DRONE_UI_USERNAME
-      - echo "hello" > this_user
       - echo %userprofile%
+      - dir
       - git clone gogs@git.openprivacy.ca:flutter/flutter_app.git .
       - git checkout $DRONE_COMMIT
 
