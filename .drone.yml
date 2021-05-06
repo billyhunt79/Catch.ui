@@ -168,10 +168,12 @@ steps:
   - name: clone
     commands:
       - # force by pass of ssh host key check, less secure
-      #- ssh-keyscan -H git.openprivacy.ca >> ~/.ssh/known_hosts
+      # - ssh-keyscan -H git.openprivacy.ca >> ~/.ssh/known_hosts
       - echo $DRONE_UI_USERNAME
       - echo $Env:DRONE_UI_USERNAME
       - echo %userprofile%
+      - echo %username%
+      - whoami
       - dir
       - git clone gogs@git.openprivacy.ca:flutter/flutter_app.git .
       - git checkout $DRONE_COMMIT
