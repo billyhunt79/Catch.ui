@@ -53,10 +53,10 @@ steps:
       - name: deps
         path: /root/.pub-cache
     commands:
-      - flutter build linux
-      - mkdir deploy/linux
-      - cp -r build/linux/x64/release/bundle/* deploy/linux
-      - cp /sdks/flutter/bin/cache/artifacts/engine/linux-x64/icudtl.dat deploy/linux
+      #- flutter build linux
+      #- mkdir deploy/linux
+      #- cp -r build/linux/x64/release/bundle/* deploy/linux
+      #- cp /sdks/flutter/bin/cache/artifacts/engine/linux-x64/icudtl.dat deploy/linux
 
   - name: build-android
     image: cirrusci/flutter:dev
@@ -72,6 +72,7 @@ steps:
         path: /root/.pub-cache
     commands:
       - echo $upload_jks_file_b64 > upload-keystore.jks.b64
+      - ls -l -h
       - base64 --decode upload-keystore.jks.b64 > upload-keystore.jks
       - sed -i "s/%jks-password%/$upload_jks_pass/g" android/key.properties
       - flutter build appbundle
