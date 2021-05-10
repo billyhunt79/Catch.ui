@@ -83,11 +83,9 @@ class _MessageViewState extends State<MessageView> {
         .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, jsonEncode(cm));
     ctrlrCompose.clear();
     focusNode.requestFocus();
-    Future.delayed(const Duration(milliseconds: 80), () {
-      Provider.of<ContactInfoState>(context, listen: false).totalMessages++;
-      // Resort the contact list...
-      Provider.of<ProfileInfoState>(context, listen: false).contactList.updateLastMessageTime(Provider.of<ContactInfoState>(context, listen: false).onion, DateTime.now());
-    });
+    Provider.of<ContactInfoState>(context, listen: false).totalMessages++;
+    // Resort the contact list...
+    Provider.of<ProfileInfoState>(context, listen: false).contactList.updateLastMessageTime(Provider.of<ContactInfoState>(context, listen: false).onion, DateTime.now());
   }
 
   Widget _buildComposeBox() {

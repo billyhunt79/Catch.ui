@@ -100,6 +100,20 @@ class CwtchNotifier {
           }
         }
         break;
+      case "SendMessageToGroupError":
+        // from me (already displayed - do not update counter)
+        print("SendMessageToGroupError: $data");
+        var idx = data["Signature"];
+        var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).getMessageKey(idx);
+        if (key == null) break;
+        try {
+          var message = Provider.of<MessageState>(key.currentContext, listen: false);
+          if (message == null) break;
+          message.error = true;
+        } catch (e) {
+          // ignore, we likely have an old key that has been replaced with an actual signature
+        }
+        break;
       case "AppError":
         print("New App Error: $data");
         error.handleUpdate(data["Data"]);
@@ -148,11 +162,11 @@ class CwtchNotifier {
         print("server state change: $data");
         profileCN.getProfile(data["ProfileOnion"]).contactList.contacts.forEach((contact) {
           if (contact.isGroup == true && contact.server == data["GroupServer"]) {
-            print("server state change: $data " + contact.server);
             contact.status = data["ConnectionState"];
           }
         });
         break;
+
       default:
         print("unhandled event: $type");
     }
