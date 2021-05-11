@@ -3,6 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../model.dart';
 
+// Dropdown menu populated from Provider.of<ProfileInfoState>'s contact list
+// Includes both peers and groups; begins empty/nothing selected
+// Displays nicknames to UI but uses handles as values
+// Pass an onChanged handler to access value
 class DropdownContacts extends StatefulWidget {
   DropdownContacts({this.onChanged,});
   final Function(dynamic) onChanged;

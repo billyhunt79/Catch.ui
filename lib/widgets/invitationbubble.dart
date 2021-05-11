@@ -8,6 +8,9 @@ import 'package:intl/intl.dart';
 
 import '../settings.dart';
 
+// Like MessageBubble but for displaying chat overlay 100/101 invitations
+// Offers the user an accept/reject button if they don't have a matching contact already
+// todo: Reject buttons currently aren't tracked and will reset when the message is reloaded
 class InvitationBubble extends StatefulWidget {
   @override
   InvitationBubbleState createState() => InvitationBubbleState();
@@ -43,6 +46,7 @@ class InvitationBubbleState extends State<InvitationBubble> {
     var wdgSender = Center(widthFactor:1, child: SelectableText(senderDisplayStr + '\u202F',
         style: TextStyle(fontSize: 9.0, color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor())));
 
+    // todo: translations
     var messageStr = "";
     if (fromMe) {
       //todo: get group name?

@@ -145,6 +145,9 @@ class _MessageViewState extends State<MessageView> {
 
   void placeHolder() => {};
 
+  // explicitly passing BuildContext ctx here is important, change at risk to own health
+  // otherwise some Providers will become inaccessible to subwidgets...?
+  // https://stackoverflow.com/a/63818697
   void _modalSendInvitation(BuildContext ctx) {
     showModalBottomSheet<void>(
         context: ctx,
