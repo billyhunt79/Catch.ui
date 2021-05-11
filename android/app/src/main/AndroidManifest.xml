@@ -35,6 +35,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+
+
     </application>
+
+    <!--Needed to access Tor socket-->
+    <uses-permission android:name="android.permission.INTERNET" />
 
 </manifest>
