@@ -303,6 +303,18 @@ class CwtchFfi implements Cwtch {
 
   @override
   // ignore: non_constant_identifier_names
+  void SendInvitation(String profileOnion, String contactHandle, String target) {
+    var sendInvitation = library.lookup<NativeFunction<void_from_string_string_string_function>>("c_SendInvitation");
+    // ignore: non_constant_identifier_names
+    final SendInvitation = sendInvitation.asFunction<VoidFromStringStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = contactHandle.toNativeUtf8();
+    final u3 = target.toNativeUtf8();
+    SendInvitation(u1, u1.length, u2, u2.length, u3, u3.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
   void ResetTor() {
     var resetTor = library.lookup<NativeFunction<Void Function()>>("c_ResetTor");
     // ignore: non_constant_identifier_names
