@@ -31,31 +31,36 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor(),
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context).titleManageProfiles),
-        actions: [
-          IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
-          IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
-          IconButton(
-            icon: Icon(Icons.lock_open),
-            tooltip: AppLocalizations.of(context).tooltipUnlockProfiles,
-            onPressed: _modalUnlockProfiles,
+    // Prevents Android back button from closing the app on the profile manager screen
+    // (which would shutdown connections and all kinds of other expensive to generate things)
+    // TODO pop up a dialogue regarding closing the app?
+    return new WillPopScope(
+        onWillPop: () async => false,
+        child: Scaffold(
+          backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor(),
+          appBar: AppBar(
+            title: Text(AppLocalizations.of(context).titleManageProfiles),
+            actions: [
+              IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
+              IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
+              IconButton(
+                icon: Icon(Icons.lock_open),
+                tooltip: AppLocalizations.of(context).tooltipUnlockProfiles,
+                onPressed: _modalUnlockProfiles,
+              ),
+              IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context).tooltipOpenSettings, onPressed: _pushGlobalSettings),
+            ],
           ),
-          IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context).tooltipOpenSettings, onPressed: _pushGlobalSettings),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _pushAddEditProfile,
-        tooltip: AppLocalizations.of(context).addNewProfileBtn,
-        child: Icon(
-          Icons.add,
-          semanticLabel: AppLocalizations.of(context).addNewProfileBtn,
-        ),
-      ),
-      body: _buildProfileManager(), //_buildSuggestions(),
-    );
+          floatingActionButton: FloatingActionButton(
+            onPressed: _pushAddEditProfile,
+            tooltip: AppLocalizations.of(context).addNewProfileBtn,
+            child: Icon(
+              Icons.add,
+              semanticLabel: AppLocalizations.of(context).addNewProfileBtn,
+            ),
+          ),
+          body: _buildProfileManager(), //_buildSuggestions(),
+        ));
   }
 
   void _setLoggingLevelDebug() {
