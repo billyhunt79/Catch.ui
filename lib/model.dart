@@ -358,6 +358,7 @@ class MessageState extends ChangeNotifier {
   String _senderImage;
   String _signature = "";
   bool _ackd = false;
+  bool _error = false;
   bool _loaded = false;
 
   MessageState({
@@ -372,6 +373,7 @@ class MessageState extends ChangeNotifier {
   get message => this._message;
   get timestamp => this._timestamp;
   get ackd => this._ackd;
+  get error => this._error;
   get senderOnion => this._senderOnion;
   get senderImage => this._senderImage;
   get loaded => this._loaded;
@@ -379,6 +381,11 @@ class MessageState extends ChangeNotifier {
 
   set ackd(bool newVal) {
     this._ackd = newVal;
+    notifyListeners();
+  }
+
+  set error(bool newVal) {
+    this._error = newVal;
     notifyListeners();
   }
 
@@ -406,8 +413,12 @@ class MessageState extends ChangeNotifier {
       }
 
       this._loaded = true;
-      //update ackd last as it's changenotified
-      this._ackd = messageWrapper['Acknowledged'];
+
+      //update ackd and error last as they are changenotified
+      this.ackd = messageWrapper['Acknowledged'];
+      if (messageWrapper['Error'] != null) {
+        this.error = true;
+      }
     });
   }
 }
