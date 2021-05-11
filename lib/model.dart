@@ -353,6 +353,9 @@ class MessageState extends ChangeNotifier {
   final String contactHandle;
   final int messageIndex;
   String _message;
+  int _overlay;
+  String _inviteTarget;
+  String _inviteNick;
   DateTime _timestamp;
   String _senderOnion;
   String _senderImage;
@@ -371,6 +374,7 @@ class MessageState extends ChangeNotifier {
   }
 
   get message => this._message;
+  get overlay => this._overlay;
   get timestamp => this._timestamp;
   get ackd => this._ackd;
   get error => this._error;
@@ -378,6 +382,9 @@ class MessageState extends ChangeNotifier {
   get senderImage => this._senderImage;
   get loaded => this._loaded;
   get signature => this._signature;
+  get isInvite => this.overlay == 100 || this.overlay == 101;
+  get inviteTarget => this._inviteTarget;
+  get inviteNick => this._inviteNick;
 
   set ackd(bool newVal) {
     this._ackd = newVal;
@@ -403,6 +410,7 @@ class MessageState extends ChangeNotifier {
 
       dynamic message = jsonDecode(messageWrapper['Message']);
       this._message = message['d'];
+      this._overlay = int.parse(message['o'].toString());
       this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
       this._senderOnion = messageWrapper['PeerID'];
       this._senderImage = messageWrapper['ContactImage'];
@@ -410,6 +418,23 @@ class MessageState extends ChangeNotifier {
       // If this is a group, store the signature
       if (contactHandle.length == 32) {
         this._signature = messageWrapper['Signature'];
+      }
+
+      // if this is an invite, get the contact handle
+      if (this.isInvite) {
+        if (message['d'].toString().length == 56) {
+          this._inviteTarget = message['d'];
+          var targetContact = Provider.of<ProfileInfoState>(context).contactList.getContact(this._inviteTarget);
+          this._inviteNick = targetContact == null ? message['d'] : targetContact.nickname;
+        } else {
+          var parts = message['d'].toString().split("||");
+          if (parts.length == 2) {
+            print("jsondecoding: "+utf8.fuse(base64).decode(parts[1].substring(5)));
+            var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
+            this._inviteTarget = jsonObj['GroupID'];
+            this._inviteNick = jsonObj['GroupName'];
+          }
+        }
       }
 
       this._loaded = true;

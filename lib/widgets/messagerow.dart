@@ -1,10 +1,16 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_app/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../main.dart';
 import '../model.dart';
 import '../settings.dart';
+import 'invitationbubble.dart';
 import 'messagebubble.dart';
+import 'messageloadingbubble.dart';
 
 class MessageRow extends StatefulWidget {
   MessageRow({Key key}) : super(key: key);
@@ -18,7 +24,7 @@ class _MessageRowState extends State<MessageRow> {
   Widget build(BuildContext context) {
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
 
-    Widget wdgBubble = Flexible(flex: 3, fit: FlexFit.loose, child: MessageBubble());
+    Widget wdgBubble = Flexible(flex: 3, fit: FlexFit.loose, child: Provider.of<MessageState>(context).loaded == true ? widgetForOverlay(Provider.of<MessageState>(context).overlay) : MessageLoadingBubble());
     Widget wdgIcons = Icon(Icons.delete_forever_outlined, color: Provider.of<Settings>(context).theme.dropShadowColor());
     Widget wdgSpacer = Expanded(child: SizedBox(width: 60, height: 10));
     var widgetRow = <Widget>[];
@@ -26,25 +32,55 @@ class _MessageRowState extends State<MessageRow> {
     if (fromMe) {
       widgetRow = <Widget>[
         wdgSpacer,
-        wdgIcons,
+        //wdgIcons,
         wdgBubble,
       ];
     } else {
       var contact = Provider.of<ContactInfoState>(context);
-      Widget wdgPortrait = ProfileImage(
+      Widget wdgPortrait = GestureDetector(
+        onTap: _btnAdd,
+        child: ProfileImage(
           diameter: 48.0,
           imagePath: Provider.of<MessageState>(context).senderImage ?? contact.imagePath,
           //maskOut: contact.status != "Authenticated",
-          border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor());
+          border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor()));
 
       widgetRow = <Widget>[
         wdgPortrait,
         wdgBubble,
-        wdgIcons,
+        //wdgIcons,
         wdgSpacer,
       ];
     }
 
     return Padding(padding: EdgeInsets.all(2), child: Row(mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start, children: widgetRow));
+  }
+
+  Widget widgetForOverlay(int o) {
+    switch (o) {
+      case 1: return MessageBubble();
+      case 100:
+      case 101: return InvitationBubble();
+    }
+    return null;
+  }
+
+  void _btnAdd() {
+    var sender = Provider.of<MessageState>(context, listen: false).senderOnion;
+    if (sender == null || sender == "") {
+      print("sender not yet loaded");
+      return;
+    }
+
+    var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
+    final setPeerAttribute = {
+      "EventType": "AddContact",
+      "Data": {"ImportString": sender},
+    };
+    final setPeerAttributeJson = jsonEncode(setPeerAttribute);
+    Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
+
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact));
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }

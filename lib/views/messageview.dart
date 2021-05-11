@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_app/views/peersettingsview.dart';
+import 'package:flutter_app/widgets/DropdownContacts.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../main.dart';
 import '../model.dart';
@@ -18,6 +20,7 @@ class MessageView extends StatefulWidget {
 class _MessageViewState extends State<MessageView> {
   final ctrlrCompose = TextEditingController();
   final focusNode = FocusNode();
+  String selectedContact = "";
 
   // @override
   // void didChangeDependencies() {
@@ -78,9 +81,22 @@ class _MessageViewState extends State<MessageView> {
 
   void _sendMessage([String ignoredParam]) {
     ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
-    Provider.of<FlwtchState>(context, listen: false)
-        .cwtch
-        .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, jsonEncode(cm));
+    Provider.of<FlwtchState>(context, listen: false).cwtch.SendMessage(
+        Provider.of<ContactInfoState>(context, listen: false).profileOnion,
+        Provider.of<ContactInfoState>(context, listen: false).onion,
+        jsonEncode(cm));
+    _sendMessageHelper();
+  }
+
+  void _sendInvitation([String ignoredParam]) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.SendInvitation(
+        Provider.of<ContactInfoState>(context, listen: false).profileOnion,
+        Provider.of<ContactInfoState>(context, listen: false).onion,
+        this.selectedContact);
+    _sendMessageHelper();
+  }
+
+  void _sendMessageHelper() {
     ctrlrCompose.clear();
     focusNode.requestFocus();
     Future.delayed(const Duration(milliseconds: 80), () {
@@ -105,23 +121,64 @@ class _MessageViewState extends State<MessageView> {
             textInputAction: TextInputAction.send,
             onSubmitted: _sendMessage,
           )),
-          SizedBox(
+          Column(children:[SizedBox(
               width: 100,
-              height: 90,
+              height: 50,
               child: Padding(
                   padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
                   child: ElevatedButton(
-                    child: Icon(Icons.send, color: Provider.of<Settings>(context).theme.mainTextColor()),
+                    child: Icon(Icons.send, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
                     style: ButtonStyle(
-                      fixedSize: MaterialStateProperty.all(Size(86, 40)),
+                      fixedSize: MaterialStateProperty.all(Size(86, 50)),
                       backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
                     ),
                     onPressed: _sendMessage,
                   ))),
+          SizedBox(
+            width: 86, height: 40,
+            child: IconButton(icon: Icon(Icons.insert_invitation, size: 12, color: Provider.of<Settings>(context).theme.mainTextColor()), onPressed: () => _modalSendInvitation(context))
+          ),])
         ],
       ),
     );
   }
 
   void placeHolder() => {};
+
+  // explicitly passing BuildContext ctx here is important, change at risk to own health
+  // otherwise some Providers will become inaccessible to subwidgets...?
+  // https://stackoverflow.com/a/63818697
+  void _modalSendInvitation(BuildContext ctx) {
+    showModalBottomSheet<void>(
+        context: ctx,
+        builder: (BuildContext bcontext) {
+          return Container(
+              height: 200, // bespoke value courtesy of the [TextField] docs
+              child: Center(
+                child: Padding(
+                    padding: EdgeInsets.all(10.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(AppLocalizations.of(bcontext).invitationLabel),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(ctx, listen: false), child: DropdownContacts(onChanged: (newVal) {
+                          setState((){ this.selectedContact = newVal; });
+                        })),
+                        SizedBox(height: 20,),
+                        ElevatedButton(
+                          child: Text(AppLocalizations.of(bcontext).inviteBtn, semanticsLabel: AppLocalizations.of(bcontext).inviteBtn),
+                          onPressed: () {
+                            this._sendInvitation();
+                            Navigator.pop(bcontext);
+                          },
+                        ),
+                      ],
+                    )),
+              ));
+        });
+  }
 }

@@ -23,6 +23,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
   }
 
   final ctrlrNick = TextEditingController(text: "");
+  final ctrlrGroupAddr = TextEditingController(text: "");
 
   @override
   void initState() {
@@ -30,6 +31,10 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
     final nickname = Provider.of<ContactInfoState>(context, listen: false).nickname;
     if (nickname.isNotEmpty) {
       ctrlrNick.text = nickname;
+    }
+    final groupAddr = Provider.of<ContactInfoState>(context, listen: false).onion;
+    if (groupAddr.isNotEmpty) {
+      ctrlrGroupAddr.text = groupAddr;
     }
   }
 
@@ -68,7 +73,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                               height: 20,
                             ),
                             CwtchTextField(
-                              controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).onion),
+                              controller: ctrlrGroupAddr,
                             )
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [

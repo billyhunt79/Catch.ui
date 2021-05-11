@@ -148,6 +148,12 @@ class MainActivity: FlutterActivity() {
                 val message = (call.argument("message") as? String) ?: "";
                 Cwtch.sendMessage(profile, handle, message);
             }
+            "SendInvitation" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val handle = (call.argument("handle") as? String) ?: "";
+                val target = (call.argument("target") as? String) ?: "";
+                Cwtch.sendInvitation(profile, handle, target);
+            }
             "SendProfileEvent" -> {
                 val onion = (call.argument("onion") as? String) ?: "";
                 val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
