@@ -212,7 +212,7 @@ steps:
       - $Env:buildname += '-'
       - $Env:buildname += type .\BUILDDATE
       - $Env:builddir += $Env:buildname
-      - $Env:zip = flwtch.zip
+      - $Env:zip = 'flwtch.zip'
       - $Env:sha = $Env:zip
       - $Env:sha += '.sha512'
       - mkdir deploy
