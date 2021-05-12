@@ -8,7 +8,9 @@ import '../model.dart';
 // Displays nicknames to UI but uses handles as values
 // Pass an onChanged handler to access value
 class DropdownContacts extends StatefulWidget {
-  DropdownContacts({this.onChanged,});
+  DropdownContacts({
+    this.onChanged,
+  });
   final Function(dynamic) onChanged;
 
   @override
@@ -20,15 +22,18 @@ class _DropdownContactsState extends State<DropdownContacts> {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButton(value: this.selected, items: Provider.of<ProfileInfoState>(context, listen: false).contactList.contacts.map<DropdownMenuItem<String>>((ContactInfoState contact) {
-      return DropdownMenuItem<String>(value: contact.onion, child: Text(contact.nickname??contact.onion));
-    }).toList(), onChanged: (newVal) {
-      setState(() {
-        this.selected = newVal;
-      });
-      if (widget.onChanged != null) {
-        widget.onChanged(newVal);
-      }
-    });
+    return DropdownButton(
+        value: this.selected,
+        items: Provider.of<ProfileInfoState>(context, listen: false).contactList.contacts.map<DropdownMenuItem<String>>((ContactInfoState contact) {
+          return DropdownMenuItem<String>(value: contact.onion, child: Text(contact.nickname ?? contact.onion));
+        }).toList(),
+        onChanged: (newVal) {
+          setState(() {
+            this.selected = newVal;
+          });
+          if (widget.onChanged != null) {
+            widget.onChanged(newVal);
+          }
+        });
   }
 }

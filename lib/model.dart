@@ -429,7 +429,7 @@ class MessageState extends ChangeNotifier {
         } else {
           var parts = message['d'].toString().split("||");
           if (parts.length == 2) {
-            print("jsondecoding: "+utf8.fuse(base64).decode(parts[1].substring(5)));
+            print("jsondecoding: " + utf8.fuse(base64).decode(parts[1].substring(5)));
             var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
             this._inviteTarget = jsonObj['GroupID'];
             this._inviteNick = jsonObj['GroupName'];

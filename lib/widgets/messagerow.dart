@@ -24,7 +24,8 @@ class _MessageRowState extends State<MessageRow> {
   Widget build(BuildContext context) {
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
 
-    Widget wdgBubble = Flexible(flex: 3, fit: FlexFit.loose, child: Provider.of<MessageState>(context).loaded == true ? widgetForOverlay(Provider.of<MessageState>(context).overlay) : MessageLoadingBubble());
+    Widget wdgBubble =
+        Flexible(flex: 3, fit: FlexFit.loose, child: Provider.of<MessageState>(context).loaded == true ? widgetForOverlay(Provider.of<MessageState>(context).overlay) : MessageLoadingBubble());
     Widget wdgIcons = Icon(Icons.delete_forever_outlined, color: Provider.of<Settings>(context).theme.dropShadowColor());
     Widget wdgSpacer = Expanded(child: SizedBox(width: 60, height: 10));
     var widgetRow = <Widget>[];
@@ -38,12 +39,12 @@ class _MessageRowState extends State<MessageRow> {
     } else {
       var contact = Provider.of<ContactInfoState>(context);
       Widget wdgPortrait = GestureDetector(
-        onTap: _btnAdd,
-        child: ProfileImage(
-          diameter: 48.0,
-          imagePath: Provider.of<MessageState>(context).senderImage ?? contact.imagePath,
-          //maskOut: contact.status != "Authenticated",
-          border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor()));
+          onTap: _btnAdd,
+          child: ProfileImage(
+              diameter: 48.0,
+              imagePath: Provider.of<MessageState>(context).senderImage ?? contact.imagePath,
+              //maskOut: contact.status != "Authenticated",
+              border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor()));
 
       widgetRow = <Widget>[
         wdgPortrait,
@@ -58,9 +59,11 @@ class _MessageRowState extends State<MessageRow> {
 
   Widget widgetForOverlay(int o) {
     switch (o) {
-      case 1: return MessageBubble();
+      case 1:
+        return MessageBubble();
       case 100:
-      case 101: return InvitationBubble();
+      case 101:
+        return InvitationBubble();
     }
     return null;
   }
