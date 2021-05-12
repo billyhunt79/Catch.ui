@@ -211,12 +211,14 @@ steps:
       - $Env:builddir += type .\VERSION
       - $Env:builddir += '-'
       - $Env:builddir += type .\BUILDDATE
+      - $Env:zip = $Env:builddir
+      - $Env:zip += '.zip'
       - echo $Env:builddir
       - mkdir deploy
       - move build\\windows\\runner\\Release $Env:builddir
       - powershell -command "Expand-Archive -Path tor.zip -DestinationPath $Env:builddir\Tor"
-      - powershell -command "Compress-Archive -Path $Env:builddir -DestinationPath $Env:builddir.zip
-      - move $Env:builddir.zip $Env:builddir/
+      - powershell -command "Compress-Archive -Path $Env:builddir -DestinationPath $Env:zip
+      - move $Env:zip $Env:builddir
       - dir deploy
   - name: deploy-windows
     image: openpriv/flutter-desktop:windows-sdk30-fdev2.2rc
