@@ -370,6 +370,7 @@ class MessageState extends ChangeNotifier {
     this.contactHandle,
     this.messageIndex,
   }) {
+    this._senderOnion = profileOnion;
     tryLoad(context);
   }
 
@@ -400,9 +401,8 @@ class MessageState extends ChangeNotifier {
     Provider.of<FlwtchState>(context, listen: false).cwtch.GetMessage(profileOnion, contactHandle, messageIndex).then((jsonMessage) {
       dynamic messageWrapper = jsonDecode(jsonMessage);
       if (messageWrapper['Message'] == null || messageWrapper['Message'] == '' || messageWrapper['Message'] == '{}') {
-        this._senderOnion = profileOnion;
         //todo: remove once sent group messages are prestored
-        Future.delayed(const Duration(milliseconds: 200), () {
+        Future.delayed(const Duration(milliseconds: 2), () {
           tryLoad(context);
         });
         return;
