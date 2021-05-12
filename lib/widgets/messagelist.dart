@@ -12,36 +12,9 @@ class MessageList extends StatefulWidget {
 
 class _MessageListState extends State<MessageList> {
   ScrollController ctrlr1 = ScrollController();
-  int lastMessageCount = 0;
-  double lastMaxScroll = 0.0;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom(true));
-  }
-
-  void _scrollToBottom(bool force) {
-    if (ctrlr1.hasClients) {
-      if (force || Provider.of<ContactInfoState>(context, listen: false).totalMessages > lastMessageCount) {
-        if (ctrlr1.position.pixels == lastMaxScroll) {
-          ctrlr1.jumpTo(ctrlr1.position.maxScrollExtent);
-          Provider.of<ContactInfoState>(context, listen: false).unreadMessages = 0;
-        }
-
-        setState(() {
-          lastMessageCount = Provider.of<ContactInfoState>(context, listen: false).totalMessages;
-          lastMaxScroll = ctrlr1.position.maxScrollExtent;
-        });
-      }
-    } else {
-      //setState(() => null);
-    }
-  }
 
   @override
   Widget build(BuildContext outerContext) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom(false));
     return Card(
         child: Scrollbar(
             isAlwaysShown: true,
@@ -57,19 +30,22 @@ class _MessageListState extends State<MessageList> {
                           colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
               child: ListView.builder(
                 controller: ctrlr1,
-                itemCount: Provider.of<ContactInfoState>(context).totalMessages,
-                itemBuilder: (context, index) {
+                itemCount: Provider.of<ContactInfoState>(outerContext).totalMessages,
+                reverse: true,
+                itemBuilder: (itemBuilderContext, index) {
+                  var trueIndex = Provider.of<ContactInfoState>(outerContext).totalMessages - index - 1;
                   return ChangeNotifierProvider(
-                      create: (_) => MessageState(
-                            context: context,
+                      key: ValueKey(trueIndex),
+                      create: (x) => MessageState(
+                            context: itemBuilderContext,
                             profileOnion: Provider.of<ProfileInfoState>(outerContext).onion,
-                            contactHandle: Provider.of<ContactInfoState>(outerContext).onion,
-                            messageIndex: index,
+                            contactHandle: Provider.of<ContactInfoState>(x).onion,
+                            messageIndex: trueIndex,
                           ),
                       builder: (bcontext, child) {
                         String idx = Provider.of<ContactInfoState>(outerContext).isGroup == true && Provider.of<MessageState>(bcontext).signature.isEmpty == false
                             ? Provider.of<MessageState>(bcontext).signature
-                            : index.toString();
+                            : trueIndex.toString();
                         return MessageRow(key: Provider.of<ContactInfoState>(bcontext).getMessageKey(idx));
                       });
                 },
