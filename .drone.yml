@@ -221,7 +221,8 @@ steps:
       - mkdir $Env:builddir
       - powershell -command "Expand-Archive -Path tor.zip -DestinationPath $Env:builddir\Tor"
       - powershell -command "Compress-Archive -Path $Env:builddir -DestinationPath $Env:zip"
-      - powershell -command "(Get-FileHash $Env:zip -Algorithm sha512).Hash" > $Env:sha
+      - powershell -command "(Get-FileHash $Env:zip -Algorithm sha512).Hash" > sha
+      - move sha $Env:sha
       - mkdir deploy\$Env:builddir
       - move $Env:zip deploy\$Env:builddir
       - move $Env:sha deploy\$Env:builddir
