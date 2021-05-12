@@ -363,6 +363,7 @@ class MessageState extends ChangeNotifier {
   bool _ackd = false;
   bool _error = false;
   bool _loaded = false;
+  bool _malformed = false;
 
   MessageState({
     BuildContext context,
@@ -379,6 +380,7 @@ class MessageState extends ChangeNotifier {
   get timestamp => this._timestamp;
   get ackd => this._ackd;
   get error => this._error;
+  get malformed => this._malformed;
   get senderOnion => this._senderOnion;
   get senderImage => this._senderImage;
   get loaded => this._loaded;
@@ -399,50 +401,54 @@ class MessageState extends ChangeNotifier {
 
   void tryLoad(BuildContext context) {
     Provider.of<FlwtchState>(context, listen: false).cwtch.GetMessage(profileOnion, contactHandle, messageIndex).then((jsonMessage) {
-      dynamic messageWrapper = jsonDecode(jsonMessage);
-      if (messageWrapper['Message'] == null || messageWrapper['Message'] == '' || messageWrapper['Message'] == '{}') {
-        //todo: remove once sent group messages are prestored
-        Future.delayed(const Duration(milliseconds: 2), () {
-          tryLoad(context);
-        });
-        return;
-      }
+      try {
+        dynamic messageWrapper = jsonDecode(jsonMessage);
+        if (messageWrapper['Message'] == null || messageWrapper['Message'] == '' || messageWrapper['Message'] == '{}') {
+          this._senderOnion = profileOnion;
+          //todo: remove once sent group messages are prestored
+          Future.delayed(const Duration(milliseconds: 2), () {
+            tryLoad(context);
+          });
+          return;
+        }
+        dynamic message = jsonDecode(messageWrapper['Message']);
+        this._message = message['d'];
+        this._overlay = int.parse(message['o'].toString());
+        this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
+        this._senderOnion = messageWrapper['PeerID'];
+        this._senderImage = messageWrapper['ContactImage'];
 
-      dynamic message = jsonDecode(messageWrapper['Message']);
-      this._message = message['d'];
-      this._overlay = int.parse(message['o'].toString());
-      this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
-      this._senderOnion = messageWrapper['PeerID'];
-      this._senderImage = messageWrapper['ContactImage'];
+        // If this is a group, store the signature
+        if (contactHandle.length == 32) {
+          this._signature = messageWrapper['Signature'];
+        }
 
-      // If this is a group, store the signature
-      if (contactHandle.length == 32) {
-        this._signature = messageWrapper['Signature'];
-      }
-
-      // if this is an invite, get the contact handle
-      if (this.isInvite) {
-        if (message['d'].toString().length == 56) {
-          this._inviteTarget = message['d'];
-          var targetContact = Provider.of<ProfileInfoState>(context).contactList.getContact(this._inviteTarget);
-          this._inviteNick = targetContact == null ? message['d'] : targetContact.nickname;
-        } else {
-          var parts = message['d'].toString().split("||");
-          if (parts.length == 2) {
-            print("jsondecoding: " + utf8.fuse(base64).decode(parts[1].substring(5)));
-            var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
-            this._inviteTarget = jsonObj['GroupID'];
-            this._inviteNick = jsonObj['GroupName'];
+        // if this is an invite, get the contact handle
+        if (this.isInvite) {
+          if (message['d'].toString().length == 56) {
+            this._inviteTarget = message['d'];
+            var targetContact = Provider.of<ProfileInfoState>(context).contactList.getContact(this._inviteTarget);
+            this._inviteNick = targetContact == null ? message['d'] : targetContact.nickname;
+          } else {
+            var parts = message['d'].toString().split("||");
+            if (parts.length == 2) {
+              print("jsondecoding: " + utf8.fuse(base64).decode(parts[1].substring(5)));
+              var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
+              this._inviteTarget = jsonObj['GroupID'];
+              this._inviteNick = jsonObj['GroupName'];
+            }
           }
         }
-      }
 
-      this._loaded = true;
+        this._loaded = true;
 
-      //update ackd and error last as they are changenotified
-      this.ackd = messageWrapper['Acknowledged'];
-      if (messageWrapper['Error'] != null) {
-        this.error = true;
+        //update ackd and error last as they are changenotified
+        this.ackd = messageWrapper['Acknowledged'];
+        if (messageWrapper['Error'] != null) {
+          this.error = true;
+        }
+      } catch (e) {
+        this._malformed = true;
       }
     });
   }
