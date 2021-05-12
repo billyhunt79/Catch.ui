@@ -81,18 +81,16 @@ class _MessageViewState extends State<MessageView> {
 
   void _sendMessage([String ignoredParam]) {
     ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
-    Provider.of<FlwtchState>(context, listen: false).cwtch.SendMessage(
-        Provider.of<ContactInfoState>(context, listen: false).profileOnion,
-        Provider.of<ContactInfoState>(context, listen: false).onion,
-        jsonEncode(cm));
+    Provider.of<FlwtchState>(context, listen: false)
+        .cwtch
+        .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, jsonEncode(cm));
     _sendMessageHelper();
   }
 
   void _sendInvitation([String ignoredParam]) {
-    Provider.of<FlwtchState>(context, listen: false).cwtch.SendInvitation(
-        Provider.of<ContactInfoState>(context, listen: false).profileOnion,
-        Provider.of<ContactInfoState>(context, listen: false).onion,
-        this.selectedContact);
+    Provider.of<FlwtchState>(context, listen: false)
+        .cwtch
+        .SendInvitation(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, this.selectedContact);
     _sendMessageHelper();
   }
 
@@ -121,23 +119,25 @@ class _MessageViewState extends State<MessageView> {
             textInputAction: TextInputAction.send,
             onSubmitted: _sendMessage,
           )),
-          Column(children:[SizedBox(
-              width: 100,
-              height: 50,
-              child: Padding(
-                  padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
-                  child: ElevatedButton(
-                    child: Icon(Icons.send, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                    style: ButtonStyle(
-                      fixedSize: MaterialStateProperty.all(Size(86, 50)),
-                      backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
-                    ),
-                    onPressed: _sendMessage,
-                  ))),
-          SizedBox(
-            width: 86, height: 40,
-            child: IconButton(icon: Icon(Icons.insert_invitation, size: 12, color: Provider.of<Settings>(context).theme.mainTextColor()), onPressed: () => _modalSendInvitation(context))
-          ),])
+          Column(children: [
+            SizedBox(
+                width: 100,
+                height: 50,
+                child: Padding(
+                    padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
+                    child: ElevatedButton(
+                      child: Icon(Icons.send, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
+                      style: ButtonStyle(
+                        fixedSize: MaterialStateProperty.all(Size(86, 50)),
+                        backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
+                      ),
+                      onPressed: _sendMessage,
+                    ))),
+            SizedBox(
+                width: 86,
+                height: 40,
+                child: IconButton(icon: Icon(Icons.insert_invitation, size: 12, color: Provider.of<Settings>(context).theme.mainTextColor()), onPressed: () => _modalSendInvitation(context))),
+          ])
         ],
       ),
     );
@@ -165,10 +165,16 @@ class _MessageViewState extends State<MessageView> {
                         SizedBox(
                           height: 20,
                         ),
-                        ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(ctx, listen: false), child: DropdownContacts(onChanged: (newVal) {
-                          setState((){ this.selectedContact = newVal; });
-                        })),
-                        SizedBox(height: 20,),
+                        ChangeNotifierProvider.value(
+                            value: Provider.of<ProfileInfoState>(ctx, listen: false),
+                            child: DropdownContacts(onChanged: (newVal) {
+                              setState(() {
+                                this.selectedContact = newVal;
+                              });
+                            })),
+                        SizedBox(
+                          height: 20,
+                        ),
                         ElevatedButton(
                           child: Text(AppLocalizations.of(bcontext).inviteBtn, semanticsLabel: AppLocalizations.of(bcontext).inviteBtn),
                           onPressed: () {
