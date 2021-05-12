@@ -218,7 +218,7 @@ steps:
       - move build\\windows\\runner\\Release $Env:builddir
       - powershell -command "Expand-Archive -Path tor.zip -DestinationPath $Env:builddir\Tor"
       - powershell -command "Compress-Archive -Path $Env:builddir -DestinationPath $Env:zip"
-      - powershell -command "(Get-FileHash tor.zip -Algorithm sha512).Hash > $Env:zip.sha512"
+      - powershell -command "(Get-FileHash tor.zip -Algorithm sha512).Hash > .\$Env:zip.sha512"
       - move $Env:zip deploy
       - move $Env:zip.sha512 deploy
       - dir deploy
