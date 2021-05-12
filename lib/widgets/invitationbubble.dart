@@ -43,27 +43,33 @@ class InvitationBubbleState extends State<InvitationBubble> {
         senderDisplayStr = contact.nickname ?? contact.onion;
       }
     }
-    var wdgSender = Center(widthFactor:1, child: SelectableText(senderDisplayStr + '\u202F',
-        style: TextStyle(fontSize: 9.0, color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor())));
+    var wdgSender = Center(
+        widthFactor: 1,
+        child: SelectableText(senderDisplayStr + '\u202F',
+            style: TextStyle(fontSize: 9.0, color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor())));
 
     // todo: translations
     var messageStr = "";
     if (fromMe) {
       //todo: get group name?
-      messageStr = "You sent an invitation for "+(isGroup ? "a group" : Provider.of<MessageState>(context).message ?? "");
+      messageStr = "You sent an invitation for " + (isGroup ? "a group" : Provider.of<MessageState>(context).message ?? "");
     } else {
-      messageStr = (isGroup ? "You have been invited to join "+(Provider.of<MessageState>(context).inviteNick??"") : "This is a contact suggestion for:") + "\n" + (Provider.of<MessageState>(context).inviteTarget ?? "");
+      messageStr = (isGroup ? "You have been invited to join " + (Provider.of<MessageState>(context).inviteNick ?? "") : "This is a contact suggestion for:") +
+          "\n" +
+          (Provider.of<MessageState>(context).inviteTarget ?? "");
     }
-    var wdgMessage = Center(widthFactor:1, child: SelectableText(
-      messageStr + '\u202F',
-      key: Key(myKey),
-      focusNode: _focus,
-      style: TextStyle(
-        color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
-      ),
-      textAlign: TextAlign.left,
-      textWidthBasis: TextWidthBasis.longestLine,
-    ));
+    var wdgMessage = Center(
+        widthFactor: 1,
+        child: SelectableText(
+          messageStr + '\u202F',
+          key: Key(myKey),
+          focusNode: _focus,
+          style: TextStyle(
+            color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
+          ),
+          textAlign: TextAlign.left,
+          textWidthBasis: TextWidthBasis.longestLine,
+        ));
 
     Widget wdgDecorations;
     if (fromMe) {
@@ -72,15 +78,14 @@ class InvitationBubbleState extends State<InvitationBubble> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(prettyDate, style: TextStyle(
-                  fontSize: 9.0,
-                  color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor()
-                ), textAlign: fromMe ? TextAlign.right : TextAlign.left),
+              Text(prettyDate,
+                  style: TextStyle(fontSize: 9.0, color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor()),
+                  textAlign: fromMe ? TextAlign.right : TextAlign.left),
               !fromMe
                   ? SizedBox(width: 1, height: 1)
                   : Provider.of<MessageState>(context).ackd
-                  ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
-                  : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
+                      ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
+                      : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
             ],
           ));
     } else if (isAccepted) {
@@ -88,10 +93,12 @@ class InvitationBubbleState extends State<InvitationBubble> {
     } else if (this.rejected) {
       wdgDecorations = Text("Rejected.");
     } else {
-      wdgDecorations = Center(widthFactor:1,child:Row(children: [
-        Padding(padding: EdgeInsets.all(5), child: TextButton(child: Text("Reject"), onPressed: _btnReject)),
-        Padding(padding: EdgeInsets.all(5), child: TextButton(child: Text("Accept"), onPressed: _btnAccept)),
-      ]));
+      wdgDecorations = Center(
+          widthFactor: 1,
+          child: Row(children: [
+            Padding(padding: EdgeInsets.all(5), child: TextButton(child: Text("Reject"), onPressed: _btnReject)),
+            Padding(padding: EdgeInsets.all(5), child: TextButton(child: Text("Accept"), onPressed: _btnAccept)),
+          ]));
     }
 
     return LayoutBuilder(builder: (context, constraints) {
@@ -110,21 +117,26 @@ class InvitationBubbleState extends State<InvitationBubble> {
                   bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
                 ),
               ),
-              child: Center(widthFactor: 1.0,child:Padding(
-                  padding: EdgeInsets.all(9.0),
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [Center(widthFactor: 1,child: Padding(padding:EdgeInsets.all(4), child:Icon(Icons.group_add, size: 32))),
-                    Center(widthFactor: 1.0,child: Column(
-                      crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-                      mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: fromMe ? [wdgMessage, wdgDecorations] : [wdgSender, wdgMessage, wdgDecorations])),
-      ])))));
+              child: Center(
+                  widthFactor: 1.0,
+                  child: Padding(
+                      padding: EdgeInsets.all(9.0),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        Center(widthFactor: 1, child: Padding(padding: EdgeInsets.all(4), child: Icon(Icons.group_add, size: 32))),
+                        Center(
+                            widthFactor: 1.0,
+                            child: Column(
+                                crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                                mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: fromMe ? [wdgMessage, wdgDecorations] : [wdgSender, wdgMessage, wdgDecorations])),
+                      ])))));
     });
   }
 
   void _btnReject() {
     //todo: how should we track inline invite rejections?
-    setState(()=>this.rejected = true);
+    setState(() => this.rejected = true);
   }
 
   void _btnAccept() {

@@ -13,6 +13,6 @@ class MessageLoadingBubble extends StatefulWidget {
 class MessageLoadingBubbleState extends State<MessageLoadingBubble> {
   @override
   Widget build(BuildContext context) {
-    return Center(child:Row(children:[SizedBox(width:40, height:100, child: Text(""))]));
+    return Center(child: Row(children: [SizedBox(width: 40, height: 100, child: Text(""))]));
   }
 }
