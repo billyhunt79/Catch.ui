@@ -201,7 +201,7 @@ steps:
       - .\fetch-libcwtch-go.ps1
       -
   - name: build-windows
-    image: openpriv/flutter-desktop:windows-sdk30-fdev2.2rc
+    image: openpriv/flutter-desktop:windows-dev
     commands:
       - flutter pub get
       - flutter build windows
