@@ -40,21 +40,21 @@ class _MessageViewState extends State<MessageView> {
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: _onWillPop,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(Provider.of<ContactInfoState>(context).nickname),
-          actions: [
-            IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),
-            IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
-            IconButton(icon: Icon(Icons.push_pin), onPressed: _pushContactSettings),
-            IconButton(icon: Icon(Icons.settings), onPressed: _pushContactSettings),
-            IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _debugResetContact),
-          ],
-        ),
-        body: Padding(padding: EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 108.0), child: MessageList()),
-        bottomSheet: _buildComposeBox(),
-    ));
+        onWillPop: _onWillPop,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(Provider.of<ContactInfoState>(context).nickname),
+            actions: [
+              IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),
+              IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
+              IconButton(icon: Icon(Icons.push_pin), onPressed: _pushContactSettings),
+              IconButton(icon: Icon(Icons.settings), onPressed: _pushContactSettings),
+              IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _debugResetContact),
+            ],
+          ),
+          body: Padding(padding: EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 108.0), child: MessageList()),
+          bottomSheet: _buildComposeBox(),
+        ));
   }
 
   Future<bool> _onWillPop() async {
