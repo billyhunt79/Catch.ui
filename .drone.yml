@@ -212,12 +212,12 @@ steps:
       - $Env:buildname += '-'
       - $Env:buildname += type .\BUILDDATE
       - $Env:builddir += $Env:buildname
-      - $Env:zip = flwtch.zip
+      - $Env:zip = 'flwtch.zip'
       - $Env:sha = $Env:zip
       - $Env:sha += '.sha512'
       - mkdir deploy
       - move build\\windows\\runner\\Release $Env:builddir
-      - mkdir $Env:builddir
+      - copy windows\libCwtch.dll $Env:builddir
       - powershell -command "Expand-Archive -Path tor.zip -DestinationPath $Env:builddir\Tor"
       - powershell -command "Compress-Archive -Path $Env:builddir -DestinationPath $Env:zip"
       - powershell -command "(Get-FileHash *.zip -Algorithm sha512).Hash" > $Env:sha
