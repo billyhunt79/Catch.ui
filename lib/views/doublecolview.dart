@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../main.dart';
+import '../model.dart';
 import 'contactsview.dart';
 import 'messageview.dart';
 
@@ -26,7 +27,12 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
           child: flwtch.selectedConversation == ""
               ? Center(child: Text("pick a contact"))
               : //dev
-              Container(child: MessageView()),
+                MultiProvider(
+                providers: [
+                ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
+                ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(flwtch.selectedConversation)),
+                ],
+                child: Container(child: MessageView())),
         ),
       ],
     );
