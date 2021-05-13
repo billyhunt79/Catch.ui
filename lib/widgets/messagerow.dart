@@ -48,6 +48,7 @@ class _MessageRowState extends State<MessageRow> {
     } else {
       var contact = Provider.of<ContactInfoState>(context);
       Widget wdgPortrait = GestureDetector(
+          onTap: _btnAdd,
           child: Padding(
               padding: EdgeInsets.all(4.0),
               child: ProfileImage(
