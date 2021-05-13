@@ -98,7 +98,7 @@ class ContactListState extends ChangeNotifier {
 
     contact.lastMessageTime = newVal;
     _contacts.sort((ContactInfoState a, ContactInfoState b) {
-      if (a.lastMessageTime == null && b.lastMessageTime == null) return b.onion.compareTo(b.onion);
+      if (a.lastMessageTime == null && b.lastMessageTime == null) return b.onion.compareTo(a.onion);
       if (a.lastMessageTime == null) return 1;
       if (b.lastMessageTime == null) return -1;
       return b.lastMessageTime.compareTo(a.lastMessageTime);
