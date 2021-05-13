@@ -27,12 +27,10 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
           child: flwtch.selectedConversation == ""
               ? Center(child: Text("pick a contact"))
               : //dev
-                MultiProvider(
-                providers: [
-                ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
-                ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(flwtch.selectedConversation)),
-                ],
-                child: Container(child: MessageView())),
+              MultiProvider(providers: [
+                  ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
+                  ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(flwtch.selectedConversation)),
+                ], child: Container(child: MessageView())),
         ),
       ],
     );
