@@ -82,7 +82,7 @@ class CwtchFfi implements Cwtch {
       home = envVars['HOME'];
     } else if (Platform.isWindows) {
       home = envVars['UserProfile'];
-      bundledTor = "windows\\Tor\\tor.exe";
+      bundledTor = "Tor\\Tor\\tor.exe";
     }
     var cwtchDir = path.join(home, ".cwtch/dev/");
     print("cwtchDir $cwtchDir");
