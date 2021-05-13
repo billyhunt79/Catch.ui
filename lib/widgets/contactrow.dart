@@ -87,6 +87,7 @@ class _ContactRowState extends State<ContactRow> {
   }
 
   void _pushMessageView(String handle) {
+    Provider.of<ProfileInfoState>(context).contactList.getContact(handle).unreadMessages = 0;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext builderContext) {
