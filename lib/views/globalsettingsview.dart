@@ -78,7 +78,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                           title: Text(/*AppLocalizations.of(context).settingLanguage*/ "UI Columns", style: TextStyle(color: settings.current().mainTextColor())),
                           leading: Icon(Icons.table_chart, color: settings.current().mainTextColor()),
                           trailing: DropdownButton(
-                              value: Provider.of<Settings>(context).locale.languageCode,
+                              value: "Single",
                               onChanged: (String newValue) {
                                 if (newValue == "Double (1:2)") {
                                   Provider.of<FlwtchState>(context).columns = [1, 2];
