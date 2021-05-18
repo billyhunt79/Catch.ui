@@ -38,8 +38,8 @@ class _MessageListState extends State<MessageList> {
                       key: ValueKey(trueIndex),
                       create: (x) => MessageState(
                             context: itemBuilderContext,
-                            profileOnion: Provider.of<ProfileInfoState>(outerContext).onion,
-                            contactHandle: Provider.of<ContactInfoState>(x).onion,
+                            profileOnion: Provider.of<ProfileInfoState>(outerContext, listen: false).onion,
+                            contactHandle: Provider.of<ContactInfoState>(x, listen: false).onion,
                             messageIndex: trueIndex,
                           ),
                       builder: (bcontext, child) {
