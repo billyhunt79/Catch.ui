@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/settings.dart';
+import 'package:cwtch/settings.dart';
 import 'package:provider/provider.dart';
 
 // Provides a styled Text Field for use in Form Widgets.

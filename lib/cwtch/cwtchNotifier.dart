@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:provider/provider.dart';
 
-import 'package:flutter_app/torstatus.dart';
+import 'package:cwtch/torstatus.dart';
 
 import '../errorHandler.dart';
 import '../model.dart';

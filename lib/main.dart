@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_app/cwtch/ffi.dart';
-import 'package:flutter_app/cwtch/gomobile.dart';
+import 'package:cwtch/cwtch/ffi.dart';
+import 'package:cwtch/cwtch/gomobile.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/errorHandler.dart';
-import 'package:flutter_app/settings.dart';
-import 'package:flutter_app/torstatus.dart';
-import 'package:flutter_app/views/triplecolview.dart';
+import 'package:cwtch/errorHandler.dart';
+import 'package:cwtch/settings.dart';
+import 'package:cwtch/torstatus.dart';
+import 'package:cwtch/views/triplecolview.dart';
 import 'package:provider/provider.dart';
 import 'cwtch/cwtch.dart';
 import 'cwtch/cwtchNotifier.dart';

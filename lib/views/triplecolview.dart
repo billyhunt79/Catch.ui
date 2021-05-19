@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/views/profilemgrview.dart';
+import 'package:cwtch/views/profilemgrview.dart';
 import 'package:provider/provider.dart';
 
 import '../main.dart';

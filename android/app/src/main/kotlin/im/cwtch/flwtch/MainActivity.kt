@@ -1,4 +1,4 @@
-package com.example.flutter_app
+package im.cwtch.flwtch
 
 import SplashView
 import androidx.annotation.NonNull
@@ -58,7 +58,7 @@ class MainActivity: FlutterActivity() {
 
     private fun getNativeLibDir(): String {
         val ainfo = this.applicationContext.packageManager.getApplicationInfo(
-                "com.example.flutter_app", // Must be app name
+                "im.cwtch.flwtch", // Must be app name
                 PackageManager.GET_SHARED_LIBRARY_FILES)
         return ainfo.nativeLibraryDir
     }

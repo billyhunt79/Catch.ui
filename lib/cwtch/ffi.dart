@@ -3,11 +3,11 @@ import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:io' show Platform;
-import 'package:flutter_app/cwtch/cwtchNotifier.dart';
+import 'package:cwtch/cwtch/cwtchNotifier.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
-import 'package:flutter_app/cwtch/cwtch.dart';
+import 'package:cwtch/cwtch/cwtch.dart';
 
 /////////////////////
 ///   Cwtch API   ///

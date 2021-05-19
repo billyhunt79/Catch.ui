@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/errorHandler.dart';
-import 'package:flutter_app/settings.dart';
+import 'package:cwtch/errorHandler.dart';
+import 'package:cwtch/settings.dart';
 import 'licenses.dart';
 import 'main.dart';
 import 'opaque.dart';

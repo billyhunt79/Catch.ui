@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_app/model.dart';
-import 'package:flutter_app/widgets/buttontextfield.dart';
-import 'package:flutter_app/widgets/cwtchlabel.dart';
+import 'package:cwtch/model.dart';
+import 'package:cwtch/widgets/buttontextfield.dart';
+import 'package:cwtch/widgets/cwtchlabel.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/settings.dart';
-import 'package:flutter_app/widgets/textfield.dart';
+import 'package:cwtch/settings.dart';
+import 'package:cwtch/widgets/textfield.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 

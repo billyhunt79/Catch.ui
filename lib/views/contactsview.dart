@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/views/torstatusview.dart';
-import 'package:flutter_app/widgets/contactrow.dart';
-import 'package:flutter_app/widgets/profileimage.dart';
-import 'package:flutter_app/widgets/textfield.dart';
-import 'package:flutter_app/widgets/tor_icon.dart';
+import 'package:cwtch/views/torstatusview.dart';
+import 'package:cwtch/widgets/contactrow.dart';
+import 'package:cwtch/widgets/profileimage.dart';
+import 'package:cwtch/widgets/textfield.dart';
+import 'package:cwtch/widgets/tor_icon.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../settings.dart';

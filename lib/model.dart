@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_app/models/servers.dart';
-import 'package:flutter_app/widgets/messagebubble.dart';
+import 'package:cwtch/models/servers.dart';
+import 'package:cwtch/widgets/messagebubble.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:collection';
