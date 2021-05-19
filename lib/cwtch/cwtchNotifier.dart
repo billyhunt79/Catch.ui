@@ -55,6 +55,8 @@ class CwtchNotifier {
             contact.isInvitation = data["authorization"] == "unknown";
             contact.isBlocked = data["authorization"] == "blocked";
           }
+          // contact.[status/isBlocked] might change the list's sort order
+          profileCN.getProfile(data["ProfileOnion"]).contactList.resort();
         }
         break;
       case "NewMessageFromPeer":
@@ -165,6 +167,7 @@ class CwtchNotifier {
             contact.status = data["ConnectionState"];
           }
         });
+        profileCN.getProfile(data["ProfileOnion"]).contactList.resort();
         break;
 
       default:

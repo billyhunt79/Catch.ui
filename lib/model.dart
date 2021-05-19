@@ -80,7 +80,20 @@ class ProfileListState extends ChangeNotifier {
 
 class ContactListState extends ChangeNotifier {
   List<ContactInfoState> _contacts = [];
+  String _filter;
   int get num => _contacts.length;
+  int get numFiltered => isFiltered ? filteredList().length : num;
+  bool get isFiltered => _filter != null && _filter != "";
+  String get filter => _filter;
+  set filter(String newVal) {
+    _filter = newVal;
+    notifyListeners();
+  }
+
+  List<ContactInfoState> filteredList() {
+    if (!isFiltered) return contacts;
+    return _contacts.where((ContactInfoState c) => c.onion.contains(_filter) || (c.nickname != null && c.nickname.contains(_filter))).toList();
+  }
 
   void addAll(Iterable<ContactInfoState> newContacts) {
     _contacts.addAll(newContacts);
@@ -92,20 +105,37 @@ class ContactListState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateLastMessageTime(String forOnion, DateTime newVal) {
-    var contact = getContact(forOnion);
-    if (contact == null) return;
-
-    contact.lastMessageTime = newVal;
+  void resort() {
     _contacts.sort((ContactInfoState a, ContactInfoState b) {
-      if (a.lastMessageTime == null && b.lastMessageTime == null) return b.onion.compareTo(a.onion);
-      if (a.lastMessageTime == null) return 1;
-      if (b.lastMessageTime == null) return -1;
+      // return -1 = a first in list
+      // return 1 = b first in list
+      // blocked contacts last
+      if (a.isBlocked == true && b.isBlocked != true) return 1;
+      if (a.isBlocked != true && b.isBlocked == true) return -1;
+      // special sorting for contacts with no messages in either history
+      if (a.lastMessageTime.millisecondsSinceEpoch == 0 && b.lastMessageTime.millisecondsSinceEpoch == 0) {
+        // online contacts first
+        if (a.isOnline() && !b.isOnline()) return -1;
+        if (!a.isOnline() && b.isOnline()) return 1;
+        // finally resort to onion
+        return a.onion.toString().compareTo(b.onion.toString());
+      }
+      // finally... most recent history first
+      if (a.lastMessageTime.millisecondsSinceEpoch == 0) return 1;
+      if (b.lastMessageTime.millisecondsSinceEpoch == 0) return -1;
       return b.lastMessageTime.compareTo(a.lastMessageTime);
     });
     //<todo> if(changed) {
     notifyListeners();
     //} </todo>
+  }
+
+  void updateLastMessageTime(String forOnion, DateTime newVal) {
+    var contact = getContact(forOnion);
+    if (contact == null) return;
+
+    contact.lastMessageTime = newVal;
+    resort();
   }
 
   List<ContactInfoState> get contacts => _contacts.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier

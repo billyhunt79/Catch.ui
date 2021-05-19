@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app/widgets/contactrow.dart';
 import 'package:flutter_app/widgets/profileimage.dart';
+import 'package:flutter_app/widgets/textfield.dart';
 import 'package:provider/provider.dart';
 import '../settings.dart';
 import 'addcontactview.dart';
@@ -15,6 +16,15 @@ class ContactsView extends StatefulWidget {
 }
 
 class _ContactsViewState extends State<ContactsView> {
+  TextEditingController ctrlrFilter;
+  bool showSearchBar = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ctrlrFilter = new TextEditingController(text: Provider.of<ContactListState>(context, listen: false).filter);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,7 +52,16 @@ class _ContactsViewState extends State<ContactsView> {
           IconButton(
             icon: Icon(Icons.bug_report),
             onPressed: _debugFakeMessage,
-          )
+          ),
+          IconButton(
+              // need both conditions for displaying initial empty textfield and also allowing filters to be cleared if this widget gets lost/reset
+              icon: Icon(showSearchBar || Provider.of<ContactListState>(context).isFiltered ? Icons.search_off : Icons.search),
+              onPressed: () {
+                Provider.of<ContactListState>(context, listen: false).filter = "";
+                setState(() {
+                  showSearchBar = !showSearchBar;
+                });
+              })
         ],
       ),
       floatingActionButton: FloatingActionButton(
@@ -50,13 +69,24 @@ class _ContactsViewState extends State<ContactsView> {
         tooltip: AppLocalizations.of(context).tooltipAddContact,
         child: const Icon(Icons.person_add_sharp),
       ),
-      body: _buildContactList(),
+      body: showSearchBar || Provider.of<ContactListState>(context).isFiltered ? _buildFilterable() : _buildContactList(),
     );
   }
 
+  Widget _buildFilterable() {
+    //todo: translate
+    Widget txtfield = CwtchTextField(
+        controller: ctrlrFilter,
+        labelText: AppLocalizations.of(context).search,
+        onChanged: (newVal) {
+          Provider.of<ContactListState>(context, listen: false).filter = newVal;
+        });
+    return Column(children: [Padding(padding: EdgeInsets.all(2), child: txtfield), Expanded(child: _buildContactList())]);
+  }
+
   Widget _buildContactList() {
-    final tiles = Provider.of<ContactListState>(context).contacts.map((ContactInfoState contact) {
-      return ChangeNotifierProvider<ContactInfoState>.value(value: contact, child: ContactRow());
+    final tiles = Provider.of<ContactListState>(context).filteredList().map((ContactInfoState contact) {
+      return ChangeNotifierProvider<ContactInfoState>.value(key: ValueKey(contact.onion), value: contact, builder: (_, __) => ContactRow());
     });
     final divided = ListTile.divideTiles(
       context: context,
