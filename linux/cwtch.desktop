@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=cwtch
+Comment=Metadata Resistant Chat
+Exec=env LD_LIBRARY_PATH=./lib/ ./cwtch
+Icon=cwtch
+Terminal=false
+Categories=Internet;Chat;
