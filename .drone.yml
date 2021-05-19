@@ -58,7 +58,7 @@ steps:
       - cp -r build/linux/x64/release/bundle/* deploy/linux
       - cp linux/cwtch.desktop deploy/linux
       - cp linux/cwtch.png deploy/linux
-      - cp linux/libCwtch.so deploy/linux
+      - cp linux/libCwtch.so deploy/linux/lib/
       - cp /sdks/flutter/bin/cache/artifacts/engine/linux-x64/icudtl.dat deploy/linux
 
   - name: build-android
