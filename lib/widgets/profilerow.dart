@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_app/views/addeditprofileview.dart';
-import 'package:flutter_app/views/contactsview.dart';
-import 'package:flutter_app/views/doublecolview.dart';
-import 'package:flutter_app/widgets/profileimage.dart';
+import 'package:cwtch/views/addeditprofileview.dart';
+import 'package:cwtch/views/contactsview.dart';
+import 'package:cwtch/views/doublecolview.dart';
+import 'package:cwtch/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 

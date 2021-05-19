@@ -6,7 +6,7 @@ import 'dart:ui';
 import 'dart:core';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_app/settings.dart';
+import 'package:cwtch/settings.dart';
 
 abstract class OpaqueThemeType {
   static final Color red = Color(0xFFFF0000);

@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_app/errorHandler.dart';
-import 'package:flutter_app/models/servers.dart';
-import 'package:flutter_app/settings.dart';
-import 'package:flutter_app/widgets/buttontextfield.dart';
-import 'package:flutter_app/widgets/cwtchlabel.dart';
-import 'package:flutter_app/widgets/textfield.dart';
+import 'package:cwtch/errorHandler.dart';
+import 'package:cwtch/models/servers.dart';
+import 'package:cwtch/settings.dart';
+import 'package:cwtch/widgets/buttontextfield.dart';
+import 'package:cwtch/widgets/cwtchlabel.dart';
+import 'package:cwtch/widgets/textfield.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 

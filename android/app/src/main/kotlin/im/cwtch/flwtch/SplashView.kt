@@ -2,7 +2,7 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import com.example.flutter_app.R
+import im.cwtch.flwtch.R
 import io.flutter.embedding.android.SplashScreen
 
 class SplashView : SplashScreen {

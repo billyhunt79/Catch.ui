@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_app/settings.dart';
-import 'package:flutter_app/views/torstatusview.dart';
-import 'package:flutter_app/widgets/passwordfield.dart';
-import 'package:flutter_app/widgets/tor_icon.dart';
+import 'package:cwtch/settings.dart';
+import 'package:cwtch/views/torstatusview.dart';
+import 'package:cwtch/widgets/passwordfield.dart';
+import 'package:cwtch/widgets/tor_icon.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_app/widgets/profilerow.dart';
+import 'package:cwtch/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';

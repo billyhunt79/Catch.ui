@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app/opaque.dart';
-import 'package:flutter_app/settings.dart';
+import 'package:cwtch/opaque.dart';
+import 'package:cwtch/settings.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_app/views/peersettingsview.dart';
-import 'package:flutter_app/widgets/DropdownContacts.dart';
+import 'package:cwtch/views/peersettingsview.dart';
+import 'package:cwtch/widgets/DropdownContacts.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
