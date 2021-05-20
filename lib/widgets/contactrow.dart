@@ -88,15 +88,17 @@ class _ContactRowState extends State<ContactRow> {
 
   void _pushMessageView(String handle) {
     Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(handle).unreadMessages = 0;
+    var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext builderContext) {
+          var profile = Provider.of<FlwtchState>(builderContext, listen: false).profs.getProfile(profileOnion);
           return MultiProvider(
             providers: [
-              ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
-              ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(handle)),
+              ChangeNotifierProvider.value(value: profile),
+              ChangeNotifierProvider.value(value: profile.contactList.getContact(handle)),
             ],
-            child: MessageView(),
+            builder:(context, child) =>  MessageView(),
           );
         },
       ),
