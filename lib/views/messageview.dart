@@ -140,7 +140,11 @@ class _MessageViewState extends State<MessageView> {
                       ),
                       onPressed: _sendMessage,
                     ))),
-                ])
+            SizedBox(
+                width: 86,
+                height: 40,
+                child: IconButton(icon: Icon(Icons.insert_invitation, size: 12, color: Provider.of<Settings>(context).theme.mainTextColor()), onPressed: () => _modalSendInvitation(context))),
+          ])
         ],
       ),
     );
