@@ -125,6 +125,9 @@ class _ContactRowState extends State<ContactRow> {
     if (date.millisecondsSinceEpoch == 0) {
       return AppLocalizations.of(context).dateNever;
     }
-    return DateFormat.yMd().add_jm().format(date.toLocal());
+    if (DateTime.now().difference(date).inDays > 1) {
+      return DateFormat.yMd().format(date.toLocal());
+    }
+    return DateFormat.Hms().format(date.toLocal());
   }
 }
