@@ -125,9 +125,11 @@ class _ContactRowState extends State<ContactRow> {
     if (date.millisecondsSinceEpoch == 0) {
       return AppLocalizations.of(context).dateNever;
     }
+    // If the last message was over a day ago, just state the date
     if (DateTime.now().difference(date).inDays > 1) {
       return DateFormat.yMd().format(date.toLocal());
     }
+    // Otherwise just state the time.
     return DateFormat.Hms().format(date.toLocal());
   }
 }
