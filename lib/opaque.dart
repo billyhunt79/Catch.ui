@@ -1364,10 +1364,14 @@ ThemeData mkThemeData(Settings opaque) {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
-          foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
-          overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
-          padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+        backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
+        foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
+        overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
+        padding: MaterialStateProperty.all(EdgeInsets.all(20)),
+        shape: MaterialStateProperty.all(RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18.0),
+        )),
+      ),
     ),
     dialogTheme: DialogTheme(
         backgroundColor: opaque.current().backgroundPaneColor(),
@@ -1387,5 +1391,6 @@ ThemeData mkThemeData(Settings opaque) {
         caption: TextStyle(color: opaque.current().mainTextColor()),
         button: TextStyle(color: opaque.current().mainTextColor()),
         overline: TextStyle(color: opaque.current().mainTextColor())),
+    textSelectionTheme: TextSelectionThemeData(cursorColor: opaque.current().defaultButtonActiveColor()),
   );
 }

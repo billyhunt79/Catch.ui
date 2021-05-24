@@ -127,18 +127,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isEmpty,
                                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                                    Radio(
-                                      value: false,
-                                      groupValue: usePassword,
-                                      onChanged: _handleSwitchPassword,
-                                    ),
-                                    Text(
-                                      AppLocalizations.of(context).radioNoPassword,
-                                      style: TextStyle(color: theme.current().mainTextColor()),
-                                    ),
-                                    Radio(
-                                      value: true,
-                                      groupValue: usePassword,
+                                    Checkbox(
+                                      value: usePassword,
                                       onChanged: _handleSwitchPassword,
                                     ),
                                     Text(
@@ -214,10 +204,19 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                               SizedBox(
                                 height: 20,
                               ),
-                              ElevatedButton(
-                                onPressed: _createPressed,
-                                style: ElevatedButton.styleFrom(primary: theme.current().defaultButtonColor()),
-                                child: Text(Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context).addNewProfileBtn : AppLocalizations.of(context).saveProfileBtn),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: _createPressed,
+                                      child: Text(
+                                        Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context).addNewProfileBtn : AppLocalizations.of(context).saveProfileBtn,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,

@@ -14,16 +14,35 @@ class CwtchPasswordField extends StatefulWidget {
 }
 
 class _CwtchTextFieldState extends State<CwtchPasswordField> {
+  bool obscureText = true;
+
   @override
   Widget build(BuildContext context) {
+    // todo: translations
+    var label = "View Password";
+    if (!obscureText) {
+      label = "Hide Password";
+    }
+
     return Consumer<Settings>(builder: (context, theme, child) {
       return TextFormField(
         controller: widget.controller,
         validator: widget.validator,
-        obscureText: true,
+        obscureText: obscureText,
         enableSuggestions: false,
         autocorrect: false,
         decoration: InputDecoration(
+          suffixIcon: IconButton(
+            onPressed: () {
+              obscureText = !obscureText;
+            },
+            icon: Icon((obscureText ? Icons.remove_red_eye : Icons.remove_red_eye_outlined), semanticLabel: label),
+            tooltip: label,
+            color: theme.current().mainTextColor(),
+            highlightColor: theme.current().defaultButtonColor(),
+            focusColor: theme.current().defaultButtonActiveColor(),
+            splashColor: theme.current().defaultButtonActiveColor(),
+          ),
           errorStyle: TextStyle(
             color: theme.current().textfieldErrorColor(),
             fontWeight: FontWeight.bold,

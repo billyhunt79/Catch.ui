@@ -98,7 +98,7 @@ class _ContactRowState extends State<ContactRow> {
               ChangeNotifierProvider.value(value: profile),
               ChangeNotifierProvider.value(value: profile.contactList.getContact(handle)),
             ],
-            builder:(context, child) =>  MessageView(),
+            builder: (context, child) => MessageView(),
           );
         },
       ),

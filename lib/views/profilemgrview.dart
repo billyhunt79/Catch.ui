@@ -132,14 +132,19 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                         SizedBox(
                           height: 20,
                         ),
-                        ElevatedButton(
-                          child: Text(AppLocalizations.of(context).unlock, semanticsLabel: AppLocalizations.of(context).unlock),
-                          onPressed: () {
-                            Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
-                            ctrlrPassword.text = "";
-                            Navigator.pop(context);
-                          },
-                        ),
+                        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                          Spacer(),
+                          Expanded(
+                              child: ElevatedButton(
+                            child: Text(AppLocalizations.of(context).unlock, semanticsLabel: AppLocalizations.of(context).unlock),
+                            onPressed: () {
+                              Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
+                              ctrlrPassword.text = "";
+                              Navigator.pop(context);
+                            },
+                          )),
+                          Spacer()
+                        ]),
                       ],
                     )),
               ));
@@ -160,6 +165,14 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       context: context,
       tiles: tiles,
     ).toList();
+
+    if (tiles.isEmpty) {
+      return Center(
+          child: Text(
+        "Please create or unlock a profile to begin!",
+        textAlign: TextAlign.center,
+      ));
+    }
 
     return ListView(children: divided);
   }

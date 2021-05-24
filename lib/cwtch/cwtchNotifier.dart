@@ -118,7 +118,9 @@ class CwtchNotifier {
         break;
       case "AppError":
         print("New App Error: $data");
-        error.handleUpdate(data["Data"]);
+        if (data["Data"] != null) {
+          error.handleUpdate(data["Data"]);
+        }
         break;
       case "UpdateGlobalSettings":
         settings.handleUpdate(jsonDecode(data["Data"]));
