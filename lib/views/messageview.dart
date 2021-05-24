@@ -128,6 +128,7 @@ class _MessageViewState extends State<MessageView> {
                     controller: ctrlrCompose,
                     focusNode: focusNode,
                     textInputAction: TextInputAction.send,
+                    onFieldSubmitted: _sendMessage,
                     decoration: InputDecoration(
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
