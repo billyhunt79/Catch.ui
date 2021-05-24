@@ -15,7 +15,7 @@ class _MessageListState extends State<MessageList> {
 
   @override
   Widget build(BuildContext outerContext) {
-    return Card(
+    return Container(
         child: Scrollbar(
             isAlwaysShown: true,
             controller: ctrlr1,
