@@ -55,30 +55,10 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                       minHeight: viewportConstraints.maxHeight,
                     ),
                     child: Container(
-                        margin: EdgeInsets.all(30),
-                        padding: EdgeInsets.all(20),
-                        child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                          // Address Copy Button
+                        margin: EdgeInsets.all(10),
+                        padding: EdgeInsets.all(2),
+                        child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
-                              height: 20,
-                            ),
-                            CwtchLabel(label: AppLocalizations.of(context).addressLabel),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            CwtchButtonTextField(
-                              controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).onion),
-                              onPressed: _copyOnion,
-                              icon: Icon(Icons.copy),
-                              tooltip: AppLocalizations.of(context).copyBtn,
-                            )
-                          ]),
-                          // Nickname Save Button
-                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
-                              height: 20,
-                            ),
                             CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
                             SizedBox(
                               height: 20,
@@ -99,6 +79,23 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                               },
                               icon: Icon(Icons.save),
                               tooltip: AppLocalizations.of(context).saveBtn,
+                            )
+                          ]),
+
+                          // Address Copy Button
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchLabel(label: AppLocalizations.of(context).addressLabel),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchButtonTextField(
+                              controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).onion),
+                              onPressed: _copyOnion,
+                              icon: Icon(Icons.copy),
+                              tooltip: AppLocalizations.of(context).copyBtn,
                             )
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
