@@ -71,26 +71,27 @@ class MessageBubbleState extends State<MessageBubble> {
 
     return LayoutBuilder(builder: (context, constraints) {
       //print(constraints.toString()+", "+constraints.maxWidth.toString());
-      return Container(
+      return RepaintBoundary(
           child: Container(
-              decoration: BoxDecoration(
-                color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(),
-                border:
-                    Border.all(color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(), width: 1),
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(borderRadiousEh),
-                  topRight: Radius.circular(borderRadiousEh),
-                  bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
-                  bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
-                ),
-              ),
-              child: Padding(
-                  padding: EdgeInsets.all(9.0),
-                  child: Column(
-                      crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-                      mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: fromMe ? [wdgMessage, wdgDecorations] : [wdgSender, wdgMessage, wdgDecorations]))));
+              child: Container(
+                  decoration: BoxDecoration(
+                    color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(),
+                    border: Border.all(
+                        color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(), width: 1),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(borderRadiousEh),
+                      topRight: Radius.circular(borderRadiousEh),
+                      bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
+                      bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
+                    ),
+                  ),
+                  child: Padding(
+                      padding: EdgeInsets.all(9.0),
+                      child: Column(
+                          crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                          mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: fromMe ? [wdgMessage, wdgDecorations] : [wdgSender, wdgMessage, wdgDecorations])))));
     });
   }
 }

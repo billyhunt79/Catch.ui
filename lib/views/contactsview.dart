@@ -31,48 +31,50 @@ class _ContactsViewState extends State<ContactsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Row(children: [
-          ProfileImage(
-            imagePath: Provider.of<ProfileInfoState>(context).imagePath,
-            diameter: 42,
-            border: Provider.of<Settings>(context).theme.portraitOnlineBorderColor(),
-            badgeTextColor: Colors.red,
-            badgeColor: Colors.red,
-          ),
-          SizedBox(
-            width: 10,
-          ),
-          Expanded(
-              child: Text(
-            "%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname).replaceAll("%2", "Contacts"),
-            overflow: TextOverflow.ellipsis,
-          )), //todo
-        ]),
-        actions: [
-          IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
-          IconButton(
-            icon: Icon(Icons.copy),
-            onPressed: _copyOnion,
-          ),
-          IconButton(
-              // need both conditions for displaying initial empty textfield and also allowing filters to be cleared if this widget gets lost/reset
-              icon: Icon(showSearchBar || Provider.of<ContactListState>(context).isFiltered ? Icons.search_off : Icons.search),
-              onPressed: () {
-                Provider.of<ContactListState>(context, listen: false).filter = "";
-                setState(() {
-                  showSearchBar = !showSearchBar;
-                });
-              })
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _pushAddContact,
-        tooltip: AppLocalizations.of(context)!.tooltipAddContact,
-        child: const Icon(Icons.person_add_sharp),
-      ),
-      body: showSearchBar || Provider.of<ContactListState>(context).isFiltered ? _buildFilterable() : _buildContactList(),
-    );
+        endDrawerEnableOpenDragGesture: false,
+        drawerEnableOpenDragGesture: false,
+        appBar: AppBar(
+          title: RepaintBoundary(
+              child: Row(children: [
+            ProfileImage(
+              imagePath: Provider.of<ProfileInfoState>(context).imagePath,
+              diameter: 42,
+              border: Provider.of<Settings>(context).theme.portraitOnlineBorderColor(),
+              badgeTextColor: Colors.red,
+              badgeColor: Colors.red,
+            ),
+            SizedBox(
+              width: 10,
+            ),
+            Expanded(
+                child: Text(
+              "%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname).replaceAll("%2", "Contacts"),
+              overflow: TextOverflow.ellipsis,
+            )), //todo
+          ])),
+          actions: [
+            IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
+            IconButton(
+              icon: Icon(Icons.copy),
+              onPressed: _copyOnion,
+            ),
+            IconButton(
+                // need both conditions for displaying initial empty textfield and also allowing filters to be cleared if this widget gets lost/reset
+                icon: Icon(showSearchBar || Provider.of<ContactListState>(context).isFiltered ? Icons.search_off : Icons.search),
+                onPressed: () {
+                  Provider.of<ContactListState>(context, listen: false).filter = "";
+                  setState(() {
+                    showSearchBar = !showSearchBar;
+                  });
+                })
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _pushAddContact,
+          tooltip: AppLocalizations.of(context)!.tooltipAddContact,
+          child: const Icon(Icons.person_add_sharp),
+        ),
+        body: showSearchBar || Provider.of<ContactListState>(context).isFiltered ? _buildFilterable() : _buildContactList());
   }
 
   Widget _buildFilterable() {
@@ -89,13 +91,13 @@ class _ContactsViewState extends State<ContactsView> {
 
   Widget _buildContactList() {
     final tiles = Provider.of<ContactListState>(context).contacts.map((ContactInfoState contact) {
-      return ChangeNotifierProvider<ContactInfoState>.value(key: ValueKey(contact.profileOnion + "" + contact.onion), value: contact, builder: (_, __) => ContactRow());
+      return ChangeNotifierProvider<ContactInfoState>.value(key: ValueKey(contact.profileOnion + "" + contact.onion), value: contact, builder: (_, __) => RepaintBoundary(child: ContactRow()));
     });
     final divided = ListTile.divideTiles(
       context: context,
       tiles: tiles,
     ).toList();
-    return ListView(children: divided);
+    return RepaintBoundary(child: ListView(children: divided));
   }
 
   void _pushAddContact() {

@@ -1,3 +1,4 @@
+import 'package:cwtch/notification_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cwtch/cwtch/ffi.dart';
 import 'package:cwtch/cwtch/gomobile.dart';
@@ -50,11 +51,15 @@ class FlwtchState extends State<Flwtch> {
     cwtchInit = false;
 
     profs = ProfileListState();
-    var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus);
 
     if (Platform.isAndroid) {
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager());
       cwtch = CwtchGomobile(cwtchNotifier);
+    } else if (Platform.isLinux) {
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, LinuxNotificationsManager());
+      cwtch = CwtchFfi(cwtchNotifier);
     } else {
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager());
       cwtch = CwtchFfi(cwtchNotifier);
     }
 
@@ -78,7 +83,13 @@ class FlwtchState extends State<Flwtch> {
     //appStatus = AppModel(cwtch: cwtch);
 
     return MultiProvider(
-      providers: [getFlwtchStateProvider(), getProfileListProvider(), getSettingsProvider(), getErrorHandlerProvider(), getTorStatusProvider()],
+      providers: [
+        getFlwtchStateProvider(),
+        getProfileListProvider(),
+        getSettingsProvider(),
+        getErrorHandlerProvider(),
+        getTorStatusProvider(),
+      ],
       builder: (context, widget) {
         Provider.of<Settings>(context).initPackageInfo();
         return Consumer<Settings>(

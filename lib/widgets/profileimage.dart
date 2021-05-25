@@ -21,7 +21,8 @@ class ProfileImage extends StatefulWidget {
 class _ProfileImageState extends State<ProfileImage> {
   @override
   Widget build(BuildContext context) {
-    return Stack(children: [
+    return RepaintBoundary(
+        child: Stack(children: [
       ClipOval(
           clipBehavior: Clip.antiAlias,
           child: Container(
@@ -57,6 +58,6 @@ class _ProfileImageState extends State<ProfileImage> {
               child: Text(widget.badgeCount > 99 ? "99+" : widget.badgeCount.toString(), style: TextStyle(color: widget.badgeTextColor, fontSize: 8.0)),
             ),
           )),
-    ]);
+    ]));
   }
 }

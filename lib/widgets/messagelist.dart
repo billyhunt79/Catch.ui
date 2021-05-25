@@ -15,41 +15,42 @@ class _MessageListState extends State<MessageList> {
 
   @override
   Widget build(BuildContext outerContext) {
-    return Container(
-        child: Scrollbar(
-            isAlwaysShown: true,
-            controller: ctrlr1,
-            child: Container(
-              // Only show broken heart is the contact is offline...
-              decoration: BoxDecoration(
-                  image: Provider.of<ContactInfoState>(outerContext).isOnline()
-                      ? null
-                      : DecorationImage(
-                          fit: BoxFit.contain,
-                          image: AssetImage("assets/core/negative_heart_512px.png"),
-                          colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
-              child: ListView.builder(
+    return RepaintBoundary(
+        child: Container(
+            child: Scrollbar(
+                isAlwaysShown: true,
                 controller: ctrlr1,
-                itemCount: Provider.of<ContactInfoState>(outerContext).totalMessages,
-                reverse: true,
-                itemBuilder: (itemBuilderContext, index) {
-                  var trueIndex = Provider.of<ContactInfoState>(outerContext).totalMessages - index - 1;
-                  return ChangeNotifierProvider(
-                      key: ValueKey(trueIndex),
-                      create: (x) => MessageState(
-                            context: itemBuilderContext,
-                            profileOnion: Provider.of<ProfileInfoState>(outerContext, listen: false).onion,
-                            contactHandle: Provider.of<ContactInfoState>(x, listen: false).onion,
-                            messageIndex: trueIndex,
-                          ),
-                      builder: (bcontext, child) {
-                        String idx = Provider.of<ContactInfoState>(outerContext).isGroup == true && Provider.of<MessageState>(bcontext).signature.isEmpty == false
-                            ? Provider.of<MessageState>(bcontext).signature
-                            : trueIndex.toString();
-                        return MessageRow(key: Provider.of<ContactInfoState>(bcontext).getMessageKey(idx));
-                      });
-                },
-              ),
-            )));
+                child: Container(
+                  // Only show broken heart is the contact is offline...
+                  decoration: BoxDecoration(
+                      image: Provider.of<ContactInfoState>(outerContext).isOnline()
+                          ? null
+                          : DecorationImage(
+                              fit: BoxFit.contain,
+                              image: AssetImage("assets/core/negative_heart_512px.png"),
+                              colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
+                  child: ListView.builder(
+                    controller: ctrlr1,
+                    itemCount: Provider.of<ContactInfoState>(outerContext).totalMessages,
+                    reverse: true,
+                    itemBuilder: (itemBuilderContext, index) {
+                      var trueIndex = Provider.of<ContactInfoState>(outerContext).totalMessages - index - 1;
+                      return ChangeNotifierProvider(
+                          key: ValueKey(trueIndex),
+                          create: (x) => MessageState(
+                                context: itemBuilderContext,
+                                profileOnion: Provider.of<ProfileInfoState>(outerContext, listen: false).onion,
+                                contactHandle: Provider.of<ContactInfoState>(x, listen: false).onion,
+                                messageIndex: trueIndex,
+                              ),
+                          builder: (bcontext, child) {
+                            String idx = Provider.of<ContactInfoState>(outerContext).isGroup == true && Provider.of<MessageState>(bcontext).signature.isEmpty == false
+                                ? Provider.of<MessageState>(bcontext).signature
+                                : trueIndex.toString();
+                            return RepaintBoundary(child: MessageRow(key: Provider.of<ContactInfoState>(bcontext).getMessageKey(idx)));
+                          });
+                    },
+                  ),
+                ))));
   }
 }

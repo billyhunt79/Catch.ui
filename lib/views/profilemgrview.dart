@@ -113,42 +113,43 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     showModalBottomSheet<void>(
         context: context,
         builder: (BuildContext context) {
-          return Container(
-              height: 200, // bespoke value courtesy of the [TextField] docs
-              child: Center(
-                child: Padding(
-                    padding: EdgeInsets.all(10.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Text(AppLocalizations.of(context)!.enterProfilePassword),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        CwtchPasswordField(
-                          controller: ctrlrPassword,
-                          validator: (value) {},
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                          Spacer(),
-                          Expanded(
-                              child: ElevatedButton(
-                            child: Text(AppLocalizations.of(context)!.unlock, semanticsLabel: AppLocalizations.of(context)!.unlock),
-                            onPressed: () {
-                              Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
-                              ctrlrPassword.text = "";
-                              Navigator.pop(context);
-                            },
-                          )),
-                          Spacer()
-                        ]),
-                      ],
-                    )),
-              ));
+          return RepaintBoundary(
+              child: Container(
+                  height: 200, // bespoke value courtesy of the [TextField] docs
+                  child: Center(
+                    child: Padding(
+                        padding: EdgeInsets.all(10.0),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Text(AppLocalizations.of(context)!.enterProfilePassword),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchPasswordField(
+                              controller: ctrlrPassword,
+                              validator: (value) {},
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                              Spacer(),
+                              Expanded(
+                                  child: ElevatedButton(
+                                child: Text(AppLocalizations.of(context)!.unlock, semanticsLabel: AppLocalizations.of(context)!.unlock),
+                                onPressed: () {
+                                  Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
+                                  ctrlrPassword.text = "";
+                                  Navigator.pop(context);
+                                },
+                              )),
+                              Spacer()
+                            ]),
+                          ],
+                        )),
+                  )));
         });
   }
 
@@ -157,7 +158,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       (ProfileInfoState profile) {
         return ChangeNotifierProvider<ProfileInfoState>.value(
           value: profile,
-          builder: (context, child) => ProfileRow(),
+          builder: (context, child) => RepaintBoundary(child: ProfileRow()),
         );
       },
     );

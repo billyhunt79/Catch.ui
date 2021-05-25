@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cwtch/notification_manager.dart';
 import 'package:provider/provider.dart';
 
 import 'package:cwtch/torstatus.dart';
@@ -14,12 +15,14 @@ class CwtchNotifier {
   late Settings settings;
   late ErrorHandler error;
   late TorStatus torStatus;
+  late NotificationsManager notificationManager;
 
-  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN) {
+  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN, NotificationsManager notificationManagerP) {
     profileCN = pcn;
     settings = settingsCN;
     error = errorCN;
     torStatus = torStatusCN;
+    notificationManager = notificationManagerP;
   }
 
   void handleMessage(String type, dynamic data) {
@@ -60,6 +63,7 @@ class CwtchNotifier {
         }
         break;
       case "NewMessageFromPeer":
+        notificationManager.notify("New Message From Peer!");
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).unreadMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).totalMessages++;
         profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["RemotePeer"], DateTime.now());

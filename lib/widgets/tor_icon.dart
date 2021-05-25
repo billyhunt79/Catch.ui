@@ -15,7 +15,8 @@ class TorIcon extends StatefulWidget {
 class _TorIconState extends State<TorIcon> {
   @override
   Widget build(BuildContext context) {
-    return Image(
+    return RepaintBoundary(
+        child: Image(
       image: AssetImage(Provider.of<TorStatus>(context).progress == 0
           ? "assets/core/Tor_OFF.png"
           : (Provider.of<TorStatus>(context).progress == 100 ? "assets/core/Tor_icon.png" : "assets/core/Tor_Booting_up.png")),
@@ -25,6 +26,6 @@ class _TorIconState extends State<TorIcon> {
       semanticLabel: Provider.of<TorStatus>(context).progress == 100
           ? AppLocalizations.of(context)!.networkStatusOnline
           : (Provider.of<TorStatus>(context).progress == 0 ? AppLocalizations.of(context)!.networkStatusDisconnected : AppLocalizations.of(context)!.networkStatusAttemptingTor),
-    );
+    ));
   }
 }
