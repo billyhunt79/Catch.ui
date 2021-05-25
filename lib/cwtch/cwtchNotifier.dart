@@ -10,10 +10,10 @@ import '../settings.dart';
 // Class that handles libcwtch-go events (received either via ffi with an isolate or gomobile over a method channel from kotlin)
 //   Takes Notifiers and triggers them on appropriate events
 class CwtchNotifier {
-  ProfileListState profileCN;
-  Settings settings;
-  ErrorHandler error;
-  TorStatus torStatus;
+  late ProfileListState profileCN;
+  late Settings settings;
+  late ErrorHandler error;
+  late TorStatus torStatus;
 
   CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN) {
     profileCN = pcn;
@@ -74,7 +74,7 @@ class CwtchNotifier {
         var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]).getMessageKey(idx);
         if (key == null) break;
         try {
-          var message = Provider.of<MessageState>(key.currentContext, listen: false);
+          var message = Provider.of<MessageState>(key.currentContext!, listen: false);
           if (message == null) break;
           message.ackd = true;
         } catch (e) {
@@ -94,7 +94,7 @@ class CwtchNotifier {
           var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).getMessageKey(idx);
           if (key == null) break;
           try {
-            var message = Provider.of<MessageState>(key.currentContext, listen: false);
+            var message = Provider.of<MessageState>(key.currentContext!, listen: false);
             if (message == null) break;
             message.ackd = true;
           } catch (e) {
@@ -109,7 +109,7 @@ class CwtchNotifier {
         var key = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]).getMessageKey(idx);
         if (key == null) break;
         try {
-          var message = Provider.of<MessageState>(key.currentContext, listen: false);
+          var message = Provider.of<MessageState>(key.currentContext!, listen: false);
           if (message == null) break;
           message.error = true;
         } catch (e) {

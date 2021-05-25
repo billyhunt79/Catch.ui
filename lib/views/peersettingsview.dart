@@ -59,7 +59,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                         padding: EdgeInsets.all(2),
                         child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
+                            CwtchLabel(label: AppLocalizations.of(context)!.displayNameLabel),
                             SizedBox(
                               height: 20,
                             ),
@@ -78,7 +78,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                 Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
                               },
                               icon: Icon(Icons.save),
-                              tooltip: AppLocalizations.of(context).saveBtn,
+                              tooltip: AppLocalizations.of(context)!.saveBtn,
                             )
                           ]),
 
@@ -87,7 +87,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).addressLabel),
+                            CwtchLabel(label: AppLocalizations.of(context)!.addressLabel),
                             SizedBox(
                               height: 20,
                             ),
@@ -95,19 +95,19 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                               controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).onion),
                               onPressed: _copyOnion,
                               icon: Icon(Icons.copy),
-                              tooltip: AppLocalizations.of(context).copyBtn,
+                              tooltip: AppLocalizations.of(context)!.copyBtn,
                             )
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).conversationSettings),
+                            CwtchLabel(label: AppLocalizations.of(context)!.conversationSettings),
                             SizedBox(
                               height: 20,
                             ),
                             SwitchListTile(
-                              title: Text(AppLocalizations.of(context).blockBtn, style: TextStyle(color: settings.current().mainTextColor())),
+                              title: Text(AppLocalizations.of(context)!.blockBtn, style: TextStyle(color: settings.current().mainTextColor())),
                               value: Provider.of<ContactInfoState>(context).isBlocked,
                               onChanged: (bool blocked) {
                                 // Save local blocked status
@@ -138,15 +138,15 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                               secondary: Icon(Icons.block, color: settings.current().mainTextColor()),
                             ),
                             ListTile(
-                                title: Text(AppLocalizations.of(context).savePeerHistory, style: TextStyle(color: settings.current().mainTextColor())),
-                                subtitle: Text(AppLocalizations.of(context).savePeerHistoryDescription),
+                                title: Text(AppLocalizations.of(context)!.savePeerHistory, style: TextStyle(color: settings.current().mainTextColor())),
+                                subtitle: Text(AppLocalizations.of(context)!.savePeerHistoryDescription),
                                 leading: Icon(Icons.history_sharp, color: settings.current().mainTextColor()),
                                 trailing: DropdownButton(
                                     value: Provider.of<ContactInfoState>(context).savePeerHistory == "DefaultDeleteHistory"
-                                        ? AppLocalizations.of(context).dontSavePeerHistory
+                                        ? AppLocalizations.of(context)!.dontSavePeerHistory
                                         : (Provider.of<ContactInfoState>(context).savePeerHistory == "SaveHistory"
-                                            ? AppLocalizations.of(context).savePeerHistory
-                                            : AppLocalizations.of(context).dontSavePeerHistory),
+                                            ? AppLocalizations.of(context)!.savePeerHistory
+                                            : AppLocalizations.of(context)!.dontSavePeerHistory),
                                     onChanged: (newValue) {
                                       setState(() {
                                         // Set whether or not to dave the Contact History...
@@ -154,7 +154,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                         var onion = Provider.of<ContactInfoState>(context, listen: false).onion;
                                         const SaveHistoryKey = "SavePeerHistory";
 
-                                        if (newValue == AppLocalizations.of(context).savePeerHistory) {
+                                        if (newValue == AppLocalizations.of(context)!.savePeerHistory) {
                                           Provider.of<ContactInfoState>(context, listen: false).savePeerHistory = "SaveHistory";
                                           final setPeerAttribute = {
                                             "EventType": "SetPeerAttribute",
@@ -174,7 +174,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                         }
                                       });
                                     },
-                                    items: [AppLocalizations.of(context).savePeerHistory, AppLocalizations.of(context).dontSavePeerHistory].map<DropdownMenuItem<String>>((String value) {
+                                    items: [AppLocalizations.of(context)!.savePeerHistory, AppLocalizations.of(context)!.dontSavePeerHistory].map<DropdownMenuItem<String>>((String value) {
                                       return DropdownMenuItem<String>(
                                         value: value,
                                         child: Text(value),
@@ -188,7 +188,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
 
   void _copyOnion() {
     Clipboard.setData(new ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }

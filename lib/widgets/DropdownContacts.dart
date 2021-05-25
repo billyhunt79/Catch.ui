@@ -9,7 +9,7 @@ import '../model.dart';
 // Pass an onChanged handler to access value
 class DropdownContacts extends StatefulWidget {
   DropdownContacts({
-    this.onChanged,
+    required this.onChanged,
   });
   final Function(dynamic) onChanged;
 
@@ -18,18 +18,18 @@ class DropdownContacts extends StatefulWidget {
 }
 
 class _DropdownContactsState extends State<DropdownContacts> {
-  String selected;
+  late String selected;
 
   @override
   Widget build(BuildContext context) {
     return DropdownButton(
         value: this.selected,
         items: Provider.of<ProfileInfoState>(context, listen: false).contactList.contacts.map<DropdownMenuItem<String>>((ContactInfoState contact) {
-          return DropdownMenuItem<String>(value: contact.onion, child: Text(contact.nickname ?? contact.onion));
+          return DropdownMenuItem<String>(value: contact.onion, child: Text(contact.nickname));
         }).toList(),
         onChanged: (newVal) {
           setState(() {
-            this.selected = newVal;
+            this.selected = newVal.toString();
           });
           if (widget.onChanged != null) {
             widget.onChanged(newVal);

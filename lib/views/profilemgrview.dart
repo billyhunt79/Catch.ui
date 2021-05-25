@@ -39,24 +39,24 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         child: Scaffold(
           backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor(),
           appBar: AppBar(
-            title: Text(AppLocalizations.of(context).titleManageProfiles),
+            title: Text(AppLocalizations.of(context)!.titleManageProfiles),
             actions: [
               IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
               IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
               IconButton(
                 icon: Icon(Icons.lock_open),
-                tooltip: AppLocalizations.of(context).tooltipUnlockProfiles,
+                tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
                 onPressed: _modalUnlockProfiles,
               ),
-              IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context).tooltipOpenSettings, onPressed: _pushGlobalSettings),
+              IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.tooltipOpenSettings, onPressed: _pushGlobalSettings),
             ],
           ),
           floatingActionButton: FloatingActionButton(
             onPressed: _pushAddEditProfile,
-            tooltip: AppLocalizations.of(context).addNewProfileBtn,
+            tooltip: AppLocalizations.of(context)!.addNewProfileBtn,
             child: Icon(
               Icons.add,
-              semanticLabel: AppLocalizations.of(context).addNewProfileBtn,
+              semanticLabel: AppLocalizations.of(context)!.addNewProfileBtn,
             ),
           ),
           body: _buildProfileManager(), //_buildSuggestions(),
@@ -122,12 +122,13 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Text(AppLocalizations.of(context).enterProfilePassword),
+                        Text(AppLocalizations.of(context)!.enterProfilePassword),
                         SizedBox(
                           height: 20,
                         ),
                         CwtchPasswordField(
                           controller: ctrlrPassword,
+                          validator: (value) {},
                         ),
                         SizedBox(
                           height: 20,
@@ -136,7 +137,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                           Spacer(),
                           Expanded(
                               child: ElevatedButton(
-                            child: Text(AppLocalizations.of(context).unlock, semanticsLabel: AppLocalizations.of(context).unlock),
+                            child: Text(AppLocalizations.of(context)!.unlock, semanticsLabel: AppLocalizations.of(context)!.unlock),
                             onPressed: () {
                               Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
                               ctrlrPassword.text = "";

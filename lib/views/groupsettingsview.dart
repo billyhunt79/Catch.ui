@@ -42,7 +42,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(Provider.of<ContactInfoState>(context).nickname + " " + AppLocalizations.of(context).conversationSettings),
+        title: Text(Provider.of<ContactInfoState>(context).nickname + " " + AppLocalizations.of(context)!.conversationSettings),
       ),
       body: _buildSettingsList(),
     );
@@ -68,24 +68,28 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).groupAddr),
+                            CwtchLabel(label: AppLocalizations.of(context)!.groupAddr),
                             SizedBox(
                               height: 20,
                             ),
                             CwtchTextField(
                               controller: ctrlrGroupAddr,
+                              labelText: '',
+                              validator: (value) {},
                             )
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).server),
+                            CwtchLabel(label: AppLocalizations.of(context)!.server),
                             SizedBox(
                               height: 20,
                             ),
                             CwtchTextField(
                               controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).server),
+                              validator: (value) {},
+                              labelText: '',
                             )
                           ]),
                           // Nickname Save Button
@@ -93,7 +97,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
+                            CwtchLabel(label: AppLocalizations.of(context)!.displayNameLabel),
                             SizedBox(
                               height: 20,
                             ),
@@ -107,14 +111,14 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                 Provider.of<FlwtchState>(context, listen: false).cwtch.SetGroupAttribute(profileOnion, handle, "local.name", ctrlrNick.text);
                               },
                               icon: Icon(Icons.save),
-                              tooltip: AppLocalizations.of(context).saveBtn,
+                              tooltip: AppLocalizations.of(context)!.saveBtn,
                             )
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).conversationSettings),
+                            CwtchLabel(label: AppLocalizations.of(context)!.conversationSettings),
                             SizedBox(
                               height: 20,
                             ),
@@ -127,7 +131,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
 
   void _copyOnion() {
     Clipboard.setData(new ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }

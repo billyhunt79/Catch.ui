@@ -20,7 +20,9 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
       children: <Widget>[
         Flexible(
           flex: flwtch.columns[0],
-          child: ContactsView(),
+          child: ContactsView(
+            key: widget.key,
+          ),
         ),
         Flexible(
           flex: flwtch.columns[1],

@@ -26,19 +26,19 @@ abstract class Cwtch {
   void DebugResetContact(String profileOnion, String contactHandle);
 
   // ignore: non_constant_identifier_names
-  Future<String> ACNEvents();
+  Future<dynamic> ACNEvents();
   // ignore: non_constant_identifier_names
-  Future<String> ContactEvents();
+  Future<dynamic> ContactEvents();
 
   // ignore: non_constant_identifier_names
-  Future<String> GetProfiles();
+  Future<dynamic> GetProfiles();
 
   // ignore: non_constant_identifier_names
-  Future<int> NumMessages(String profile, String handle);
+  Future<dynamic> NumMessages(String profile, String handle);
   // ignore: non_constant_identifier_names
-  Future<String> GetMessage(String profile, String handle, int index);
+  Future<dynamic> GetMessage(String profile, String handle, int index);
   // ignore: non_constant_identifier_names
-  Future<String> GetMessages(String profile, String handle, int start, int end);
+  Future<dynamic> GetMessages(String profile, String handle, int start, int end);
   // ignore: non_constant_identifier_names
   void SendMessage(String profile, String handle, String message);
   // ignore: non_constant_identifier_names

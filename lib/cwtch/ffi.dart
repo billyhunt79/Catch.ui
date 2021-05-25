@@ -56,9 +56,9 @@ typedef acn_events_function = Pointer<Utf8> Function();
 typedef ACNEventsFn = Pointer<Utf8> Function();
 
 class CwtchFfi implements Cwtch {
-  DynamicLibrary library;
-  CwtchNotifier cwtchNotifier;
-  Isolate cwtchIsolate;
+  late DynamicLibrary library;
+  late CwtchNotifier cwtchNotifier;
+  late Isolate cwtchIsolate;
 
   CwtchFfi(CwtchNotifier _cwtchNotifier) {
     if (Platform.isWindows) {
@@ -79,9 +79,9 @@ class CwtchFfi implements Cwtch {
     String bundledTor = "";
     Map<String, String> envVars = Platform.environment;
     if (Platform.isLinux) {
-      home = envVars['HOME'];
+      home = (envVars['HOME'])!;
     } else if (Platform.isWindows) {
-      home = envVars['UserProfile'];
+      home = (envVars['UserProfile'])!;
       bundledTor = "Tor\\Tor\\tor.exe";
     }
     var cwtchDir = path.join(home, ".cwtch/dev/");
@@ -121,7 +121,7 @@ class CwtchFfi implements Cwtch {
 
   // Steam of appbus events. Call blocks in libcwtch-go GetAppbusEvent.  Static so the isolate can use it
   static Stream<String> pollAppbusEvents() async* {
-    DynamicLibrary library;
+    late DynamicLibrary library;
     if (Platform.isWindows) {
       library = DynamicLibrary.open("libCwtch.dll");
     } else if (Platform.isLinux) {

@@ -35,14 +35,14 @@ class Flwtch extends StatefulWidget {
 
 class FlwtchState extends State<Flwtch> {
   final TextStyle biggerFont = const TextStyle(fontSize: 18);
-  Cwtch cwtch;
+  late Cwtch cwtch;
   bool cwtchInit = false;
-  ProfileInfoState selectedProfile;
+  late ProfileInfoState selectedProfile;
   String selectedConversation = "";
   var columns = [1]; // default or 'single column' mode
   //var columns = [1, 1, 2];
-  AppModel appStatus;
-  ProfileListState profs;
+  late AppModel appStatus;
+  late ProfileListState profs;
 
   @override
   initState() {

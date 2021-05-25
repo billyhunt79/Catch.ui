@@ -63,6 +63,6 @@ class DiskAssetBundle extends CachingAssetBundle {
 
   @override
   Future<ByteData> load(String key) async {
-    return _cache[key];
+    return _cache[key]!;
   }
 }

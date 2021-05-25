@@ -36,7 +36,7 @@ class _AddContactViewState extends State<AddContactView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).titleManageContacts),
+        title: Text(AppLocalizations.of(context)!.titleManageContacts),
       ),
       body: _buildForm(),
     );
@@ -46,7 +46,7 @@ class _AddContactViewState extends State<AddContactView> {
     ctrlrOnion.text = Provider.of<ProfileInfoState>(context).onion;
 
     /// We display a different number of tabs dependening on the experiment setup
-    bool groupsEnabled = Provider.of<Settings>(context).experimentsEnabled && Provider.of<Settings>(context).experiments[TapirGroupsExperiment];
+    bool groupsEnabled = Provider.of<Settings>(context).experimentsEnabled && Provider.of<Settings>(context).experiments[TapirGroupsExperiment]!;
     return Consumer<ErrorHandler>(builder: (context, globalErrorHandler, child) {
       return DefaultTabController(
           length: groupsEnabled ? 4 : 1,
@@ -62,7 +62,7 @@ class _AddContactViewState extends State<AddContactView> {
 
   void _copyOnion() {
     Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
@@ -72,7 +72,7 @@ class _AddContactViewState extends State<AddContactView> {
       tabs: [
         Tab(
           icon: Icon(Icons.person_add_rounded),
-          text: AppLocalizations.of(context).addPeer,
+          text: AppLocalizations.of(context)!.addPeer,
         ),
       ],
     );
@@ -84,11 +84,11 @@ class _AddContactViewState extends State<AddContactView> {
       tabs: [
         Tab(
           icon: Icon(Icons.person_add_rounded),
-          text: AppLocalizations.of(context).addPeer,
+          text: AppLocalizations.of(context)!.addPeer,
         ),
-        Tab(icon: Icon(Icons.backup), text: AppLocalizations.of(context).titleManageServers),
-        Tab(icon: Icon(Icons.group), text: AppLocalizations.of(context).createGroup),
-        Tab(icon: Icon(Icons.group_add), text: AppLocalizations.of(context).joinGroup),
+        Tab(icon: Icon(Icons.backup), text: AppLocalizations.of(context)!.titleManageServers),
+        Tab(icon: Icon(Icons.group), text: AppLocalizations.of(context)!.createGroup),
+        Tab(icon: Icon(Icons.group_add), text: AppLocalizations.of(context)!.joinGroup),
       ],
     );
   }
@@ -103,7 +103,7 @@ class _AddContactViewState extends State<AddContactView> {
             autovalidateMode: AutovalidateMode.always,
             key: _formKey,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              CwtchLabel(label: AppLocalizations.of(context).profileOnionLabel),
+              CwtchLabel(label: AppLocalizations.of(context)!.profileOnionLabel),
               SizedBox(
                 height: 20,
               ),
@@ -111,12 +111,12 @@ class _AddContactViewState extends State<AddContactView> {
                 controller: ctrlrOnion,
                 onPressed: _copyOnion,
                 icon: Icon(Icons.copy),
-                tooltip: AppLocalizations.of(context).copyBtn,
+                tooltip: AppLocalizations.of(context)!.copyBtn,
               ),
               SizedBox(
                 height: 20,
               ),
-              CwtchLabel(label: AppLocalizations.of(context).pasteAddressToAddContact),
+              CwtchLabel(label: AppLocalizations.of(context)!.pasteAddressToAddContact),
               SizedBox(
                 height: 20,
               ),
@@ -127,9 +127,9 @@ class _AddContactViewState extends State<AddContactView> {
                     return null;
                   }
                   if (globalErrorHandler.invalidImportStringError) {
-                    return AppLocalizations.of(context).invalidImportString;
+                    return AppLocalizations.of(context)!.invalidImportString;
                   } else if (globalErrorHandler.contactAlreadyExistsError) {
-                    return AppLocalizations.of(context).contactAlreadyExists;
+                    return AppLocalizations.of(context)!.contactAlreadyExists;
                   } else if (globalErrorHandler.explicitAddContactSuccess) {}
                   return null;
                 },
@@ -144,12 +144,13 @@ class _AddContactViewState extends State<AddContactView> {
 
                   Future.delayed(const Duration(milliseconds: 500), () {
                     if (globalErrorHandler.explicitAddContactSuccess) {
-                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact + peerAddr));
+                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.successfullAddedContact + peerAddr));
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
                       Navigator.pop(context);
                     }
                   });
                 },
+                labelText: '',
               )
             ])));
   }
@@ -176,13 +177,13 @@ class _AddContactViewState extends State<AddContactView> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CwtchLabel(label: AppLocalizations.of(context).server),
+                CwtchLabel(label: AppLocalizations.of(context)!.server),
                 SizedBox(
                   height: 20,
                 ),
                 DropdownButton(
                     onChanged: (newServer) {
-                      server = newServer;
+                      server = newServer.toString();
                     },
                     value: server,
                     items: Provider.of<ProfileInfoState>(context).serverList.servers.map<DropdownMenuItem<String>>((ServerInfoState serverInfo) {
@@ -194,17 +195,22 @@ class _AddContactViewState extends State<AddContactView> {
                 SizedBox(
                   height: 20,
                 ),
-                CwtchLabel(label: AppLocalizations.of(context).groupName),
+                CwtchLabel(label: AppLocalizations.of(context)!.groupName),
                 SizedBox(
                   height: 20,
                 ),
-                CwtchTextField(controller: ctrlrGroupName, labelText: AppLocalizations.of(context).groupNameLabel, onChanged: (newValue) {}),
+                CwtchTextField(
+                  controller: ctrlrGroupName,
+                  labelText: AppLocalizations.of(context)!.groupNameLabel,
+                  onChanged: (newValue) {},
+                  validator: (value) {},
+                ),
                 SizedBox(
                   height: 20,
                 ),
                 ElevatedButton(
                   onPressed: () {},
-                  child: Text(AppLocalizations.of(context).createGroupBtn),
+                  child: Text(AppLocalizations.of(context)!.createGroupBtn),
                 ),
               ],
             )));
@@ -219,7 +225,7 @@ class _AddContactViewState extends State<AddContactView> {
             autovalidateMode: AutovalidateMode.always,
             key: _joinGroupFormKey,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              CwtchLabel(label: AppLocalizations.of(context).joinGroupTab),
+              CwtchLabel(label: AppLocalizations.of(context)!.joinGroupTab),
               SizedBox(
                 height: 20,
               ),
@@ -230,7 +236,7 @@ class _AddContactViewState extends State<AddContactView> {
                     return null;
                   }
                   if (globalErrorHandler.importBundleError) {
-                    return AppLocalizations.of(context).invalidImportString;
+                    return AppLocalizations.of(context)!.invalidImportString;
                   } else if (globalErrorHandler.importBundleSuccess) {}
                   return null;
                 },
@@ -240,12 +246,13 @@ class _AddContactViewState extends State<AddContactView> {
 
                   Future.delayed(const Duration(milliseconds: 500), () {
                     if (globalErrorHandler.importBundleSuccess) {
-                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact + importBundle));
+                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.successfullAddedContact + importBundle));
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
                       Navigator.pop(context);
                     }
                   });
                 },
+                labelText: '',
               )
             ])));
   }

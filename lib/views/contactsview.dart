@@ -12,14 +12,14 @@ import '../model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ContactsView extends StatefulWidget {
-  const ContactsView({Key key}) : super(key: key);
+  const ContactsView({Key? key}) : super(key: key);
 
   @override
   _ContactsViewState createState() => _ContactsViewState();
 }
 
 class _ContactsViewState extends State<ContactsView> {
-  TextEditingController ctrlrFilter;
+  late TextEditingController ctrlrFilter;
   bool showSearchBar = false;
 
   @override
@@ -37,13 +37,15 @@ class _ContactsViewState extends State<ContactsView> {
             imagePath: Provider.of<ProfileInfoState>(context).imagePath,
             diameter: 42,
             border: Provider.of<Settings>(context).theme.portraitOnlineBorderColor(),
+            badgeTextColor: Colors.red,
+            badgeColor: Colors.red,
           ),
           SizedBox(
             width: 10,
           ),
           Expanded(
               child: Text(
-            "%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname ?? Provider.of<ProfileInfoState>(context).onion ?? '').replaceAll("%2", "Contacts"),
+            "%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname).replaceAll("%2", "Contacts"),
             overflow: TextOverflow.ellipsis,
           )), //todo
         ]),
@@ -66,7 +68,7 @@ class _ContactsViewState extends State<ContactsView> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _pushAddContact,
-        tooltip: AppLocalizations.of(context).tooltipAddContact,
+        tooltip: AppLocalizations.of(context)!.tooltipAddContact,
         child: const Icon(Icons.person_add_sharp),
       ),
       body: showSearchBar || Provider.of<ContactListState>(context).isFiltered ? _buildFilterable() : _buildContactList(),
@@ -75,16 +77,18 @@ class _ContactsViewState extends State<ContactsView> {
 
   Widget _buildFilterable() {
     Widget txtfield = CwtchTextField(
-        controller: ctrlrFilter,
-        labelText: AppLocalizations.of(context).search,
-        onChanged: (newVal) {
-          Provider.of<ContactListState>(context, listen: false).filter = newVal;
-        });
+      controller: ctrlrFilter,
+      labelText: AppLocalizations.of(context)!.search,
+      onChanged: (newVal) {
+        Provider.of<ContactListState>(context, listen: false).filter = newVal;
+      },
+      validator: (value) {},
+    );
     return Column(children: [Padding(padding: EdgeInsets.all(8), child: txtfield), Expanded(child: _buildContactList())]);
   }
 
   Widget _buildContactList() {
-    final tiles = Provider.of<ContactListState>(context).filteredList().map((ContactInfoState contact) {
+    final tiles = Provider.of<ContactListState>(context).contacts.map((ContactInfoState contact) {
       return ChangeNotifierProvider<ContactInfoState>.value(key: ValueKey(contact.profileOnion + "" + contact.onion), value: contact, builder: (_, __) => ContactRow());
     });
     final divided = ListTile.divideTiles(
@@ -119,7 +123,7 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   void _copyOnion() {
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification)); //todo
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification)); //todo
     // Find the Scaffold in the widget tree and use it to show a SnackBar.
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }

@@ -5,9 +5,9 @@ import 'package:provider/provider.dart';
 // Provides a styled Text Field for use in Form Widgets.
 // Callers must provide a text controller, label helper text and a validator.
 class CwtchButtonTextField extends StatefulWidget {
-  CwtchButtonTextField({this.controller, this.onPressed, this.icon, this.tooltip, this.readonly = true});
+  CwtchButtonTextField({required this.controller, required this.onPressed, required this.icon, required this.tooltip, this.readonly = true});
   final TextEditingController controller;
-  final Function onPressed;
+  final Function()? onPressed;
   final Icon icon;
   final String tooltip;
   final bool readonly;

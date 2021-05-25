@@ -31,7 +31,7 @@ class MessageBubbleState extends State<MessageBubble> {
       if (contact == null) {
         senderDisplayStr = Provider.of<MessageState>(context).senderOnion;
       } else {
-        senderDisplayStr = contact.nickname ?? contact.onion;
+        senderDisplayStr = contact.nickname;
       }
     }
     var wdgSender = SelectableText(senderDisplayStr,

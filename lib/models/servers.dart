@@ -11,7 +11,7 @@ class ServerListState extends ChangeNotifier {
 
   ServerInfoState getServer(String onion) {
     int idx = _servers.indexWhere((element) => element.onion == onion);
-    return idx >= 0 ? _servers[idx] : null;
+    return idx >= 0 ? _servers[idx] : ServerInfoState(onion: "not found", status: "not found");
   }
 
   List<ServerInfoState> get servers => _servers.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
@@ -22,5 +22,5 @@ class ServerInfoState extends ChangeNotifier {
   final String onion;
   final String status;
 
-  ServerInfoState({this.onion, this.status});
+  ServerInfoState({required this.onion, required this.status});
 }

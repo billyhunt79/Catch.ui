@@ -5,7 +5,7 @@ import '../settings.dart';
 // Provides a styled Password Input Field for use in Form Widgets.
 // Callers must provide a text controller, label helper text and a validator.
 class CwtchPasswordField extends StatefulWidget {
-  CwtchPasswordField({this.controller, this.validator});
+  CwtchPasswordField({required this.controller, required this.validator});
   final TextEditingController controller;
   final FormFieldValidator validator;
 

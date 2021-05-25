@@ -87,7 +87,7 @@ class _MessageViewState extends State<MessageView> {
     ));
   }
 
-  void _sendMessage([String ignoredParam]) {
+  void _sendMessage([String? ignoredParam]) {
     ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
     Provider.of<FlwtchState>(context, listen: false)
         .cwtch
@@ -95,7 +95,7 @@ class _MessageViewState extends State<MessageView> {
     _sendMessageHelper();
   }
 
-  void _sendInvitation([String ignoredParam]) {
+  void _sendInvitation([String? ignoredParam]) {
     Provider.of<FlwtchState>(context, listen: false)
         .cwtch
         .SendInvitation(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, this.selectedContact);
@@ -167,7 +167,7 @@ class _MessageViewState extends State<MessageView> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Text(AppLocalizations.of(bcontext).invitationLabel),
+                        Text(AppLocalizations.of(bcontext)!.invitationLabel),
                         SizedBox(
                           height: 20,
                         ),
@@ -182,7 +182,7 @@ class _MessageViewState extends State<MessageView> {
                           height: 20,
                         ),
                         ElevatedButton(
-                          child: Text(AppLocalizations.of(bcontext).inviteBtn, semanticsLabel: AppLocalizations.of(bcontext).inviteBtn),
+                          child: Text(AppLocalizations.of(bcontext)!.inviteBtn, semanticsLabel: AppLocalizations.of(bcontext)!.inviteBtn),
                           onPressed: () {
                             this._sendInvitation();
                             Navigator.pop(bcontext);

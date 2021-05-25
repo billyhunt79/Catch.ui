@@ -14,12 +14,12 @@ const TapirGroupsExperiment = "tapir-groups-experiment";
 /// Settings Pane.
 class Settings extends ChangeNotifier {
   Locale locale;
-  PackageInfo packageInfo;
+  late PackageInfo packageInfo;
   OpaqueThemeType theme;
-  bool experimentsEnabled;
+  late bool experimentsEnabled;
   HashMap<String, bool> experiments = HashMap.identity();
 
-  bool blockUnknownConnections;
+  late bool blockUnknownConnections;
 
   /// Set the dark theme.
   void setDark() {

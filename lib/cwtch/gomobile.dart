@@ -26,9 +26,9 @@ class CwtchGomobile implements Cwtch {
 
   final appbusEventChannelName = 'test.flutter.dev/eventBus';
 
-  Future<String> androidLibraryDir;
-  Future<Directory> androidHomeDirectory;
-  CwtchNotifier cwtchNotifier;
+  late Future<dynamic> androidLibraryDir;
+  late Future<dynamic> androidHomeDirectory;
+  late CwtchNotifier cwtchNotifier;
 
   CwtchGomobile(CwtchNotifier _cwtchNotifier) {
     print("gomobile.dart: CwtchGomobile()");
@@ -73,34 +73,34 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<String> ACNEvents() {
+  Future<dynamic> ACNEvents() {
     return cwtchPlatform.invokeMethod("ACNEvents");
   }
 
   // ignore: non_constant_identifier_names
-  Future<String> ContactEvents() {
+  Future<dynamic> ContactEvents() {
     return cwtchPlatform.invokeMethod("ContactEvents");
   }
 
   // ignore: non_constant_identifier_names
-  Future<String> GetProfiles() {
+  Future<dynamic> GetProfiles() {
     print("gomobile.dart: GetProfiles()");
     return cwtchPlatform.invokeMethod("GetProfiles");
   }
 
   // ignore: non_constant_identifier_names
-  Future<int> NumMessages(String profile, String handle) {
+  Future<dynamic> NumMessages(String profile, String handle) {
     return cwtchPlatform.invokeMethod("NumMessages", {"profile": profile, "contact": handle});
   }
 
   // ignore: non_constant_identifier_names
-  Future<String> GetMessage(String profile, String handle, int index) {
+  Future<dynamic> GetMessage(String profile, String handle, int index) {
     print("gomobile.dart GetMessage " + index.toString());
     return cwtchPlatform.invokeMethod("GetMessage", {"profile": profile, "contact": handle, "index": index});
   }
 
   // ignore: non_constant_identifier_names
-  Future<String> GetMessages(String profile, String handle, int start, int end) {
+  Future<dynamic> GetMessages(String profile, String handle, int start, int end) {
     return cwtchPlatform.invokeMethod("GetMessage", {"profile": profile, "contact": handle, "start": start, "end": end});
   }
 

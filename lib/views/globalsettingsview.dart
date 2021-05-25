@@ -24,7 +24,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).cwtchSettingsTitle),
+        title: Text(AppLocalizations.of(context)!.cwtchSettingsTitle),
       ),
       body: _buildSettingsList(),
     );
@@ -43,13 +43,13 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                     ),
                     child: Column(children: [
                       ListTile(
-                          title: Text(AppLocalizations.of(context).settingLanguage, style: TextStyle(color: settings.current().mainTextColor())),
+                          title: Text(AppLocalizations.of(context)!.settingLanguage, style: TextStyle(color: settings.current().mainTextColor())),
                           leading: Icon(Icons.language, color: settings.current().mainTextColor()),
                           trailing: DropdownButton(
                               value: Provider.of<Settings>(context).locale.languageCode,
-                              onChanged: (String newValue) {
+                              onChanged: (String? newValue) {
                                 setState(() {
-                                  settings.switchLocale(Locale(newValue, ''));
+                                  settings.switchLocale(Locale(newValue!, ''));
                                   saveSettings(context);
                                 });
                               },
@@ -60,7 +60,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                                 );
                               }).toList())),
                       SwitchListTile(
-                        title: Text(AppLocalizations.of(context).settingTheme, style: TextStyle(color: settings.current().mainTextColor())),
+                        title: Text(AppLocalizations.of(context)!.settingTheme, style: TextStyle(color: settings.current().mainTextColor())),
                         value: settings.current() == Opaque.light,
                         onChanged: (bool value) {
                           if (value) {
@@ -75,11 +75,11 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                         secondary: Icon(Icons.lightbulb_outline, color: settings.current().mainTextColor()),
                       ),
                       ListTile(
-                          title: Text(/*AppLocalizations.of(context).settingLanguage*/ "UI Columns", style: TextStyle(color: settings.current().mainTextColor())),
+                          title: Text(/*AppLocalizations.of(context)!.settingLanguage*/ "UI Columns", style: TextStyle(color: settings.current().mainTextColor())),
                           leading: Icon(Icons.table_chart, color: settings.current().mainTextColor()),
                           trailing: DropdownButton(
                               value: "Single",
-                              onChanged: (String newValue) {
+                              onChanged: (String? newValue) {
                                 if (newValue == "Double (1:2)") {
                                   Provider.of<FlwtchState>(context).columns = [1, 2];
                                 } else if (newValue == "Double (1:4)") {
@@ -95,8 +95,8 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                                 );
                               }).toList())),
                       SwitchListTile(
-                        title: Text(AppLocalizations.of(context).blockUnknownLabel, style: TextStyle(color: settings.current().mainTextColor())),
-                        subtitle: Text(AppLocalizations.of(context).descriptionBlockUnknownConnections),
+                        title: Text(AppLocalizations.of(context)!.blockUnknownLabel, style: TextStyle(color: settings.current().mainTextColor())),
+                        subtitle: Text(AppLocalizations.of(context)!.descriptionBlockUnknownConnections),
                         value: settings.blockUnknownConnections,
                         onChanged: (bool value) {
                           if (value) {
@@ -111,8 +111,8 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                         secondary: Icon(Icons.app_blocking, color: settings.current().mainTextColor()),
                       ),
                       SwitchListTile(
-                        title: Text(AppLocalizations.of(context).experimentsEnabled, style: TextStyle(color: settings.current().mainTextColor())),
-                        subtitle: Text(AppLocalizations.of(context).descriptionExperiments),
+                        title: Text(AppLocalizations.of(context)!.experimentsEnabled, style: TextStyle(color: settings.current().mainTextColor())),
+                        subtitle: Text(AppLocalizations.of(context)!.descriptionExperiments),
                         value: settings.experimentsEnabled,
                         onChanged: (bool value) {
                           if (value) {
@@ -130,9 +130,9 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                           child: Column(
                             children: [
                               SwitchListTile(
-                                title: Text(AppLocalizations.of(context).enableGroups, style: TextStyle(color: settings.current().mainTextColor())),
-                                subtitle: Text(AppLocalizations.of(context).descriptionExperimentsGroups),
-                                value: settings.experiments.containsKey(TapirGroupsExperiment) && settings.experiments[TapirGroupsExperiment],
+                                title: Text(AppLocalizations.of(context)!.enableGroups, style: TextStyle(color: settings.current().mainTextColor())),
+                                subtitle: Text(AppLocalizations.of(context)!.descriptionExperimentsGroups),
+                                value: settings.experiments.containsKey(TapirGroupsExperiment) && settings.experiments[TapirGroupsExperiment]!,
                                 onChanged: (bool value) {
                                   if (value) {
                                     settings.enableExperiment(TapirGroupsExperiment);
@@ -156,7 +156,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                               height: 128,
                             )),
                         applicationName: "Cwtch (Flutter UI)",
-                        applicationVersion: AppLocalizations.of(context).version.replaceAll("%1", constructVersionString(Provider.of<Settings>(context).packageInfo)),
+                        applicationVersion: AppLocalizations.of(context)!.version.replaceAll("%1", constructVersionString(Provider.of<Settings>(context).packageInfo)),
                         applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
                       ),
                     ]))));
@@ -177,22 +177,22 @@ String constructVersionString(PackageInfo pinfo) {
 /// an individual language code. There might be a more efficient way of doing this.
 String getLanguageFull(context, String languageCode) {
   if (languageCode == "en") {
-    return AppLocalizations.of(context).localeEn;
+    return AppLocalizations.of(context)!.localeEn;
   }
   if (languageCode == "es") {
-    return AppLocalizations.of(context).localeEs;
+    return AppLocalizations.of(context)!.localeEs;
   }
   if (languageCode == "fr") {
-    return AppLocalizations.of(context).localeFr;
+    return AppLocalizations.of(context)!.localeFr;
   }
   if (languageCode == "pt") {
-    return AppLocalizations.of(context).localePt;
+    return AppLocalizations.of(context)!.localePt;
   }
   if (languageCode == "de") {
-    return AppLocalizations.of(context).localeDe;
+    return AppLocalizations.of(context)!.localeDe;
   }
   if (languageCode == "it") {
-    return AppLocalizations.of(context).localeIt;
+    return AppLocalizations.of(context)!.localeIt;
   }
   return languageCode;
 }

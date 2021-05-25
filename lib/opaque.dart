@@ -1225,7 +1225,7 @@ class Opaque extends OpaqueThemeType {
     return sidePaneMinSize() + chatPaneMinSize();
   }
 
-  static OpaqueThemeType _current;
+  static late OpaqueThemeType _current;
   static final OpaqueThemeType dark = CwtchDark();
   static final OpaqueThemeType light = CwtchLight();
   static void setDark() {
