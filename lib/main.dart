@@ -81,7 +81,7 @@ class FlwtchState extends State<Flwtch> {
   @override
   Widget build(BuildContext context) {
     //appStatus = AppModel(cwtch: cwtch);
-
+    globalSettings.initPackageInfo();
     return MultiProvider(
       providers: [
         getFlwtchStateProvider(),
@@ -91,15 +91,14 @@ class FlwtchState extends State<Flwtch> {
         getTorStatusProvider(),
       ],
       builder: (context, widget) {
-        Provider.of<Settings>(context).initPackageInfo();
         return Consumer<Settings>(
-          builder: (context, opaque, child) => MaterialApp(
+          builder: (context, settings, child) => MaterialApp(
             key: Key('app'),
-            locale: Provider.of<Settings>(context).locale,
+            locale: settings.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',
-            theme: mkThemeData(opaque),
+            theme: mkThemeData(settings),
             // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
             // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
             home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),

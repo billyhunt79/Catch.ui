@@ -31,36 +31,38 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
   @override
   Widget build(BuildContext context) {
-    // Prevents Android back button from closing the app on the profile manager screen
-    // (which would shutdown connections and all kinds of other expensive to generate things)
-    // TODO pop up a dialogue regarding closing the app?
-    return new WillPopScope(
-        onWillPop: () async => false,
-        child: Scaffold(
-          backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor(),
-          appBar: AppBar(
-            title: Text(AppLocalizations.of(context)!.titleManageProfiles),
-            actions: [
-              IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
-              IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
-              IconButton(
-                icon: Icon(Icons.lock_open),
-                tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
-                onPressed: _modalUnlockProfiles,
-              ),
-              IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.tooltipOpenSettings, onPressed: _pushGlobalSettings),
-            ],
-          ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: _pushAddEditProfile,
-            tooltip: AppLocalizations.of(context)!.addNewProfileBtn,
-            child: Icon(
-              Icons.add,
-              semanticLabel: AppLocalizations.of(context)!.addNewProfileBtn,
+    return Consumer<Settings>(
+      // Prevents Android back button from closing the app on the profile manager screen
+      // (which would shutdown connections and all kinds of other expensive to generate things)
+      // TODO pop up a dialogue regarding closing the app?
+      builder: (context, settings, child) => WillPopScope(
+          onWillPop: () async => false,
+          child: Scaffold(
+            backgroundColor: settings.theme.backgroundMainColor(),
+            appBar: AppBar(
+              title: Text(AppLocalizations.of(context)!.titleManageProfiles),
+              actions: [
+                IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
+                IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
+                IconButton(
+                  icon: Icon(Icons.lock_open),
+                  tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
+                  onPressed: _modalUnlockProfiles,
+                ),
+                IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.tooltipOpenSettings, onPressed: _pushGlobalSettings),
+              ],
             ),
-          ),
-          body: _buildProfileManager(), //_buildSuggestions(),
-        ));
+            floatingActionButton: FloatingActionButton(
+              onPressed: _pushAddEditProfile,
+              tooltip: AppLocalizations.of(context)!.addNewProfileBtn,
+              child: Icon(
+                Icons.add,
+                semanticLabel: AppLocalizations.of(context)!.addNewProfileBtn,
+              ),
+            ),
+            body: _buildProfileManager(),
+          )),
+    );
   }
 
   void _setLoggingLevelDebug() {
@@ -154,28 +156,32 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   Widget _buildProfileManager() {
-    final tiles = Provider.of<ProfileListState>(context).profiles.map(
-      (ProfileInfoState profile) {
-        return ChangeNotifierProvider<ProfileInfoState>.value(
-          value: profile,
-          builder: (context, child) => RepaintBoundary(child: ProfileRow()),
+    return Consumer<ProfileListState>(
+      builder: (context, pls, child) {
+        final tiles = pls.profiles.map(
+          (ProfileInfoState profile) {
+            return ChangeNotifierProvider<ProfileInfoState>.value(
+              value: profile,
+              builder: (context, child) => RepaintBoundary(child: ProfileRow()),
+            );
+          },
         );
+
+        final divided = ListTile.divideTiles(
+          context: context,
+          tiles: tiles,
+        ).toList();
+
+        if (tiles.isEmpty) {
+          return const Center(
+              child: const Text(
+            "Please create or unlock a profile to begin!",
+            textAlign: TextAlign.center,
+          ));
+        }
+
+        return ListView(children: divided);
       },
     );
-
-    final divided = ListTile.divideTiles(
-      context: context,
-      tiles: tiles,
-    ).toList();
-
-    if (tiles.isEmpty) {
-      return Center(
-          child: Text(
-        "Please create or unlock a profile to begin!",
-        textAlign: TextAlign.center,
-      ));
-    }
-
-    return ListView(children: divided);
   }
 }
