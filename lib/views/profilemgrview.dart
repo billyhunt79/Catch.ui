@@ -130,7 +130,9 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                               height: 20,
                             ),
                             CwtchPasswordField(
+                              autofocus: true,
                               controller: ctrlrPassword,
+                              action: unlock,
                               validator: (value) {},
                             ),
                             SizedBox(
@@ -142,9 +144,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                                   child: ElevatedButton(
                                 child: Text(AppLocalizations.of(context)!.unlock, semanticsLabel: AppLocalizations.of(context)!.unlock),
                                 onPressed: () {
-                                  Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
-                                  ctrlrPassword.text = "";
-                                  Navigator.pop(context);
+                                  unlock(ctrlrPassword.value.text);
                                 },
                               )),
                               Spacer()
@@ -153,6 +153,12 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                         )),
                   )));
         });
+  }
+
+  void unlock(String password) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(password);
+    ctrlrPassword.text = "";
+    Navigator.pop(context);
   }
 
   Widget _buildProfileManager() {

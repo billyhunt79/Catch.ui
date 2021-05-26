@@ -126,6 +126,7 @@ class _MessageViewState extends State<MessageView> {
                 child: TextFormField(
                     key: Key('txtCompose'),
                     controller: ctrlrCompose,
+                    autofocus: true,
                     focusNode: focusNode,
                     textInputAction: TextInputAction.send,
                     onFieldSubmitted: _sendMessage,

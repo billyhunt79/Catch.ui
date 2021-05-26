@@ -5,9 +5,11 @@ import '../settings.dart';
 // Provides a styled Password Input Field for use in Form Widgets.
 // Callers must provide a text controller, label helper text and a validator.
 class CwtchPasswordField extends StatefulWidget {
-  CwtchPasswordField({required this.controller, required this.validator});
+  CwtchPasswordField({required this.controller, required this.validator, this.action, this.autofocus = true});
   final TextEditingController controller;
   final FormFieldValidator validator;
+  final Function(String)? action;
+  final bool autofocus;
 
   @override
   _CwtchTextFieldState createState() => _CwtchTextFieldState();
@@ -26,11 +28,13 @@ class _CwtchTextFieldState extends State<CwtchPasswordField> {
 
     return Consumer<Settings>(builder: (context, theme, child) {
       return TextFormField(
+        autofocus: widget.autofocus,
         controller: widget.controller,
         validator: widget.validator,
         obscureText: obscureText,
+        onFieldSubmitted: widget.action,
+        textInputAction: TextInputAction.unspecified,
         enableSuggestions: false,
-        textInputAction: TextInputAction.continueAction,
         autocorrect: false,
         decoration: InputDecoration(
           suffixIcon: IconButton(
