@@ -84,13 +84,12 @@ class _ContactsViewState extends State<ContactsView> {
       onChanged: (newVal) {
         Provider.of<ContactListState>(context, listen: false).filter = newVal;
       },
-      validator: (value) {},
     );
     return Column(children: [Padding(padding: EdgeInsets.all(8), child: txtfield), Expanded(child: _buildContactList())]);
   }
 
   Widget _buildContactList() {
-    final tiles = Provider.of<ContactListState>(context).contacts.map((ContactInfoState contact) {
+    final tiles = Provider.of<ContactListState>(context).filteredList().map((ContactInfoState contact) {
       return ChangeNotifierProvider<ContactInfoState>.value(key: ValueKey(contact.profileOnion + "" + contact.onion), value: contact, builder: (_, __) => RepaintBoundary(child: ContactRow()));
     });
     final divided = ListTile.divideTiles(

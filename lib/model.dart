@@ -70,7 +70,7 @@ class ContactListState extends ChangeNotifier {
 
   List<ContactInfoState> filteredList() {
     if (!isFiltered) return contacts;
-    return _contacts.where((ContactInfoState c) => c.onion.contains(_filter) || (c.nickname != null && c.nickname.contains(_filter))).toList();
+    return _contacts.where((ContactInfoState c) => c.onion.contains(_filter) || (c.nickname.contains(_filter))).toList();
   }
 
   void addAll(Iterable<ContactInfoState> newContacts) {
