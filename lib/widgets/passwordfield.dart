@@ -59,7 +59,6 @@ class _CwtchTextFieldState extends State<CwtchPasswordField> {
           fillColor: theme.current().textfieldBackgroundColor(),
           enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor(), width: 3.0)),
         ),
-        style: TextStyle(color: theme.current().mainTextColor(), backgroundColor: theme.current().textfieldBackgroundColor()),
       );
     });
   }

@@ -76,6 +76,9 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                 };
                                 final setPeerAttributeJson = jsonEncode(setPeerAttribute);
                                 Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
+                                // todo translations
+                                final snackBar = SnackBar(content: Text("Nickname changed successfully"));
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar);
                               },
                               icon: Icon(Icons.save),
                               tooltip: AppLocalizations.of(context)!.saveBtn,

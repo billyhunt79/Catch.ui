@@ -1347,8 +1347,6 @@ ThemeData mkThemeData(Settings opaque) {
     primarySwatch: Colors.red,
     primaryColor: opaque.current().backgroundMainColor(),
     canvasColor: opaque.current().backgroundPaneColor(),
-    accentColor: opaque.current().defaultButtonColor(),
-    buttonColor: opaque.current().defaultButtonColor(),
     backgroundColor: opaque.current().backgroundMainColor(),
     highlightColor: opaque.current().hilightElementTextColor(),
     iconTheme: IconThemeData(
@@ -1391,6 +1389,12 @@ ThemeData mkThemeData(Settings opaque) {
         caption: TextStyle(color: opaque.current().mainTextColor()),
         button: TextStyle(color: opaque.current().mainTextColor()),
         overline: TextStyle(color: opaque.current().mainTextColor())),
+    switchTheme: SwitchThemeData(
+      overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
+      thumbColor: MaterialStateProperty.all(opaque.current().mainTextColor()),
+      trackColor: MaterialStateProperty.all(opaque.current().backgroundMainColor()),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: opaque.current().defaultButtonColor(), hoverColor: opaque.current().defaultButtonActiveColor()),
     textSelectionTheme: TextSelectionThemeData(
         cursorColor: opaque.current().defaultButtonActiveColor(), selectionColor: opaque.current().defaultButtonActiveColor(), selectionHandleColor: opaque.current().defaultButtonActiveColor()),
   );

@@ -80,6 +80,9 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                 var handle = Provider.of<ContactInfoState>(context, listen: false).onion;
                                 Provider.of<ContactInfoState>(context, listen: false).nickname = ctrlrNick.text;
                                 Provider.of<FlwtchState>(context, listen: false).cwtch.SetGroupAttribute(profileOnion, handle, "local.name", ctrlrNick.text);
+                                // todo translations
+                                final snackBar = SnackBar(content: Text("Group Nickname changed successfully"));
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar);
                               },
                               icon: Icon(Icons.save),
                               tooltip: AppLocalizations.of(context)!.saveBtn,
