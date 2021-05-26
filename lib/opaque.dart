@@ -1357,7 +1357,6 @@ ThemeData mkThemeData(Settings opaque) {
     ),
     cardColor: opaque.current().backgroundMainColor(),
     appBarTheme: AppBarTheme(
-      color: opaque.current().mainTextColor(),
       backgroundColor: opaque.current().backgroundPaneColor(),
       titleTextStyle: TextStyle(
         color: opaque.current().mainTextColor(),
