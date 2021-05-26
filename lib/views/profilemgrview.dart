@@ -10,6 +10,7 @@ import 'package:cwtch/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
+import '../opaque.dart';
 import 'addeditprofileview.dart';
 import 'globalsettingsview.dart';
 
@@ -40,7 +41,21 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
           child: Scaffold(
             backgroundColor: settings.theme.backgroundMainColor(),
             appBar: AppBar(
-              title: Text(AppLocalizations.of(context)!.titleManageProfiles),
+              title: Row(children: [
+                Image(
+                  image: AssetImage("assets/core/knott-white.png"),
+                  filterQuality: FilterQuality.medium,
+                  isAntiAlias: true,
+                  width: 32,
+                  height: 32,
+                  colorBlendMode: BlendMode.dstIn,
+                  color: Provider.of<Settings>(context).theme.backgroundHilightElementColor(),
+                ),
+                SizedBox(
+                  width: 10,
+                ),
+                Expanded(child: Text(AppLocalizations.of(context)!.titleManageProfiles, style: TextStyle(color: settings.current().mainTextColor())))
+              ]),
               actions: [
                 IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
                 IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),

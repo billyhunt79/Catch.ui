@@ -39,7 +39,7 @@ class _ContactsViewState extends State<ContactsView> {
             ProfileImage(
               imagePath: Provider.of<ProfileInfoState>(context).imagePath,
               diameter: 42,
-              border: Provider.of<Settings>(context).theme.portraitOnlineBorderColor(),
+              border: Provider.of<Settings>(context).current().portraitOnlineBorderColor(),
               badgeTextColor: Colors.red,
               badgeColor: Colors.red,
             ),
@@ -47,17 +47,11 @@ class _ContactsViewState extends State<ContactsView> {
               width: 10,
             ),
             Expanded(
-                child: Text(
-              "%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname).replaceAll("%2", "Contacts"),
-              overflow: TextOverflow.ellipsis,
-            )), //todo
+                child: Text("%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname).replaceAll("%2", "Contacts"),
+                    overflow: TextOverflow.ellipsis, style: TextStyle(color: Provider.of<Settings>(context).current().mainTextColor()))), //todo
           ])),
           actions: [
             IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
-            IconButton(
-              icon: Icon(Icons.copy),
-              onPressed: _copyOnion,
-            ),
             IconButton(
                 // need both conditions for displaying initial empty textfield and also allowing filters to be cleared if this widget gets lost/reset
                 icon: Icon(showSearchBar || Provider.of<ContactListState>(context).isFiltered ? Icons.search_off : Icons.search),
@@ -121,11 +115,5 @@ class _ContactsViewState extends State<ContactsView> {
         );
       },
     ));
-  }
-
-  void _copyOnion() {
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification)); //todo
-    // Find the Scaffold in the widget tree and use it to show a SnackBar.
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }

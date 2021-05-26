@@ -131,6 +131,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
                                     Checkbox(
                                       value: usePassword,
+                                      fillColor: MaterialStateProperty.all(theme.current().defaultButtonColor()),
+                                      activeColor: theme.current().defaultButtonActiveColor(),
                                       onChanged: _handleSwitchPassword,
                                     ),
                                     Text(
