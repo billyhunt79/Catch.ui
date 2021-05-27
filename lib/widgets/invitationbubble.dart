@@ -37,7 +37,7 @@ class InvitationBubbleState extends State<InvitationBubble> {
     var senderDisplayStr = "";
     if (Provider.of<MessageState>(context).senderOnion != null) {
       var contact = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).senderOnion);
-      senderDisplayStr = contact.nickname;
+      senderDisplayStr = contact!.nickname;
     }
     var wdgSender = Center(
         widthFactor: 1,

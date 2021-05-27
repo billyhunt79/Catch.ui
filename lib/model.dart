@@ -118,9 +118,9 @@ class ContactListState extends ChangeNotifier {
 
   List<ContactInfoState> get contacts => _contacts.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 
-  ContactInfoState getContact(String onion) {
+  ContactInfoState? getContact(String onion) {
     int idx = _contacts.indexWhere((element) => element.onion == onion);
-    return idx >= 0 ? _contacts[idx] : ContactInfoState("not found", "not found");
+    return idx >= 0 ? _contacts[idx] : null;
   }
 }
 

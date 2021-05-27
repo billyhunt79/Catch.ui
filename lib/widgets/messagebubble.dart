@@ -26,10 +26,11 @@ class MessageBubbleState extends State<MessageBubble> {
       prettyDate = DateFormat.yMd().add_jm().format(messageDate.toLocal());
     }
 
+    // If the sender is not us, then we want to give them a nickname...
     var senderDisplayStr = "";
-    if (Provider.of<MessageState>(context).senderOnion != null) {
+    if (!fromMe && Provider.of<MessageState>(context).senderOnion != null) {
       var contact = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).senderOnion);
-      senderDisplayStr = contact.nickname;
+      senderDisplayStr = contact!.nickname;
     }
     var wdgSender = SelectableText(senderDisplayStr,
         style: TextStyle(fontSize: 9.0, color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor()));
