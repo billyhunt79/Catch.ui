@@ -14,7 +14,7 @@ import 'messagebubble.dart';
 import 'messageloadingbubble.dart';
 
 class MessageRow extends StatefulWidget {
-  MessageRow({Key key}) : super(key: key);
+  MessageRow({Key? key}) : super(key: key);
 
   @override
   _MessageRowState createState() => _MessageRowState();
@@ -52,10 +52,12 @@ class _MessageRowState extends State<MessageRow> {
           child: Padding(
               padding: EdgeInsets.all(4.0),
               child: ProfileImage(
-                  diameter: 48.0,
-                  imagePath: Provider.of<MessageState>(context).senderImage ?? contact.imagePath,
-                  //maskOut: contact.status != "Authenticated",
-                  border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor())));
+                diameter: 48.0,
+                imagePath: Provider.of<MessageState>(context).senderImage ?? contact.imagePath,
+                //maskOut: contact.status != "Authenticated",
+                border: contact.status == "Authenticated" ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor() : Provider.of<Settings>(context).theme.portraitOfflineBorderColor(),
+                badgeTextColor: Colors.red, badgeColor: Colors.red,
+              )));
 
       widgetRow = <Widget>[
         wdgPortrait,
@@ -76,7 +78,7 @@ class _MessageRowState extends State<MessageRow> {
       case 101:
         return InvitationBubble();
     }
-    return null;
+    return MalformedBubble();
   }
 
   void _btnAdd() {
@@ -94,7 +96,7 @@ class _MessageRowState extends State<MessageRow> {
     final setPeerAttributeJson = jsonEncode(setPeerAttribute);
     Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
 
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact));
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.successfullAddedContact));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }

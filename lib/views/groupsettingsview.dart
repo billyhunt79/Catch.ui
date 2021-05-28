@@ -42,7 +42,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(Provider.of<ContactInfoState>(context).nickname + " " + AppLocalizations.of(context).conversationSettings),
+        title: Text(Provider.of<ContactInfoState>(context).nickname + " " + AppLocalizations.of(context)!.conversationSettings),
       ),
       body: _buildSettingsList(),
     );
@@ -60,40 +60,15 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                       minHeight: viewportConstraints.maxHeight,
                     ),
                     child: Container(
-                        margin: EdgeInsets.all(30),
-                        padding: EdgeInsets.all(20),
+                        margin: EdgeInsets.all(10),
+                        padding: EdgeInsets.all(2),
                         child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                          // Address Copy Button
-                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
-                              height: 20,
-                            ),
-                            CwtchLabel(label: AppLocalizations.of(context).groupAddr),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            CwtchTextField(
-                              controller: ctrlrGroupAddr,
-                            )
-                          ]),
-                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
-                              height: 20,
-                            ),
-                            CwtchLabel(label: AppLocalizations.of(context).server),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            CwtchTextField(
-                              controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).server),
-                            )
-                          ]),
                           // Nickname Save Button
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
+                            CwtchLabel(label: AppLocalizations.of(context)!.displayNameLabel),
                             SizedBox(
                               height: 20,
                             ),
@@ -105,21 +80,70 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                 var handle = Provider.of<ContactInfoState>(context, listen: false).onion;
                                 Provider.of<ContactInfoState>(context, listen: false).nickname = ctrlrNick.text;
                                 Provider.of<FlwtchState>(context, listen: false).cwtch.SetGroupAttribute(profileOnion, handle, "local.name", ctrlrNick.text);
+                                // todo translations
+                                final snackBar = SnackBar(content: Text("Group Nickname changed successfully"));
+                                ScaffoldMessenger.of(context).showSnackBar(snackBar);
                               },
                               icon: Icon(Icons.save),
-                              tooltip: AppLocalizations.of(context).saveBtn,
+                              tooltip: AppLocalizations.of(context)!.saveBtn,
+                            )
+                          ]),
+
+                          // Address Copy Button
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchLabel(label: AppLocalizations.of(context)!.groupAddr),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchTextField(
+                              controller: ctrlrGroupAddr,
+                              labelText: '',
+                              validator: (value) {},
                             )
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             SizedBox(
                               height: 20,
                             ),
-                            CwtchLabel(label: AppLocalizations.of(context).conversationSettings),
+                            CwtchLabel(label: AppLocalizations.of(context)!.server),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchTextField(
+                              controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).server),
+                              validator: (value) {},
+                              labelText: '',
+                            )
+                          ]),
+
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchLabel(label: AppLocalizations.of(context)!.conversationSettings),
                             SizedBox(
                               height: 20,
                             ),
                             // TODO
                           ]),
+
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Tooltip(
+                                message: AppLocalizations.of(context)!.rejectGroupBtn,
+                                child: ElevatedButton.icon(
+                                  onPressed: () {
+                                    showAlertDialog(context);
+                                  },
+                                  icon: Icon(Icons.delete),
+                                  label: Text(AppLocalizations.of(context)!.deleteBtn),
+                                ))
+                          ])
                         ])))));
       });
     });
@@ -127,7 +151,47 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
 
   void _copyOnion() {
     Clipboard.setData(new ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+
+  showAlertDialog(BuildContext context) {
+    // set up the buttons
+    Widget cancelButton = TextButton(
+      child: Text("Cancel"),
+      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      onPressed: () {
+        Navigator.of(context).pop(); // dismiss dialog
+      },
+    );
+    Widget continueButton = TextButton(
+      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      child: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+      onPressed: () {
+        var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
+        var handle = Provider.of<ContactInfoState>(context, listen: false).onion;
+        Provider.of<FlwtchState>(context, listen: false).cwtch.LeaveGroup(profileOnion, handle);
+        Future.delayed(Duration(milliseconds: 500), () {
+          Navigator.of(context).popUntil((route) => route.settings.name == "conversations"); // dismiss dialog
+        });
+      },
+    );
+
+    // set up the AlertDialog
+    AlertDialog alert = AlertDialog(
+      title: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+      actions: [
+        cancelButton,
+        continueButton,
+      ],
+    );
+
+    // show the dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
   }
 }

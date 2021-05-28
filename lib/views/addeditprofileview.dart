@@ -16,7 +16,7 @@ import '../opaque.dart';
 import '../settings.dart';
 
 class AddEditProfileView extends StatefulWidget {
-  const AddEditProfileView({Key key}) : super(key: key);
+  const AddEditProfileView({Key? key}) : super(key: key);
 
   @override
   _AddEditProfileViewState createState() => _AddEditProfileViewState();
@@ -30,8 +30,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   final ctrlrPass = TextEditingController(text: "");
   final ctrlrPass2 = TextEditingController(text: "");
   final ctrlrOnion = TextEditingController(text: "");
-  bool usePassword;
-  bool deleted;
+  late bool usePassword;
+  late bool deleted;
 
   @override
   void initState() {
@@ -48,15 +48,15 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     ctrlrOnion.text = Provider.of<ProfileInfoState>(context).onion;
     return Scaffold(
       appBar: AppBar(
-        title: Text(Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context).addProfileTitle : AppLocalizations.of(context).editProfileTitle),
+        title: Text(Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context)!.addProfileTitle : AppLocalizations.of(context)!.editProfileTitle),
       ),
       body: _buildForm(),
     );
   }
 
-  void _handleSwitchPassword(bool value) {
+  void _handleSwitchPassword(bool? value) {
     setState(() {
-      usePassword = value;
+      usePassword = value!;
     });
   }
 
@@ -88,16 +88,18 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       diameter: 120,
                                       maskOut: false,
                                       border: theme.theme.portraitOnlineBorderColor(),
+                                      badgeTextColor: Colors.red,
+                                      badgeColor: Colors.red,
                                     )
                                   ])),
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                CwtchLabel(label: AppLocalizations.of(context).displayNameLabel),
+                                CwtchLabel(label: AppLocalizations.of(context)!.displayNameLabel),
                                 SizedBox(
                                   height: 20,
                                 ),
                                 CwtchTextField(
                                   controller: ctrlrNick,
-                                  labelText: AppLocalizations.of(context).yourDisplayName,
+                                  labelText: AppLocalizations.of(context)!.yourDisplayName,
                                   validator: (value) {
                                     if (value.isEmpty) {
                                       return "Please enter a display name";
@@ -112,7 +114,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     SizedBox(
                                       height: 20,
                                     ),
-                                    CwtchLabel(label: AppLocalizations.of(context).addressLabel),
+                                    CwtchLabel(label: AppLocalizations.of(context)!.addressLabel),
                                     SizedBox(
                                       height: 20,
                                     ),
@@ -120,29 +122,21 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       controller: ctrlrOnion,
                                       onPressed: _copyOnion,
                                       icon: Icon(Icons.copy),
-                                      tooltip: AppLocalizations.of(context).copyBtn,
+                                      tooltip: AppLocalizations.of(context)!.copyBtn,
                                     )
                                   ])),
                               // We only allow setting password types on profile creation
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isEmpty,
                                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                                    Radio(
-                                      value: false,
-                                      groupValue: usePassword,
+                                    Checkbox(
+                                      value: usePassword,
+                                      fillColor: MaterialStateProperty.all(theme.current().defaultButtonColor()),
+                                      activeColor: theme.current().defaultButtonActiveColor(),
                                       onChanged: _handleSwitchPassword,
                                     ),
                                     Text(
-                                      AppLocalizations.of(context).radioNoPassword,
-                                      style: TextStyle(color: theme.current().mainTextColor()),
-                                    ),
-                                    Radio(
-                                      value: true,
-                                      groupValue: usePassword,
-                                      onChanged: _handleSwitchPassword,
-                                    ),
-                                    Text(
-                                      AppLocalizations.of(context).radioUsePassword,
+                                      AppLocalizations.of(context)!.radioUsePassword,
                                       style: TextStyle(color: theme.current().mainTextColor()),
                                     ),
                                   ])),
@@ -155,7 +149,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                   Visibility(
                                       visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,
                                       child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                        CwtchLabel(label: AppLocalizations.of(context).currentPasswordLabel),
+                                        CwtchLabel(label: AppLocalizations.of(context)!.currentPasswordLabel),
                                         SizedBox(
                                           height: 20,
                                         ),
@@ -164,7 +158,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                           validator: (value) {
                                             // Password field can be empty when just updating the profile, not on creation
                                             if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
-                                              return AppLocalizations.of(context).passwordErrorEmpty;
+                                              return AppLocalizations.of(context)!.passwordErrorEmpty;
                                             }
                                             return null;
                                           },
@@ -173,7 +167,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                           height: 20,
                                         ),
                                       ])),
-                                  CwtchLabel(label: AppLocalizations.of(context).password1Label),
+                                  CwtchLabel(label: AppLocalizations.of(context)!.password1Label),
                                   SizedBox(
                                     height: 20,
                                   ),
@@ -182,10 +176,10 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     validator: (value) {
                                       // Password field can be empty when just updating the profile, not on creation
                                       if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
-                                        return AppLocalizations.of(context).passwordErrorEmpty;
+                                        return AppLocalizations.of(context)!.passwordErrorEmpty;
                                       }
                                       if (value != ctrlrPass2.value.text) {
-                                        return AppLocalizations.of(context).passwordErrorMatch;
+                                        return AppLocalizations.of(context)!.passwordErrorMatch;
                                       }
                                       return null;
                                     },
@@ -193,7 +187,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                   SizedBox(
                                     height: 20,
                                   ),
-                                  CwtchLabel(label: AppLocalizations.of(context).password2Label),
+                                  CwtchLabel(label: AppLocalizations.of(context)!.password2Label),
                                   SizedBox(
                                     height: 20,
                                   ),
@@ -202,10 +196,10 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       validator: (value) {
                                         // Password field can be empty when just updating the profile, not on creation
                                         if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
-                                          return AppLocalizations.of(context).passwordErrorEmpty;
+                                          return AppLocalizations.of(context)!.passwordErrorEmpty;
                                         }
                                         if (value != ctrlrPass.value.text) {
-                                          return AppLocalizations.of(context).passwordErrorMatch;
+                                          return AppLocalizations.of(context)!.passwordErrorMatch;
                                         }
                                         return null;
                                       }),
@@ -214,10 +208,19 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                               SizedBox(
                                 height: 20,
                               ),
-                              ElevatedButton(
-                                onPressed: _createPressed,
-                                style: ElevatedButton.styleFrom(primary: theme.current().defaultButtonColor()),
-                                child: Text(Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context).addNewProfileBtn : AppLocalizations.of(context).saveProfileBtn),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Expanded(
+                                    child: ElevatedButton(
+                                      onPressed: _createPressed,
+                                      child: Text(
+                                        Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context)!.addNewProfileBtn : AppLocalizations.of(context)!.saveProfileBtn,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,
@@ -226,7 +229,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       height: 20,
                                     ),
                                     Tooltip(
-                                        message: AppLocalizations.of(context).enterCurrentPasswordForDelete,
+                                        message: AppLocalizations.of(context)!.enterCurrentPasswordForDelete,
                                         child: ElevatedButton.icon(
                                           onPressed: checkCurrentPassword()
                                               ? null
@@ -235,7 +238,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                 },
                                           style: ElevatedButton.styleFrom(primary: theme.current().defaultButtonColor()),
                                           icon: Icon(Icons.delete_forever),
-                                          label: Text(AppLocalizations.of(context).deleteBtn),
+                                          label: Text(AppLocalizations.of(context)!.deleteBtn),
                                         ))
                                   ]))
                             ]))))));
@@ -252,7 +255,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     // This will run all the validations in the form including
     // checking that display name is not empty, and an actual check that the passwords
     // match (and are provided if the user has requested an encrypted profile).
-    if (_formKey.currentState.validate()) {
+    if (_formKey.currentState!.validate()) {
       if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty) {
         if (usePassword == true) {
           Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, ctrlrPass.value.text);
@@ -323,7 +326,7 @@ showAlertDialog(BuildContext context) {
         foregroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonTextColor()),
         overlayColor: MaterialStateProperty.all(Opaque.current().defaultButtonActiveColor()),
         padding: MaterialStateProperty.all(EdgeInsets.all(20))),
-    child: Text(AppLocalizations.of(context).deleteProfileConfirmBtn),
+    child: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
     onPressed: () {
       // TODO Actually Delete the Peer
       Navigator.of(context).pop(); // dismiss dialog
@@ -332,7 +335,7 @@ showAlertDialog(BuildContext context) {
 
   // set up the AlertDialog
   AlertDialog alert = AlertDialog(
-    title: Text(AppLocalizations.of(context).deleteProfileConfirmBtn),
+    title: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
     actions: [
       cancelButton,
       continueButton,

@@ -46,7 +46,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 and then use:
 
 ```
-Text(AppLocalizations.of(context).stringIdentifer),
+Text(AppLocalizations.of(context)!.stringIdentifer),
 ```
 
 ### Configuration

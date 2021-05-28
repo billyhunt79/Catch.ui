@@ -9,7 +9,7 @@ class ServerListState extends ChangeNotifier {
     notifyListeners();
   }
 
-  ServerInfoState getServer(String onion) {
+  ServerInfoState? getServer(String onion) {
     int idx = _servers.indexWhere((element) => element.onion == onion);
     return idx >= 0 ? _servers[idx] : null;
   }
@@ -22,5 +22,5 @@ class ServerInfoState extends ChangeNotifier {
   final String onion;
   final String status;
 
-  ServerInfoState({this.onion, this.status});
+  ServerInfoState({required this.onion, required this.status});
 }

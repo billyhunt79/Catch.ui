@@ -14,33 +14,11 @@ import 'main.dart';
 ///   UI State   ///
 ////////////////////
 
-//todo: delete
-class ProfileModel {
-  String onion;
-  String nickname;
-  String creationDate;
-  String imagePath;
-  HashMap<String, ContactModel> contacts;
-}
-
-//todo: delete
-class ContactModel {
-  String onion;
-  String nickname;
-  bool isGroup;
-  bool isInvitation;
-  bool isBlocked;
-  String status;
-  String imagePath;
-
-  ContactModel({this.onion, this.nickname, this.status, this.isInvitation, this.isBlocked, this.imagePath});
-}
-
 class ChatMessage {
   final int o;
   final String d;
 
-  ChatMessage({this.o, this.d});
+  ChatMessage({required this.o, required this.d});
 
   ChatMessage.fromJson(Map<String, dynamic> json)
       : o = json['o'],
@@ -72,7 +50,7 @@ class ProfileListState extends ChangeNotifier {
 
   List<ProfileInfoState> get profiles => _profiles.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 
-  ProfileInfoState getProfile(String onion) {
+  ProfileInfoState? getProfile(String onion) {
     int idx = _profiles.indexWhere((element) => element.onion == onion);
     return idx >= 0 ? _profiles[idx] : null;
   }
@@ -80,10 +58,10 @@ class ProfileListState extends ChangeNotifier {
 
 class ContactListState extends ChangeNotifier {
   List<ContactInfoState> _contacts = [];
-  String _filter;
+  String _filter = "";
   int get num => _contacts.length;
   int get numFiltered => isFiltered ? filteredList().length : num;
-  bool get isFiltered => _filter != null && _filter != "";
+  bool get isFiltered => _filter != "";
   String get filter => _filter;
   set filter(String newVal) {
     _filter = newVal;
@@ -92,7 +70,7 @@ class ContactListState extends ChangeNotifier {
 
   List<ContactInfoState> filteredList() {
     if (!isFiltered) return contacts;
-    return _contacts.where((ContactInfoState c) => c.onion.contains(_filter) || (c.nickname != null && c.nickname.contains(_filter))).toList();
+    return _contacts.where((ContactInfoState c) => c.onion.contains(_filter) || (c.nickname.contains(_filter))).toList();
   }
 
   void addAll(Iterable<ContactInfoState> newContacts) {
@@ -140,9 +118,17 @@ class ContactListState extends ChangeNotifier {
 
   List<ContactInfoState> get contacts => _contacts.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 
-  ContactInfoState getContact(String onion) {
+  ContactInfoState? getContact(String onion) {
     int idx = _contacts.indexWhere((element) => element.onion == onion);
     return idx >= 0 ? _contacts[idx] : null;
+  }
+
+  void removeContact(String onion) {
+    int idx = _contacts.indexWhere((element) => element.onion == onion);
+    if (idx >= 0) {
+      _contacts.removeAt(idx);
+      notifyListeners();
+    }
   }
 }
 
@@ -156,7 +142,7 @@ class ProfileInfoState extends ChangeNotifier {
   bool _online = false;
 
   ProfileInfoState({
-    this.onion,
+    required this.onion,
     nickname = "",
     imagePath = "",
     unreadMessages = 0,
@@ -253,21 +239,21 @@ class ProfileInfoState extends ChangeNotifier {
 class ContactInfoState extends ChangeNotifier {
   final String profileOnion;
   final String onion;
-  String _nickname;
+  late String _nickname;
 
-  bool _isInvitation;
-  bool _isBlocked;
-  String _status;
-  String _imagePath;
-  String _savePeerHistory;
-  int _unreadMessages = 0;
-  int _totalMessages = 0;
-  DateTime _lastMessageTime;
-  Map<String, GlobalKey> keys;
+  late bool _isInvitation;
+  late bool _isBlocked;
+  late String _status;
+  late String _imagePath;
+  late String _savePeerHistory;
+  late int _unreadMessages = 0;
+  late int _totalMessages = 0;
+  late DateTime _lastMessageTime;
+  late Map<String, GlobalKey<MessageBubbleState>> keys;
 
   // todo: a nicer way to model contacts, groups and other "entities"
-  bool _isGroup;
-  String _server;
+  late bool _isGroup;
+  late String _server;
 
   ContactInfoState(
     this.profileOnion,
@@ -293,14 +279,14 @@ class ContactInfoState extends ChangeNotifier {
     this._totalMessages = numMessages;
     this._unreadMessages = numUnread;
     this._savePeerHistory = savePeerHistory;
-    this._lastMessageTime = lastMessageTime;
+    this._lastMessageTime = lastMessageTime == null ? DateTime.fromMillisecondsSinceEpoch(0) : lastMessageTime;
     this._server = server;
-    keys = Map<String, GlobalKey>();
+    keys = Map<String, GlobalKey<MessageBubbleState>>();
   }
 
-  get nickname => this._nickname;
+  String get nickname => this._nickname;
 
-  get savePeerHistory => this._savePeerHistory;
+  String get savePeerHistory => this._savePeerHistory;
   set savePeerHistory(String newVal) {
     this._savePeerHistory = newVal;
     notifyListeners();
@@ -311,49 +297,49 @@ class ContactInfoState extends ChangeNotifier {
     notifyListeners();
   }
 
-  get isGroup => this._isGroup;
+  bool get isGroup => this._isGroup;
   set isGroup(bool newVal) {
     this._isGroup = newVal;
     notifyListeners();
   }
 
-  get isBlocked => this._isBlocked;
+  bool get isBlocked => this._isBlocked;
   set isBlocked(bool newVal) {
     this._isBlocked = newVal;
     notifyListeners();
   }
 
-  get isInvitation => this._isInvitation;
+  bool get isInvitation => this._isInvitation;
   set isInvitation(bool newVal) {
     this._isInvitation = newVal;
     notifyListeners();
   }
 
-  get status => this._status;
+  String get status => this._status;
   set status(String newVal) {
     this._status = newVal;
     notifyListeners();
   }
 
-  get unreadMessages => this._unreadMessages;
+  int get unreadMessages => this._unreadMessages;
   set unreadMessages(int newVal) {
     this._unreadMessages = newVal;
     notifyListeners();
   }
 
-  get totalMessages => this._totalMessages;
+  int get totalMessages => this._totalMessages;
   set totalMessages(int newVal) {
     this._totalMessages = newVal;
     notifyListeners();
   }
 
-  get imagePath => this._imagePath;
+  String get imagePath => this._imagePath;
   set imagePath(String newVal) {
     this._imagePath = newVal;
     notifyListeners();
   }
 
-  get lastMessageTime => this._lastMessageTime;
+  DateTime get lastMessageTime => this._lastMessageTime;
   set lastMessageTime(DateTime newVal) {
     this._lastMessageTime = newVal;
     notifyListeners();
@@ -374,7 +360,8 @@ class ContactInfoState extends ChangeNotifier {
     if (keys[index] == null) {
       keys[index] = GlobalKey<MessageBubbleState>();
     }
-    return keys[index];
+    GlobalKey<MessageBubbleState> ret = keys[index]!;
+    return ret;
   }
 }
 
@@ -382,24 +369,24 @@ class MessageState extends ChangeNotifier {
   final String profileOnion;
   final String contactHandle;
   final int messageIndex;
-  String _message;
-  int _overlay;
-  String _inviteTarget;
-  String _inviteNick;
-  DateTime _timestamp;
-  String _senderOnion;
-  String _senderImage;
-  String _signature = "";
-  bool _ackd = false;
-  bool _error = false;
-  bool _loaded = false;
-  bool _malformed = false;
+  late String _message;
+  late int _overlay;
+  late String _inviteTarget;
+  late String _inviteNick;
+  late DateTime _timestamp;
+  late String _senderOnion;
+  late String _senderImage;
+  late String _signature = "";
+  late bool _ackd = false;
+  late bool _error = false;
+  late bool _loaded = false;
+  late bool _malformed = false;
 
   MessageState({
-    BuildContext context,
-    this.profileOnion,
-    this.contactHandle,
-    this.messageIndex,
+    required BuildContext context,
+    required this.profileOnion,
+    required this.contactHandle,
+    required this.messageIndex,
   }) {
     this._senderOnion = profileOnion;
     tryLoad(context);
@@ -408,8 +395,8 @@ class MessageState extends ChangeNotifier {
   get message => this._message;
   get overlay => this._overlay;
   get timestamp => this._timestamp;
-  get ackd => this._ackd;
-  get error => this._error;
+  bool get ackd => this._ackd;
+  bool get error => this._error;
   get malformed => this._malformed;
   get senderOnion => this._senderOnion;
   get senderImage => this._senderImage;
@@ -444,7 +431,7 @@ class MessageState extends ChangeNotifier {
         dynamic message = jsonDecode(messageWrapper['Message']);
         this._message = message['d'];
         this._overlay = int.parse(message['o'].toString());
-        this._timestamp = DateTime.tryParse(messageWrapper['Timestamp']);
+        this._timestamp = DateTime.tryParse(messageWrapper['Timestamp'])!;
         this._senderOnion = messageWrapper['PeerID'];
         this._senderImage = messageWrapper['ContactImage'];
 
@@ -490,7 +477,7 @@ class MessageState extends ChangeNotifier {
 
 class AppModel {
   final Cwtch cwtch;
-  AppModel({this.cwtch});
+  AppModel({required this.cwtch});
 
   Stream<String> contactEvents() async* {
     while (true) {

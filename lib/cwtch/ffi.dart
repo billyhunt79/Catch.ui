@@ -56,9 +56,9 @@ typedef acn_events_function = Pointer<Utf8> Function();
 typedef ACNEventsFn = Pointer<Utf8> Function();
 
 class CwtchFfi implements Cwtch {
-  DynamicLibrary library;
-  CwtchNotifier cwtchNotifier;
-  Isolate cwtchIsolate;
+  late DynamicLibrary library;
+  late CwtchNotifier cwtchNotifier;
+  late Isolate cwtchIsolate;
 
   CwtchFfi(CwtchNotifier _cwtchNotifier) {
     if (Platform.isWindows) {
@@ -79,9 +79,9 @@ class CwtchFfi implements Cwtch {
     String bundledTor = "";
     Map<String, String> envVars = Platform.environment;
     if (Platform.isLinux) {
-      home = envVars['HOME'];
+      home = (envVars['HOME'])!;
     } else if (Platform.isWindows) {
-      home = envVars['UserProfile'];
+      home = (envVars['UserProfile'])!;
       bundledTor = "Tor\\Tor\\tor.exe";
     }
     var cwtchDir = path.join(home, ".cwtch/dev/");
@@ -121,7 +121,7 @@ class CwtchFfi implements Cwtch {
 
   // Steam of appbus events. Call blocks in libcwtch-go GetAppbusEvent.  Static so the isolate can use it
   static Stream<String> pollAppbusEvents() async* {
-    DynamicLibrary library;
+    late DynamicLibrary library;
     if (Platform.isWindows) {
       library = DynamicLibrary.open("libCwtch.dll");
     } else if (Platform.isLinux) {
@@ -352,6 +352,28 @@ class CwtchFfi implements Cwtch {
     var rejectInvite = library.lookup<NativeFunction<string_string_to_void_function>>("c_RejectInvite");
     // ignore: non_constant_identifier_names
     final RejectInvite = rejectInvite.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = groupHandle.toNativeUtf8();
+    RejectInvite(u1, u1.length, u2, u2.length);
+  }
+
+  @override
+  void CreateGroup(String profileOnion, String server, String groupName) {
+    var createGroup = library.lookup<NativeFunction<void_from_string_string_string_function>>("c_CreateGroup");
+    // ignore: non_constant_identifier_names
+    final CreateGroup = createGroup.asFunction<VoidFromStringStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = server.toNativeUtf8();
+    final u3 = groupName.toNativeUtf8();
+    CreateGroup(u1, u1.length, u2, u2.length, u3, u3.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void LeaveGroup(String profileOnion, String groupHandle) {
+    var leaveGroup = library.lookup<NativeFunction<string_string_to_void_function>>("c_LeaveGroup");
+    // ignore: non_constant_identifier_names
+    final RejectInvite = leaveGroup.asFunction<VoidFromStringStringFn>();
     final u1 = profileOnion.toNativeUtf8();
     final u2 = groupHandle.toNativeUtf8();
     RejectInvite(u1, u1.length, u2, u2.length);

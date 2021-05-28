@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/views/peersettingsview.dart';
 import 'package:cwtch/widgets/DropdownContacts.dart';
@@ -86,7 +87,7 @@ class _MessageViewState extends State<MessageView> {
     ));
   }
 
-  void _sendMessage([String ignoredParam]) {
+  void _sendMessage([String? ignoredParam]) {
     ChatMessage cm = new ChatMessage(o: 1, d: ctrlrCompose.value.text);
     Provider.of<FlwtchState>(context, listen: false)
         .cwtch
@@ -94,7 +95,7 @@ class _MessageViewState extends State<MessageView> {
     _sendMessageHelper();
   }
 
-  void _sendInvitation([String ignoredParam]) {
+  void _sendInvitation([String? ignoredParam]) {
     Provider.of<FlwtchState>(context, listen: false)
         .cwtch
         .SendInvitation(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion, this.selectedContact);
@@ -114,37 +115,36 @@ class _MessageViewState extends State<MessageView> {
   Widget _buildComposeBox() {
     return Container(
       color: Provider.of<Settings>(context).theme.backgroundMainColor(),
+      padding: EdgeInsets.all(2),
+      margin: EdgeInsets.all(2),
       height: 100,
-      padding: EdgeInsets.all(8.0),
       child: Row(
         children: <Widget>[
           Expanded(
-              child: TextField(
-            key: Key('txtCompose'),
-            controller: ctrlrCompose,
-            focusNode: focusNode,
-            textInputAction: TextInputAction.send,
-            onSubmitted: _sendMessage,
-          )),
-          Column(children: [
-            SizedBox(
-                width: 100,
-                height: 50,
-                child: Padding(
-                    padding: EdgeInsets.fromLTRB(2, 2, 2, 2),
-                    child: ElevatedButton(
-                      child: Icon(Icons.send, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                      style: ButtonStyle(
-                        fixedSize: MaterialStateProperty.all(Size(86, 50)),
-                        backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.defaultButtonColor()),
+            child: Container(
+                decoration: BoxDecoration(border: Border(top: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor()))),
+                child: TextFormField(
+                    key: Key('txtCompose'),
+                    controller: ctrlrCompose,
+                    autofocus: true,
+                    focusNode: focusNode,
+                    textInputAction: TextInputAction.send,
+                    onFieldSubmitted: _sendMessage,
+                    decoration: InputDecoration(
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabled: true,
+                      prefixIcon: IconButton(
+                          icon: Icon(Icons.insert_invitation, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
+                          tooltip: "Send a contact or group invite",
+                          onPressed: () => _modalSendInvitation(context)),
+                      suffixIcon: IconButton(
+                        icon: Icon(Icons.send, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
+                        tooltip: "Send Message",
+                        onPressed: _sendMessage,
                       ),
-                      onPressed: _sendMessage,
                     ))),
-            SizedBox(
-                width: 86,
-                height: 40,
-                child: IconButton(icon: Icon(Icons.insert_invitation, size: 12, color: Provider.of<Settings>(context).theme.mainTextColor()), onPressed: () => _modalSendInvitation(context))),
-          ])
+          ),
         ],
       ),
     );
@@ -168,7 +168,7 @@ class _MessageViewState extends State<MessageView> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Text(AppLocalizations.of(bcontext).invitationLabel),
+                        Text(AppLocalizations.of(bcontext)!.invitationLabel),
                         SizedBox(
                           height: 20,
                         ),
@@ -183,7 +183,7 @@ class _MessageViewState extends State<MessageView> {
                           height: 20,
                         ),
                         ElevatedButton(
-                          child: Text(AppLocalizations.of(bcontext).inviteBtn, semanticsLabel: AppLocalizations.of(bcontext).inviteBtn),
+                          child: Text(AppLocalizations.of(bcontext)!.inviteBtn, semanticsLabel: AppLocalizations.of(bcontext)!.inviteBtn),
                           onPressed: () {
                             this._sendInvitation();
                             Navigator.pop(bcontext);
