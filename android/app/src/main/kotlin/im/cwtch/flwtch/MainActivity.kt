@@ -7,6 +7,11 @@ import android.os.Bundle
 import android.os.Looper
 import android.util.Log
 
+import androidx.work.Data
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkRequest
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -44,8 +49,6 @@ class MainActivity: FlutterActivity() {
         // Note: this methods are invoked on the main thread.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_APP_INFO).setMethodCallHandler { call, result -> handleAppInfo(call, result) }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CWTCH).setMethodCallHandler { call, result -> handleCwtch(call, result) }
-
-
     }
 
     private fun handleAppInfo(@NonNull call: MethodCall, @NonNull result: Result) {
@@ -70,21 +73,25 @@ class MainActivity: FlutterActivity() {
                 val appDir = (call.argument("appDir") as? String) ?: "";
                 val torPath = (call.argument("torPath") as? String) ?: "tor";
                 Log.i("MainActivity.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
-                Cwtch.startCwtch(appDir, torPath)
+
+                //Cwtch.startCwtch(appDir, torPath)// todo
+                val data: Data = Data.Builder().putString(FlwtchWorker.KEY_APP_DIR, appDir).putString(FlwtchWorker.KEY_TOR_PATH, torPath).build()
+                val uploadWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<FlwtchWorker>().setInputData(data).build()
+                WorkManager.getInstance(this).enqueue(uploadWorkRequest)
 
                 // seperate coroutine to poll event bus and send to dart
-                val eventbus_chan = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
-                Log.i("MainActivity.kt", "got event chan: " + eventbus_chan + " launching corouting...")
-                GlobalScope.launch(Dispatchers.IO)  {
-                    while(true) {
-                        val evt = AppbusEvent(Cwtch.getAppBusEvent())
-                        Log.i("MainActivity.kt", "got appbusEvent: " + evt)
-                        launch(Dispatchers.Main) {
-                            //todo: this elides evt.EventID which may be needed at some point?
-                            eventbus_chan.invokeMethod(evt.EventType, evt.Data)
-                       }
-                    }
-                }
+//                val eventbus_chan = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
+//                Log.i("MainActivity.kt", "got event chan: " + eventbus_chan + " launching corouting...")
+//                GlobalScope.launch(Dispatchers.IO)  {
+//                    while(true) {
+//                        val evt = AppbusEvent(Cwtch.getAppBusEvent())
+//                        Log.i("MainActivity.kt", "got appbusEvent: " + evt)
+//                        launch(Dispatchers.Main) {
+//                            //todo: this elides evt.EventID which may be needed at some point?
+//                            eventbus_chan.invokeMethod(evt.EventType, evt.Data)
+//                       }
+//                    }
+//                }
             }
             "SelectProfile" -> {
                 val onion = (call.argument("profile") as? String) ?: "";
