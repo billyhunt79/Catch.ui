@@ -50,9 +50,9 @@ class ProfileListState extends ChangeNotifier {
 
   List<ProfileInfoState> get profiles => _profiles.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 
-  ProfileInfoState getProfile(String onion) {
+  ProfileInfoState? getProfile(String onion) {
     int idx = _profiles.indexWhere((element) => element.onion == onion);
-    return idx >= 0 ? _profiles[idx] : ProfileInfoState(onion: onion);
+    return idx >= 0 ? _profiles[idx] : null;
   }
 }
 
@@ -127,6 +127,7 @@ class ContactListState extends ChangeNotifier {
     int idx = _contacts.indexWhere((element) => element.onion == onion);
     if (idx >= 0) {
       _contacts.removeAt(idx);
+      notifyListeners();
     }
   }
 }

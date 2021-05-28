@@ -92,7 +92,8 @@ class _ContactRowState extends State<ContactRow> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext builderContext) {
-          var profile = Provider.of<FlwtchState>(builderContext, listen: false).profs.getProfile(profileOnion);
+          // assert we have an actual profile...
+          var profile = Provider.of<FlwtchState>(builderContext, listen: false).profs.getProfile(profileOnion)!;
           return MultiProvider(
             providers: [
               ChangeNotifierProvider.value(value: profile),
