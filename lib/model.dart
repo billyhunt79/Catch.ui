@@ -122,6 +122,13 @@ class ContactListState extends ChangeNotifier {
     int idx = _contacts.indexWhere((element) => element.onion == onion);
     return idx >= 0 ? _contacts[idx] : null;
   }
+
+  void removeContact(String onion) {
+    int idx = _contacts.indexWhere((element) => element.onion == onion);
+    if (idx >= 0) {
+      _contacts.removeAt(idx);
+    }
+  }
 }
 
 class ProfileInfoState extends ChangeNotifier {

@@ -172,4 +172,15 @@ class CwtchGomobile implements Cwtch {
   void RejectInvite(String profileOnion, String groupHandle) {
     cwtchPlatform.invokeMethod("RejectInvite", {"ProfileOnion": profileOnion, "handle": groupHandle});
   }
+
+  @override
+  void CreateGroup(String profileOnion, String server, String groupName) {
+    cwtchPlatform.invokeMethod("CreateGroup", {"ProfileOnion": profileOnion, "server": server, "groupName": groupName});
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void LeaveGroup(String profileOnion, String groupHandle) {
+    cwtchPlatform.invokeMethod("LeaveGroup", {"ProfileOnion": profileOnion, "handle": groupHandle});
+  }
 }

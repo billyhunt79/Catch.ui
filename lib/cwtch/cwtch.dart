@@ -45,6 +45,11 @@ abstract class Cwtch {
   void SendInvitation(String profile, String handle, String target);
 
   // ignore: non_constant_identifier_names
+  void CreateGroup(String profile, String server, String groupName);
+  // ignore: non_constant_identifier_names
+  void LeaveGroup(String profile, String groupID);
+
+  // ignore: non_constant_identifier_names
   void ImportBundle(String profile, String bundle);
   // ignore: non_constant_identifier_names
   void SetGroupAttribute(String profile, String groupHandle, String key, String value);

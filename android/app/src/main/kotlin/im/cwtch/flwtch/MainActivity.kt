@@ -178,6 +178,17 @@ class MainActivity: FlutterActivity() {
                 val value = (call.argument("value") as? String) ?: "";
                 Cwtch.setGroupAttribute(profile, groupHandle, key, value);
             }
+            "CreateGroup" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val server = (call.argument("server") as? String) ?: "";
+                val groupName = (call.argument("groupname") as? String) ?: "";
+                Cwtch.createGroup(profile, server, groupName);
+            }
+            "LeaveGroup" -> {
+                val profile = (call.argument("ProfileOnion") as? String) ?: "";
+                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
+                Cwtch.leaveGroup(profile, groupHandle);
+            }
             "RejectInvite" -> {
                 val profile = (call.argument("ProfileOnion") as? String) ?: "";
                 val groupHandle = (call.argument("groupHandle") as? String) ?: "";

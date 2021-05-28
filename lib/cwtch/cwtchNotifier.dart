@@ -48,6 +48,16 @@ class CwtchNotifier {
               lastMessageTime: DateTime.now(), //show at the top of the contact list even if no messages yet
             ));
         break;
+      case "GroupCreated":
+        if (profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]) == null) {
+          profileCN.getProfile(data["ProfileOnion"]).contactList.add(ContactInfoState(data["ProfileOnion"], data["GroupID"],
+              isInvitation: false, imagePath: data["PicturePath"], nickname: data["GroupName"], server: data["GroupServer"], isGroup: true, lastMessageTime: DateTime.now()));
+          profileCN.getProfile(data["ProfileOnion"]).contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
+        }
+        break;
+      case "DeleteGroup":
+        profileCN.getProfile(data["ProfileOnion"]).contactList.removeContact(data["GroupID"]);
+        break;
       case "PeerStateChange":
         ContactInfoState? contact = profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["RemotePeer"]);
         if (contact != null) {
@@ -144,7 +154,7 @@ class CwtchNotifier {
         if (data["Key"] == "public.name") {
           profileCN.getProfile(data["ProfileOnion"]).nickname = data["Data"];
         } else {
-          print("unhandled set attribute event: $type");
+          print("unhandled set attribute event: $type $data");
         }
         break;
       case "NetworkError":
@@ -186,9 +196,17 @@ class CwtchNotifier {
         });
         profileCN.getProfile(data["ProfileOnion"]).contactList.resort();
         break;
-
+      case "SetGroupAttribute":
+        if (data["Key"] == "local.name") {
+          if (profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"]) != null) {
+            profileCN.getProfile(data["ProfileOnion"]).contactList.getContact(data["GroupID"])!.nickname = data["Data"];
+          }
+        } else {
+          print("unhandled set group attribute event: $type $data");
+        }
+        break;
       default:
-        print("unhandled event: $type");
+        print("unhandled event: $type $data");
     }
   }
 }

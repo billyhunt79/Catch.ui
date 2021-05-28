@@ -356,4 +356,26 @@ class CwtchFfi implements Cwtch {
     final u2 = groupHandle.toNativeUtf8();
     RejectInvite(u1, u1.length, u2, u2.length);
   }
+
+  @override
+  void CreateGroup(String profileOnion, String server, String groupName) {
+    var createGroup = library.lookup<NativeFunction<void_from_string_string_string_function>>("c_CreateGroup");
+    // ignore: non_constant_identifier_names
+    final CreateGroup = createGroup.asFunction<VoidFromStringStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = server.toNativeUtf8();
+    final u3 = groupName.toNativeUtf8();
+    CreateGroup(u1, u1.length, u2, u2.length, u3, u3.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void LeaveGroup(String profileOnion, String groupHandle) {
+    var leaveGroup = library.lookup<NativeFunction<string_string_to_void_function>>("c_LeaveGroup");
+    // ignore: non_constant_identifier_names
+    final RejectInvite = leaveGroup.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = groupHandle.toNativeUtf8();
+    RejectInvite(u1, u1.length, u2, u2.length);
+  }
 }

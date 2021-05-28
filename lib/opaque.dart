@@ -1383,6 +1383,7 @@ ThemeData mkThemeData(Settings opaque) {
         )),
       ),
     ),
+    tabBarTheme: TabBarTheme(indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor()))),
     dialogTheme: DialogTheme(
         backgroundColor: opaque.current().backgroundPaneColor(),
         titleTextStyle: TextStyle(color: opaque.current().mainTextColor()),

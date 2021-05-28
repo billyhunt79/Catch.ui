@@ -88,6 +88,7 @@ class _ProfileRowState extends State<ProfileRow> {
   void _pushContactList(ProfileInfoState profile, bool includeDoublePane) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
+        settings: RouteSettings(name: "conversations"),
         builder: (BuildContext buildcontext) {
           return MultiProvider(
             providers: [

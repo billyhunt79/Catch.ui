@@ -129,6 +129,21 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                             ),
                             // TODO
                           ]),
+
+                          Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Tooltip(
+                                message: AppLocalizations.of(context)!.rejectGroupBtn,
+                                child: ElevatedButton.icon(
+                                  onPressed: () {
+                                    showAlertDialog(context);
+                                  },
+                                  icon: Icon(Icons.delete),
+                                  label: Text(AppLocalizations.of(context)!.deleteBtn),
+                                ))
+                          ])
                         ])))));
       });
     });
@@ -138,5 +153,45 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
     Clipboard.setData(new ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
     final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+
+  showAlertDialog(BuildContext context) {
+    // set up the buttons
+    Widget cancelButton = TextButton(
+      child: Text("Cancel"),
+      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      onPressed: () {
+        Navigator.of(context).pop(); // dismiss dialog
+      },
+    );
+    Widget continueButton = TextButton(
+      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      child: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+      onPressed: () {
+        var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
+        var handle = Provider.of<ContactInfoState>(context, listen: false).onion;
+        Provider.of<FlwtchState>(context, listen: false).cwtch.LeaveGroup(profileOnion, handle);
+        Future.delayed(Duration(milliseconds: 500), () {
+          Navigator.of(context).popUntil((route) => route.settings.name == "conversations"); // dismiss dialog
+        });
+      },
+    );
+
+    // set up the AlertDialog
+    AlertDialog alert = AlertDialog(
+      title: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+      actions: [
+        cancelButton,
+        continueButton,
+      ],
+    );
+
+    // show the dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
   }
 }
