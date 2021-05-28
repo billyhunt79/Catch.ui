@@ -39,7 +39,7 @@ void main() {
           home: Card(child: CwtchButtonTextField(
               icon: Icon(Icons.bug_report_outlined),
               tooltip: testingStr,
-              controller: ctrlr1,
+              controller: ctrlr1, onPressed: () {  },
           )),
         );}
     ));

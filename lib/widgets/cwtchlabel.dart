@@ -6,7 +6,7 @@ import '../settings.dart';
 // Callers must provide a label text
 // TODO: Integrate this with a settings "zoom" / accessibility setting
 class CwtchLabel extends StatefulWidget {
-  CwtchLabel({this.label});
+  CwtchLabel({required this.label});
   final String label;
 
   @override

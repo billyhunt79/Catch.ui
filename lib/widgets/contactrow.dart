@@ -87,18 +87,19 @@ class _ContactRowState extends State<ContactRow> {
   }
 
   void _pushMessageView(String handle) {
-    Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(handle).unreadMessages = 0;
+    Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(handle)!.unreadMessages = 0;
     var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (BuildContext builderContext) {
-          var profile = Provider.of<FlwtchState>(builderContext, listen: false).profs.getProfile(profileOnion);
+          // assert we have an actual profile...
+          var profile = Provider.of<FlwtchState>(builderContext, listen: false).profs.getProfile(profileOnion)!;
           return MultiProvider(
             providers: [
               ChangeNotifierProvider.value(value: profile),
-              ChangeNotifierProvider.value(value: profile.contactList.getContact(handle)),
+              ChangeNotifierProvider.value(value: profile.contactList.getContact(handle)!),
             ],
-            builder:(context, child) =>  MessageView(),
+            builder: (context, child) => MessageView(),
           );
         },
       ),
@@ -123,8 +124,13 @@ class _ContactRowState extends State<ContactRow> {
 
   String dateToNiceString(DateTime date) {
     if (date.millisecondsSinceEpoch == 0) {
-      return AppLocalizations.of(context).dateNever;
+      return AppLocalizations.of(context)!.dateNever;
     }
-    return DateFormat.yMd().add_jm().format(date.toLocal());
+    // If the last message was over a day ago, just state the date
+    if (DateTime.now().difference(date).inDays > 1) {
+      return DateFormat.yMd().format(date.toLocal());
+    }
+    // Otherwise just state the time.
+    return DateFormat.Hms().format(date.toLocal());
   }
 }

@@ -10,6 +10,7 @@ import 'package:cwtch/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
+import '../opaque.dart';
 import 'addeditprofileview.dart';
 import 'globalsettingsview.dart';
 
@@ -31,36 +32,52 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
   @override
   Widget build(BuildContext context) {
-    // Prevents Android back button from closing the app on the profile manager screen
-    // (which would shutdown connections and all kinds of other expensive to generate things)
-    // TODO pop up a dialogue regarding closing the app?
-    return new WillPopScope(
-        onWillPop: () async => false,
-        child: Scaffold(
-          backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor(),
-          appBar: AppBar(
-            title: Text(AppLocalizations.of(context).titleManageProfiles),
-            actions: [
-              IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
-              IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
-              IconButton(
-                icon: Icon(Icons.lock_open),
-                tooltip: AppLocalizations.of(context).tooltipUnlockProfiles,
-                onPressed: _modalUnlockProfiles,
-              ),
-              IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context).tooltipOpenSettings, onPressed: _pushGlobalSettings),
-            ],
-          ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: _pushAddEditProfile,
-            tooltip: AppLocalizations.of(context).addNewProfileBtn,
-            child: Icon(
-              Icons.add,
-              semanticLabel: AppLocalizations.of(context).addNewProfileBtn,
+    return Consumer<Settings>(
+      // Prevents Android back button from closing the app on the profile manager screen
+      // (which would shutdown connections and all kinds of other expensive to generate things)
+      // TODO pop up a dialogue regarding closing the app?
+      builder: (context, settings, child) => WillPopScope(
+          onWillPop: () async => false,
+          child: Scaffold(
+            backgroundColor: settings.theme.backgroundMainColor(),
+            appBar: AppBar(
+              title: Row(children: [
+                Image(
+                  image: AssetImage("assets/core/knott-white.png"),
+                  filterQuality: FilterQuality.medium,
+                  isAntiAlias: true,
+                  width: 32,
+                  height: 32,
+                  colorBlendMode: BlendMode.dstIn,
+                  color: Provider.of<Settings>(context).theme.backgroundHilightElementColor(),
+                ),
+                SizedBox(
+                  width: 10,
+                ),
+                Expanded(child: Text(AppLocalizations.of(context)!.titleManageProfiles, style: TextStyle(color: settings.current().mainTextColor())))
+              ]),
+              actions: [
+                IconButton(icon: TorIcon(), onPressed: _pushTorStatus),
+                IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
+                IconButton(
+                  icon: Icon(Icons.lock_open),
+                  tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
+                  onPressed: _modalUnlockProfiles,
+                ),
+                IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.tooltipOpenSettings, onPressed: _pushGlobalSettings),
+              ],
             ),
-          ),
-          body: _buildProfileManager(), //_buildSuggestions(),
-        ));
+            floatingActionButton: FloatingActionButton(
+              onPressed: _pushAddEditProfile,
+              tooltip: AppLocalizations.of(context)!.addNewProfileBtn,
+              child: Icon(
+                Icons.add,
+                semanticLabel: AppLocalizations.of(context)!.addNewProfileBtn,
+              ),
+            ),
+            body: _buildProfileManager(),
+          )),
+    );
   }
 
   void _setLoggingLevelDebug() {
@@ -112,55 +129,83 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   void _modalUnlockProfiles() {
     showModalBottomSheet<void>(
         context: context,
+        isScrollControlled: true,
         builder: (BuildContext context) {
-          return Container(
-              height: 200, // bespoke value courtesy of the [TextField] docs
-              child: Center(
-                child: Padding(
-                    padding: EdgeInsets.all(10.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Text(AppLocalizations.of(context).enterProfilePassword),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        CwtchPasswordField(
-                          controller: ctrlrPassword,
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        ElevatedButton(
-                          child: Text(AppLocalizations.of(context).unlock, semanticsLabel: AppLocalizations.of(context).unlock),
-                          onPressed: () {
-                            Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(ctrlrPassword.value.text);
-                            ctrlrPassword.text = "";
-                            Navigator.pop(context);
-                          },
-                        ),
-                      ],
-                    )),
-              ));
+          return Padding(
+              padding: MediaQuery.of(context).viewInsets,
+              child: RepaintBoundary(
+                  child: Container(
+                height: 200, // bespoke value courtesy of the [TextField] docs
+                child: Center(
+                    child: Padding(
+                        padding: EdgeInsets.all(10.0),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Text(AppLocalizations.of(context)!.enterProfilePassword),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            CwtchPasswordField(
+                              autofocus: true,
+                              controller: ctrlrPassword,
+                              action: unlock,
+                              validator: (value) {},
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                              Spacer(),
+                              Expanded(
+                                  child: ElevatedButton(
+                                child: Text(AppLocalizations.of(context)!.unlock, semanticsLabel: AppLocalizations.of(context)!.unlock),
+                                onPressed: () {
+                                  unlock(ctrlrPassword.value.text);
+                                },
+                              )),
+                              Spacer()
+                            ]),
+                          ],
+                        ))),
+              )));
         });
   }
 
+  void unlock(String password) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.LoadProfiles(password);
+    ctrlrPassword.text = "";
+    Navigator.pop(context);
+  }
+
   Widget _buildProfileManager() {
-    final tiles = Provider.of<ProfileListState>(context).profiles.map(
-      (ProfileInfoState profile) {
-        return ChangeNotifierProvider<ProfileInfoState>.value(
-          value: profile,
-          builder: (context, child) => ProfileRow(),
+    return Consumer<ProfileListState>(
+      builder: (context, pls, child) {
+        final tiles = pls.profiles.map(
+          (ProfileInfoState profile) {
+            return ChangeNotifierProvider<ProfileInfoState>.value(
+              value: profile,
+              builder: (context, child) => RepaintBoundary(child: ProfileRow()),
+            );
+          },
         );
+
+        final divided = ListTile.divideTiles(
+          context: context,
+          tiles: tiles,
+        ).toList();
+
+        if (tiles.isEmpty) {
+          return const Center(
+              child: const Text(
+            "Please create or unlock a profile to begin!",
+            textAlign: TextAlign.center,
+          ));
+        }
+
+        return ListView(children: divided);
       },
     );
-
-    final divided = ListTile.divideTiles(
-      context: context,
-      tiles: tiles,
-    ).toList();
-
-    return ListView(children: divided);
   }
 }

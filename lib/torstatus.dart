@@ -5,6 +5,8 @@ class TorStatus extends ChangeNotifier {
   String status;
   bool connected;
 
+  TorStatus({this.connected = false, this.progress = 0, this.status = ""});
+
   /// Called by the event bus.
   handleUpdate(int new_progress, String new_status) {
     if (progress == 100) {

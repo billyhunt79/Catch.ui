@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../settings.dart';
 
 class ProfileImage extends StatefulWidget {
-  ProfileImage({this.imagePath, this.diameter, this.border, this.badgeCount = 0, this.badgeColor, this.badgeTextColor, this.maskOut = false});
+  ProfileImage({required this.imagePath, required this.diameter, required this.border, this.badgeCount = 0, required this.badgeColor, required this.badgeTextColor, this.maskOut = false});
   final double diameter;
   final String imagePath;
   final Color border;
@@ -21,7 +21,8 @@ class ProfileImage extends StatefulWidget {
 class _ProfileImageState extends State<ProfileImage> {
   @override
   Widget build(BuildContext context) {
-    return Stack(children: [
+    return RepaintBoundary(
+        child: Stack(children: [
       ClipOval(
           clipBehavior: Clip.antiAlias,
           child: Container(
@@ -57,6 +58,6 @@ class _ProfileImageState extends State<ProfileImage> {
               child: Text(widget.badgeCount > 99 ? "99+" : widget.badgeCount.toString(), style: TextStyle(color: widget.badgeTextColor, fontSize: 8.0)),
             ),
           )),
-    ]);
+    ]));
   }
 }

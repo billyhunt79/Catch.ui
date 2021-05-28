@@ -1,3 +1,4 @@
+import 'package:cwtch/notification_manager.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cwtch/cwtch/ffi.dart';
 import 'package:cwtch/cwtch/gomobile.dart';
@@ -35,14 +36,14 @@ class Flwtch extends StatefulWidget {
 
 class FlwtchState extends State<Flwtch> {
   final TextStyle biggerFont = const TextStyle(fontSize: 18);
-  Cwtch cwtch;
+  late Cwtch cwtch;
   bool cwtchInit = false;
-  ProfileInfoState selectedProfile;
+  late ProfileInfoState selectedProfile;
   String selectedConversation = "";
   var columns = [1]; // default or 'single column' mode
   //var columns = [1, 1, 2];
-  AppModel appStatus;
-  ProfileListState profs;
+  late AppModel appStatus;
+  late ProfileListState profs;
 
   @override
   initState() {
@@ -50,11 +51,15 @@ class FlwtchState extends State<Flwtch> {
     cwtchInit = false;
 
     profs = ProfileListState();
-    var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus);
 
     if (Platform.isAndroid) {
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager());
       cwtch = CwtchGomobile(cwtchNotifier);
+    } else if (Platform.isLinux) {
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, LinuxNotificationsManager());
+      cwtch = CwtchFfi(cwtchNotifier);
     } else {
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager());
       cwtch = CwtchFfi(cwtchNotifier);
     }
 
@@ -76,19 +81,24 @@ class FlwtchState extends State<Flwtch> {
   @override
   Widget build(BuildContext context) {
     //appStatus = AppModel(cwtch: cwtch);
-
+    globalSettings.initPackageInfo();
     return MultiProvider(
-      providers: [getFlwtchStateProvider(), getProfileListProvider(), getSettingsProvider(), getErrorHandlerProvider(), getTorStatusProvider()],
+      providers: [
+        getFlwtchStateProvider(),
+        getProfileListProvider(),
+        getSettingsProvider(),
+        getErrorHandlerProvider(),
+        getTorStatusProvider(),
+      ],
       builder: (context, widget) {
-        Provider.of<Settings>(context).initPackageInfo();
         return Consumer<Settings>(
-          builder: (context, opaque, child) => MaterialApp(
+          builder: (context, settings, child) => MaterialApp(
             key: Key('app'),
-            locale: Provider.of<Settings>(context).locale,
+            locale: settings.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',
-            theme: mkThemeData(opaque),
+            theme: mkThemeData(settings),
             // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
             // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
             home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),

@@ -8,6 +8,7 @@
     <application
         android:name="io.flutter.app.FlutterApplication"
         android:label="Cwtch"
+        android:extractNativeLibs="true"
         android:icon="@mipmap/knott">
         <activity
             android:name=".MainActivity"

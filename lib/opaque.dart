@@ -690,7 +690,7 @@ class CwtchLight extends OpaqueThemeType {
   }
 
   Color textfieldBackgroundColor() {
-    return whitePurple;
+    return purple;
   }
 
   Color textfieldBorderColor() {
@@ -722,11 +722,11 @@ class CwtchLight extends OpaqueThemeType {
   }
 
   Color portraitOnlineBorderColor() {
-    return darkPurple;
+    return greyPurple;
   }
 
   Color portraitOnlineBackgroundColor() {
-    return darkPurple;
+    return greyPurple;
   }
 
   Color portraitOnlineTextColor() {
@@ -1225,7 +1225,7 @@ class Opaque extends OpaqueThemeType {
     return sidePaneMinSize() + chatPaneMinSize();
   }
 
-  static OpaqueThemeType _current;
+  static late OpaqueThemeType _current;
   static final OpaqueThemeType dark = CwtchDark();
   static final OpaqueThemeType light = CwtchLight();
   static void setDark() {
@@ -1345,16 +1345,26 @@ ThemeData mkThemeData(Settings opaque) {
   return ThemeData(
     visualDensity: VisualDensity.adaptivePlatformDensity,
     primarySwatch: Colors.red,
+    primaryIconTheme: IconThemeData(
+      color: opaque.current().mainTextColor(),
+    ),
     primaryColor: opaque.current().backgroundMainColor(),
     canvasColor: opaque.current().backgroundPaneColor(),
-    accentColor: opaque.current().defaultButtonColor(),
-    buttonColor: opaque.current().defaultButtonColor(),
     backgroundColor: opaque.current().backgroundMainColor(),
     highlightColor: opaque.current().hilightElementTextColor(),
     iconTheme: IconThemeData(
       color: opaque.current().mainTextColor(),
     ),
     cardColor: opaque.current().backgroundMainColor(),
+    appBarTheme: AppBarTheme(
+      backgroundColor: opaque.current().backgroundPaneColor(),
+      titleTextStyle: TextStyle(
+        color: opaque.current().mainTextColor(),
+      ),
+      actionsIconTheme: IconThemeData(
+        color: opaque.current().mainTextColor(),
+      ),
+    ),
     textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
@@ -1364,11 +1374,16 @@ ThemeData mkThemeData(Settings opaque) {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
-          foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
-          overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
-          padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+        backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor()),
+        foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor()),
+        overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
+        padding: MaterialStateProperty.all(EdgeInsets.all(20)),
+        shape: MaterialStateProperty.all(RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18.0),
+        )),
+      ),
     ),
+    tabBarTheme: TabBarTheme(indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor()))),
     dialogTheme: DialogTheme(
         backgroundColor: opaque.current().backgroundPaneColor(),
         titleTextStyle: TextStyle(color: opaque.current().mainTextColor()),
@@ -1387,5 +1402,13 @@ ThemeData mkThemeData(Settings opaque) {
         caption: TextStyle(color: opaque.current().mainTextColor()),
         button: TextStyle(color: opaque.current().mainTextColor()),
         overline: TextStyle(color: opaque.current().mainTextColor())),
+    switchTheme: SwitchThemeData(
+      overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor()),
+      thumbColor: MaterialStateProperty.all(opaque.current().mainTextColor()),
+      trackColor: MaterialStateProperty.all(opaque.current().dropShadowColor()),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(backgroundColor: opaque.current().defaultButtonColor(), hoverColor: opaque.current().defaultButtonActiveColor()),
+    textSelectionTheme: TextSelectionThemeData(
+        cursorColor: opaque.current().defaultButtonActiveColor(), selectionColor: opaque.current().defaultButtonActiveColor(), selectionHandleColor: opaque.current().defaultButtonActiveColor()),
   );
 }

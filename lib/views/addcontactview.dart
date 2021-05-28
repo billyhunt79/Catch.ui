@@ -26,7 +26,6 @@ class AddContactView extends StatefulWidget {
 class _AddContactViewState extends State<AddContactView> {
   final _formKey = GlobalKey<FormState>();
   final _createGroupFormKey = GlobalKey<FormState>();
-  final _joinGroupFormKey = GlobalKey<FormState>();
   final ctrlrOnion = TextEditingController(text: "");
   final ctrlrContact = TextEditingController(text: "");
   final ctrlrGroupName = TextEditingController(text: "");
@@ -34,9 +33,14 @@ class _AddContactViewState extends State<AddContactView> {
 
   @override
   Widget build(BuildContext context) {
+    //  if we haven't picked a server yet, pick the first one in the list...
+    if (server.isEmpty) {
+      server = Provider.of<ProfileInfoState>(context).serverList.servers.first.onion;
+    }
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).titleManageContacts),
+        title: Text(AppLocalizations.of(context)!.titleManageContacts),
       ),
       body: _buildForm(),
     );
@@ -46,15 +50,20 @@ class _AddContactViewState extends State<AddContactView> {
     ctrlrOnion.text = Provider.of<ProfileInfoState>(context).onion;
 
     /// We display a different number of tabs dependening on the experiment setup
-    bool groupsEnabled = Provider.of<Settings>(context).experimentsEnabled && Provider.of<Settings>(context).experiments[TapirGroupsExperiment];
+    bool groupsEnabled = Provider.of<Settings>(context).experimentsEnabled && Provider.of<Settings>(context).experiments[TapirGroupsExperiment]!;
     return Consumer<ErrorHandler>(builder: (context, globalErrorHandler, child) {
       return DefaultTabController(
-          length: groupsEnabled ? 4 : 1,
+          length: groupsEnabled ? 2 : 1,
           child: Column(children: [
             (groupsEnabled ? getTabBarWithGroups() : getTabBarWithAddPeerOnly()),
             Expanded(
                 child: TabBarView(
-              children: (groupsEnabled ? [addPeerTab(), manageServersTab(), addGroupTab(), joinGroupTab()] : [addPeerTab()]),
+              children: (groupsEnabled
+                  ? [
+                      addPeerTab(),
+                      addGroupTab(),
+                    ]
+                  : [addPeerTab()]),
             )),
           ]));
     });
@@ -62,7 +71,7 @@ class _AddContactViewState extends State<AddContactView> {
 
   void _copyOnion() {
     Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
-    final snackBar = SnackBar(content: Text(AppLocalizations.of(context).copiedClipboardNotification));
+    final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
@@ -72,7 +81,7 @@ class _AddContactViewState extends State<AddContactView> {
       tabs: [
         Tab(
           icon: Icon(Icons.person_add_rounded),
-          text: AppLocalizations.of(context).addPeer,
+          text: AppLocalizations.of(context)!.addPeer,
         ),
       ],
     );
@@ -84,11 +93,10 @@ class _AddContactViewState extends State<AddContactView> {
       tabs: [
         Tab(
           icon: Icon(Icons.person_add_rounded),
-          text: AppLocalizations.of(context).addPeer,
+          text: AppLocalizations.of(context)!.tooltipAddContact,
         ),
-        Tab(icon: Icon(Icons.backup), text: AppLocalizations.of(context).titleManageServers),
-        Tab(icon: Icon(Icons.group), text: AppLocalizations.of(context).createGroup),
-        Tab(icon: Icon(Icons.group_add), text: AppLocalizations.of(context).joinGroup),
+        //Tab(icon: Icon(Icons.backup), text: AppLocalizations.of(context)!.titleManageServers),
+        Tab(icon: Icon(Icons.group), text: AppLocalizations.of(context)!.createGroup),
       ],
     );
   }
@@ -103,7 +111,7 @@ class _AddContactViewState extends State<AddContactView> {
             autovalidateMode: AutovalidateMode.always,
             key: _formKey,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              CwtchLabel(label: AppLocalizations.of(context).profileOnionLabel),
+              CwtchLabel(label: AppLocalizations.of(context)!.profileOnionLabel),
               SizedBox(
                 height: 20,
               ),
@@ -111,12 +119,12 @@ class _AddContactViewState extends State<AddContactView> {
                 controller: ctrlrOnion,
                 onPressed: _copyOnion,
                 icon: Icon(Icons.copy),
-                tooltip: AppLocalizations.of(context).copyBtn,
+                tooltip: AppLocalizations.of(context)!.copyBtn,
               ),
               SizedBox(
                 height: 20,
               ),
-              CwtchLabel(label: AppLocalizations.of(context).pasteAddressToAddContact),
+              CwtchLabel(label: AppLocalizations.of(context)!.pasteAddressToAddContact),
               SizedBox(
                 height: 20,
               ),
@@ -127,29 +135,25 @@ class _AddContactViewState extends State<AddContactView> {
                     return null;
                   }
                   if (globalErrorHandler.invalidImportStringError) {
-                    return AppLocalizations.of(context).invalidImportString;
+                    return AppLocalizations.of(context)!.invalidImportString;
                   } else if (globalErrorHandler.contactAlreadyExistsError) {
-                    return AppLocalizations.of(context).contactAlreadyExists;
+                    return AppLocalizations.of(context)!.contactAlreadyExists;
                   } else if (globalErrorHandler.explicitAddContactSuccess) {}
                   return null;
                 },
-                onChanged: (String peerAddr) async {
+                onChanged: (String importBundle) async {
                   var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
-                  final setPeerAttribute = {
-                    "EventType": "AddContact",
-                    "Data": {"ImportString": peerAddr},
-                  };
-                  final setPeerAttributeJson = jsonEncode(setPeerAttribute);
-                  Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
+                  Provider.of<FlwtchState>(context, listen: false).cwtch.ImportBundle(profileOnion, importBundle);
 
                   Future.delayed(const Duration(milliseconds: 500), () {
-                    if (globalErrorHandler.explicitAddContactSuccess) {
-                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact + peerAddr));
+                    if (globalErrorHandler.importBundleSuccess) {
+                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.successfullAddedContact + importBundle));
                       ScaffoldMessenger.of(context).showSnackBar(snackBar);
                       Navigator.pop(context);
                     }
                   });
                 },
+                labelText: '',
               )
             ])));
   }
@@ -159,11 +163,6 @@ class _AddContactViewState extends State<AddContactView> {
     // TODO We should replace with with a "Paste in Server Key Bundle"
     if (Provider.of<ProfileInfoState>(context).serverList.servers.isEmpty) {
       return Text("You need to add a server before you can create a group.");
-    }
-
-    //  if we haven't picked a server yet, pick the first one in the list...
-    if (server.isEmpty) {
-      server = Provider.of<ProfileInfoState>(context).serverList.servers.first.onion;
     }
 
     return Container(
@@ -176,78 +175,57 @@ class _AddContactViewState extends State<AddContactView> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CwtchLabel(label: AppLocalizations.of(context).server),
+                CwtchLabel(label: AppLocalizations.of(context)!.server),
                 SizedBox(
                   height: 20,
                 ),
                 DropdownButton(
-                    onChanged: (newServer) {
-                      server = newServer;
+                    onChanged: (String? newServer) {
+                      setState(() {
+                        server = newServer!;
+                      });
                     },
+                    isExpanded: true, // magic property
                     value: server,
                     items: Provider.of<ProfileInfoState>(context).serverList.servers.map<DropdownMenuItem<String>>((ServerInfoState serverInfo) {
                       return DropdownMenuItem<String>(
                         value: serverInfo.onion,
-                        child: Text(serverInfo.onion),
+                        child: Text(
+                          serverInfo.onion,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       );
                     }).toList()),
                 SizedBox(
                   height: 20,
                 ),
-                CwtchLabel(label: AppLocalizations.of(context).groupName),
+                CwtchLabel(label: AppLocalizations.of(context)!.groupName),
                 SizedBox(
                   height: 20,
                 ),
-                CwtchTextField(controller: ctrlrGroupName, labelText: AppLocalizations.of(context).groupNameLabel, onChanged: (newValue) {}),
+                CwtchTextField(
+                  controller: ctrlrGroupName,
+                  labelText: AppLocalizations.of(context)!.groupNameLabel,
+                  onChanged: (newValue) {},
+                  validator: (value) {},
+                ),
                 SizedBox(
                   height: 20,
                 ),
                 ElevatedButton(
-                  onPressed: () {},
-                  child: Text(AppLocalizations.of(context).createGroupBtn),
+                  onPressed: () {
+                    var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
+                    Provider.of<FlwtchState>(context, listen: false).cwtch.CreateGroup(profileOnion, server, ctrlrGroupName.text);
+                    Future.delayed(const Duration(milliseconds: 500), () {
+                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.successfullAddedContact + " " + ctrlrGroupName.text));
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      Navigator.pop(context);
+                    });
+                  },
+                  child: Text(AppLocalizations.of(context)!.createGroupBtn),
                 ),
               ],
             )));
-  }
-
-  /// TODO Join Group Pane
-  Widget joinGroupTab() {
-    return Container(
-        margin: EdgeInsets.all(30),
-        padding: EdgeInsets.all(20),
-        child: Form(
-            autovalidateMode: AutovalidateMode.always,
-            key: _joinGroupFormKey,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              CwtchLabel(label: AppLocalizations.of(context).joinGroupTab),
-              SizedBox(
-                height: 20,
-              ),
-              CwtchTextField(
-                controller: ctrlrContact,
-                validator: (value) {
-                  if (value == "") {
-                    return null;
-                  }
-                  if (globalErrorHandler.importBundleError) {
-                    return AppLocalizations.of(context).invalidImportString;
-                  } else if (globalErrorHandler.importBundleSuccess) {}
-                  return null;
-                },
-                onChanged: (String importBundle) async {
-                  var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
-                  Provider.of<FlwtchState>(context, listen: false).cwtch.ImportBundle(profileOnion, importBundle);
-
-                  Future.delayed(const Duration(milliseconds: 500), () {
-                    if (globalErrorHandler.importBundleSuccess) {
-                      final snackBar = SnackBar(content: Text(AppLocalizations.of(context).successfullAddedContact + importBundle));
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                      Navigator.pop(context);
-                    }
-                  });
-                },
-              )
-            ])));
   }
 
   /// TODO Manage Servers Tab

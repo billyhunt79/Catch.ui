@@ -22,16 +22,18 @@ class MessageBubbleState extends State<MessageBubble> {
 
     if (Provider.of<MessageState>(context).timestamp != null) {
       // user-configurable timestamps prolly ideal? #todo
-      prettyDate = DateFormat.yMd().add_jm().format(Provider.of<MessageState>(context).timestamp);
+      DateTime messageDate = Provider.of<MessageState>(context).timestamp;
+      prettyDate = DateFormat.yMd().add_jm().format(messageDate.toLocal());
     }
 
+    // If the sender is not us, then we want to give them a nickname...
     var senderDisplayStr = "";
-    if (Provider.of<MessageState>(context).senderOnion != null) {
-      var contact = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).senderOnion);
-      if (contact == null) {
-        senderDisplayStr = Provider.of<MessageState>(context).senderOnion;
+    if (!fromMe && Provider.of<MessageState>(context).senderOnion != null) {
+      ContactInfoState? contact = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).senderOnion);
+      if (contact != null) {
+        senderDisplayStr = contact.nickname;
       } else {
-        senderDisplayStr = contact.nickname ?? contact.onion;
+        senderDisplayStr = Provider.of<MessageState>(context).senderOnion;
       }
     }
     var wdgSender = SelectableText(senderDisplayStr,
@@ -71,26 +73,27 @@ class MessageBubbleState extends State<MessageBubble> {
 
     return LayoutBuilder(builder: (context, constraints) {
       //print(constraints.toString()+", "+constraints.maxWidth.toString());
-      return Container(
+      return RepaintBoundary(
           child: Container(
-              decoration: BoxDecoration(
-                color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(),
-                border:
-                    Border.all(color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(), width: 1),
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(borderRadiousEh),
-                  topRight: Radius.circular(borderRadiousEh),
-                  bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
-                  bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
-                ),
-              ),
-              child: Padding(
-                  padding: EdgeInsets.all(9.0),
-                  child: Column(
-                      crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-                      mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: fromMe ? [wdgMessage, wdgDecorations] : [wdgSender, wdgMessage, wdgDecorations]))));
+              child: Container(
+                  decoration: BoxDecoration(
+                    color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(),
+                    border: Border.all(
+                        color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor() : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor(), width: 1),
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(borderRadiousEh),
+                      topRight: Radius.circular(borderRadiousEh),
+                      bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
+                      bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
+                    ),
+                  ),
+                  child: Padding(
+                      padding: EdgeInsets.all(9.0),
+                      child: Column(
+                          crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                          mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: fromMe ? [wdgMessage, wdgDecorations] : [wdgSender, wdgMessage, wdgDecorations])))));
     });
   }
 }

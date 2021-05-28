@@ -44,7 +44,7 @@ class _TorStatusView extends State<TorStatusView> {
                       ListTile(
                         leading: TorIcon(),
                         title: Text("Tor Status"),
-                        subtitle: Text(torStatus.progress == 100 ? AppLocalizations.of(context).networkStatusOnline : torStatus.status),
+                        subtitle: Text(torStatus.progress == 100 ? AppLocalizations.of(context)!.networkStatusOnline : torStatus.status),
                         trailing: ElevatedButton(
                           child: Text("Reset"),
                           onPressed: () {
