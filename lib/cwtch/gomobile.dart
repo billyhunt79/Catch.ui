@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cwtch/config.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:async';
@@ -44,7 +45,10 @@ class CwtchGomobile implements Cwtch {
   // ignore: non_constant_identifier_names
   Future<void> Start() async {
     print("gomobile.dart: Start()...");
-    var cwtchDir = path.join((await androidHomeDirectory).path, ".cwtch/dev/");
+    var cwtchDir = path.join((await androidHomeDirectory).path, ".cwtch");
+    if (EnvironmentConfig.BUILD_VER == dev_version) {
+      cwtchDir = path.join(cwtchDir, "dev");
+    }
     String torPath = path.join(await androidLibraryDir, "libtor.so");
     print("gomobile.dart: Start invokeMethod Start($cwtchDir, $torPath)...");
     cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
