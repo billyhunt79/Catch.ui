@@ -220,7 +220,7 @@ steps:
       - $Env:builddate += type .\BUILDDATE
       - $Env:buildname += $Env:builddate
       - $Env:builddir += $Env:buildname
-      - $Env:zip = 'cwtch-`
+      - $Env:zip = 'cwtch-'
       - $Env:zip += $Env:version
       - $Env:zip += '.zip'
       - $Env:sha = $Env:zip
