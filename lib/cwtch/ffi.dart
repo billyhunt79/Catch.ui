@@ -9,6 +9,8 @@ import 'package:path/path.dart' as path;
 import 'package:ffi/ffi.dart';
 import 'package:cwtch/cwtch/cwtch.dart';
 
+import '../config.dart';
+
 /////////////////////
 ///   Cwtch API   ///
 /////////////////////
@@ -84,7 +86,10 @@ class CwtchFfi implements Cwtch {
       home = (envVars['UserProfile'])!;
       bundledTor = "Tor\\Tor\\tor.exe";
     }
-    var cwtchDir = path.join(home, ".cwtch/dev/");
+    var cwtchDir = path.join(home, ".cwtch");
+    if (EnvironmentConfig.BUILD_VER == dev_version) {
+      cwtchDir = path.join(cwtchDir, "dev");
+    }
     print("cwtchDir $cwtchDir");
 
     var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("c_StartCwtch");
