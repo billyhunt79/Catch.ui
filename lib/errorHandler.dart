@@ -29,6 +29,7 @@ class ErrorHandler extends ChangeNotifier {
         break;
       case importBundleErrorPrefix:
         handleImportBundleError(errorType);
+        break;
     }
 
     notifyListeners();
@@ -49,6 +50,7 @@ class ErrorHandler extends ChangeNotifier {
         break;
       case successErrorType:
         explicitAddContactSuccess = true;
+        importBundleSuccess = true;
         break;
     }
   }
