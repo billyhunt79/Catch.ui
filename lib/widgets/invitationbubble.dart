@@ -34,11 +34,17 @@ class InvitationBubbleState extends State<InvitationBubble> {
       prettyDate = DateFormat.yMd().add_jm().format(Provider.of<MessageState>(context).timestamp);
     }
 
+    // If the sender is not us, then we want to give them a nickname...
     var senderDisplayStr = "";
-    if (Provider.of<MessageState>(context).senderOnion != null) {
-      var contact = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).senderOnion);
-      senderDisplayStr = contact!.nickname;
+    if (!fromMe && Provider.of<MessageState>(context).senderOnion != null) {
+      ContactInfoState? contact = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).senderOnion);
+      if (contact != null) {
+        senderDisplayStr = contact.nickname;
+      } else {
+        senderDisplayStr = Provider.of<MessageState>(context).senderOnion;
+      }
     }
+
     var wdgSender = Center(
         widthFactor: 1,
         child: SelectableText(senderDisplayStr + '\u202F',
