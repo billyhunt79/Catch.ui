@@ -39,7 +39,9 @@ class _CwtchTextFieldState extends State<CwtchPasswordField> {
         decoration: InputDecoration(
           suffixIcon: IconButton(
             onPressed: () {
-              obscureText = !obscureText;
+              setState(() {
+                obscureText = !obscureText;
+              });
             },
             icon: Icon((obscureText ? Icons.remove_red_eye : Icons.remove_red_eye_outlined), semanticLabel: label),
             tooltip: label,

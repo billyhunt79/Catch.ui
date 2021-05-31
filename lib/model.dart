@@ -253,7 +253,7 @@ class ContactInfoState extends ChangeNotifier {
 
   // todo: a nicer way to model contacts, groups and other "entities"
   late bool _isGroup;
-  late String _server;
+  String? _server;
 
   ContactInfoState(
     this.profileOnion,
@@ -268,7 +268,7 @@ class ContactInfoState extends ChangeNotifier {
     numMessages = 0,
     numUnread = 0,
     lastMessageTime,
-    server = "",
+    server,
   }) {
     this._nickname = nickname;
     this._isGroup = isGroup;

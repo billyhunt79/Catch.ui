@@ -40,10 +40,10 @@ class CwtchNotifier {
               imagePath: data["picture"],
               isBlocked: data["authorization"] == "blocked",
               isInvitation: data["authorization"] == "unknown",
-              savePeerHistory: data["saveConversationHistory"],
+              savePeerHistory: data["saveConversationHistory"] == null ? "DeleteHistoryConfirmed" : data["saveConversationHistory"],
               numMessages: int.parse(data["numMessages"]),
               numUnread: int.parse(data["unread"]),
-              isGroup: data["isGroup"],
+              isGroup: data["isGroup"] == true,
               server: data["groupServer"],
               lastMessageTime: DateTime.now(), //show at the top of the contact list even if no messages yet
             ));
@@ -165,7 +165,7 @@ class CwtchNotifier {
         print("acn status: $data");
         torStatus.handleUpdate(int.parse(data["Progress"]), data["Status"]);
         break;
-      case "UpdateServerInfo":
+      case "cp":
         profileCN.getProfile(data["ProfileOnion"])?.replaceServers(data["ServerList"]);
         break;
       case "NewGroup":
