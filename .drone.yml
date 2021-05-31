@@ -62,7 +62,7 @@ steps:
       - cp /sdks/flutter/bin/cache/artifacts/engine/linux-x64/icudtl.dat deploy/linux
       - cd deploy
       - mv linux cwtch
-      - tar -czf cwtch-`cat VERSION`.tzr.gz cwtch
+      - tar -czf cwtch-`cat ../VERSION`.tar.gz cwtch
       - rm -r cwtch
 
   - name: build-android
