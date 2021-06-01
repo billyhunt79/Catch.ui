@@ -14,6 +14,16 @@ class ServerListState extends ChangeNotifier {
     return idx >= 0 ? _servers[idx] : null;
   }
 
+  void updateServerCache(String onion, String status) {
+    int idx = _servers.indexWhere((element) => element.onion == onion);
+    if (idx >= 0) {
+      _servers[idx] = ServerInfoState(onion: onion, status: status);
+    } else {
+      print("Tried to update server cache without a starting state...this is probably an error");
+    }
+    notifyListeners();
+  }
+
   List<ServerInfoState> get servers => _servers.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
 
 }

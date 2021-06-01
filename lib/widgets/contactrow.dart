@@ -93,7 +93,8 @@ class _ContactRowState extends State<ContactRow> {
       MaterialPageRoute<void>(
         builder: (BuildContext builderContext) {
           // assert we have an actual profile...
-          var profile = Provider.of<FlwtchState>(builderContext, listen: false).profs.getProfile(profileOnion)!;
+          // We need to listen for updates to the profile in order to update things like invitation message bubbles.
+          var profile = Provider.of<FlwtchState>(builderContext).profs.getProfile(profileOnion)!;
           return MultiProvider(
             providers: [
               ChangeNotifierProvider.value(value: profile),

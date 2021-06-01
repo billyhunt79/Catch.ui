@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/notification_manager.dart';
 import 'package:provider/provider.dart';
 
@@ -49,9 +50,17 @@ class CwtchNotifier {
             ));
         break;
       case "GroupCreated":
+
+        // Retrieve Server Status from Cache...
+        String status = "";
+        ServerInfoState? serverInfoState = profileCN.getProfile(data["ProfileOnion"])?.serverList.getServer(data["GroupServer"]);
+        if (serverInfoState != null) {
+          status = serverInfoState.status;
+        }
+
         if (profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(data["GroupID"]) == null) {
           profileCN.getProfile(data["ProfileOnion"])?.contactList.add(ContactInfoState(data["ProfileOnion"], data["GroupID"],
-              isInvitation: false, imagePath: data["PicturePath"], nickname: data["GroupName"], server: data["GroupServer"], isGroup: true, lastMessageTime: DateTime.now()));
+              isInvitation: false, imagePath: data["PicturePath"], nickname: data["GroupName"], status: status, server: data["GroupServer"], isGroup: true, lastMessageTime: DateTime.now()));
           profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
         }
         break;
@@ -175,9 +184,23 @@ class CwtchNotifier {
           String inviteJson = new String.fromCharCodes(base64Decode(invite.substring(5)));
           dynamic groupInvite = jsonDecode(inviteJson);
           print("new group invite: $groupInvite");
+
+          // Retrieve Server Status from Cache...
+          String status = "";
+          ServerInfoState? serverInfoState = profileCN.getProfile(data["ProfileOnion"])?.serverList.getServer(groupInvite["ServerHost"]);
+          if (serverInfoState != null) {
+            status = serverInfoState.status;
+          }
+
           if (profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(groupInvite["GroupID"]) == null) {
             profileCN.getProfile(data["ProfileOnion"])?.contactList.add(ContactInfoState(data["ProfileOnion"], groupInvite["GroupID"],
-                isInvitation: true, imagePath: data["PicturePath"], nickname: groupInvite["GroupName"], server: groupInvite["ServerHost"], isGroup: true, lastMessageTime: DateTime.now()));
+                isInvitation: true,
+                imagePath: data["PicturePath"],
+                nickname: groupInvite["GroupName"],
+                server: groupInvite["ServerHost"],
+                status: status,
+                isGroup: true,
+                lastMessageTime: DateTime.now()));
             profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(groupInvite["GroupID"], DateTime.now());
           }
         }
@@ -189,6 +212,8 @@ class CwtchNotifier {
         break;
       case "ServerStateChange":
         print("server state change: $data");
+        // Update the Server Cache
+        profileCN.getProfile(data["ProfileOnion"])?.updateServerStatusCache(data["GroupServer"], data["ConnectionState"]);
         profileCN.getProfile(data["ProfileOnion"])?.contactList.contacts.forEach((contact) {
           if (contact.isGroup == true && contact.server == data["GroupServer"]) {
             contact.status = data["ConnectionState"];
@@ -203,6 +228,16 @@ class CwtchNotifier {
           }
         } else {
           print("unhandled set group attribute event: $type $data");
+        }
+        break;
+      case "NewRetValMessageFromPeer":
+        if (data["Path"] == "name") {
+          // Update locally on the UI...
+          if (profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(data["RemotePeer"]) != null) {
+            profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(data["RemotePeer"])!.nickname = data["Data"];
+          }
+        } else {
+          print("unhandled peer attribute event: $type $data");
         }
         break;
       default:
