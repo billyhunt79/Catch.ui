@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../main.dart';
 import '../model.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../settings.dart';
 
@@ -56,9 +57,8 @@ class InvitationBubbleState extends State<InvitationBubble> {
       //todo: get group name?
       messageStr = "You sent an invitation for " + (isGroup ? "a group" : Provider.of<MessageState>(context).message ?? "");
     } else {
-      messageStr = (isGroup ? "You have been invited to join " + (Provider.of<MessageState>(context).inviteNick ?? "") : "This is a contact suggestion for:") +
-          "\n" +
-          (Provider.of<MessageState>(context).inviteTarget ?? "");
+      String joinGroup = AppLocalizations.of(context)!.inviteToGroup;
+      messageStr = (isGroup ? joinGroup + (Provider.of<MessageState>(context).inviteNick ?? "") : "This is a contact suggestion for:") + "\n" + (Provider.of<MessageState>(context).inviteTarget ?? "");
     }
     var wdgMessage = Center(
         widthFactor: 1,
@@ -85,9 +85,13 @@ class InvitationBubbleState extends State<InvitationBubble> {
                   textAlign: fromMe ? TextAlign.right : TextAlign.left),
               !fromMe
                   ? SizedBox(width: 1, height: 1)
-                  : Provider.of<MessageState>(context).ackd
-                      ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
-                      : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 12)
+                  : Padding(
+                      padding: EdgeInsets.all(1.0),
+                      child: Provider.of<MessageState>(context).ackd == true
+                          ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 16)
+                          : (Provider.of<MessageState>(context).error == true
+                              ? Icon(Icons.error_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 16)
+                              : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 16)))
             ],
           ));
     } else if (isAccepted) {
