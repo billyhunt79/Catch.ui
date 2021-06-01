@@ -43,7 +43,6 @@ class FlwtchState extends State<Flwtch> {
   String selectedConversation = "";
   var columns = [1]; // default or 'single column' mode
   //var columns = [1, 1, 2];
-  late AppModel appStatus;
   late ProfileListState profs;
 
   @override
@@ -69,8 +68,6 @@ class FlwtchState extends State<Flwtch> {
         cwtchInit = true;
       });
     });
-
-    appStatus = AppModel(cwtch: cwtch);
   }
 
   ChangeNotifierProvider<TorStatus> getTorStatusProvider() => ChangeNotifierProvider.value(value: globalTorStatus);

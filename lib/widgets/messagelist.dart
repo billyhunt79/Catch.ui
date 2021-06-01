@@ -40,6 +40,7 @@ class _MessageListState extends State<MessageList> {
                           create: (x) => MessageState(
                                 context: itemBuilderContext,
                                 profileOnion: Provider.of<ProfileInfoState>(outerContext, listen: false).onion,
+                                // We don't want to listen for updates to the contact handle...
                                 contactHandle: Provider.of<ContactInfoState>(x, listen: false).onion,
                                 messageIndex: trueIndex,
                               ),
