@@ -182,7 +182,7 @@ clone:
 
 steps:
   - name: clone
-    image: openpriv/flutter-desktop:windows-sdk30-fdev2.2rc
+    image: openpriv/flutter-desktop:windows-sdk30-fdev2.3rc
     environment:
       buildbot_key_b64:
         from_secret: buildbot_key_b64
@@ -200,7 +200,7 @@ steps:
       - git checkout $DRONE_COMMIT
 
   - name: fetch
-    image: openpriv/flutter-desktop:windows-sdk30-fdev2.2rc
+    image: openpriv/flutter-desktop:windows-sdk30-fdev2.3rc
     commands:
       - powershell -command "Invoke-WebRequest -Uri https://www.torproject.org/dist/torbrowser/10.0.16/tor-win32-0.4.5.7.zip -OutFile tor.zip"
       - powershell -command "if ((Get-FileHash tor.zip -Algorithm sha512).Hash -ne '2b7d683f036d0fec149f1d2bdfcf5b7ef4c337005a2b685c056b00047fdb2b57d4c25b8559ad7ef5c7a030b273934be82a9f83ef6e391f5d7d13d8d6c83e8048' ) { Write-Error 'tor.zip sha512sum mismatch' }"
@@ -209,7 +209,7 @@ steps:
       - .\fetch-libcwtch-go.ps1
       -
   - name: build-windows
-    image: openpriv/flutter-desktop:windows-beta
+    image: openpriv/flutter-desktop:windows-sdk30-fdev2.3rc
     commands:
       - flutter pub get
         # flwtch-`cat VERSION`-`cat BUILDDATE`
@@ -237,7 +237,7 @@ steps:
       - move $Env:sha deploy\$Env:builddir
       
   - name: deploy-windows
-    image: openpriv/flutter-desktop:windows-sdk30-fdev2.2rc
+    image: openpriv/flutter-desktop:windows-sdk30-fdev2.3rc
     when:
         event: push
         status: [ success ]
