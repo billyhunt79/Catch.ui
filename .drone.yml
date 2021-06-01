@@ -60,6 +60,7 @@ steps:
       - cp linux/cwtch.png deploy/linux
       - cp linux/libCwtch.so deploy/linux/lib/
       - cp /sdks/flutter/bin/cache/artifacts/engine/linux-x64/icudtl.dat deploy/linux
+      - cp tor deploy/linux
       - cd deploy
       - mv linux cwtch
       - tar -czf cwtch-`cat ../VERSION`.tar.gz cwtch
