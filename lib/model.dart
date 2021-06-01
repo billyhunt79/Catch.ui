@@ -190,7 +190,14 @@ class ProfileInfoState extends ChangeNotifier {
         // TODO Keys...
         return ServerInfoState(onion: server["onion"], status: server["status"]);
       }));
+      notifyListeners();
     }
+  }
+
+  //
+  void updateServerStatusCache(String server, String status) {
+    this._servers.updateServerCache(server, status);
+    notifyListeners();
   }
 
   //  Getters and Setters for Online Status
@@ -253,7 +260,7 @@ class ContactInfoState extends ChangeNotifier {
 
   // todo: a nicer way to model contacts, groups and other "entities"
   late bool _isGroup;
-  late String _server;
+  String? _server;
 
   ContactInfoState(
     this.profileOnion,
@@ -268,7 +275,7 @@ class ContactInfoState extends ChangeNotifier {
     numMessages = 0,
     numUnread = 0,
     lastMessageTime,
-    server = "",
+    server,
   }) {
     this._nickname = nickname;
     this._isGroup = isGroup;
@@ -468,39 +475,5 @@ class MessageState extends ChangeNotifier {
         this._malformed = true;
       }
     });
-  }
-}
-
-/////////////
-///  ACN  ///
-/////////////
-
-class AppModel {
-  final Cwtch cwtch;
-  AppModel({required this.cwtch});
-
-  Stream<String> contactEvents() async* {
-    while (true) {
-      String event = await cwtch.ContactEvents();
-      if (event != "") {
-        print(event);
-        yield event;
-      } else {
-        print("TEST TEST FAIL TEST FAIL 123");
-        await Future.delayed(Duration(seconds: 1));
-      }
-    }
-  }
-
-  Stream<String> torStatus() async* {
-    while (true) {
-      String event = await cwtch.ACNEvents();
-      if (event != "") {
-        yield event;
-      } else {
-        print("TOR TEST TEST FAIL TEST FAIL 123");
-        await Future.delayed(Duration(seconds: 1));
-      }
-    }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:cwtch/notification_manager.dart';
+import 'package:cwtch/widgets/rightshiftfixer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cwtch/cwtch/ffi.dart';
 import 'package:cwtch/cwtch/gomobile.dart';
@@ -42,7 +43,6 @@ class FlwtchState extends State<Flwtch> {
   String selectedConversation = "";
   var columns = [1]; // default or 'single column' mode
   //var columns = [1, 1, 2];
-  late AppModel appStatus;
   late ProfileListState profs;
 
   @override
@@ -68,8 +68,6 @@ class FlwtchState extends State<Flwtch> {
         cwtchInit = true;
       });
     });
-
-    appStatus = AppModel(cwtch: cwtch);
   }
 
   ChangeNotifierProvider<TorStatus> getTorStatusProvider() => ChangeNotifierProvider.value(value: globalTorStatus);
@@ -101,7 +99,7 @@ class FlwtchState extends State<Flwtch> {
             theme: mkThemeData(settings),
             // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
             // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
-            home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ProfileMgrView()) : SplashView(),
+            home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ShiftRightFixer(child: ProfileMgrView())) : SplashView(),
           ),
         );
       },

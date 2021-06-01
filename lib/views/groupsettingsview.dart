@@ -141,7 +141,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                     showAlertDialog(context);
                                   },
                                   icon: Icon(Icons.delete),
-                                  label: Text(AppLocalizations.of(context)!.deleteBtn),
+                                  label: Text(AppLocalizations.of(context)!.leaveGroup),
                                 ))
                           ])
                         ])))));
@@ -166,7 +166,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
     );
     Widget continueButton = TextButton(
       style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
-      child: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+      child: Text(AppLocalizations.of(context)!.yesLeave),
       onPressed: () {
         var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
         var handle = Provider.of<ContactInfoState>(context, listen: false).onion;
@@ -179,7 +179,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
 
     // set up the AlertDialog
     AlertDialog alert = AlertDialog(
-      title: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+      title: Text(AppLocalizations.of(context)!.reallyLeaveThisGroupPrompt),
       actions: [
         cancelButton,
         continueButton,
