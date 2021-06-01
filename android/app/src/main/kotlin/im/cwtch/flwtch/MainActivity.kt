@@ -6,11 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Looper
 import android.util.Log
-
-import androidx.work.Data
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
-import androidx.work.WorkRequest
+import androidx.lifecycle.Observer
+import androidx.work.*
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -67,141 +64,40 @@ class MainActivity: FlutterActivity() {
     }
 
     private fun handleCwtch(@NonNull call: MethodCall, @NonNull result: Result) {
-        when (call.method) {
-            "Start" -> {
-                Log.i("MainActivity.kt", "handleAppInfo Start")
-                val appDir = (call.argument("appDir") as? String) ?: "";
-                val torPath = (call.argument("torPath") as? String) ?: "tor";
-                Log.i("MainActivity.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
+        val argmap: Map<String, String> = call.arguments as Map<String, String>
+        val data: Data = Data.Builder().putString(FlwtchWorker.KEY_METHOD, call.method).putString(FlwtchWorker.KEY_ARGS, JSONObject(argmap).toString()).build()
+        var tag = ""
+        if (call.method == "Start") {
+            tag = "cwtchEventBus"
+        }
+        val workRequest: WorkRequest = OneTimeWorkRequestBuilder<FlwtchWorker>().setInputData(data).addTag(tag).build()
+        WorkManager.getInstance(this).enqueue(workRequest)
+        if (call.method == "Start") {
+            val eventbus_chan = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
+            WorkManager.getInstance(applicationContext)
+                    // requestId is the WorkRequest id
+                    .getWorkInfosByTagLiveData("cwtchEventBus")
+                    .observeForever(Observer<List<WorkInfo>> { listOfWorkInfo ->
+                        if (listOfWorkInfo.isNullOrEmpty()) {
+                            return@Observer
+                        }
 
-                //Cwtch.startCwtch(appDir, torPath)// todo
-                val data: Data = Data.Builder().putString(FlwtchWorker.KEY_APP_DIR, appDir).putString(FlwtchWorker.KEY_TOR_PATH, torPath).build()
-                val uploadWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<FlwtchWorker>().setInputData(data).build()
-                WorkManager.getInstance(this).enqueue(uploadWorkRequest)
-
-                // seperate coroutine to poll event bus and send to dart
-//                val eventbus_chan = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
-//                Log.i("MainActivity.kt", "got event chan: " + eventbus_chan + " launching corouting...")
-//                GlobalScope.launch(Dispatchers.IO)  {
-//                    while(true) {
-//                        val evt = AppbusEvent(Cwtch.getAppBusEvent())
-//                        Log.i("MainActivity.kt", "got appbusEvent: " + evt)
-//                        launch(Dispatchers.Main) {
-//                            //todo: this elides evt.EventID which may be needed at some point?
-//                            eventbus_chan.invokeMethod(evt.EventType, evt.Data)
-//                       }
-//                    }
-//                }
-            }
-            "SelectProfile" -> {
-                val onion = (call.argument("profile") as? String) ?: "";
-                Cwtch.selectProfile(onion)
-            }
-            "CreateProfile" -> {
-                val nick = (call.argument("nick") as? String) ?: "";
-                val pass = (call.argument("pass") as? String) ?: "";
-                Cwtch.createProfile(nick, pass)
-            }
-            "LoadProfiles" -> {
-                val pass = (call.argument("pass") as? String) ?: "";
-                Cwtch.loadProfiles(pass)
-            }
-            "GetProfiles" -> result.success(Cwtch.getProfiles())
-           // "ACNEvents" -> result.success(Cwtch.acnEvents())
-            "ContactEvents" -> result.success(Cwtch.contactEvents())
-            "NumMessages" -> {
-                val profile = (call.argument("profile") as? String) ?: "";
-                val handle = (call.argument("contact") as? String) ?: "";
-                result.success(Cwtch.numMessages(profile, handle))
-            }
-            "GetMessage" -> {
-                //Log.i("MainActivivity.kt", (call.argument("index")));
-
-//                var args : HashMap<String, dynamic> = call.arguments();
-//                Log.i("MainActivity.kt", args);
-
-
-                val profile = (call.argument("profile") as? String) ?: "";
-                val handle = (call.argument("contact") as? String) ?: "";
-                val indexI = call.argument<Int>("index") ?: 0;
-                Log.i("MainActivity.kt", "indexI = " + indexI)
-                result.success(Cwtch.getMessage(profile, handle, indexI.toLong()))
-            }
-            "GetMessages" -> {
-                val profile = (call.argument("profile") as? String) ?: "";
-                val handle = (call.argument("contact") as? String) ?: "";
-                val start = (call.argument("start") as? Long) ?: 0;
-                val end = (call.argument("end") as? Long) ?: 0;
-                result.success(Cwtch.getMessages(profile, handle, start, end))
-            }
-            "AcceptContact" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                Cwtch.acceptContact(profile, handle);
-            }
-            "BlockContact" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                Cwtch.blockContact(profile, handle);
-            }
-            "DebugResetContact" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                Cwtch.debugResetContact(profile, handle);
-            }
-            "SendMessage" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                val message = (call.argument("message") as? String) ?: "";
-                Cwtch.sendMessage(profile, handle, message);
-            }
-            "SendInvitation" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                val target = (call.argument("target") as? String) ?: "";
-                Cwtch.sendInvitation(profile, handle, target);
-            }
-            "SendProfileEvent" -> {
-                val onion = (call.argument("onion") as? String) ?: "";
-                val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
-                Cwtch.sendProfileEvent(onion, jsonEvent);
-            }
-            "SendAppEvent" -> {
-                val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
-                Cwtch.sendAppEvent(jsonEvent);
-            }
-            "ResetTor" -> {
-                Cwtch.resetTor();
-            }
-            "ImportBundle" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val bundle = (call.argument("bundle") as? String) ?: "";
-                Cwtch.importBundle(profile, bundle);
-            }
-            "SetGroupAttribute" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
-                val key = (call.argument("key") as? String) ?: "";
-                val value = (call.argument("value") as? String) ?: "";
-                Cwtch.setGroupAttribute(profile, groupHandle, key, value);
-            }
-            "CreateGroup" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val server = (call.argument("server") as? String) ?: "";
-                val groupName = (call.argument("groupname") as? String) ?: "";
-                Cwtch.createGroup(profile, server, groupName);
-            }
-            "LeaveGroup" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
-                Cwtch.leaveGroup(profile, groupHandle);
-            }
-            "RejectInvite" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
-                Cwtch.rejectInvite(profile, groupHandle);
-            }
-            else -> result.notImplemented()
+                        for (workInfo in listOfWorkInfo) {
+                            if (workInfo != null) {
+                                val progress = workInfo.progress
+                                val eventType = progress.getString("EventType") ?: ""
+                                val eventData = progress.getString("Data")
+                                Log.i("MainActivity.kt", "got event $progress $eventType $eventData")
+                                try {
+                                    eventbus_chan.invokeMethod(eventType, eventData)
+                                } catch (e: Exception) {
+                                    Log.i("MainActivity.kt", "event bus exception")
+                                }
+                            } else {
+                                Log.i("MainActivity.kt", "got null workInfo")
+                            }
+                        }
+                    })
         }
     }
 

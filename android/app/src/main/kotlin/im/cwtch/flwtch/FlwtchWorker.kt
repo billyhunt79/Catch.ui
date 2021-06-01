@@ -36,18 +36,156 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                     NotificationManager
 
     override suspend fun doWork(): Result {
-        val appDir = inputData.getString(KEY_APP_DIR)
+        val method = inputData.getString(KEY_METHOD)
                 ?: return Result.failure()
-        val torPath = inputData.getString(KEY_TOR_PATH)
+        val args = inputData.getString(KEY_ARGS)
                 ?: return Result.failure()
+        Log.i("FlwtchWorker.kt", "got call $method with args $args")
         // Mark the Worker as important
         val progress = "Trying to do a Flwtch"
         setForeground(createForegroundInfo(progress))
-        download(appDir, torPath)
+        handleCwtch(method, args)
         return Result.success()
     }
 
-    private suspend fun download(appDir: String, torPath: String) {
+    private suspend fun handleCwtch(method: String, args: String) {
+        var a = JSONObject(args);
+        when (method) {
+            "Start" -> {
+                Log.i("FlwtchWorker.kt", "handleAppInfo Start")
+                val appDir = (a.get("appDir") as? String) ?: "";
+                val torPath = (a.get("torPath") as? String) ?: "tor";
+                Log.i("FlwtchWorker.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
+
+                Cwtch.startCwtch(appDir, torPath)
+
+                // infinite coroutine :)
+                while(true) {
+                    val evt = MainActivity.AppbusEvent(Cwtch.getAppBusEvent())
+                    Log.i("FlwtchWorker.kt", "got appbusEvent: " + evt)
+                    if (isStopped) {
+                        Log.i("FlwtchWorker.kt", "COROUTINEWORKER DOT ISSTOPPED TRUE OH MY")
+                    }
+                    //todo: this elides evt.EventID which may be needed at some point?
+                    val data = Data.Builder().putString("EventType", evt.EventType).putString("Data", evt.Data).build()
+                    setProgress(data)
+                    Thread.sleep(200)
+                }
+            }
+            "SelectProfile" -> {
+                val onion = (a.get("profile") as? String) ?: "";
+                Cwtch.selectProfile(onion)
+            }
+            "CreateProfile" -> {
+                val nick = (a.get("nick") as? String) ?: "";
+                val pass = (a.get("pass") as? String) ?: "";
+                Cwtch.createProfile(nick, pass)
+            }
+            "LoadProfiles" -> {
+                val pass = (a.get("pass") as? String) ?: "";
+                Cwtch.loadProfiles(pass)
+            }
+            "GetProfiles" -> Result.success(Data.Builder().putString("result", Cwtch.getProfiles()).build())
+            // "ACNEvents" -> result.success(Cwtch.acnEvents())
+            "ContactEvents" -> Result.success(Data.Builder().putString("result", Cwtch.contactEvents()).build())
+            "NumMessages" -> {
+                val profile = (a.get("profile") as? String) ?: "";
+                val handle = (a.get("contact") as? String) ?: "";
+                Result.success(Data.Builder().putLong("result", Cwtch.numMessages(profile, handle)).build())
+            }
+            "GetMessage" -> {
+                //Log.i("MainActivivity.kt", (a.get("index")));
+
+//                var args : HashMap<String, dynamic> = a.gets();
+//                Log.i("FlwtchWorker.kt", args);
+
+
+                val profile = (a.get("profile") as? String) ?: "";
+                val handle = (a.get("contact") as? String) ?: "";
+                val indexI = a.getInt("index") ?: 0;
+                Log.i("FlwtchWorker.kt", "indexI = " + indexI)
+                Result.success(Data.Builder().putString("result", Cwtch.getMessage(profile, handle, indexI.toLong())).build())
+            }
+            "GetMessages" -> {
+                val profile = (a.get("profile") as? String) ?: "";
+                val handle = (a.get("contact") as? String) ?: "";
+                val start = (a.get("start") as? Long) ?: 0;
+                val end = (a.get("end") as? Long) ?: 0;
+                Result.success(Data.Builder().putString("result", Cwtch.getMessages(profile, handle, start, end)).build())
+            }
+            "AcceptContact" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val handle = (a.get("handle") as? String) ?: "";
+                Cwtch.acceptContact(profile, handle);
+            }
+            "BlockContact" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val handle = (a.get("handle") as? String) ?: "";
+                Cwtch.blockContact(profile, handle);
+            }
+            "DebugResetContact" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val handle = (a.get("handle") as? String) ?: "";
+                Cwtch.debugResetContact(profile, handle);
+            }
+            "SendMessage" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val handle = (a.get("handle") as? String) ?: "";
+                val message = (a.get("message") as? String) ?: "";
+                Cwtch.sendMessage(profile, handle, message);
+            }
+            "SendInvitation" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val handle = (a.get("handle") as? String) ?: "";
+                val target = (a.get("target") as? String) ?: "";
+                Cwtch.sendInvitation(profile, handle, target);
+            }
+            "SendProfileEvent" -> {
+                val onion = (a.get("onion") as? String) ?: "";
+                val jsonEvent = (a.get("jsonEvent") as? String) ?: "";
+                Cwtch.sendProfileEvent(onion, jsonEvent);
+            }
+            "SendAppEvent" -> {
+                val jsonEvent = (a.get("jsonEvent") as? String) ?: "";
+                Cwtch.sendAppEvent(jsonEvent);
+            }
+            "ResetTor" -> {
+                Cwtch.resetTor();
+            }
+            "ImportBundle" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val bundle = (a.get("bundle") as? String) ?: "";
+                Cwtch.importBundle(profile, bundle);
+            }
+            "SetGroupAttribute" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val groupHandle = (a.get("groupHandle") as? String) ?: "";
+                val key = (a.get("key") as? String) ?: "";
+                val value = (a.get("value") as? String) ?: "";
+                Cwtch.setGroupAttribute(profile, groupHandle, key, value);
+            }
+            "CreateGroup" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val server = (a.get("server") as? String) ?: "";
+                val groupName = (a.get("groupname") as? String) ?: "";
+                Cwtch.createGroup(profile, server, groupName);
+            }
+            "LeaveGroup" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val groupHandle = (a.get("groupHandle") as? String) ?: "";
+                Log.i("FlwtchWorker.kt", "LeaveGroup: need to recompile aar and uncomment this line")//todo
+                //Cwtch.leaveGroup(profile, groupHandle);
+            }
+            "RejectInvite" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val groupHandle = (a.get("groupHandle") as? String) ?: "";
+                Cwtch.rejectInvite(profile, groupHandle);
+            }
+            else -> Result.failure()
+        }
+    }
+
+    private suspend fun launchCwtch(appDir: String, torPath: String) {
         Cwtch.startCwtch(appDir, torPath)
         // seperate coroutine to poll event bus and send to dart
         //Log.i("FlwtchWorker.kt", "got event chan: " + eventbus_chan + " launching corouting...")
@@ -103,15 +241,15 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
     private fun createNotificationChannel(channelId: String, channelName: String): String{
         val chan = NotificationChannel(channelId,
                 channelName, NotificationManager.IMPORTANCE_NONE)
-        chan.lightColor = Color.BLUE
+        chan.lightColor = Color.MAGENTA
         chan.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
         notificationManager.createNotificationChannel(chan)
         return channelId
     }
 
     companion object {
-        const val KEY_APP_DIR = "KEY_APP_DIR"
-        const val KEY_TOR_PATH = "KEY_TOR_PATH"
+        const val KEY_METHOD = "KEY_METHOD"
+        const val KEY_ARGS = "KEY_ARGS"
     }
 
     class AppbusEvent(json: String) : JSONObject(json) {
