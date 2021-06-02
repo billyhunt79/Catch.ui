@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/opaque.dart';
@@ -89,7 +90,8 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                                   Provider.of<FlwtchState>(context).columns = [1];
                                 }
                               },
-                              items: ["Single", "Double (1:2)", "Double (1:4)"].map<DropdownMenuItem<String>>((String value) {
+                              // TODO: Only allow in landscape?
+                              items: (Platform.isAndroid ? ["Single"] : ["Single", "Double (1:2)", "Double (1:4)"]).map<DropdownMenuItem<String>>((String value) {
                                 return DropdownMenuItem<String>(
                                   value: value,
                                   child: Text(value),

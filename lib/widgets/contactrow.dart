@@ -132,6 +132,6 @@ class _ContactRowState extends State<ContactRow> {
       return DateFormat.yMd().format(date.toLocal());
     }
     // Otherwise just state the time.
-    return DateFormat.Hms().format(date.toLocal());
+    return DateFormat.Hm().format(date.toLocal());
   }
 }

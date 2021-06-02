@@ -5,6 +5,7 @@ import '../model.dart';
 import 'package:intl/intl.dart';
 
 import '../settings.dart';
+import 'messagebubbledecorations.dart';
 
 class MessageBubble extends StatefulWidget {
   @override
@@ -51,28 +52,7 @@ class MessageBubbleState extends State<MessageBubble> {
       textWidthBasis: TextWidthBasis.longestLine,
     );
 
-    var wdgDecorations = Center(
-        widthFactor: 1.0,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(prettyDate,
-                style: TextStyle(
-                  fontSize: 9.0,
-                  color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
-                ),
-                textAlign: fromMe ? TextAlign.right : TextAlign.left),
-            !fromMe
-                ? SizedBox(width: 1, height: 1)
-                : Padding(
-                    padding: EdgeInsets.all(1.0),
-                    child: Provider.of<MessageState>(context).ackd == true
-                        ? Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 16)
-                        : (Provider.of<MessageState>(context).error == true
-                            ? Icon(Icons.error_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 16)
-                            : Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor(), size: 16)))
-          ],
-        ));
+    var wdgDecorations = MessageBubbleDecoration(ackd: Provider.of<MessageState>(context).ackd, errored: Provider.of<MessageState>(context).error, fromMe: fromMe, prettyDate: prettyDate);
 
     var error = Provider.of<MessageState>(context).error;
 
