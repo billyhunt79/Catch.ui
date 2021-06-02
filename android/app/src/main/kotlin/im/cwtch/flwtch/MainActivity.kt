@@ -24,6 +24,7 @@ import io.flutter.plugin.common.EventChannel
 import kotlin.concurrent.thread
 
 import org.json.JSONObject
+import java.io.File
 
 class MainActivity: FlutterActivity() {
 
@@ -60,6 +61,11 @@ class MainActivity: FlutterActivity() {
         val ainfo = this.applicationContext.packageManager.getApplicationInfo(
                 "im.cwtch.flwtch", // Must be app name
                 PackageManager.GET_SHARED_LIBRARY_FILES)
+        Log.i("MainActivity.kt", ainfo.nativeLibraryDir + ":")
+        File(ainfo.nativeLibraryDir).walkTopDown().forEach { Log.i("MainActivity.kt", "getNativeLibDir explore: " + it) }
+        val androidBaseDir = "/data/data/im.cwtch.flwtch/"
+        Log.i("MainActivity.kt", androidBaseDir + ":")
+        File(androidBaseDir).walkTopDown().forEach { Log.i("MainActivity.kt", "baseDirGuess explore: " + it) }
         return ainfo.nativeLibraryDir
     }
 
