@@ -26,6 +26,7 @@ import io.flutter.plugin.common.EventChannel
 import kotlin.concurrent.thread
 
 import org.json.JSONObject
+import java.io.File
 
 class MainActivity: FlutterActivity() {
 
@@ -60,6 +61,7 @@ class MainActivity: FlutterActivity() {
         val ainfo = this.applicationContext.packageManager.getApplicationInfo(
                 "im.cwtch.flwtch", // Must be app name
                 PackageManager.GET_SHARED_LIBRARY_FILES)
+
         return ainfo.nativeLibraryDir
     }
 

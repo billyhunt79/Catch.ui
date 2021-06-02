@@ -46,11 +46,10 @@ class _MessageViewState extends State<MessageView> {
           appBar: AppBar(
             title: Text(Provider.of<ContactInfoState>(context).nickname),
             actions: [
-              IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),
-              IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
-              IconButton(icon: Icon(Icons.push_pin), onPressed: _pushContactSettings),
-              IconButton(icon: Icon(Icons.settings), onPressed: _pushContactSettings),
-              IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _debugResetContact),
+              //IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),
+              //IconButton(icon: Icon(Icons.list), onPressed: _pushContactSettings),
+              //IconButton(icon: Icon(Icons.push_pin), onPressed: _pushContactSettings),
+              IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.conversationSettings, onPressed: _pushContactSettings),
             ],
           ),
           body: Padding(padding: EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 108.0), child: MessageList()),
