@@ -61,12 +61,6 @@ class MainActivity: FlutterActivity() {
         val ainfo = this.applicationContext.packageManager.getApplicationInfo(
                 "im.cwtch.flwtch", // Must be app name
                 PackageManager.GET_SHARED_LIBRARY_FILES)
-        Log.i("MainActivity.kt", ainfo.nativeLibraryDir + ":")
-        File(ainfo.nativeLibraryDir).walkTopDown().forEach { Log.i("MainActivity.kt", "getNativeLibDir explore: " + it) }
-
-        val nativeLibDir = ainfo.nativeLibraryDir.substring(0, ainfo.nativeLibraryDir.length - 10)
-        Log.i("MainActivity.kt", nativeLibDir + ":")
-        File(nativeLibDir).walkTopDown().forEach { Log.i("MainActivity.kt", "getNativeLibDirFull explore: " + it) }
 
         return ainfo.nativeLibraryDir
     }
