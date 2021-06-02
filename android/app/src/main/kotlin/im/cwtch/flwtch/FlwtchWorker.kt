@@ -7,25 +7,17 @@ import android.content.Context
 import android.graphics.Color
 import android.os.Build
 import android.util.Log
-
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
-import androidx.work.CoroutineWorker
-import androidx.work.Data
-import androidx.work.ForegroundInfo
-import androidx.work.WorkerParameters
-import androidx.work.WorkManager
-
+import androidx.work.*
+import cwtch.Cwtch
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-
 import org.json.JSONObject
 
-import cwtch.Cwtch
 
 class FlwtchWorker(context: Context, parameters: WorkerParameters) :
         CoroutineWorker(context, parameters) {
@@ -67,7 +59,11 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                         Log.i("FlwtchWorker.kt", "COROUTINEWORKER DOT ISSTOPPED TRUE OH MY")
                     }
                     //todo: this elides evt.EventID which may be needed at some point?
-                    val data = Data.Builder().putString("EventType", evt.EventType).putString("Data", evt.Data).build()
+                    val data = Data.Builder()
+                            .putString("EventType", evt.EventType)
+                            .putString("Data", evt.Data)
+                            .putString("EventID", evt.EventID)
+                            .build()
                     setProgress(data)
                     Thread.sleep(200)
                 }

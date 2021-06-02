@@ -77,7 +77,7 @@ class MainActivity: FlutterActivity() {
             WorkManager.getInstance(applicationContext)
                     // requestId is the WorkRequest id
                     .getWorkInfosByTagLiveData("cwtchEventBus")
-                    .observeForever(Observer<List<WorkInfo>> { listOfWorkInfo ->
+                    .observe(this, Observer<List<WorkInfo>> { listOfWorkInfo ->
                         if (listOfWorkInfo.isNullOrEmpty()) {
                             return@Observer
                         }
@@ -87,9 +87,12 @@ class MainActivity: FlutterActivity() {
                                 val progress = workInfo.progress
                                 val eventType = progress.getString("EventType") ?: ""
                                 val eventData = progress.getString("Data")
-                                Log.i("MainActivity.kt", "got event $progress $eventType $eventData")
+                                val output = progress.keyValueMap.toString()
                                 try {
-                                    eventbus_chan.invokeMethod(eventType, eventData)
+                                    if (eventType != "") {
+                                        Log.i("MainActivity.kt", "got event $output $eventType $eventData")
+                                        eventbus_chan.invokeMethod(eventType, eventData)
+                                    }
                                 } catch (e: Exception) {
                                     Log.i("MainActivity.kt", "event bus exception")
                                 }

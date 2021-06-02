@@ -111,4 +111,9 @@ dependencies {
 
     // optional - Multiprocess support
     implementation "androidx.work:work-multiprocess:2.5.0"
+
+    // end of workmanager deps
+
+    // ipc
+    implementation "io.reactivex:rxkotlin:1.x.y"
 }
