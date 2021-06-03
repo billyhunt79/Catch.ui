@@ -99,6 +99,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 ),
                                 CwtchTextField(
                                   controller: ctrlrNick,
+                                  autofocus: true,
                                   labelText: AppLocalizations.of(context)!.yourDisplayName,
                                   validator: (value) {
                                     if (value.isEmpty) {
@@ -167,7 +168,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                           height: 20,
                                         ),
                                       ])),
-                                  CwtchLabel(label: AppLocalizations.of(context)!.password1Label),
+                                  CwtchLabel(label: AppLocalizations.of(context)!.newPassword),
                                   SizedBox(
                                     height: 20,
                                   ),

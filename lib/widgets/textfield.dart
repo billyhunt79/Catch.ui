@@ -7,11 +7,12 @@ doNothing(String x) {}
 // Provides a styled Text Field for use in Form Widgets.
 // Callers must provide a text controller, label helper text and a validator.
 class CwtchTextField extends StatefulWidget {
-  CwtchTextField({required this.controller, required this.labelText, this.validator = null, this.onChanged = doNothing});
+  CwtchTextField({required this.controller, required this.labelText, this.validator = null, this.autofocus=false, this.onChanged = doNothing});
   final TextEditingController controller;
   final String labelText;
   final FormFieldValidator? validator;
   final Function(String) onChanged;
+  final bool autofocus;
 
   @override
   _CwtchTextFieldState createState() => _CwtchTextFieldState();
@@ -25,6 +26,7 @@ class _CwtchTextFieldState extends State<CwtchTextField> {
         controller: widget.controller,
         validator: widget.validator,
         onChanged: widget.onChanged,
+        autofocus: widget.autofocus,
         decoration: InputDecoration(
             labelText: widget.labelText,
             labelStyle: TextStyle(color: theme.current().mainTextColor(), backgroundColor: theme.current().textfieldBackgroundColor()),
