@@ -1,3 +1,4 @@
+import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../settings.dart';
@@ -5,7 +6,7 @@ import '../settings.dart';
 // Provides a styled Password Input Field for use in Form Widgets.
 // Callers must provide a text controller, label helper text and a validator.
 class CwtchPasswordField extends StatefulWidget {
-  CwtchPasswordField({required this.controller, required this.validator, this.action, this.autofocus = true});
+  CwtchPasswordField({required this.controller, required this.validator, this.action, this.autofocus = false});
   final TextEditingController controller;
   final FormFieldValidator validator;
   final Function(String)? action;
@@ -43,7 +44,7 @@ class _CwtchTextFieldState extends State<CwtchPasswordField> {
                 obscureText = !obscureText;
               });
             },
-            icon: Icon((obscureText ? Icons.remove_red_eye : Icons.remove_red_eye_outlined), semanticLabel: label),
+            icon: Icon((obscureText ? CwtchIcons.eye_closed : CwtchIcons.eye_open), semanticLabel: label),
             tooltip: label,
             color: theme.current().mainTextColor(),
             highlightColor: theme.current().defaultButtonColor(),

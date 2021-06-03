@@ -133,7 +133,6 @@ class InvitationBubbleState extends State<InvitationBubble> {
         child: Row(children: [
           SelectableText(
             chrome,
-            key: Key(myKey),
             focusNode: _focus,
             style: TextStyle(
               color: Provider.of<Settings>(context).theme.messageFromMeTextColor(),
@@ -161,7 +160,6 @@ class InvitationBubbleState extends State<InvitationBubble> {
         child: Row(children: [
           SelectableText(
             chrome,
-            key: Key(myKey),
             focusNode: _focus,
             style: TextStyle(
               color: Provider.of<Settings>(context).theme.messageFromOtherTextColor(),
