@@ -2,7 +2,16 @@
 // Microsoft Visual C++ generated include file.
 // Used by Runner.rc
 //
-#define IDI_APP_ICON                    101
+#define IDI_APP_ICON_LG                    101
+#define IDI_APP_ICON_SM                    102
+
+#define IDI_APP_ICON_256                   103
+#define IDI_APP_ICON_128                   104
+#define IDI_APP_ICON_64                    105
+#define IDI_APP_ICON_48                    106
+#define IDI_APP_ICON_32                    107
+#define IDI_APP_ICON_16                    108
+
 
 // Next default values for new objects
 //
