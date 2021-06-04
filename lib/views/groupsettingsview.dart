@@ -141,7 +141,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                   onPressed: () {
                                     showAlertDialog(context);
                                   },
-                                  icon: Icon(CwtchIcons.delete_24px),
+                                  icon: Icon(CwtchIcons.leave_group),
                                   label: Text(AppLocalizations.of(context)!.leaveGroup),
                                 ))
                           ])
