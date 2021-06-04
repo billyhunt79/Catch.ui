@@ -15,17 +15,25 @@ class _MessageListState extends State<MessageList> {
 
   @override
   Widget build(BuildContext outerContext) {
+    bool showEphemeralWarning = (Provider.of<ContactInfoState>(context).isGroup == false && Provider.of<ContactInfoState>(context).savePeerHistory != "SaveHistory");
+    bool showOfflineWarning = Provider.of<ContactInfoState>(context).isOnline() == false;
+    bool showMessageWarning = showEphemeralWarning || showOfflineWarning;
     return RepaintBoundary(
         child: Container(
             child: Column(children: [
       Visibility(
-          visible: Provider.of<ContactInfoState>(context).isOnline() == false || Provider.of<ContactInfoState>(context).savePeerHistory != "SaveHistory",
+          visible: showMessageWarning,
           child: Container(
             padding: EdgeInsets.all(5.0),
             color: Provider.of<Settings>(context).theme.defaultButtonActiveColor(),
-            child: Provider.of<ContactInfoState>(context).isOnline() == false
+            child: showOfflineWarning
                 ? Text(Provider.of<ContactInfoState>(context).isGroup ? AppLocalizations.of(context)!.serverConnectivityDisconnected : AppLocalizations.of(context)!.peerOfflineMessage)
-                : (Provider.of<ContactInfoState>(context).savePeerHistory != "SaveHistory" ? Text(AppLocalizations.of(context)!.chatHistoryDefault) : Text("")),
+                // Only show the ephemeral status for peer conversations, not for groups...
+                : (showEphemeralWarning
+                    ? Text(AppLocalizations.of(context)!.chatHistoryDefault)
+                    :
+                    // We are not allowed to put null here, so put an empty text widge
+                    Text("")),
           )),
       Expanded(
           child: Scrollbar(

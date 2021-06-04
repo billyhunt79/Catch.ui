@@ -190,6 +190,7 @@ class CwtchNotifier {
           ServerInfoState? serverInfoState = profileCN.getProfile(data["ProfileOnion"])?.serverList.getServer(groupInvite["ServerHost"]);
           if (serverInfoState != null) {
             status = serverInfoState.status;
+            print("Found Server Status in Cache $status");
           }
 
           if (profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(groupInvite["GroupID"]) == null) {
@@ -207,6 +208,7 @@ class CwtchNotifier {
         break;
       case "AcceptGroupInvite":
         print("accept group invite: $data");
+
         profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(data["GroupID"])!.isInvitation = false;
         profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
         break;
