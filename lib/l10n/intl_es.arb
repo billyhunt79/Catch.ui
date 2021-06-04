@@ -17,6 +17,7 @@
   "builddate": "Basado en: %2",
   "bulletinsBtn": "Boletines",
   "chatBtn": "Chat",
+  "chatHistoryDefault": "",
   "contactAlreadyExists": "",
   "conversationSettings": "",
   "copiedClipboardNotification": "Copiado al portapapeles",

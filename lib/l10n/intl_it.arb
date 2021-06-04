@@ -17,6 +17,7 @@
   "builddate": "Costruito il: %2",
   "bulletinsBtn": "Bollettini",
   "chatBtn": "Chat",
+  "chatHistoryDefault": "",
   "contactAlreadyExists": "",
   "conversationSettings": "",
   "copiedClipboardNotification": "Copiato negli Appunti",
