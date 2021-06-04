@@ -207,6 +207,7 @@ class CwtchNotifier {
         break;
       case "AcceptGroupInvite":
         print("accept group invite: $data");
+
         profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(data["GroupID"])!.isInvitation = false;
         profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
         break;
