@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../model.dart';
 import '../settings.dart';
 import 'messagerow.dart';
@@ -17,10 +17,21 @@ class _MessageListState extends State<MessageList> {
   Widget build(BuildContext outerContext) {
     return RepaintBoundary(
         child: Container(
-            child: Scrollbar(
-                isAlwaysShown: true,
-                controller: ctrlr1,
-                child: Container(
+            child: Column(children: [
+      Visibility(
+          visible: Provider.of<ContactInfoState>(context).isOnline() == false || Provider.of<ContactInfoState>(context).savePeerHistory != "SaveHistory",
+          child: Container(
+            padding: EdgeInsets.all(5.0),
+            color: Provider.of<Settings>(context).theme.defaultButtonActiveColor(),
+            child: Provider.of<ContactInfoState>(context).isOnline() == false
+                ? Text(Provider.of<ContactInfoState>(context).isGroup ? AppLocalizations.of(context)!.serverConnectivityDisconnected : AppLocalizations.of(context)!.peerOfflineMessage)
+                : (Provider.of<ContactInfoState>(context).savePeerHistory != "SaveHistory" ? Text(AppLocalizations.of(context)!.chatHistoryDefault) : Text("")),
+          )),
+      Expanded(
+          child: Scrollbar(
+              isAlwaysShown: true,
+              controller: ctrlr1,
+              child: Container(
                   // Only show broken heart is the contact is offline...
                   decoration: BoxDecoration(
                       image: Provider.of<ContactInfoState>(outerContext).isOnline()
@@ -51,7 +62,7 @@ class _MessageListState extends State<MessageList> {
                             return RepaintBoundary(child: MessageRow(key: Provider.of<ContactInfoState>(bcontext).getMessageKey(idx)));
                           });
                     },
-                  ),
-                ))));
+                  ))))
+    ])));
   }
 }

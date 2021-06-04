@@ -17,6 +17,7 @@
   "builddate": "Built on: %2",
   "bulletinsBtn": "Bulletins",
   "chatBtn": "Chat",
+  "chatHistoryDefault": "This conversation will be deleted when Cwtch is closed! Message history can be enabled per-conversation via the Settings menu in the upper right.",
   "contactAlreadyExists": "Contact Already Exists",
   "conversationSettings": "Conversation Settings",
   "copiedClipboardNotification": "Copied to clipboard",
