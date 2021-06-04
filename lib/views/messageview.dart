@@ -138,7 +138,7 @@ class _MessageViewState extends State<MessageView> {
                       focusedBorder: InputBorder.none,
                       enabled: true,
                       prefixIcon: IconButton(
-                          icon: Icon(Icons.insert_invitation, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
+                          icon: Icon(CwtchIcons.send_invite, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
                           tooltip: "Send a contact or group invite",
                           onPressed: () => _modalSendInvitation(context)),
                       suffixIcon: IconButton(
