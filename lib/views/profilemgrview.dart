@@ -59,10 +59,13 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                 Expanded(child: Text(AppLocalizations.of(context)!.titleManageProfiles, style: TextStyle(color: settings.current().mainTextColor())))
               ]),
               actions: [
-                IconButton(icon: TorIcon(), onPressed: _pushTorStatus, tooltip: Provider.of<TorStatus>(context).progress == 100
-                    ? AppLocalizations.of(context)!.networkStatusOnline
-                    : (Provider.of<TorStatus>(context).progress == 0 ? AppLocalizations.of(context)!.networkStatusDisconnected : AppLocalizations.of(context)!.networkStatusAttemptingTor),
-                    ),
+                IconButton(
+                  icon: TorIcon(),
+                  onPressed: _pushTorStatus,
+                  tooltip: Provider.of<TorStatus>(context).progress == 100
+                      ? AppLocalizations.of(context)!.networkStatusOnline
+                      : (Provider.of<TorStatus>(context).progress == 0 ? AppLocalizations.of(context)!.networkStatusDisconnected : AppLocalizations.of(context)!.networkStatusAttemptingTor),
+                ),
                 IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
                 IconButton(
                   icon: Icon(CwtchIcons.lock_open_24px),

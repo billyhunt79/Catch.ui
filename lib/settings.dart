@@ -16,7 +16,8 @@ class Settings extends ChangeNotifier {
   Locale locale;
   late PackageInfo packageInfo;
   OpaqueThemeType theme;
-  late bool experimentsEnabled;
+  // explicitly set experiments to false until told otherwise...
+  bool experimentsEnabled = false;
   HashMap<String, bool> experiments = HashMap.identity();
 
   late bool blockUnknownConnections;
@@ -36,6 +37,18 @@ class Settings extends ChangeNotifier {
   /// Get access to the current theme.
   OpaqueThemeType current() {
     return theme;
+  }
+
+  /// isExperimentEnabled can be used to safely check whether a particular
+  /// experiment is enabled
+  bool isExperimentEnabled(String experiment) {
+    if (this.experimentsEnabled) {
+      if (this.experiments.containsKey(experiment)) {
+        // We now know it cannot be null...
+        return this.experiments[experiment]! == true;
+      }
+    }
+    return false;
   }
 
   /// Called by the event bus. When new settings are loaded from a file the JSON will

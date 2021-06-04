@@ -142,7 +142,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                               SwitchListTile(
                                 title: Text(AppLocalizations.of(context)!.enableGroups, style: TextStyle(color: settings.current().mainTextColor())),
                                 subtitle: Text(AppLocalizations.of(context)!.descriptionExperimentsGroups),
-                                value: settings.experiments.containsKey(TapirGroupsExperiment) && settings.experiments[TapirGroupsExperiment]!,
+                                value: settings.isExperimentEnabled(TapirGroupsExperiment),
                                 onChanged: (bool value) {
                                   if (value) {
                                     settings.enableExperiment(TapirGroupsExperiment);

@@ -11,7 +11,7 @@
 ///      fonts:
 ///       - asset: assets/fonts/CwtchIcons.ttf
 ///
-/// 
+///
 ///
 import 'package:flutter/widgets.dart';
 
