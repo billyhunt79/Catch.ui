@@ -1,7 +1,6 @@
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
 
-
 final Color malformedColor = Color(0xFFE85DA1);
 
 // MalformedBubble is displayed in the case of a malformed message
@@ -38,7 +37,7 @@ class MalformedBubbleState extends State<MalformedBubble> {
                                 padding: EdgeInsets.all(4),
                                 child: Icon(
                                   CwtchIcons.favorite_black_24dp_broken,
-                                  size:  24,
+                                  size: 24,
                                 ))),
                         Center(
                             widthFactor: 1.0,

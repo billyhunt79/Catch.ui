@@ -480,9 +480,9 @@ class MessageState extends ChangeNotifier {
           this.error = true;
         }
       } catch (e) {
-          this._overlay = -1;
-          this.loaded = true;
-          this.malformed = true;
+        this._overlay = -1;
+        this.loaded = true;
+        this.malformed = true;
       }
     });
   }
