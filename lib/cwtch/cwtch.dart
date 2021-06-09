@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 abstract class Cwtch {
   // ignore: non_constant_identifier_names
   Future<void> Start();
@@ -37,6 +39,8 @@ abstract class Cwtch {
   Future<dynamic> NumMessages(String profile, String handle);
   // ignore: non_constant_identifier_names
   Future<dynamic> GetMessage(String profile, String handle, int index);
+  // ignore: non_constant_identifier_names
+  void UpdateMessageFlags(String profile, String handle, int index, int flags);
   // ignore: non_constant_identifier_names
   Future<dynamic> GetMessages(String profile, String handle, int start, int end);
   // ignore: non_constant_identifier_names

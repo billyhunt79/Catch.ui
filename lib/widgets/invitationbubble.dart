@@ -22,15 +22,17 @@ class InvitationBubble extends StatefulWidget {
 
 class InvitationBubbleState extends State<InvitationBubble> {
   bool rejected = false;
+  bool isAccepted = false;
   FocusNode _focus = FocusNode();
 
   @override
   Widget build(BuildContext context) {
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
     var isGroup = Provider.of<MessageState>(context).overlay == 101;
-    var isAccepted = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).inviteTarget) != null;
+    isAccepted = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).inviteTarget) != null;
     var prettyDate = "";
     var borderRadiousEh = 15.0;
+    rejected = Provider.of<MessageState>(context).flags & 0x01 == 0x01;
     var myKey = Provider.of<MessageState>(context).profileOnion + "::" + Provider.of<MessageState>(context).contactHandle + "::" + Provider.of<MessageState>(context).messageIndex.toString();
 
     if (Provider.of<MessageState>(context).timestamp != null) {
@@ -53,8 +55,6 @@ class InvitationBubbleState extends State<InvitationBubble> {
         widthFactor: 1,
         child: SelectableText(senderDisplayStr + '\u202F',
             style: TextStyle(fontSize: 9.0, color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor() : Provider.of<Settings>(context).theme.messageFromOtherTextColor())));
-
-    // todo: translations
 
     // If we receive an invite for ourselves, treat it as a bug. The UI no longer allows this so it could have only come from
     // some kind of malfeasance.
@@ -120,22 +120,21 @@ class InvitationBubbleState extends State<InvitationBubble> {
   }
 
   void _btnReject() {
-    //todo: how should we track inline invite rejections?
-    setState(() => this.rejected = true);
+    setState(() {
+      var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
+      var contact = Provider.of<ContactInfoState>(context, listen: false).onion;
+      var idx = Provider.of<MessageState>(context, listen: false).messageIndex;
+      Provider.of<FlwtchState>(context, listen: false).cwtch.UpdateMessageFlags(profileOnion, contact, idx, Provider.of<MessageState>(context, listen: false).flags | 0x01);
+      Provider.of<MessageState>(context).flags |= 0x01;
+    });
   }
 
   void _btnAccept() {
-    var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
-    if (Provider.of<MessageState>(context, listen: false).overlay == 100) {
-      final setPeerAttribute = {
-        "EventType": "AddContact",
-        "Data": {"ImportString": Provider.of<MessageState>(context, listen: false).message},
-      };
-      final setPeerAttributeJson = jsonEncode(setPeerAttribute);
-      Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
-    } else {
+    setState(() {
+      var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
       Provider.of<FlwtchState>(context, listen: false).cwtch.ImportBundle(profileOnion, Provider.of<MessageState>(context, listen: false).message);
-    }
+      isAccepted = true;
+    });
   }
 
   // Construct an invite chrome for the sender

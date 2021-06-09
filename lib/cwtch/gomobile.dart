@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:cwtch/config.dart';
@@ -186,5 +187,11 @@ class CwtchGomobile implements Cwtch {
   // ignore: non_constant_identifier_names
   void LeaveGroup(String profileOnion, String groupHandle) {
     cwtchPlatform.invokeMethod("LeaveGroup", {"ProfileOnion": profileOnion, "handle": groupHandle});
+  }
+
+  @override
+  void UpdateMessageFlags(String profile, String handle, int index, int flags) {
+    print("gomobile.dart UpdateMessageFlags " + index.toString());
+    cwtchPlatform.invokeMethod("UpdateMessageFlags", {"profile": profile, "contact": handle, "index": index, "flags": flags});
   }
 }
