@@ -1,6 +1,4 @@
 import 'dart:convert';
-import 'dart:ffi';
-import 'dart:io';
 
 import 'package:cwtch/config.dart';
 import 'package:flutter/services.dart';

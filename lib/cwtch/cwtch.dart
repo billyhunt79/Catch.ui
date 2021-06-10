@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 abstract class Cwtch {
   // ignore: non_constant_identifier_names
   Future<void> Start();
