@@ -129,6 +129,13 @@ class MainActivity: FlutterActivity() {
                 val end = (call.argument("end") as? Long) ?: 0;
                 result.success(Cwtch.getMessages(profile, handle, start, end))
             }
+            "UpdateMessageFlags" -> {
+                val profile = (call.argument("profile") as? String) ?: "";
+                val handle = (call.argument("contact") as? String) ?: "";
+                val midx = (call.argument("midx") as? Long) ?: 0;
+                val flags = (call.argument("flags") as? Long) ?: 0;
+                Cwtch.updateMessageFlags(profile, handle, midx, flags);
+            }
             "AcceptContact" -> {
                 val profile = (call.argument("ProfileOnion") as? String) ?: "";
                 val handle = (call.argument("handle") as? String) ?: "";

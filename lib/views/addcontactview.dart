@@ -119,7 +119,11 @@ class _AddContactViewState extends State<AddContactView> {
               CwtchButtonTextField(
                 controller: ctrlrOnion,
                 onPressed: _copyOnion,
-                icon: Icon(CwtchIcons.copy_address),
+                readonly: true,
+                icon: Icon(
+                  CwtchIcons.address_copy_2,
+                  size: 32,
+                ),
                 tooltip: AppLocalizations.of(context)!.copyBtn,
               ),
               SizedBox(

@@ -183,7 +183,7 @@ class ProfileInfoState extends ChangeNotifier {
 
   // Parse out the server list json into our server info state struct...
   void replaceServers(String serversJson) {
-    if (serversJson != null && serversJson != "" && serversJson != "null") {
+    if (serversJson != "" && serversJson != "null") {
       print("got servers $serversJson");
       List<dynamic> servers = jsonDecode(serversJson);
       this._servers.replace(servers.map((server) {
@@ -382,6 +382,7 @@ class MessageState extends ChangeNotifier {
   late String _inviteNick;
   late DateTime _timestamp;
   late String _senderOnion;
+  late int _flags;
   String? _senderImage;
   late String _signature = "";
   late bool _ackd = false;
@@ -402,6 +403,12 @@ class MessageState extends ChangeNotifier {
   get message => this._message;
   get overlay => this._overlay;
   get timestamp => this._timestamp;
+  int get flags => this._flags;
+  set flags(int newVal) {
+    this._flags = newVal;
+    notifyListeners();
+  }
+
   bool get ackd => this._ackd;
   bool get error => this._error;
   bool get malformed => this._malformed;
@@ -450,6 +457,7 @@ class MessageState extends ChangeNotifier {
         this._timestamp = DateTime.tryParse(messageWrapper['Timestamp'])!;
         this._senderOnion = messageWrapper['PeerID'];
         this._senderImage = messageWrapper['ContactImage'];
+        this._flags = int.parse(messageWrapper['Flags'].toString(), radix: 2);
 
         // If this is a group, store the signature
         if (contactHandle.length == 32) {
