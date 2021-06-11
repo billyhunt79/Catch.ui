@@ -27,6 +27,7 @@ subprojects {
     project.evaluationDependsOn(':app')
 }
 
+//removed due to gradle namespace conflicts that are beyond erinn's mere mortal understanding
 //task clean(type: Delete) {
 //    delete rootProject.buildDir
 //}

@@ -67,7 +67,6 @@ class MainActivity: FlutterActivity() {
         val profile = intent.extras!!.getString("ProfileOnion")
         val handle = intent.extras!!.getString("RemotePeer")
         val mappo = mapOf("ProfileOnion" to profile, "RemotePeer" to handle)
-        Log.i("MainActivity.kt", "onNewIntent($profile, $handle)")
         val j = JSONObject(mappo)
         methodChan!!.invokeMethod("NotificationClicked", j.toString())
     }
@@ -137,7 +136,7 @@ class MainActivity: FlutterActivity() {
                 val data: Data = Data.Builder().putString(FlwtchWorker.KEY_METHOD, call.method).putString(FlwtchWorker.KEY_ARGS, JSONObject(argmap).toString()).build()
                 // 15 minutes is the shortest interval you can request
                 val workRequest = PeriodicWorkRequestBuilder<FlwtchWorker>(15, TimeUnit.MINUTES).setInputData(data).addTag(workerTag).addTag(uniqueTag).build()
-                val workResult = WorkManager.getInstance(this).enqueueUniquePeriodicWork("req_$uniqueTag", ExistingPeriodicWorkPolicy.KEEP, workRequest)
+                WorkManager.getInstance(this).enqueueUniquePeriodicWork("req_$uniqueTag", ExistingPeriodicWorkPolicy.KEEP, workRequest)
                 return
             }
         }
@@ -145,16 +144,12 @@ class MainActivity: FlutterActivity() {
         // ...otherwise fallthru to a normal ffi method call (and return the result using the result callback)
         val data: Data = Data.Builder().putString(FlwtchWorker.KEY_METHOD, method).putString(FlwtchWorker.KEY_ARGS, JSONObject(argmap).toString()).build()
         val workRequest = OneTimeWorkRequestBuilder<FlwtchWorker>().setInputData(data).build()
-        val workResult = WorkManager.getInstance(this).enqueue(workRequest)
+        WorkManager.getInstance(this).enqueue(workRequest)
         WorkManager.getInstance(applicationContext).getWorkInfoByIdLiveData(workRequest.id).observe(
             this, Observer { workInfo ->
                 if (workInfo.state == WorkInfo.State.SUCCEEDED) {
                     val res = workInfo.outputData.keyValueMap.toString()
-                    //Log.i("MainActivity.kt", "method $method returned SUCCESS($res)")
                     result.success(workInfo.outputData.getString("result"))
-                } else {
-                    val idk = workInfo.state.toString()
-                    //Log.i("MainActivity.kt", "method $method returned $idk")
                 }
             }
         )
@@ -184,13 +179,6 @@ class MainActivity: FlutterActivity() {
         val eventBus: MethodChannel = mc
 
         override fun onReceive(context: Context, intent: Intent) {
-//            StringBuilder().apply {
-//                append("Action: ${intent.action}\n")
-//                append("URI: ${intent.toUri(Intent.URI_INTENT_SCHEME)}\n")
-//                toString().also { log ->
-//                    Log.d("MyBroadcastReceiver", log)
-//                }
-//            }
             val evtType = intent.getStringExtra("EventType") ?: ""
             val evtData = intent.getStringExtra("Data") ?: ""
             //val evtID = intent.getStringExtra("EventID") ?: ""//todo?

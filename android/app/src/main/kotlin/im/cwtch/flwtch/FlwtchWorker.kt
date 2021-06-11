@@ -19,8 +19,6 @@ import org.json.JSONObject
 
 class FlwtchWorker(context: Context, parameters: WorkerParameters) :
         CoroutineWorker(context, parameters) {
-    private val CWTCH_EVENTBUS = "test.flutter.dev/eventBus"
-
     private val notificationManager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as
                     NotificationManager
@@ -33,9 +31,8 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 ?: return Result.failure()
         val args = inputData.getString(KEY_ARGS)
                 ?: return Result.failure()
-        Log.i("FlwtchWorker.kt", "got call $method with args $args")
         // Mark the Worker as important
-        val progress = "Trying to do a Flwtch"
+        val progress = "Trying to do a Flwtch"//todo:translate
         setForeground(createForegroundInfo(progress))
         return handleCwtch(method, args)
     }
@@ -62,20 +59,8 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 // infinite coroutine :)
                 while(true) {
                     val evt = MainActivity.AppbusEvent(Cwtch.getAppBusEvent())
-                    //Log.i("FlwtchWorker.kt", "got appbusEvent: " + evt)
-                    if (isStopped) {
-                        Log.i("FlwtchWorker.kt", "COROUTINEWORKER DOT ISSTOPPED TRUE OH MY")
-                    }
-
                     if (evt.EventType == "NewMessageFromPeer") {
                         val data = JSONObject(evt.Data)
-
-//                        val appProcesses: List<ActivityManager.RunningAppProcessInfo> = (applicationContext.getSystemService(ACTIVITY_SERVICE) as ActivityManager).runningAppProcesses
-//                        for (appProcess in appProcesses) {
-//                            if (appProcess.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-//                                Log.i("Foreground App", appProcess.processName)
-//                            }
-//                        }
                         val channelId =
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                 createMessageNotificationChannel(data.getString("RemotePeer"), data.getString("RemotePeer"))
@@ -90,8 +75,7 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                         val fh = applicationContext.assets.open(key)
 
                         val clickIntent = Intent(applicationContext, MainActivity::class.java).also { intent ->
-                            intent.setAction(Intent.ACTION_RUN)//("im.cwtch.flwtch.broadcast.SERVICE_EVENT_BUS")
-                            //intent.setClassName("im.cwtch.flwtch", "MainActivity")
+                            intent.setAction(Intent.ACTION_RUN)
                             intent.putExtra("EventType", "NotificationClicked")
                             intent.putExtra("ProfileOnion", data.getString("ProfileOnion"))
                             intent.putExtra("RemotePeer", data.getString("RemotePeer"))
@@ -107,14 +91,7 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                             .build()
                         notificationManager.notify(getNotificationID(data.getString("ProfileOnion"), data.getString("RemotePeer")), newNotification)
                     }
-                    //todo: this elides evt.EventID which may be needed at some point?
-//                    val data = Data.Builder()
-//                            .putString("EventType", evt.EventType)
-//                            .putString("Data", evt.Data)
-//                            .putString("EventID", evt.EventID)
-//                            .build()
-                    //setProgress(data)//progress can only hold a single undelivered value so it's possible for observers to miss rapidfire updates
-                    //Thread.sleep(200)//this is a kludge to make it mostly-work until a proper channel is implemented
+
                     Intent().also { intent ->
                         intent.setAction("im.cwtch.flwtch.broadcast.SERVICE_EVENT_BUS")
                         intent.putExtra("EventType", evt.EventType)
@@ -149,12 +126,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 return Result.success(Data.Builder().putLong("result", Cwtch.numMessages(profile, handle)).build())
             }
             "GetMessage" -> {
-                //Log.i("MainActivivity.kt", (a.get("index")));
-
-//                var args : HashMap<String, dynamic> = a.gets();
-//                Log.i("FlwtchWorker.kt", args);
-
-
                 val profile = (a.get("profile") as? String) ?: "";
                 val handle = (a.get("contact") as? String) ?: "";
                 val indexI = a.getInt("index") ?: 0;
