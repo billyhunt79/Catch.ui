@@ -1,6 +1,8 @@
 abstract class Cwtch {
   // ignore: non_constant_identifier_names
-  Future<void> Start();
+  Future<dynamic> Start();
+  // ignore: non_constant_identifier_names
+  Future<void> ReconnectCwtchForeground();
 
   // ignore: non_constant_identifier_names
   void SelectProfile(String onion);

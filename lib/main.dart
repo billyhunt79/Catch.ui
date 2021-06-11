@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:cwtch/notification_manager.dart';
+import 'package:cwtch/views/messageview.dart';
 import 'package:cwtch/widgets/rightshiftfixer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:cwtch/cwtch/ffi.dart';
@@ -8,6 +11,7 @@ import 'package:cwtch/errorHandler.dart';
 import 'package:cwtch/settings.dart';
 import 'package:cwtch/torstatus.dart';
 import 'package:cwtch/views/triplecolview.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'cwtch/cwtch.dart';
 import 'cwtch/cwtchNotifier.dart';
@@ -44,6 +48,8 @@ class FlwtchState extends State<Flwtch> {
   var columns = [1]; // default or 'single column' mode
   //var columns = [1, 1, 2];
   late ProfileListState profs;
+  final MethodChannel notificationClickChannel = MethodChannel('im.cwtch.flwtch/notificationClickHandler');
+  final GlobalKey<NavigatorState> navKey = GlobalKey<NavigatorState>();
 
   @override
   initState() {
@@ -51,6 +57,7 @@ class FlwtchState extends State<Flwtch> {
     cwtchInit = false;
 
     profs = ProfileListState();
+    notificationClickChannel.setMethodCallHandler(_externalNotificationClicked);
 
     if (Platform.isAndroid) {
       var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager());
@@ -63,10 +70,9 @@ class FlwtchState extends State<Flwtch> {
       cwtch = CwtchFfi(cwtchNotifier);
     }
 
-    cwtch.Start().then((val) {
-      setState(() {
-        cwtchInit = true;
-      });
+    cwtch.Start();
+    setState(() {
+      cwtchInit = true;
     });
   }
 
@@ -92,18 +98,37 @@ class FlwtchState extends State<Flwtch> {
         return Consumer<Settings>(
           builder: (context, settings, child) => MaterialApp(
             key: Key('app'),
+            navigatorKey: navKey,
             locale: settings.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',
             theme: mkThemeData(settings),
-            // from dan: home: cwtchInit == true ? ProfileMgrView(cwtch) : SplashView(),
-            // from erinn: home: columns.length == 3 ? TripleColumnView() : ProfileMgrView(),
             home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ShiftRightFixer(child: ProfileMgrView())) : SplashView(),
           ),
         );
       },
     );
+  }
+
+  Future<void> _externalNotificationClicked(MethodCall call) async {
+      var args = jsonDecode(call.arguments);
+      var profile = profs.getProfile(args["ProfileOnion"])!;
+      var contact = profile.contactList.getContact(args["RemotePeer"])!;
+      contact.unreadMessages = 0;
+      navKey.currentState?.push(
+        MaterialPageRoute<void>(
+          builder: (BuildContext builderContext) {
+            return MultiProvider(
+              providers: [
+                ChangeNotifierProvider.value(value: profile),
+                ChangeNotifierProvider.value(value: contact),
+              ],
+              builder: (context, child) => MessageView(),
+            );
+          },
+        ),
+      );
   }
 
   @override
