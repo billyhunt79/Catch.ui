@@ -1,3 +1,4 @@
+import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:cwtch/model.dart';
 import 'package:cwtch/widgets/buttontextfield.dart';
@@ -135,12 +136,12 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                               height: 20,
                             ),
                             Tooltip(
-                                message: AppLocalizations.of(context)!.rejectGroupBtn,
+                                message: AppLocalizations.of(context)!.leaveGroup,
                                 child: ElevatedButton.icon(
                                   onPressed: () {
                                     showAlertDialog(context);
                                   },
-                                  icon: Icon(Icons.delete),
+                                  icon: Icon(CwtchIcons.leave_group),
                                   label: Text(AppLocalizations.of(context)!.leaveGroup),
                                 ))
                           ])

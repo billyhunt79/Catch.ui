@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cwtch/errorHandler.dart';
@@ -49,8 +50,8 @@ class _AddContactViewState extends State<AddContactView> {
   Widget _buildForm() {
     ctrlrOnion.text = Provider.of<ProfileInfoState>(context).onion;
 
-    /// We display a different number of tabs dependening on the experiment setup
-    bool groupsEnabled = Provider.of<Settings>(context).experimentsEnabled && Provider.of<Settings>(context).experiments[TapirGroupsExperiment]!;
+    /// We display a different number of tabs depending on the experiment setup
+    bool groupsEnabled = Provider.of<Settings>(context).isExperimentEnabled(TapirGroupsExperiment);
     return Consumer<ErrorHandler>(builder: (context, globalErrorHandler, child) {
       return DefaultTabController(
           length: groupsEnabled ? 2 : 1,
@@ -80,7 +81,7 @@ class _AddContactViewState extends State<AddContactView> {
     return TabBar(
       tabs: [
         Tab(
-          icon: Icon(Icons.person_add_rounded),
+          icon: Icon(CwtchIcons.add_peer),
           text: AppLocalizations.of(context)!.addPeer,
         ),
       ],
@@ -92,11 +93,11 @@ class _AddContactViewState extends State<AddContactView> {
     return TabBar(
       tabs: [
         Tab(
-          icon: Icon(Icons.person_add_rounded),
+          icon: Icon(CwtchIcons.add_peer),
           text: AppLocalizations.of(context)!.tooltipAddContact,
         ),
         //Tab(icon: Icon(Icons.backup), text: AppLocalizations.of(context)!.titleManageServers),
-        Tab(icon: Icon(Icons.group), text: AppLocalizations.of(context)!.createGroup),
+        Tab(icon: Icon(CwtchIcons.add_group), text: AppLocalizations.of(context)!.createGroup),
       ],
     );
   }
@@ -118,7 +119,7 @@ class _AddContactViewState extends State<AddContactView> {
               CwtchButtonTextField(
                 controller: ctrlrOnion,
                 onPressed: _copyOnion,
-                icon: Icon(Icons.copy),
+                icon: Icon(CwtchIcons.copy_address),
                 tooltip: AppLocalizations.of(context)!.copyBtn,
               ),
               SizedBox(

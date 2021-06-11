@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../model.dart';
 import '../settings.dart';
 import 'messagerow.dart';
@@ -15,24 +16,44 @@ class _MessageListState extends State<MessageList> {
 
   @override
   Widget build(BuildContext outerContext) {
+    bool showEphemeralWarning = (Provider.of<ContactInfoState>(context).isGroup == false && Provider.of<ContactInfoState>(context).savePeerHistory != "SaveHistory");
+    bool showOfflineWarning = Provider.of<ContactInfoState>(context).isOnline() == false;
+    bool showMessageWarning = showEphemeralWarning || showOfflineWarning;
     return RepaintBoundary(
         child: Container(
-            child: Scrollbar(
-                isAlwaysShown: true,
-                controller: ctrlr1,
-                child: Container(
+            child: Column(children: [
+      Visibility(
+          visible: showMessageWarning,
+          child: Container(
+            padding: EdgeInsets.all(5.0),
+            color: Provider.of<Settings>(context).theme.defaultButtonActiveColor(),
+            child: showOfflineWarning
+                ? Text(Provider.of<ContactInfoState>(context).isGroup ? AppLocalizations.of(context)!.serverConnectivityDisconnected : AppLocalizations.of(context)!.peerOfflineMessage,
+                    textAlign: TextAlign.center)
+                // Only show the ephemeral status for peer conversations, not for groups...
+                : (showEphemeralWarning
+                    ? Text(AppLocalizations.of(context)!.chatHistoryDefault, textAlign: TextAlign.center)
+                    :
+                    // We are not allowed to put null here, so put an empty text widge
+                    Text("")),
+          )),
+      Expanded(
+          child: Scrollbar(
+              controller: ctrlr1,
+              child: Container(
                   // Only show broken heart is the contact is offline...
                   decoration: BoxDecoration(
                       image: Provider.of<ContactInfoState>(outerContext).isOnline()
                           ? null
                           : DecorationImage(
-                              fit: BoxFit.contain,
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.center,
                               image: AssetImage("assets/core/negative_heart_512px.png"),
-                              colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.mainTextColor(), BlendMode.srcIn))),
+                              colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.hilightElementTextColor(), BlendMode.srcIn))),
                   child: ListView.builder(
                     controller: ctrlr1,
                     itemCount: Provider.of<ContactInfoState>(outerContext).totalMessages,
-                    reverse: true,
+                    reverse: true, // NOTE: There seems to be a bug in flutter that corrects the mouse wheel scroll, but not the drag direction...
                     itemBuilder: (itemBuilderContext, index) {
                       var trueIndex = Provider.of<ContactInfoState>(outerContext).totalMessages - index - 1;
                       return ChangeNotifierProvider(
@@ -51,7 +72,7 @@ class _MessageListState extends State<MessageList> {
                             return RepaintBoundary(child: MessageRow(key: Provider.of<ContactInfoState>(bcontext).getMessageKey(idx)));
                           });
                     },
-                  ),
-                ))));
+                  ))))
+    ])));
   }
 }

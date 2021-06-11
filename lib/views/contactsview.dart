@@ -1,3 +1,4 @@
+import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/views/torstatusview.dart';
 import 'package:cwtch/widgets/contactrow.dart';
@@ -66,7 +67,7 @@ class _ContactsViewState extends State<ContactsView> {
         floatingActionButton: FloatingActionButton(
           onPressed: _pushAddContact,
           tooltip: AppLocalizations.of(context)!.tooltipAddContact,
-          child: const Icon(Icons.person_add_sharp),
+          child: const Icon(CwtchIcons.person_add_alt_1_24px),
         ),
         body: showSearchBar || Provider.of<ContactListState>(context).isFiltered ? _buildFilterable() : _buildContactList());
   }

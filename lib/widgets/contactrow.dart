@@ -50,7 +50,7 @@ class _ContactRowState extends State<ContactRow> {
                     ))),
             Padding(
               padding: const EdgeInsets.all(5.0),
-              child: contact.isInvitation != null && contact.isInvitation
+              child: contact.isInvitation == true
                   ? Wrap(direction: Axis.vertical, children: <Widget>[
                       IconButton(
                         padding: EdgeInsets.zero,

@@ -64,13 +64,13 @@ class ContactListState extends ChangeNotifier {
   bool get isFiltered => _filter != "";
   String get filter => _filter;
   set filter(String newVal) {
-    _filter = newVal;
+    _filter = newVal.toLowerCase();
     notifyListeners();
   }
 
   List<ContactInfoState> filteredList() {
     if (!isFiltered) return contacts;
-    return _contacts.where((ContactInfoState c) => c.onion.contains(_filter) || (c.nickname.contains(_filter))).toList();
+    return _contacts.where((ContactInfoState c) => c.onion.toLowerCase().startsWith(_filter) || (c.nickname.toLowerCase().contains(_filter))).toList();
   }
 
   void addAll(Iterable<ContactInfoState> newContacts) {
@@ -382,7 +382,7 @@ class MessageState extends ChangeNotifier {
   late String _inviteNick;
   late DateTime _timestamp;
   late String _senderOnion;
-  late String _senderImage;
+  String? _senderImage;
   late String _signature = "";
   late bool _ackd = false;
   late bool _error = false;
@@ -404,10 +404,10 @@ class MessageState extends ChangeNotifier {
   get timestamp => this._timestamp;
   bool get ackd => this._ackd;
   bool get error => this._error;
-  get malformed => this._malformed;
+  bool get malformed => this._malformed;
+  bool get loaded => this._loaded;
   get senderOnion => this._senderOnion;
   get senderImage => this._senderImage;
-  get loaded => this._loaded;
   get signature => this._signature;
   get isInvite => this.overlay == 100 || this.overlay == 101;
   get inviteTarget => this._inviteTarget;
@@ -423,6 +423,16 @@ class MessageState extends ChangeNotifier {
     notifyListeners();
   }
 
+  set malformed(bool newVal) {
+    this._malformed = newVal;
+    notifyListeners();
+  }
+
+  set loaded(bool newVal) {
+    this._loaded = newVal;
+    notifyListeners();
+  }
+
   void tryLoad(BuildContext context) {
     Provider.of<FlwtchState>(context, listen: false).cwtch.GetMessage(profileOnion, contactHandle, messageIndex).then((jsonMessage) {
       try {
@@ -430,7 +440,6 @@ class MessageState extends ChangeNotifier {
         dynamic messageWrapper = jsonDecode(jsonMessage);
         if (messageWrapper['Message'] == null || messageWrapper['Message'] == '' || messageWrapper['Message'] == '{}') {
           this._senderOnion = profileOnion;
-          //todo: remove once sent group messages are prestored
           Future.delayed(const Duration(milliseconds: 2), () {
             tryLoad(context);
           });
@@ -464,7 +473,7 @@ class MessageState extends ChangeNotifier {
           }
         }
 
-        this._loaded = true;
+        this.loaded = true;
 
         //update ackd and error last as they are changenotified
         this.ackd = messageWrapper['Acknowledged'];
@@ -472,7 +481,9 @@ class MessageState extends ChangeNotifier {
           this.error = true;
         }
       } catch (e) {
-        this._malformed = true;
+        this._overlay = -1;
+        this.loaded = true;
+        this.malformed = true;
       }
     });
   }

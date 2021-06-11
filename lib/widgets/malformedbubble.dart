@@ -1,10 +1,5 @@
-import 'dart:convert';
-import 'dart:ffi';
-
+import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
-import '../settings.dart';
 
 final Color malformedColor = Color(0xFFE85DA1);
 
@@ -40,15 +35,10 @@ class MalformedBubbleState extends State<MalformedBubble> {
                             widthFactor: 1,
                             child: Padding(
                                 padding: EdgeInsets.all(4),
-                                child: Image(
-                                    image: AssetImage("assets/core/broken_heart_24.png"),
-                                    filterQuality: FilterQuality.medium,
-                                    // We need some theme specific blending here...we might want to consider making this a theme level attribute
-                                    colorBlendMode: BlendMode.srcIn,
-                                    color: Provider.of<Settings>(context).theme.mainTextColor(),
-                                    isAntiAlias: false,
-                                    width: 32,
-                                    height: 32))),
+                                child: Icon(
+                                  CwtchIcons.favorite_black_24dp_broken,
+                                  size: 24,
+                                ))),
                         Center(
                             widthFactor: 1.0,
                             child: Column(

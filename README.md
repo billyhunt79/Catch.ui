@@ -1,6 +1,6 @@
 # flwtch
 
-A new Flutter application.
+A Flutter based Cwtch UI
 
 ## Getting Started
 
@@ -8,13 +8,19 @@ click the play button in android studio
 
 ### Linux
 
-- libCwtch-go: the result of `make linux`, `libCwtch.so` should be in the link path
+- libCwtch-go: required to be on the link path (linux/cwtch.destktop demonstrates with `env LD_LIBRARY_PATH=./lib/` on the front of the comman)
+	- fetch-libcwtch-go.sh will fetch a prebuilt version
+	- or compile from source from libcwtch-go with `make linux`
 - `tor` should be in the PATH
 
 ### Windows
 
-- libCwtch-go: the result of `make windows`, `libCwtch.dll` should be placed in the source root
-- tor is bundled in `windors/Tor`
+- run `fetch-libcwtch-go.ps1` to get `libCwtch.dll` which is required to run
+- run `fetch-tor-win.ps1` to fetch Tor for windows
+
+#### Issues
+
+- Flutter engine has a [known bug](https://github.com/flutter/flutter/issues/75675) around the Right Shift key being sticky. We have implemented the mostly work around, but until it is fixed, right shift occasionally acts permenent. If this happens, just tap left shift and it will reset
 
 ## l10n
 

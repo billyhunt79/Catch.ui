@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:cwtch/model.dart';
 import 'package:cwtch/widgets/buttontextfield.dart';
@@ -138,12 +139,14 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                   Provider.of<FlwtchState>(context, listen: false).cwtch.SendProfileEvent(profileOnion, setPeerAttributeJson);
                                 }
                               },
-                              secondary: Icon(Icons.block, color: settings.current().mainTextColor()),
+                              activeTrackColor: settings.theme.defaultButtonActiveColor(),
+                              inactiveTrackColor: settings.theme.defaultButtonDisabledColor(),
+                              secondary: Icon(CwtchIcons.block_peer, color: settings.current().mainTextColor()),
                             ),
                             ListTile(
                                 title: Text(AppLocalizations.of(context)!.savePeerHistory, style: TextStyle(color: settings.current().mainTextColor())),
                                 subtitle: Text(AppLocalizations.of(context)!.savePeerHistoryDescription),
-                                leading: Icon(Icons.history_sharp, color: settings.current().mainTextColor()),
+                                leading: Icon(CwtchIcons.peer_history, color: settings.current().mainTextColor()),
                                 trailing: DropdownButton(
                                     value: Provider.of<ContactInfoState>(context).savePeerHistory == "DefaultDeleteHistory"
                                         ? AppLocalizations.of(context)!.dontSavePeerHistory
