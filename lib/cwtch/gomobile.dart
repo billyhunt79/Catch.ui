@@ -43,7 +43,7 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<void> Start() async {
+  Future<dynamic> Start() async {
     print("gomobile.dart: Start()...");
     var cwtchDir = path.join((await androidHomeDirectory).path, ".cwtch");
     if (EnvironmentConfig.BUILD_VER == dev_version) {
@@ -51,7 +51,13 @@ class CwtchGomobile implements Cwtch {
     }
     String torPath = path.join(await androidLibraryDir, "libtor.so");
     print("gomobile.dart: Start invokeMethod Start($cwtchDir, $torPath)...");
-    cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
+    return cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  Future<void> ReconnectCwtchForeground() async {
+    cwtchPlatform.invokeMethod("ReconnectCwtchForeground", {});
   }
 
   // Handle libcwtch-go events (received via kotlin) and dispatch to the cwtchNotifier

@@ -1,21 +1,19 @@
 package im.cwtch.flwtch
 
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
+import android.app.*
 import android.content.Context
+import android.content.Context.ACTIVITY_SERVICE
+import android.content.Intent
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import androidx.work.*
 import cwtch.Cwtch
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.plugin.common.MethodChannel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
+import io.flutter.FlutterInjector
 import org.json.JSONObject
 
 
@@ -27,6 +25,9 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
             context.getSystemService(Context.NOTIFICATION_SERVICE) as
                     NotificationManager
 
+    private var notificationID: MutableMap<String, Int> = mutableMapOf()
+    private var notificationIDnext: Int = 1;
+
     override suspend fun doWork(): Result {
         val method = inputData.getString(KEY_METHOD)
                 ?: return Result.failure()
@@ -36,37 +37,95 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
         // Mark the Worker as important
         val progress = "Trying to do a Flwtch"
         setForeground(createForegroundInfo(progress))
-        handleCwtch(method, args)
-        return Result.success()
+        return handleCwtch(method, args)
     }
 
-    private suspend fun handleCwtch(method: String, args: String) {
-        var a = JSONObject(args);
+    private fun getNotificationID(profile: String, contact: String): Int {
+        val k = "$profile $contact"
+        if (!notificationID.containsKey(k)) {
+            notificationID[k] = notificationIDnext++
+        }
+        return notificationID[k] ?: -1
+    }
+
+    private suspend fun handleCwtch(method: String, args: String): Result {
+        val a = JSONObject(args);
         when (method) {
             "Start" -> {
                 Log.i("FlwtchWorker.kt", "handleAppInfo Start")
-                val appDir = (a.get("appDir") as? String) ?: "";
-                val torPath = (a.get("torPath") as? String) ?: "tor";
-                Log.i("FlwtchWorker.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
+                val appDir = (a.get("appDir") as? String) ?: ""
+                val torPath = (a.get("torPath") as? String) ?: "tor"
+                Log.i("FlwtchWorker.kt", "appDir: '$appDir' torPath: '$torPath'")
 
-                Cwtch.startCwtch(appDir, torPath)
+                if (Cwtch.startCwtch(appDir, torPath) != 0.toByte()) return Result.failure()
 
                 // infinite coroutine :)
                 while(true) {
                     val evt = MainActivity.AppbusEvent(Cwtch.getAppBusEvent())
-                    Log.i("FlwtchWorker.kt", "got appbusEvent: " + evt)
+                    //Log.i("FlwtchWorker.kt", "got appbusEvent: " + evt)
                     if (isStopped) {
                         Log.i("FlwtchWorker.kt", "COROUTINEWORKER DOT ISSTOPPED TRUE OH MY")
                     }
-                    //todo: this elides evt.EventID which may be needed at some point?
-                    val data = Data.Builder()
-                            .putString("EventType", evt.EventType)
-                            .putString("Data", evt.Data)
-                            .putString("EventID", evt.EventID)
+
+                    if (evt.EventType == "NewMessageFromPeer") {
+                        val data = JSONObject(evt.Data)
+
+//                        val appProcesses: List<ActivityManager.RunningAppProcessInfo> = (applicationContext.getSystemService(ACTIVITY_SERVICE) as ActivityManager).runningAppProcesses
+//                        for (appProcess in appProcesses) {
+//                            if (appProcess.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+//                                Log.i("Foreground App", appProcess.processName)
+//                            }
+//                        }
+                        val channelId =
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                createMessageNotificationChannel(data.getString("RemotePeer"), data.getString("RemotePeer"))
+                            } else {
+                                // If earlier version channel ID is not used
+                                // https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#NotificationCompat.Builder(android.content.Context)
+                                ""
+                            }
+
+                        val loader = FlutterInjector.instance().flutterLoader()
+                        val key = loader.getLookupKeyForAsset("assets/"+data.getString("Picture"))//"assets/profiles/001-centaur.png")
+                        val fh = applicationContext.assets.open(key)
+
+                        val clickIntent = Intent(applicationContext, MainActivity::class.java).also { intent ->
+                            intent.setAction(Intent.ACTION_RUN)//("im.cwtch.flwtch.broadcast.SERVICE_EVENT_BUS")
+                            //intent.setClassName("im.cwtch.flwtch", "MainActivity")
+                            intent.putExtra("EventType", "NotificationClicked")
+                            intent.putExtra("ProfileOnion", data.getString("ProfileOnion"))
+                            intent.putExtra("RemotePeer", data.getString("RemotePeer"))
+                        }
+
+                        val newNotification = NotificationCompat.Builder(applicationContext, channelId)
+                            .setContentTitle(data.getString("Nick"))
+                            .setContentText("New message")
+                            .setLargeIcon(BitmapFactory.decodeStream(fh))
+                            .setSmallIcon(R.mipmap.knott)
+                            .setContentIntent(PendingIntent.getActivity(applicationContext, 1, clickIntent, PendingIntent.FLAG_UPDATE_CURRENT))
+                            .setAutoCancel(true)
                             .build()
-                    setProgress(data)
-                    Thread.sleep(200)
+                        notificationManager.notify(getNotificationID(data.getString("ProfileOnion"), data.getString("RemotePeer")), newNotification)
+                    }
+                    //todo: this elides evt.EventID which may be needed at some point?
+//                    val data = Data.Builder()
+//                            .putString("EventType", evt.EventType)
+//                            .putString("Data", evt.Data)
+//                            .putString("EventID", evt.EventID)
+//                            .build()
+                    //setProgress(data)//progress can only hold a single undelivered value so it's possible for observers to miss rapidfire updates
+                    //Thread.sleep(200)//this is a kludge to make it mostly-work until a proper channel is implemented
+                    Intent().also { intent ->
+                        intent.setAction("im.cwtch.flwtch.broadcast.SERVICE_EVENT_BUS")
+                        intent.putExtra("EventType", evt.EventType)
+                        intent.putExtra("Data", evt.Data)
+                        intent.putExtra("EventID", evt.EventID)
+                        LocalBroadcastManager.getInstance(applicationContext).sendBroadcast(intent)
+                    }
                 }
+            }
+            "ReconnectCwtchForeground" -> {
+                Cwtch.reconnectCwtchForeground()
             }
             "SelectProfile" -> {
                 val onion = (a.get("profile") as? String) ?: "";
@@ -87,7 +146,7 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
             "NumMessages" -> {
                 val profile = (a.get("profile") as? String) ?: "";
                 val handle = (a.get("contact") as? String) ?: "";
-                Result.success(Data.Builder().putLong("result", Cwtch.numMessages(profile, handle)).build())
+                return Result.success(Data.Builder().putLong("result", Cwtch.numMessages(profile, handle)).build())
             }
             "GetMessage" -> {
                 //Log.i("MainActivivity.kt", (a.get("index")));
@@ -100,14 +159,14 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val handle = (a.get("contact") as? String) ?: "";
                 val indexI = a.getInt("index") ?: 0;
                 Log.i("FlwtchWorker.kt", "indexI = " + indexI)
-                Result.success(Data.Builder().putString("result", Cwtch.getMessage(profile, handle, indexI.toLong())).build())
+                return Result.success(Data.Builder().putString("result", Cwtch.getMessage(profile, handle, indexI.toLong())).build())
             }
             "GetMessages" -> {
                 val profile = (a.get("profile") as? String) ?: "";
                 val handle = (a.get("contact") as? String) ?: "";
                 val start = (a.get("start") as? Long) ?: 0;
                 val end = (a.get("end") as? Long) ?: 0;
-                Result.success(Data.Builder().putString("result", Cwtch.getMessages(profile, handle, start, end)).build())
+                return Result.success(Data.Builder().putString("result", Cwtch.getMessages(profile, handle, start, end)).build())
             }
             "AcceptContact" -> {
                 val profile = (a.get("ProfileOnion") as? String) ?: "";
@@ -177,26 +236,9 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val groupHandle = (a.get("groupHandle") as? String) ?: "";
                 Cwtch.rejectInvite(profile, groupHandle);
             }
-            else -> Result.failure()
+            else -> return Result.failure()
         }
-    }
-
-    private suspend fun launchCwtch(appDir: String, torPath: String) {
-        Cwtch.startCwtch(appDir, torPath)
-        // seperate coroutine to poll event bus and send to dart
-        //Log.i("FlwtchWorker.kt", "got event chan: " + eventbus_chan + " launching corouting...")
-        GlobalScope.launch(Dispatchers.IO)  {
-            while(true) {
-                val evt = AppbusEvent(Cwtch.getAppBusEvent())
-                Log.i("FlwtchWorker.kt", "got appbusEvent: " + evt)
-                launch(Dispatchers.Main) {
-                    //todo: this elides evt.EventID which may be needed at some point?
-                    val flutterEngine = FlutterEngine(applicationContext)
-                    val eventbus_chan = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
-                    eventbus_chan.invokeMethod(evt.EventType, evt.Data)
-                }
-            }
-        }
+        return Result.success()
     }
 
     // Creates an instance of ForegroundInfo which can be used to update the
@@ -237,6 +279,17 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
     private fun createNotificationChannel(channelId: String, channelName: String): String{
         val chan = NotificationChannel(channelId,
                 channelName, NotificationManager.IMPORTANCE_NONE)
+        chan.lightColor = Color.MAGENTA
+        chan.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+        notificationManager.createNotificationChannel(chan)
+        return channelId
+    }
+
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun createMessageNotificationChannel(channelId: String, channelName: String): String{
+        val chan = NotificationChannel(channelId,
+                channelName, NotificationManager.IMPORTANCE_HIGH)
         chan.lightColor = Color.MAGENTA
         chan.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
         notificationManager.createNotificationChannel(chan)

@@ -114,6 +114,7 @@ dependencies {
 
     // end of workmanager deps
 
-    // ipc
-    implementation "io.reactivex:rxkotlin:1.x.y"
+    // needed to prevent a ListenableFuture dependency conflict/bug
+    // see https://github.com/google/ExoPlayer/issues/7905#issuecomment-692637059
+    implementation 'com.google.guava:guava:any'
 }
