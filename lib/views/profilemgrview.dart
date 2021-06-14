@@ -9,9 +9,9 @@ import 'package:cwtch/widgets/tor_icon.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:cwtch/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
+import '../config.dart';
 import '../main.dart';
 import '../model.dart';
-import '../opaque.dart';
 import '../torstatus.dart';
 import 'addeditprofileview.dart';
 import 'globalsettingsview.dart';
@@ -58,22 +58,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                 ),
                 Expanded(child: Text(AppLocalizations.of(context)!.titleManageProfiles, style: TextStyle(color: settings.current().mainTextColor())))
               ]),
-              actions: [
-                IconButton(
-                  icon: TorIcon(),
-                  onPressed: _pushTorStatus,
-                  tooltip: Provider.of<TorStatus>(context).progress == 100
-                      ? AppLocalizations.of(context)!.networkStatusOnline
-                      : (Provider.of<TorStatus>(context).progress == 0 ? AppLocalizations.of(context)!.networkStatusDisconnected : AppLocalizations.of(context)!.networkStatusAttemptingTor),
-                ),
-                IconButton(icon: Icon(Icons.bug_report_outlined), onPressed: _setLoggingLevelDebug),
-                IconButton(
-                  icon: Icon(CwtchIcons.lock_open_24px),
-                  tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
-                  onPressed: _modalUnlockProfiles,
-                ),
-                IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.tooltipOpenSettings, onPressed: _pushGlobalSettings),
-              ],
+              actions: getActions(),
             ),
             floatingActionButton: FloatingActionButton(
               onPressed: _pushAddEditProfile,
@@ -86,6 +71,36 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
             body: _buildProfileManager(),
           )),
     );
+  }
+
+  List<Widget> getActions() {
+    List<Widget> actions = new List<Widget>.empty(growable: true);
+
+    // Tor Status
+    actions.add(IconButton(
+      icon: TorIcon(),
+      onPressed: _pushTorStatus,
+      tooltip: Provider.of<TorStatus>(context).progress == 100
+          ? AppLocalizations.of(context)!.networkStatusOnline
+          : (Provider.of<TorStatus>(context).progress == 0 ? AppLocalizations.of(context)!.networkStatusDisconnected : AppLocalizations.of(context)!.networkStatusAttemptingTor),
+    ));
+
+    // Only show debug button on development builds
+    if (EnvironmentConfig.BUILD_VER == dev_version) {
+      actions.add(IconButton(icon: Icon(Icons.bug_report_outlined), tooltip: "Turn on Debug Logging", onPressed: _setLoggingLevelDebug));
+    }
+
+    // Unlock Profiles
+    actions.add(IconButton(
+      icon: Icon(CwtchIcons.lock_open_24px),
+      tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
+      onPressed: _modalUnlockProfiles,
+    ));
+
+    // Global Settings
+    actions.add(IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.tooltipOpenSettings, onPressed: _pushGlobalSettings));
+
+    return actions;
   }
 
   void _setLoggingLevelDebug() {
