@@ -112,23 +112,23 @@ class FlwtchState extends State<Flwtch> {
   }
 
   Future<void> _externalNotificationClicked(MethodCall call) async {
-      var args = jsonDecode(call.arguments);
-      var profile = profs.getProfile(args["ProfileOnion"])!;
-      var contact = profile.contactList.getContact(args["RemotePeer"])!;
-      contact.unreadMessages = 0;
-      navKey.currentState?.push(
-        MaterialPageRoute<void>(
-          builder: (BuildContext builderContext) {
-            return MultiProvider(
-              providers: [
-                ChangeNotifierProvider.value(value: profile),
-                ChangeNotifierProvider.value(value: contact),
-              ],
-              builder: (context, child) => MessageView(),
-            );
-          },
-        ),
-      );
+    var args = jsonDecode(call.arguments);
+    var profile = profs.getProfile(args["ProfileOnion"])!;
+    var contact = profile.contactList.getContact(args["RemotePeer"])!;
+    contact.unreadMessages = 0;
+    navKey.currentState?.push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext builderContext) {
+          return MultiProvider(
+            providers: [
+              ChangeNotifierProvider.value(value: profile),
+              ChangeNotifierProvider.value(value: contact),
+            ],
+            builder: (context, child) => MessageView(),
+          );
+        },
+      ),
+    );
   }
 
   @override
