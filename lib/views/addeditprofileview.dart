@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../cwtch_icons_icons.dart';
+import '../errorHandler.dart';
 import '../main.dart';
 import '../opaque.dart';
 import '../settings.dart';
@@ -100,7 +102,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 ),
                                 CwtchTextField(
                                   controller: ctrlrNick,
-                                  autofocus: true,
+                                  autofocus: false,
                                   labelText: AppLocalizations.of(context)!.yourDisplayName,
                                   validator: (value) {
                                     if (value.isEmpty) {
@@ -165,6 +167,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                             // Password field can be empty when just updating the profile, not on creation
                                             if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
                                               return AppLocalizations.of(context)!.passwordErrorEmpty;
+                                            }
+                                            if (Provider.of<ErrorHandler>(context).deleteProfileError == true) {
+                                              return AppLocalizations.of(context)!.enterCurrentPasswordForDelete;
                                             }
                                             return null;
                                           },
@@ -237,11 +242,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     Tooltip(
                                         message: AppLocalizations.of(context)!.enterCurrentPasswordForDelete,
                                         child: ElevatedButton.icon(
-                                          onPressed: checkCurrentPassword()
-                                              ? null
-                                              : () {
-                                                  showAlertDialog(context);
-                                                },
+                                          onPressed: () {
+                                            showAlertDialog(context);
+                                          },
                                           style: ElevatedButton.styleFrom(primary: theme.current().defaultButtonColor()),
                                           icon: Icon(Icons.delete_forever),
                                           label: Text(AppLocalizations.of(context)!.deleteBtn),
@@ -307,52 +310,49 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     }
   }
 
-  // TODO Stub - wire this into a libCwtch call.
-  bool checkCurrentPassword() {
-    return ctrlrOldPass.value.text.isEmpty;
+  showAlertDialog(BuildContext context) {
+    // set up the buttons
+    Widget cancelButton = TextButton(
+      child: Text(AppLocalizations.of(context)!.cancel),
+      onPressed: () {
+        Navigator.of(context).pop(); // dismiss dialog
+      },
+    );
+    Widget continueButton = TextButton(
+        child: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+        onPressed: () {
+          var onion = Provider.of<ProfileInfoState>(context, listen: false).onion;
+          Provider.of<FlwtchState>(context, listen: false).cwtch.DeleteProfile(onion, ctrlrOldPass.value.text);
+
+          Future.delayed(
+            const Duration(milliseconds: 500),
+            () {
+              if (globalErrorHandler.deleteProfileSuccess) {
+                final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.deleteProfileSuccess + ":" + onion));
+                ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                Navigator.of(context).popUntil((route) => route.isFirst); // dismiss dialog
+              } else {
+                Navigator.of(context).pop();
+              }
+            },
+          );
+        });
+
+    // set up the AlertDialog
+    AlertDialog alert = AlertDialog(
+      title: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
+      actions: [
+        cancelButton,
+        continueButton,
+      ],
+    );
+
+    // show the dialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
   }
-}
-
-showAlertDialog(BuildContext context) {
-  // set up the buttons
-  Widget cancelButton = TextButton(
-    child: Text("Cancel"),
-    style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
-        foregroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonTextColor()),
-        overlayColor: MaterialStateProperty.all(Opaque.current().defaultButtonActiveColor()),
-        padding: MaterialStateProperty.all(EdgeInsets.all(20))),
-    onPressed: () {
-      Navigator.of(context).pop(); // dismiss dialog
-    },
-  );
-  Widget continueButton = TextButton(
-    style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonColor()),
-        foregroundColor: MaterialStateProperty.all(Opaque.current().defaultButtonTextColor()),
-        overlayColor: MaterialStateProperty.all(Opaque.current().defaultButtonActiveColor()),
-        padding: MaterialStateProperty.all(EdgeInsets.all(20))),
-    child: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
-    onPressed: () {
-      // TODO Actually Delete the Peer
-      Navigator.of(context).pop(); // dismiss dialog
-    },
-  );
-
-  // set up the AlertDialog
-  AlertDialog alert = AlertDialog(
-    title: Text(AppLocalizations.of(context)!.deleteProfileConfirmBtn),
-    actions: [
-      cancelButton,
-      continueButton,
-    ],
-  );
-
-  // show the dialog
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      return alert;
-    },
-  );
 }

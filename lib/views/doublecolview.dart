@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../main.dart';
 import '../model.dart';
 import 'contactsview.dart';
@@ -27,7 +27,7 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
         Flexible(
           flex: flwtch.columns[1],
           child: flwtch.selectedConversation == ""
-              ? Center(child: Text("pick a contact"))
+              ? Center(child: Text(AppLocalizations.of(context)!.addContactFirst))
               : //dev
               MultiProvider(providers: [
                   ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),

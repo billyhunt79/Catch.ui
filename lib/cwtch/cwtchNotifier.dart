@@ -64,6 +64,14 @@ class CwtchNotifier {
           profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(data["GroupID"], DateTime.now());
         }
         break;
+      case "PeerDeleted":
+        profileCN.delete(data["Identity"]);
+        // todo standarize
+        error.handleUpdate("deleteprofile.success");
+        break;
+      case "DeleteContact":
+        profileCN.getProfile(data["ProfileOnion"])?.contactList.removeContact(data["RemotePeer"]);
+        break;
       case "DeleteGroup":
         profileCN.getProfile(data["ProfileOnion"])?.contactList.removeContact(data["GroupID"]);
         break;
@@ -152,7 +160,10 @@ class CwtchNotifier {
         break;
       case "AppError":
         print("New App Error: $data");
-        if (data["Data"] != null) {
+        // special case for delete error (todo: standardize cwtch errors)
+        if (data["Error"] == "Password did not match") {
+          error.handleUpdate("deleteprofile.error");
+        } else if (data["Data"] != null) {
           error.handleUpdate(data["Data"]);
         }
         break;

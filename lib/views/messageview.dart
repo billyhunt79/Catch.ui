@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/cupertino.dart';
@@ -129,7 +130,7 @@ class _MessageViewState extends State<MessageView> {
                 child: TextFormField(
                     key: Key('txtCompose'),
                     controller: ctrlrCompose,
-                    autofocus: true,
+                    autofocus: !Platform.isAndroid,
                     focusNode: focusNode,
                     textInputAction: TextInputAction.send,
                     onFieldSubmitted: _sendMessage,
@@ -139,11 +140,14 @@ class _MessageViewState extends State<MessageView> {
                       enabled: true,
                       prefixIcon: IconButton(
                           icon: Icon(CwtchIcons.send_invite, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                          tooltip: "Send a contact or group invite",
+                          tooltip: AppLocalizations.of(context)!.sendInvite,
+                          enableFeedback: true,
+                          splashColor: Provider.of<Settings>(context).theme.defaultButtonActiveColor(),
+                          hoverColor: Provider.of<Settings>(context).theme.defaultButtonActiveColor(),
                           onPressed: () => _modalSendInvitation(context)),
                       suffixIcon: IconButton(
                         icon: Icon(CwtchIcons.send_24px, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                        tooltip: "Send Message",
+                        tooltip: AppLocalizations.of(context)!.sendMessage,
                         onPressed: _sendMessage,
                       ),
                     ))),
@@ -189,10 +193,12 @@ class _MessageViewState extends State<MessageView> {
                         ),
                         ElevatedButton(
                           child: Text(AppLocalizations.of(bcontext)!.inviteBtn, semanticsLabel: AppLocalizations.of(bcontext)!.inviteBtn),
-                          onPressed: () {
-                            this._sendInvitation();
-                            Navigator.pop(bcontext);
-                          },
+                          onPressed: this.selectedContact == ""
+                              ? null
+                              : () {
+                                  this._sendInvitation();
+                                  Navigator.pop(bcontext);
+                                },
                         ),
                       ],
                     )),

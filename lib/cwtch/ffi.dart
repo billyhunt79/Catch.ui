@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:io' show Platform;
 import 'package:cwtch/cwtch/cwtchNotifier.dart';
+import 'package:flutter/src/services/text_input.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
@@ -387,13 +388,24 @@ class CwtchFfi implements Cwtch {
 
   @override
   // ignore: non_constant_identifier_names
+  void LeaveConversation(String profileOnion, String handle) {
+    var leaveConversation = library.lookup<NativeFunction<string_string_to_void_function>>("c_LeaveConversation");
+    // ignore: non_constant_identifier_names
+    final LeaveConversation = leaveConversation.asFunction<VoidFromStringStringFn>();
+    final u1 = profileOnion.toNativeUtf8();
+    final u2 = handle.toNativeUtf8();
+    LeaveConversation(u1, u1.length, u2, u2.length);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
   void LeaveGroup(String profileOnion, String groupHandle) {
     var leaveGroup = library.lookup<NativeFunction<string_string_to_void_function>>("c_LeaveGroup");
     // ignore: non_constant_identifier_names
-    final RejectInvite = leaveGroup.asFunction<VoidFromStringStringFn>();
+    final LeaveGroup = leaveGroup.asFunction<VoidFromStringStringFn>();
     final u1 = profileOnion.toNativeUtf8();
     final u2 = groupHandle.toNativeUtf8();
-    RejectInvite(u1, u1.length, u2, u2.length);
+    LeaveGroup(u1, u1.length, u2, u2.length);
   }
 
   @override
@@ -404,5 +416,16 @@ class CwtchFfi implements Cwtch {
     final utf8profile = profile.toNativeUtf8();
     final utf8handle = handle.toNativeUtf8();
     updateMessageFlags(utf8profile, utf8profile.length, utf8handle, utf8handle.length, index, flags);
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void DeleteProfile(String onion, String currentPassword) {
+    var deleteprofile = library.lookup<NativeFunction<string_string_to_void_function>>("c_DeleteProfile");
+    // ignore: non_constant_identifier_names
+    final DeleteProfile = deleteprofile.asFunction<VoidFromStringStringFn>();
+    final u1 = onion.toNativeUtf8();
+    final u2 = currentPassword.toNativeUtf8();
+    DeleteProfile(u1, u1.length, u2, u2.length);
   }
 }

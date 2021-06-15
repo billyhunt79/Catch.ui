@@ -17,6 +17,10 @@ class ErrorHandler extends ChangeNotifier {
   bool importBundleError = false;
   bool importBundleSuccess = false;
 
+  static const String deleteProfileErrorPrefix = "deleteprofile";
+  bool deleteProfileError = false;
+  bool deleteProfileSuccess = false;
+
   /// Called by the event bus.
   handleUpdate(String error) {
     var parts = error.split(".");
@@ -29,6 +33,9 @@ class ErrorHandler extends ChangeNotifier {
         break;
       case importBundleErrorPrefix:
         handleImportBundleError(errorType);
+        break;
+      case deleteProfileErrorPrefix:
+        handleDeleteProfileError(errorType);
         break;
     }
 
@@ -66,6 +73,21 @@ class ErrorHandler extends ChangeNotifier {
         break;
       default:
         importBundleError = true;
+        break;
+    }
+  }
+
+  handleDeleteProfileError(String errorType) {
+    // Reset add contact errors
+    deleteProfileError = false;
+    deleteProfileSuccess = false;
+
+    switch (errorType) {
+      case successErrorType:
+        deleteProfileSuccess = true;
+        break;
+      default:
+        deleteProfileError = true;
         break;
     }
   }

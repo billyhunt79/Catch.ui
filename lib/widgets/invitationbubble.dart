@@ -23,10 +23,13 @@ class InvitationBubble extends StatefulWidget {
 class InvitationBubbleState extends State<InvitationBubble> {
   bool rejected = false;
   bool isAccepted = false;
-  FocusNode _focus = FocusNode();
 
   @override
   Widget build(BuildContext context) {
+    if (Provider.of<MessageState>(context).malformed) {
+      return MalformedBubble();
+    }
+
     var fromMe = Provider.of<MessageState>(context).senderOnion == Provider.of<ProfileInfoState>(context).onion;
     var isGroup = Provider.of<MessageState>(context).overlay == 101;
     isAccepted = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).inviteTarget) != null;

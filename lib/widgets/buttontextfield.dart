@@ -17,6 +17,18 @@ class CwtchButtonTextField extends StatefulWidget {
 }
 
 class _CwtchButtonTextFieldState extends State<CwtchButtonTextField> {
+  late final FocusNode _focusNode;
+
+  @override
+  void initState() {
+    _focusNode = FocusNode();
+    _focusNode.addListener(() {
+      // Select all...
+      if (_focusNode.hasFocus) widget.controller.selection = TextSelection(baseOffset: 0, extentOffset: widget.controller.text.length);
+    });
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Consumer<Settings>(builder: (context, theme, child) {
@@ -24,6 +36,7 @@ class _CwtchButtonTextFieldState extends State<CwtchButtonTextField> {
         controller: widget.controller,
         readOnly: widget.readonly,
         showCursor: !widget.readonly,
+        focusNode: _focusNode,
         decoration: InputDecoration(
             suffixIcon: IconButton(
               onPressed: widget.onPressed,

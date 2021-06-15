@@ -54,6 +54,11 @@ class ProfileListState extends ChangeNotifier {
     int idx = _profiles.indexWhere((element) => element.onion == onion);
     return idx >= 0 ? _profiles[idx] : null;
   }
+
+  void delete(String onion) {
+    _profiles.removeWhere((element) => element.onion == onion);
+    notifyListeners();
+  }
 }
 
 class ContactListState extends ChangeNotifier {

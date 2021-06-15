@@ -33,6 +33,7 @@ class _CwtchTextFieldState extends State<CwtchPasswordField> {
         controller: widget.controller,
         validator: widget.validator,
         obscureText: obscureText,
+        autovalidateMode: AutovalidateMode.always,
         onFieldSubmitted: widget.action,
         textInputAction: TextInputAction.unspecified,
         enableSuggestions: false,
