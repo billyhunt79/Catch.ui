@@ -139,11 +139,11 @@ class _MessageViewState extends State<MessageView> {
                       enabled: true,
                       prefixIcon: IconButton(
                           icon: Icon(CwtchIcons.send_invite, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                          tooltip: "Send a contact or group invite",
+                          tooltip: AppLocalizations.of(context)!.sendInvite,
                           onPressed: () => _modalSendInvitation(context)),
                       suffixIcon: IconButton(
                         icon: Icon(CwtchIcons.send_24px, size: 24, color: Provider.of<Settings>(context).theme.mainTextColor()),
-                        tooltip: "Send Message",
+                        tooltip: AppLocalizations.of(context)!.sendMessage,
                         onPressed: _sendMessage,
                       ),
                     ))),

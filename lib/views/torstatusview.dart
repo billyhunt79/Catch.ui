@@ -23,7 +23,7 @@ class _TorStatusView extends State<TorStatusView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Tor Network Status"),
+        title: Text(AppLocalizations.of(context)!.torNetworkStatus),
       ),
       body: _buildSettingsList(),
     );
@@ -43,10 +43,10 @@ class _TorStatusView extends State<TorStatusView> {
                     child: Column(children: [
                       ListTile(
                         leading: TorIcon(),
-                        title: Text("Tor Status"),
+                        title: Text(AppLocalizations.of(context)!.torStatus),
                         subtitle: Text(torStatus.progress == 100 ? AppLocalizations.of(context)!.networkStatusOnline : torStatus.status),
                         trailing: ElevatedButton(
-                          child: Text("Reset"),
+                          child: Text(AppLocalizations.of(context)!.resetTor),
                           onPressed: () {
                             Provider.of<FlwtchState>(context, listen: false).cwtch.ResetTor();
                           },

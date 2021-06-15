@@ -1,5 +1,6 @@
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 final Color malformedColor = Color(0xFFE85DA1);
 
@@ -45,7 +46,7 @@ class MalformedBubbleState extends State<MalformedBubble> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
-                              children: [Text("Malformed Message")],
+                              children: [Text(AppLocalizations.of(context)!.malformedMessage)],
                             ))
                       ])))));
     });

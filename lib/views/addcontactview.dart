@@ -167,7 +167,7 @@ class _AddContactViewState extends State<AddContactView> {
   Widget addGroupTab() {
     // TODO We should replace with with a "Paste in Server Key Bundle"
     if (Provider.of<ProfileInfoState>(context).serverList.servers.isEmpty) {
-      return Text("You need to add a server before you can create a group.");
+      return Text(AppLocalizations.of(context)!.addServerFirst);
     }
 
     return Container(

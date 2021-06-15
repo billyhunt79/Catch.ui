@@ -313,7 +313,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   showAlertDialog(BuildContext context) {
     // set up the buttons
     Widget cancelButton = TextButton(
-      child: Text("Cancel"),
+      child: Text(AppLocalizations.of(context)!.cancel),
       onPressed: () {
         Navigator.of(context).pop(); // dismiss dialog
       },
@@ -328,7 +328,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
             const Duration(milliseconds: 500),
             () {
               if (globalErrorHandler.deleteProfileSuccess) {
-                final snackBar = SnackBar(content: Text("Successfully deleted profile:" + onion));
+                final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.deleteProfileSuccess + ":" + onion));
                 ScaffoldMessenger.of(context).showSnackBar(snackBar);
                 Navigator.of(context).popUntil((route) => route.isFirst); // dismiss dialog
               } else {
