@@ -102,7 +102,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 ),
                                 CwtchTextField(
                                   controller: ctrlrNick,
-                                  autofocus: true,
+                                  autofocus: false,
                                   labelText: AppLocalizations.of(context)!.yourDisplayName,
                                   validator: (value) {
                                     if (value.isEmpty) {
