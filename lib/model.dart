@@ -61,6 +61,21 @@ class ProfileListState extends ChangeNotifier {
   }
 }
 
+class AppState extends ChangeNotifier {
+  bool cwtchInit = false;
+  String appError = "";
+
+  void SetCwtchInit() {
+    cwtchInit = true;
+    notifyListeners();
+  }
+
+  void SetAppError(String error) {
+    appError = error;
+    notifyListeners();
+  }
+}
+
 class ContactListState extends ChangeNotifier {
   List<ContactInfoState> _contacts = [];
   String _filter = "";

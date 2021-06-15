@@ -66,7 +66,6 @@ class _ProfileRowState extends State<ProfileRow> {
           onTap: () {
             setState(() {
               var flwtch = Provider.of<FlwtchState>(context, listen: false);
-              flwtch.cwtch.SelectProfile(profile.onion);
               flwtch.setState(() {
                 flwtch.selectedProfile = profile;
                 flwtch.selectedConversation = "";
