@@ -39,7 +39,6 @@ class _MessageListState extends State<MessageList> {
           )),
       Expanded(
           child: Scrollbar(
-              isAlwaysShown: true,
               controller: ctrlr1,
               child: Container(
                   // Only show broken heart is the contact is offline...
@@ -54,7 +53,7 @@ class _MessageListState extends State<MessageList> {
                   child: ListView.builder(
                     controller: ctrlr1,
                     itemCount: Provider.of<ContactInfoState>(outerContext).totalMessages,
-                    reverse: true,
+                    reverse: true, // NOTE: There seems to be a bug in flutter that corrects the mouse wheel scroll, but not the drag direction...
                     itemBuilder: (itemBuilderContext, index) {
                       var trueIndex = Provider.of<ContactInfoState>(outerContext).totalMessages - index - 1;
                       return ChangeNotifierProvider(

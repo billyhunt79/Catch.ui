@@ -1,11 +1,21 @@
 package im.cwtch.flwtch
 
 import SplashView
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import androidx.annotation.NonNull
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import android.util.Log
+import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.lifecycle.Observer
+import androidx.localbroadcastmanager.content.LocalBroadcastManager
+import androidx.work.*
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -25,6 +35,8 @@ import kotlin.concurrent.thread
 
 import org.json.JSONObject
 import java.io.File
+import java.time.Duration
+import java.util.concurrent.TimeUnit
 
 class MainActivity: FlutterActivity() {
 
@@ -40,13 +52,31 @@ class MainActivity: FlutterActivity() {
     // Channel to send eventbus events on
     private val CWTCH_EVENTBUS = "test.flutter.dev/eventBus"
 
+    // Channel to trigger contactview when an external notification is clicked
+    private val CHANNEL_NOTIF_CLICK = "im.cwtch.flwtch/notificationClickHandler"
+
+    private var methodChan: MethodChannel? = null
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (methodChan == null || intent.extras == null) return
+        if (!intent.extras!!.containsKey("ProfileOnion") || !intent.extras!!.containsKey("RemotePeer")) {
+            Log.i("onNewIntent", "got intent with no onions")
+            return
+        }
+        val profile = intent.extras!!.getString("ProfileOnion")
+        val handle = intent.extras!!.getString("RemotePeer")
+        val mappo = mapOf("ProfileOnion" to profile, "RemotePeer" to handle)
+        val j = JSONObject(mappo)
+        methodChan!!.invokeMethod("NotificationClicked", j.toString())
+    }
+
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Note: this methods are invoked on the main thread.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_APP_INFO).setMethodCallHandler { call, result -> handleAppInfo(call, result) }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CWTCH).setMethodCallHandler { call, result -> handleCwtch(call, result) }
-
-
+        methodChan = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_NOTIF_CLICK)
     }
 
     private fun handleAppInfo(@NonNull call: MethodCall, @NonNull result: Result) {
@@ -61,143 +91,68 @@ class MainActivity: FlutterActivity() {
         val ainfo = this.applicationContext.packageManager.getApplicationInfo(
                 "im.cwtch.flwtch", // Must be app name
                 PackageManager.GET_SHARED_LIBRARY_FILES)
-
         return ainfo.nativeLibraryDir
     }
 
+    // receives messages from the ForegroundService (which provides, ironically enough, the backend)
     private fun handleCwtch(@NonNull call: MethodCall, @NonNull result: Result) {
-        when (call.method) {
-            "Start" -> {
-                Log.i("MainActivity.kt", "handleAppInfo Start")
-                val appDir = (call.argument("appDir") as? String) ?: "";
-                val torPath = (call.argument("torPath") as? String) ?: "tor";
-                Log.i("MainActivity.kt", "  appDir: '" + appDir + "' torPath: '" + torPath + "'")
-                Cwtch.startCwtch(appDir, torPath)
+        var method = call.method
+        val argmap: Map<String, String> = call.arguments as Map<String, String>
 
-                // seperate coroutine to poll event bus and send to dart
-                val eventbus_chan = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
-                Log.i("MainActivity.kt", "got event chan: " + eventbus_chan + " launching corouting...")
-                GlobalScope.launch(Dispatchers.IO)  {
-                    while(true) {
-                        val evt = AppbusEvent(Cwtch.getAppBusEvent())
-                        Log.i("MainActivity.kt", "got appbusEvent: " + evt)
-                        launch(Dispatchers.Main) {
-                            //todo: this elides evt.EventID which may be needed at some point?
-                            eventbus_chan.invokeMethod(evt.EventType, evt.Data)
-                       }
+        // the frontend calls Start every time it fires up, but we don't want to *actually* call Cwtch.Start()
+        // in case the ForegroundService is still running. in both cases, however, we *do* want to re-register
+        // the eventbus listener.
+        if (call.method == "Start") {
+            val workerTag = "cwtchEventBusWorker"
+            val uniqueTag = argmap["torPath"] ?: "nullEventBus"
+
+            // note: because the ForegroundService is specified as UniquePeriodicWork, it can't actually get
+            // accidentally duplicated. however, we still need to manually check if it's running or not, so
+            // that we can divert this method call to ReconnectCwtchForeground instead if so.
+            val works = WorkManager.getInstance(this).getWorkInfosByTag(workerTag).get()
+            var alreadyRunning = false
+            for (workInfo in works) {
+                if (workInfo.tags.contains(uniqueTag)) {
+                    if (workInfo.state == WorkInfo.State.RUNNING || workInfo.state == WorkInfo.State.ENQUEUED) {
+                        alreadyRunning = true
                     }
+                } else {
+                    WorkManager.getInstance(this).cancelWorkById(workInfo.id)
                 }
             }
-            "SelectProfile" -> {
-                val onion = (call.argument("profile") as? String) ?: "";
-                Cwtch.selectProfile(onion)
-            }
-            "CreateProfile" -> {
-                val nick = (call.argument("nick") as? String) ?: "";
-                val pass = (call.argument("pass") as? String) ?: "";
-                Cwtch.createProfile(nick, pass)
-            }
-            "LoadProfiles" -> {
-                val pass = (call.argument("pass") as? String) ?: "";
-                Cwtch.loadProfiles(pass)
-            }
-            "GetProfiles" -> result.success(Cwtch.getProfiles())
-           // "ACNEvents" -> result.success(Cwtch.acnEvents())
-            "ContactEvents" -> result.success(Cwtch.contactEvents())
-            "NumMessages" -> {
-                val profile = (call.argument("profile") as? String) ?: "";
-                val handle = (call.argument("contact") as? String) ?: "";
-                result.success(Cwtch.numMessages(profile, handle))
-            }
-            "GetMessage" -> {
-                //Log.i("MainActivivity.kt", (call.argument("index")));
 
-//                var args : HashMap<String, dynamic> = call.arguments();
-//                Log.i("MainActivity.kt", args);
+            // register our eventbus listener. note that we observe any/all work according to its tag, which
+            // results in an implicit "reconnection" to old service threads even after frontend restarts
+            val mc = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
+            val filter = IntentFilter("im.cwtch.flwtch.broadcast.SERVICE_EVENT_BUS")
+            LocalBroadcastManager.getInstance(applicationContext).registerReceiver(MyBroadcastReceiver(mc), filter)
 
-
-                val profile = (call.argument("profile") as? String) ?: "";
-                val handle = (call.argument("contact") as? String) ?: "";
-                val indexI = call.argument<Int>("index") ?: 0;
-                Log.i("MainActivity.kt", "indexI = " + indexI)
-                result.success(Cwtch.getMessage(profile, handle, indexI.toLong()))
+            if (alreadyRunning) {
+                Log.i("MainActivity.kt", "diverting Start -> Reconnect")
+                method = "ReconnectCwtchForeground"
+            } else {
+                Log.i("MainActivity.kt", "Start() launching foregroundservice")
+                // this is where the eventbus ForegroundService gets launched. WorkManager should keep it alive after this
+                val data: Data = Data.Builder().putString(FlwtchWorker.KEY_METHOD, call.method).putString(FlwtchWorker.KEY_ARGS, JSONObject(argmap).toString()).build()
+                // 15 minutes is the shortest interval you can request
+                val workRequest = PeriodicWorkRequestBuilder<FlwtchWorker>(15, TimeUnit.MINUTES).setInputData(data).addTag(workerTag).addTag(uniqueTag).build()
+                WorkManager.getInstance(this).enqueueUniquePeriodicWork("req_$uniqueTag", ExistingPeriodicWorkPolicy.KEEP, workRequest)
+                return
             }
-            "GetMessages" -> {
-                val profile = (call.argument("profile") as? String) ?: "";
-                val handle = (call.argument("contact") as? String) ?: "";
-                val start = (call.argument("start") as? Long) ?: 0;
-                val end = (call.argument("end") as? Long) ?: 0;
-                result.success(Cwtch.getMessages(profile, handle, start, end))
-            }
-            "AcceptContact" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                Cwtch.acceptContact(profile, handle);
-            }
-            "BlockContact" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                Cwtch.blockContact(profile, handle);
-            }
-            "DebugResetContact" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                Cwtch.debugResetContact(profile, handle);
-            }
-            "SendMessage" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                val message = (call.argument("message") as? String) ?: "";
-                Cwtch.sendMessage(profile, handle, message);
-            }
-            "SendInvitation" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val handle = (call.argument("handle") as? String) ?: "";
-                val target = (call.argument("target") as? String) ?: "";
-                Cwtch.sendInvitation(profile, handle, target);
-            }
-            "SendProfileEvent" -> {
-                val onion = (call.argument("onion") as? String) ?: "";
-                val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
-                Cwtch.sendProfileEvent(onion, jsonEvent);
-            }
-            "SendAppEvent" -> {
-                val jsonEvent = (call.argument("jsonEvent") as? String) ?: "";
-                Cwtch.sendAppEvent(jsonEvent);
-            }
-            "ResetTor" -> {
-                Cwtch.resetTor();
-            }
-            "ImportBundle" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val bundle = (call.argument("bundle") as? String) ?: "";
-                Cwtch.importBundle(profile, bundle);
-            }
-            "SetGroupAttribute" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
-                val key = (call.argument("key") as? String) ?: "";
-                val value = (call.argument("value") as? String) ?: "";
-                Cwtch.setGroupAttribute(profile, groupHandle, key, value);
-            }
-            "CreateGroup" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val server = (call.argument("server") as? String) ?: "";
-                val groupName = (call.argument("groupname") as? String) ?: "";
-                Cwtch.createGroup(profile, server, groupName);
-            }
-            "LeaveGroup" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
-                Cwtch.leaveGroup(profile, groupHandle);
-            }
-            "RejectInvite" -> {
-                val profile = (call.argument("ProfileOnion") as? String) ?: "";
-                val groupHandle = (call.argument("groupHandle") as? String) ?: "";
-                Cwtch.rejectInvite(profile, groupHandle);
-            }
-            else -> result.notImplemented()
         }
+
+        // ...otherwise fallthru to a normal ffi method call (and return the result using the result callback)
+        val data: Data = Data.Builder().putString(FlwtchWorker.KEY_METHOD, method).putString(FlwtchWorker.KEY_ARGS, JSONObject(argmap).toString()).build()
+        val workRequest = OneTimeWorkRequestBuilder<FlwtchWorker>().setInputData(data).build()
+        WorkManager.getInstance(this).enqueue(workRequest)
+        WorkManager.getInstance(applicationContext).getWorkInfoByIdLiveData(workRequest.id).observe(
+            this, Observer { workInfo ->
+                if (workInfo.state == WorkInfo.State.SUCCEEDED) {
+                    val res = workInfo.outputData.keyValueMap.toString()
+                    result.success(workInfo.outputData.getString("result"))
+                }
+            }
+        )
     }
 
 // source: https://web.archive.org/web/20210203022531/https://stackoverflow.com/questions/41928803/how-to-parse-json-in-kotlin/50468095
@@ -219,4 +174,16 @@ class MainActivity: FlutterActivity() {
         val EventID = this.optString("EventID")
         val Data = this.optString("Data")
     }
+
+    class MyBroadcastReceiver(mc: MethodChannel) : BroadcastReceiver() {
+        val eventBus: MethodChannel = mc
+
+        override fun onReceive(context: Context, intent: Intent) {
+            val evtType = intent.getStringExtra("EventType") ?: ""
+            val evtData = intent.getStringExtra("Data") ?: ""
+            //val evtID = intent.getStringExtra("EventID") ?: ""//todo?
+            eventBus.invokeMethod(evtType, evtData)
+        }
+    }
+
 }

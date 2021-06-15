@@ -11,6 +11,7 @@ import 'package:cwtch/widgets/textfield.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../cwtch_icons_icons.dart';
 import '../main.dart';
 import '../opaque.dart';
 import '../settings.dart';
@@ -122,7 +123,11 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     CwtchButtonTextField(
                                       controller: ctrlrOnion,
                                       onPressed: _copyOnion,
-                                      icon: Icon(Icons.copy),
+                                      readonly: true,
+                                      icon: Icon(
+                                        CwtchIcons.address_copy_2,
+                                        size: 32,
+                                      ),
                                       tooltip: AppLocalizations.of(context)!.copyBtn,
                                     )
                                   ])),
