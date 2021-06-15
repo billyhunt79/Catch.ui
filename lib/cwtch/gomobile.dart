@@ -82,6 +82,11 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  void DeleteProfile(String onion, String pass) {
+    cwtchPlatform.invokeMethod("DeleteProfile", {"onion": onion, "pass": pass});
+  }
+
+  // ignore: non_constant_identifier_names
   Future<dynamic> ACNEvents() {
     return cwtchPlatform.invokeMethod("ACNEvents");
   }
@@ -179,7 +184,7 @@ class CwtchGomobile implements Cwtch {
   @override
   // ignore: non_constant_identifier_names
   void RejectInvite(String profileOnion, String groupHandle) {
-    cwtchPlatform.invokeMethod("RejectInvite", {"ProfileOnion": profileOnion, "handle": groupHandle});
+    cwtchPlatform.invokeMethod("RejectInvite", {"ProfileOnion": profileOnion, "groupHandle": groupHandle});
   }
 
   @override
@@ -190,7 +195,13 @@ class CwtchGomobile implements Cwtch {
   @override
   // ignore: non_constant_identifier_names
   void LeaveGroup(String profileOnion, String groupHandle) {
-    cwtchPlatform.invokeMethod("LeaveGroup", {"ProfileOnion": profileOnion, "handle": groupHandle});
+    cwtchPlatform.invokeMethod("LeaveGroup", {"ProfileOnion": profileOnion, "groupHandle": groupHandle});
+  }
+
+  @override
+  // ignore: non_constant_identifier_names
+  void LeaveConversation(String profileOnion, String contactHandle) {
+    cwtchPlatform.invokeMethod("LeaveConversation", {"ProfileOnion": profileOnion, "contactHandle": contactHandle});
   }
 
   @override

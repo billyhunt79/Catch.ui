@@ -189,10 +189,12 @@ class _MessageViewState extends State<MessageView> {
                         ),
                         ElevatedButton(
                           child: Text(AppLocalizations.of(bcontext)!.inviteBtn, semanticsLabel: AppLocalizations.of(bcontext)!.inviteBtn),
-                          onPressed: () {
-                            this._sendInvitation();
-                            Navigator.pop(bcontext);
-                          },
+                          onPressed: this.selectedContact == ""
+                              ? null
+                              : () {
+                                  this._sendInvitation();
+                                  Navigator.pop(bcontext);
+                                },
                         ),
                       ],
                     )),

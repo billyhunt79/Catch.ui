@@ -203,11 +203,20 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val groupName = (a.get("groupname") as? String) ?: "";
                 Cwtch.createGroup(profile, server, groupName);
             }
+            "DeleteProfile" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val groupHandle = (a.get("pass") as? String) ?: "";
+                Cwtch.deleteProfile(profile, groupHandle);
+            }
+            "LeaveConversation" -> {
+                val profile = (a.get("ProfileOnion") as? String) ?: "";
+                val contactHandle = (a.get("contactHandle") as? String) ?: "";
+                Cwtch.leaveConversation(profile, contactHandle);
+            }
             "LeaveGroup" -> {
                 val profile = (a.get("ProfileOnion") as? String) ?: "";
                 val groupHandle = (a.get("groupHandle") as? String) ?: "";
-                Log.i("FlwtchWorker.kt", "LeaveGroup: need to recompile aar and uncomment this line")//todo
-                //Cwtch.leaveGroup(profile, groupHandle);
+                Cwtch.leaveGroup(profile, groupHandle);
             }
             "RejectInvite" -> {
                 val profile = (a.get("ProfileOnion") as? String) ?: "";
