@@ -120,7 +120,6 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     Widget continueButton = TextButton(
         child: Text(AppLocalizations.of(context)!.shutdownCwtchAction),
         onPressed: () {
-          Provider.of<FlwtchState>(context, listen: false).cwtch.Shutdown();
           // Directly call the shutdown command, Android will do this for us...
           Provider.of<FlwtchState>(context, listen: false).shutdown(MethodCall(""));
           closeApp = true;

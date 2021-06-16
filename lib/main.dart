@@ -50,6 +50,7 @@ class FlwtchState extends State<Flwtch> {
   //var columns = [1, 1, 2];
   late ProfileListState profs;
   final MethodChannel notificationClickChannel = MethodChannel('im.cwtch.flwtch/notificationClickHandler');
+  final MethodChannel shutdownMethodChannel = MethodChannel('im.cwtch.flwtch/shutdown');
   final GlobalKey<NavigatorState> navKey = GlobalKey<NavigatorState>();
 
   @override
@@ -59,6 +60,7 @@ class FlwtchState extends State<Flwtch> {
 
     profs = ProfileListState();
     notificationClickChannel.setMethodCallHandler(_externalNotificationClicked);
+    shutdownMethodChannel.setMethodCallHandler(shutdown);
     print("initState set cwtch...");
     if (Platform.isAndroid) {
       var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
@@ -114,6 +116,7 @@ class FlwtchState extends State<Flwtch> {
   }
 
   Future<void> shutdown(MethodCall call) async {
+    cwtch.Shutdown();
     // Wait a few seconds as shutting down things takes a little time..
     Future.delayed(Duration(seconds: 2)).then((value) {
       if (Platform.isAndroid) {
