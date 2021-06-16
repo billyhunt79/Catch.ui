@@ -77,7 +77,7 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                             intent.action = Intent.ACTION_RUN
                             intent.putExtra("EventType", "NotificationClicked")
                             intent.putExtra("ProfileOnion", data.getString("ProfileOnion"))
-                            intent.putExtra("RemotePeer", data.getString("RemotePeer"))
+                            intent.putExtra("RemotePeer", if (evt.EventType == "NewMessageFromPeer") data.getString("RemotePeer") else data.getString("GroupID"))
                         }
 
                         val newNotification = NotificationCompat.Builder(applicationContext, channelId)
