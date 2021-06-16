@@ -217,6 +217,10 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val groupHandle = (a.get("groupHandle") as? String) ?: "";
                 Cwtch.rejectInvite(profile, groupHandle);
             }
+            "Shutdown" -> {
+                Cwtch.shutdownCwtch();
+                return Result.success()
+            }
             else -> return Result.failure()
         }
         return Result.success()

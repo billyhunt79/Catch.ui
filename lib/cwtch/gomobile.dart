@@ -198,4 +198,10 @@ class CwtchGomobile implements Cwtch {
     print("gomobile.dart UpdateMessageFlags " + index.toString());
     cwtchPlatform.invokeMethod("UpdateMessageFlags", {"profile": profile, "contact": handle, "index": index, "flags": flags});
   }
+
+  @override
+  Future<void> Shutdown() async {
+    print("gomobile.dart Shutdown");
+    cwtchPlatform.invokeMethod("Shutdown", {});
+  }
 }

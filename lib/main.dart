@@ -1,6 +1,4 @@
 import 'dart:convert';
-import 'dart:isolate';
-
 import 'package:cwtch/notification_manager.dart';
 import 'package:cwtch/views/messageview.dart';
 import 'package:cwtch/widgets/rightshiftfixer.dart';
@@ -20,7 +18,7 @@ import 'licenses.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
-import 'dart:io' show Platform;
+import 'dart:io' show Platform, exit;
 import 'opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -113,6 +111,18 @@ class FlwtchState extends State<Flwtch> {
         );
       },
     );
+  }
+
+  Future<void> shutdown(MethodCall call) async {
+    // Wait a few seconds as shutting down things takes a little time..
+    Future.delayed(Duration(seconds: 2)).then((value) {
+      if (Platform.isAndroid) {
+        SystemNavigator.pop();
+      } else if (Platform.isLinux || Platform.isWindows) {
+        print("Exiting...");
+        exit(0);
+      }
+    });
   }
 
   Future<void> _externalNotificationClicked(MethodCall call) async {
