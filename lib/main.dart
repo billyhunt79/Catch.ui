@@ -1,6 +1,4 @@
 import 'dart:convert';
-import 'dart:isolate';
-
 import 'package:cwtch/notification_manager.dart';
 import 'package:cwtch/views/messageview.dart';
 import 'package:cwtch/widgets/rightshiftfixer.dart';
@@ -20,7 +18,7 @@ import 'licenses.dart';
 import 'model.dart';
 import 'views/profilemgrview.dart';
 import 'views/splashView.dart';
-import 'dart:io' show Platform;
+import 'dart:io' show Platform, exit;
 import 'opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -52,6 +50,7 @@ class FlwtchState extends State<Flwtch> {
   //var columns = [1, 1, 2];
   late ProfileListState profs;
   final MethodChannel notificationClickChannel = MethodChannel('im.cwtch.flwtch/notificationClickHandler');
+  final MethodChannel shutdownMethodChannel = MethodChannel('im.cwtch.flwtch/shutdown');
   final GlobalKey<NavigatorState> navKey = GlobalKey<NavigatorState>();
 
   @override
@@ -61,6 +60,7 @@ class FlwtchState extends State<Flwtch> {
 
     profs = ProfileListState();
     notificationClickChannel.setMethodCallHandler(_externalNotificationClicked);
+    shutdownMethodChannel.setMethodCallHandler(shutdown);
     print("initState set cwtch...");
     if (Platform.isAndroid) {
       var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
@@ -113,6 +113,19 @@ class FlwtchState extends State<Flwtch> {
         );
       },
     );
+  }
+
+  Future<void> shutdown(MethodCall call) async {
+    cwtch.Shutdown();
+    // Wait a few seconds as shutting down things takes a little time..
+    Future.delayed(Duration(seconds: 2)).then((value) {
+      if (Platform.isAndroid) {
+        SystemNavigator.pop();
+      } else if (Platform.isLinux || Platform.isWindows) {
+        print("Exiting...");
+        exit(0);
+      }
+    });
   }
 
   Future<void> _externalNotificationClicked(MethodCall call) async {

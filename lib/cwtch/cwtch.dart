@@ -62,5 +62,8 @@ abstract class Cwtch {
   // ignore: non_constant_identifier_names
   void RejectInvite(String profileOnion, String groupHandle);
 
+  // ignore: non_constant_identifier_names
+  void Shutdown();
+
   void dispose();
 }
