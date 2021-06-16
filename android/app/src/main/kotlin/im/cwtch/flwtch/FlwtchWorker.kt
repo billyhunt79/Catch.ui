@@ -54,7 +54,7 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val torPath = (a.get("torPath") as? String) ?: "tor"
                 Log.i("FlwtchWorker.kt", "appDir: '$appDir' torPath: '$torPath'")
 
-                if (Cwtch.startCwtch(appDir, torPath) != 0.toByte()) return Result.failure()
+                if (Cwtch.startCwtch(appDir, torPath) != 0.toLong()) return Result.failure()
 
                 // infinite coroutine :)
                 while(true) {
@@ -62,13 +62,13 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                     if (evt.EventType == "NewMessageFromPeer") {
                         val data = JSONObject(evt.Data)
                         val channelId =
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                createMessageNotificationChannel(data.getString("RemotePeer"), data.getString("RemotePeer"))
-                            } else {
-                                // If earlier version channel ID is not used
-                                // https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#NotificationCompat.Builder(android.content.Context)
-                                ""
-                            }
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                    createMessageNotificationChannel(data.getString("RemotePeer"), data.getString("RemotePeer"))
+                                } else {
+                                    // If earlier version channel ID is not used
+                                    // https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#NotificationCompat.Builder(android.content.Context)
+                                    ""
+                                }
 
                         val loader = FlutterInjector.instance().flutterLoader()
                         val key = loader.getLookupKeyForAsset("assets/"+data.getString("Picture"))//"assets/profiles/001-centaur.png")
@@ -82,13 +82,13 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                         }
 
                         val newNotification = NotificationCompat.Builder(applicationContext, channelId)
-                            .setContentTitle(data.getString("Nick"))
-                            .setContentText("New message")
-                            .setLargeIcon(BitmapFactory.decodeStream(fh))
-                            .setSmallIcon(R.mipmap.knott)
-                            .setContentIntent(PendingIntent.getActivity(applicationContext, 1, clickIntent, PendingIntent.FLAG_UPDATE_CURRENT))
-                            .setAutoCancel(true)
-                            .build()
+                                .setContentTitle(data.getString("Nick"))
+                                .setContentText("New message")
+                                .setLargeIcon(BitmapFactory.decodeStream(fh))
+                                .setSmallIcon(R.mipmap.knott)
+                                .setContentIntent(PendingIntent.getActivity(applicationContext, 1, clickIntent, PendingIntent.FLAG_UPDATE_CURRENT))
+                                .setAutoCancel(true)
+                                .build()
                         notificationManager.notify(getNotificationID(data.getString("ProfileOnion"), data.getString("RemotePeer")), newNotification)
                     }
 
@@ -104,10 +104,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
             "ReconnectCwtchForeground" -> {
                 Cwtch.reconnectCwtchForeground()
             }
-            "SelectProfile" -> {
-                val onion = (a.get("profile") as? String) ?: "";
-                Cwtch.selectProfile(onion)
-            }
             "CreateProfile" -> {
                 val nick = (a.get("nick") as? String) ?: "";
                 val pass = (a.get("pass") as? String) ?: "";
@@ -118,8 +114,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 Cwtch.loadProfiles(pass)
             }
             "GetProfiles" -> Result.success(Data.Builder().putString("result", Cwtch.getProfiles()).build())
-            // "ACNEvents" -> result.success(Cwtch.acnEvents())
-            "ContactEvents" -> Result.success(Data.Builder().putString("result", Cwtch.contactEvents()).build())
             "NumMessages" -> {
                 val profile = (a.get("profile") as? String) ?: "";
                 val handle = (a.get("contact") as? String) ?: "";

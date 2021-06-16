@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:cwtch/notification_manager.dart';
 import 'package:cwtch/views/messageview.dart';
@@ -26,9 +27,12 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 var globalSettings = Settings(Locale("en", ''), Opaque.dark);
 var globalErrorHandler = ErrorHandler();
 var globalTorStatus = TorStatus();
+var globalAppState = AppState();
 
 void main() {
+  print("main()");
   LicenseRegistry.addLicense(() => licenses());
+  print("runApp()");
   runApp(Flwtch());
 }
 
@@ -42,7 +46,6 @@ class Flwtch extends StatefulWidget {
 class FlwtchState extends State<Flwtch> {
   final TextStyle biggerFont = const TextStyle(fontSize: 18);
   late Cwtch cwtch;
-  bool cwtchInit = false;
   late ProfileInfoState selectedProfile;
   String selectedConversation = "";
   var columns = [1]; // default or 'single column' mode
@@ -53,37 +56,37 @@ class FlwtchState extends State<Flwtch> {
 
   @override
   initState() {
+    print("Init state");
     super.initState();
-    cwtchInit = false;
 
     profs = ProfileListState();
     notificationClickChannel.setMethodCallHandler(_externalNotificationClicked);
-
+    print("initState set cwtch...");
     if (Platform.isAndroid) {
-      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager());
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
       cwtch = CwtchGomobile(cwtchNotifier);
     } else if (Platform.isLinux) {
-      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, LinuxNotificationsManager());
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, LinuxNotificationsManager(), globalAppState);
       cwtch = CwtchFfi(cwtchNotifier);
     } else {
-      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager());
+      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
       cwtch = CwtchFfi(cwtchNotifier);
     }
-
+    print("initState cwtch.Start()...");
     cwtch.Start();
-    setState(() {
-      cwtchInit = true;
-    });
+    print("initState done!");
   }
 
   ChangeNotifierProvider<TorStatus> getTorStatusProvider() => ChangeNotifierProvider.value(value: globalTorStatus);
   ChangeNotifierProvider<ErrorHandler> getErrorHandlerProvider() => ChangeNotifierProvider.value(value: globalErrorHandler);
   ChangeNotifierProvider<Settings> getSettingsProvider() => ChangeNotifierProvider.value(value: globalSettings);
+  ChangeNotifierProvider<AppState> getAppStateProvider() => ChangeNotifierProvider.value(value: globalAppState);
   Provider<FlwtchState> getFlwtchStateProvider() => Provider<FlwtchState>(create: (_) => this);
   ChangeNotifierProvider<ProfileListState> getProfileListProvider() => ChangeNotifierProvider(create: (context) => profs);
 
   @override
   Widget build(BuildContext context) {
+    print("build()");
     //appStatus = AppModel(cwtch: cwtch);
     globalSettings.initPackageInfo();
     return MultiProvider(
@@ -93,10 +96,11 @@ class FlwtchState extends State<Flwtch> {
         getSettingsProvider(),
         getErrorHandlerProvider(),
         getTorStatusProvider(),
+        getAppStateProvider(),
       ],
       builder: (context, widget) {
-        return Consumer<Settings>(
-          builder: (context, settings, child) => MaterialApp(
+        return Consumer2<Settings, AppState>(
+          builder: (context, settings, appState, child) => MaterialApp(
             key: Key('app'),
             navigatorKey: navKey,
             locale: settings.locale,
@@ -104,7 +108,7 @@ class FlwtchState extends State<Flwtch> {
             supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',
             theme: mkThemeData(settings),
-            home: cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ShiftRightFixer(child: ProfileMgrView())) : SplashView(),
+            home: appState.cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ShiftRightFixer(child: ProfileMgrView())) : SplashView(),
           ),
         );
       },

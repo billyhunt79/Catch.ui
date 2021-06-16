@@ -58,8 +58,8 @@ typedef GetJsonBlobFromStrStrIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, 
 typedef get_json_blob_from_str_str_int_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32, Int32);
 typedef GetJsonBlobFromStrStrIntIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int, int);
 
-typedef acn_events_function = Pointer<Utf8> Function();
-typedef ACNEventsFn = Pointer<Utf8> Function();
+typedef appbus_events_function = Pointer<Utf8> Function();
+typedef AppbusEventsFn = Pointer<Utf8> Function();
 
 class CwtchFfi implements Cwtch {
   late DynamicLibrary library;
@@ -80,7 +80,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<dynamic> Start() async {
+  Future<void> Start() async {
     String home = "";
     String bundledTor = "";
     Map<String, String> envVars = Platform.environment;
@@ -146,9 +146,9 @@ class CwtchFfi implements Cwtch {
       library = DynamicLibrary.open("libCwtch.so");
     }
 
-    var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
+    var getAppbusEventC = library.lookup<NativeFunction<appbus_events_function>>("c_GetAppBusEvent");
     // ignore: non_constant_identifier_names
-    final GetAppbusEvent = getAppbusEventC.asFunction<ACNEventsFn>();
+    final GetAppbusEvent = getAppbusEventC.asFunction<AppbusEventsFn>();
 
     while (true) {
       Pointer<Utf8> result = GetAppbusEvent();
@@ -183,28 +183,6 @@ class CwtchFfi implements Cwtch {
     final LoadProfiles = loadProfileC.asFunction<StringFn>();
     final ut8pass = pass.toNativeUtf8();
     LoadProfiles(ut8pass, ut8pass.length);
-  }
-
-  // ignore: non_constant_identifier_names
-  Future<String> ACNEvents() async {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>("c_ACNEvents");
-    // ignore: non_constant_identifier_names
-    final ACNEvents = acnEventsC.asFunction<ACNEventsFn>();
-
-    Pointer<Utf8> result = ACNEvents();
-    String event = result.toDartString();
-    return event;
-  }
-
-  // ignore: non_constant_identifier_names
-  Future<String> ContactEvents() async {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>("c_ContactEvents");
-    // ignore: non_constant_identifier_names
-    final ContactEvents = acnEventsC.asFunction<ACNEventsFn>();
-
-    Pointer<Utf8> result = ContactEvents();
-    String event = result.toDartString();
-    return event;
   }
 
   // ignore: non_constant_identifier_names
