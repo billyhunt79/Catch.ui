@@ -185,7 +185,6 @@ class MainActivity: FlutterActivity() {
             val evtType = intent.getStringExtra("EventType") ?: ""
             val evtData = intent.getStringExtra("Data") ?: ""
             //val evtID = intent.getStringExtra("EventID") ?: ""//todo?
-            print("i think this bus is the one causing the error, lessee...")
             eventBus.invokeMethod(evtType, evtData)
         }
     }
