@@ -158,7 +158,6 @@ class CwtchFfi implements Cwtch {
       Pointer<Utf8> result = GetAppbusEvent();
       String event = result.toDartString();
 
-      print("$event");
       if (event.startsWith("{\"EventType\":\"Shutdown\"")) {
         print("Shutting down isolate thread: $event");
         return;
