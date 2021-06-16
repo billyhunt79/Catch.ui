@@ -53,7 +53,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val torPath = (a.get("torPath") as? String) ?: "tor"
                 Log.i("FlwtchWorker.kt", "appDir: '$appDir' torPath: '$torPath'")
 
-                //todo: maybe change this back to toByte after lcg gets merged? not sure why it got changed
                 if (Cwtch.startCwtch(appDir, torPath) != 0.toLong()) return Result.failure()
 
                 // infinite coroutine :)
@@ -62,13 +61,13 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                     if (evt.EventType == "NewMessageFromPeer" || evt.EventType == "NewMessageFromGroup") {
                         val data = JSONObject(evt.Data)
                         val channelId =
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                createMessageNotificationChannel(data.getString("RemotePeer"), data.getString("RemotePeer"))
-                            } else {
-                                // If earlier version channel ID is not used
-                                // https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#NotificationCompat.Builder(android.content.Context)
-                                ""
-                            }
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                    createMessageNotificationChannel(data.getString("RemotePeer"), data.getString("RemotePeer"))
+                                } else {
+                                    // If earlier version channel ID is not used
+                                    // https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#NotificationCompat.Builder(android.content.Context)
+                                    ""
+                                }
 
                         val loader = FlutterInjector.instance().flutterLoader()
                         val key = loader.getLookupKeyForAsset("assets/"+data.getString("Picture"))//"assets/profiles/001-centaur.png")
@@ -82,13 +81,13 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                         }
 
                         val newNotification = NotificationCompat.Builder(applicationContext, channelId)
-                            .setContentTitle(data.getString("Nick"))
-                            .setContentText("New message")//todo: translate
-                            .setLargeIcon(BitmapFactory.decodeStream(fh))
-                            .setSmallIcon(R.mipmap.knott)
-                            .setContentIntent(PendingIntent.getActivity(applicationContext, 1, clickIntent, PendingIntent.FLAG_UPDATE_CURRENT))
-                            .setAutoCancel(true)
-                            .build()
+                                .setContentTitle(data.getString("Nick"))
+                                .setContentText("New message")//todo: translate
+                                .setLargeIcon(BitmapFactory.decodeStream(fh))
+                                .setSmallIcon(R.mipmap.knott)
+                                .setContentIntent(PendingIntent.getActivity(applicationContext, 1, clickIntent, PendingIntent.FLAG_UPDATE_CURRENT))
+                                .setAutoCancel(true)
+                                .build()
                         notificationManager.notify(getNotificationID(data.getString("ProfileOnion"), data.getString("RemotePeer")), newNotification)
                     }
 
@@ -104,11 +103,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
             "ReconnectCwtchForeground" -> {
                 Cwtch.reconnectCwtchForeground()
             }
-            "SelectProfile" -> {
-                //val onion = (a.get("profile") as? String) ?: ""
-                //todo: maybe remove or readd after lcg merge? not sure why
-                //Cwtch.selectProfile(onion)
-            }
             "CreateProfile" -> {
                 val nick = (a.get("nick") as? String) ?: ""
                 val pass = (a.get("pass") as? String) ?: ""
@@ -119,8 +113,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 Cwtch.loadProfiles(pass)
             }
             "GetProfiles" -> Result.success(Data.Builder().putString("result", Cwtch.getProfiles()).build())
-            // "ACNEvents" -> result.success(Cwtch.acnEvents())
-            "ContactEvents" -> Result.success(Data.Builder().putString("result", Cwtch.contactEvents()).build())
             "NumMessages" -> {
                 val profile = (a.get("profile") as? String) ?: ""
                 val handle = (a.get("contact") as? String) ?: ""
@@ -223,6 +215,10 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val profile = (a.get("ProfileOnion") as? String) ?: ""
                 val groupHandle = (a.get("groupHandle") as? String) ?: ""
                 Cwtch.rejectInvite(profile, groupHandle)
+            }
+            "Shutdown" -> {
+                Cwtch.shutdownCwtch();
+                return Result.success()
             }
             else -> return Result.failure()
         }

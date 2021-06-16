@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:cwtch/settings.dart';
 import 'package:cwtch/views/torstatusview.dart';
 import 'package:cwtch/widgets/passwordfield.dart';
 import 'package:cwtch/widgets/tor_icon.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:cwtch/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
@@ -26,6 +28,8 @@ class ProfileMgrView extends StatefulWidget {
 class _ProfileMgrViewState extends State<ProfileMgrView> {
   final ctrlrPassword = TextEditingController();
 
+  bool closeApp = false;
+
   @override
   void dispose() {
     ctrlrPassword.dispose();
@@ -39,7 +43,10 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       // (which would shutdown connections and all kinds of other expensive to generate things)
       // TODO pop up a dialogue regarding closing the app?
       builder: (context, settings, child) => WillPopScope(
-          onWillPop: () async => false,
+          onWillPop: () async {
+            _showShutdown();
+            return closeApp;
+          },
           child: Scaffold(
             backgroundColor: settings.theme.backgroundMainColor(),
             appBar: AppBar(
@@ -86,9 +93,6 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     ));
 
     // Only show debug button on development builds
-    if (EnvironmentConfig.BUILD_VER == dev_version) {
-      actions.add(IconButton(icon: Icon(Icons.bug_report_outlined), tooltip: "Turn on Debug Logging", onPressed: _setLoggingLevelDebug));
-    }
 
     // Unlock Profiles
     actions.add(IconButton(
@@ -100,16 +104,45 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     // Global Settings
     actions.add(IconButton(icon: Icon(Icons.settings), tooltip: AppLocalizations.of(context)!.tooltipOpenSettings, onPressed: _pushGlobalSettings));
 
+    actions.add(IconButton(icon: Icon(Icons.close), tooltip: AppLocalizations.of(context)!.shutdownCwtchTooltip, onPressed: _showShutdown));
+
     return actions;
   }
 
-  void _setLoggingLevelDebug() {
-    final setLoggingLevel = {
-      "EventType": "SetLoggingLevel",
-      "Data": {"Debug": "true"},
-    };
-    final setLoggingLevelJson = jsonEncode(setLoggingLevel);
-    Provider.of<FlwtchState>(context, listen: false).cwtch.SendAppEvent(setLoggingLevelJson);
+  _showShutdown() {
+    // set up the buttons
+    Widget cancelButton = TextButton(
+      child: Text(AppLocalizations.of(context)!.cancel),
+      onPressed: () {
+        Navigator.of(context).pop(); // dismiss dialog
+      },
+    );
+    Widget continueButton = TextButton(
+        child: Text(AppLocalizations.of(context)!.shutdownCwtchAction),
+        onPressed: () {
+          // Directly call the shutdown command, Android will do this for us...
+          Provider.of<FlwtchState>(context, listen: false).shutdown(MethodCall(""));
+          closeApp = true;
+        });
+
+    // set up the AlertDialog
+    AlertDialog alert = AlertDialog(
+      title: Text(AppLocalizations.of(context)!.shutdownCwtchDialogTitle),
+      content: Text(AppLocalizations.of(context)!.shutdownCwtchDialog),
+      actions: [
+        cancelButton,
+        continueButton,
+      ],
+    );
+
+    // show the dialog
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return alert;
+      },
+    );
   }
 
   void _pushGlobalSettings() {

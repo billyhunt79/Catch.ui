@@ -19,6 +19,9 @@ import '../config.dart';
 typedef start_cwtch_function = Int8 Function(Pointer<Utf8> str, Int32 length, Pointer<Utf8> str2, Int32 length2);
 typedef StartCwtchFn = int Function(Pointer<Utf8> dir, int len, Pointer<Utf8> tor, int torLen);
 
+typedef void_from_void_funtion = Void Function();
+typedef VoidFromVoidFunction = void Function();
+
 typedef void_from_string_string_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32);
 typedef VoidFromStringStringFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int);
 
@@ -58,13 +61,14 @@ typedef GetJsonBlobFromStrStrIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, 
 typedef get_json_blob_from_str_str_int_int_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int32, Int32);
 typedef GetJsonBlobFromStrStrIntIntFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int, int);
 
-typedef acn_events_function = Pointer<Utf8> Function();
-typedef ACNEventsFn = Pointer<Utf8> Function();
+typedef appbus_events_function = Pointer<Utf8> Function();
+typedef AppbusEventsFn = Pointer<Utf8> Function();
 
 class CwtchFfi implements Cwtch {
   late DynamicLibrary library;
   late CwtchNotifier cwtchNotifier;
   late Isolate cwtchIsolate;
+  ReceivePort _receivePort = ReceivePort();
 
   CwtchFfi(CwtchNotifier _cwtchNotifier) {
     if (Platform.isWindows) {
@@ -80,7 +84,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<dynamic> Start() async {
+  Future<void> Start() async {
     String home = "";
     String bundledTor = "";
     Map<String, String> envVars = Platform.environment;
@@ -105,7 +109,6 @@ class CwtchFfi implements Cwtch {
     StartCwtch(ut8CwtchDir, ut8CwtchDir.length, bundledTor.toNativeUtf8(), bundledTor.length);
 
     // Spawn an isolate to listen to events from libcwtch-go and then dispatch them when received on main thread to cwtchNotifier
-    var _receivePort = ReceivePort();
     cwtchIsolate = await Isolate.spawn(_checkAppbusEvents, _receivePort.sendPort);
     _receivePort.listen((message) {
       var env = jsonDecode(message);
@@ -135,6 +138,7 @@ class CwtchFfi implements Cwtch {
     await for (var value in stream) {
       sendPort.send(value);
     }
+    print("checkAppBusEvents finished...");
   }
 
   // Steam of appbus events. Call blocks in libcwtch-go GetAppbusEvent.  Static so the isolate can use it
@@ -146,13 +150,18 @@ class CwtchFfi implements Cwtch {
       library = DynamicLibrary.open("libCwtch.so");
     }
 
-    var getAppbusEventC = library.lookup<NativeFunction<acn_events_function>>("c_GetAppBusEvent");
+    var getAppbusEventC = library.lookup<NativeFunction<appbus_events_function>>("c_GetAppBusEvent");
     // ignore: non_constant_identifier_names
-    final GetAppbusEvent = getAppbusEventC.asFunction<ACNEventsFn>();
+    final GetAppbusEvent = getAppbusEventC.asFunction<AppbusEventsFn>();
 
     while (true) {
       Pointer<Utf8> result = GetAppbusEvent();
       String event = result.toDartString();
+
+      if (event.startsWith("{\"EventType\":\"Shutdown\"")) {
+        print("Shutting down isolate thread: $event");
+        return;
+      }
       yield event;
     }
   }
@@ -183,28 +192,6 @@ class CwtchFfi implements Cwtch {
     final LoadProfiles = loadProfileC.asFunction<StringFn>();
     final ut8pass = pass.toNativeUtf8();
     LoadProfiles(ut8pass, ut8pass.length);
-  }
-
-  // ignore: non_constant_identifier_names
-  Future<String> ACNEvents() async {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>("c_ACNEvents");
-    // ignore: non_constant_identifier_names
-    final ACNEvents = acnEventsC.asFunction<ACNEventsFn>();
-
-    Pointer<Utf8> result = ACNEvents();
-    String event = result.toDartString();
-    return event;
-  }
-
-  // ignore: non_constant_identifier_names
-  Future<String> ContactEvents() async {
-    var acnEventsC = library.lookup<NativeFunction<acn_events_function>>("c_ContactEvents");
-    // ignore: non_constant_identifier_names
-    final ContactEvents = acnEventsC.asFunction<ACNEventsFn>();
-
-    Pointer<Utf8> result = ContactEvents();
-    String event = result.toDartString();
-    return event;
   }
 
   // ignore: non_constant_identifier_names
@@ -427,5 +414,22 @@ class CwtchFfi implements Cwtch {
     final u1 = onion.toNativeUtf8();
     final u2 = currentPassword.toNativeUtf8();
     DeleteProfile(u1, u1.length, u2, u2.length);
+  }
+
+  @override
+  Future<void> Shutdown() async {
+    var shutdown = library.lookup<NativeFunction<void_from_void_funtion>>("c_ShutdownCwtch");
+    // ignore: non_constant_identifier_names
+
+    // Shutdown Cwtch + Tor...
+    final Shutdown = shutdown.asFunction<VoidFromVoidFunction>();
+    Shutdown();
+
+    // Kill our Isolate
+    cwtchIsolate.kill(priority: Isolate.immediate);
+    print("Isolate killed");
+
+    _receivePort.close();
+    print("Receive Port Closed");
   }
 }

@@ -17,17 +17,25 @@ class CwtchNotifier {
   late ErrorHandler error;
   late TorStatus torStatus;
   late NotificationsManager notificationManager;
+  late AppState appState;
 
-  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN, NotificationsManager notificationManagerP) {
+  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN, NotificationsManager notificationManagerP, AppState appStateCN) {
     profileCN = pcn;
     settings = settingsCN;
     error = errorCN;
     torStatus = torStatusCN;
     notificationManager = notificationManagerP;
+    appState = appStateCN;
   }
 
   void handleMessage(String type, dynamic data) {
     switch (type) {
+      case "CwtchStarted":
+        appState.SetCwtchInit();
+        break;
+      case "CwtchStartError":
+        appState.SetAppError(data["Error"]);
+        break;
       case "NewPeer":
         profileCN.add(ProfileInfoState(
             onion: data["Identity"], nickname: data["name"], imagePath: data["picture"], contactsJson: data["ContactsJson"], serversJson: data["ServerList"], online: data["Online"] == "true"));

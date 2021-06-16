@@ -42,7 +42,7 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<dynamic> Start() async {
+  Future<void> Start() async {
     print("gomobile.dart: Start()...");
     var cwtchDir = path.join((await androidHomeDirectory).path, ".cwtch");
     if (EnvironmentConfig.BUILD_VER == dev_version) {
@@ -86,17 +86,6 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("DeleteProfile", {"onion": onion, "pass": pass});
   }
 
-  // ignore: non_constant_identifier_names
-  Future<dynamic> ACNEvents() {
-    return cwtchPlatform.invokeMethod("ACNEvents");
-  }
-
-  // ignore: non_constant_identifier_names
-  Future<dynamic> ContactEvents() {
-    return cwtchPlatform.invokeMethod("ContactEvents");
-  }
-
-  // ignore: non_constant_identifier_names
   Future<dynamic> GetProfiles() {
     print("gomobile.dart: GetProfiles()");
     return cwtchPlatform.invokeMethod("GetProfiles");
@@ -208,5 +197,11 @@ class CwtchGomobile implements Cwtch {
   void UpdateMessageFlags(String profile, String handle, int index, int flags) {
     print("gomobile.dart UpdateMessageFlags " + index.toString());
     cwtchPlatform.invokeMethod("UpdateMessageFlags", {"profile": profile, "contact": handle, "index": index, "flags": flags});
+  }
+
+  @override
+  Future<void> Shutdown() async {
+    print("gomobile.dart Shutdown");
+    cwtchPlatform.invokeMethod("Shutdown", {});
   }
 }

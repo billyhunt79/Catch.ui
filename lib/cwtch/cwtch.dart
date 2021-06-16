@@ -2,7 +2,7 @@ import 'package:flutter/src/services/text_input.dart';
 
 abstract class Cwtch {
   // ignore: non_constant_identifier_names
-  Future<dynamic> Start();
+  Future<void> Start();
   // ignore: non_constant_identifier_names
   Future<void> ReconnectCwtchForeground();
 
@@ -30,11 +30,6 @@ abstract class Cwtch {
   void BlockContact(String profileOnion, String contactHandle);
   // ignore: non_constant_identifier_names
   void DebugResetContact(String profileOnion, String contactHandle);
-
-  // ignore: non_constant_identifier_names
-  Future<dynamic> ACNEvents();
-  // ignore: non_constant_identifier_names
-  Future<dynamic> ContactEvents();
 
   // ignore: non_constant_identifier_names
   Future<dynamic> GetProfiles();
@@ -66,6 +61,9 @@ abstract class Cwtch {
   void SetGroupAttribute(String profile, String groupHandle, String key, String value);
   // ignore: non_constant_identifier_names
   void RejectInvite(String profileOnion, String groupHandle);
+
+  // ignore: non_constant_identifier_names
+  void Shutdown();
 
   void dispose();
 }
