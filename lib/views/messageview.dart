@@ -67,12 +67,6 @@ class _MessageViewState extends State<MessageView> {
     return true;
   }
 
-  void _debugResetContact() {
-    Provider.of<FlwtchState>(context, listen: false)
-        .cwtch
-        .DebugResetContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion);
-  }
-
   void _pushContactSettings() {
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (BuildContext bcontext) {
