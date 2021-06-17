@@ -112,7 +112,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val pass = (a.get("pass") as? String) ?: ""
                 Cwtch.loadProfiles(pass)
             }
-            "GetProfiles" -> Result.success(Data.Builder().putString("result", Cwtch.getProfiles()).build())
             "NumMessages" -> {
                 val profile = (a.get("profile") as? String) ?: ""
                 val handle = (a.get("contact") as? String) ?: ""
