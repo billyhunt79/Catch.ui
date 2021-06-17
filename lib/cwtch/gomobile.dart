@@ -86,11 +86,6 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("DeleteProfile", {"onion": onion, "pass": pass});
   }
 
-  Future<dynamic> GetProfiles() {
-    print("gomobile.dart: GetProfiles()");
-    return cwtchPlatform.invokeMethod("GetProfiles");
-  }
-
   // ignore: non_constant_identifier_names
   Future<dynamic> NumMessages(String profile, String handle) {
     return cwtchPlatform.invokeMethod("NumMessages", {"profile": profile, "contact": handle});

@@ -195,17 +195,6 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<String> GetProfiles() async {
-    var getProfilesC = library.lookup<NativeFunction<get_json_blob_void_function>>("c_GetProfiles");
-    // ignore: non_constant_identifier_names
-    final GetProfiles = getProfilesC.asFunction<GetJsonBlobVoidFn>();
-
-    Pointer<Utf8> jsonProfilesBytes = GetProfiles();
-    String jsonProfiles = jsonProfilesBytes.toDartString();
-    return jsonProfiles;
-  }
-
-  // ignore: non_constant_identifier_names
   Future<int> NumMessages(String profile, String handle) async {
     var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
     // ignore: non_constant_identifier_names
