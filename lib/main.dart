@@ -86,7 +86,6 @@ class FlwtchState extends State<Flwtch> {
 
   @override
   Widget build(BuildContext context) {
-    print("build()");
     //appStatus = AppModel(cwtch: cwtch);
     globalSettings.initPackageInfo();
     return MultiProvider(
