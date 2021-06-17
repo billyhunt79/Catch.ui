@@ -69,7 +69,6 @@ static void my_application_activate(GApplication* application) {
     gtk_window_set_title(window, "cwtch");
   }
 
-  gtk_window_set_icon_from_file(window, "./cwtch.png", NULL);
   gtk_window_set_default_size(window, 1280, 720);
   gtk_widget_show(GTK_WIDGET(window));
 
@@ -83,20 +82,23 @@ static void my_application_activate(GApplication* application) {
       const char *homedir = pw->pw_dir;
       // /home/$USER/.local/share/cwtch/data/flutter_assets
       project->assets_path = g_build_filename(homedir, ".local", "share", "cwtch", "data", "flutter_assets", nullptr);
-      // /home/$USER/bin/cwtch/lib
-      project->aot_library_path = g_build_filename(homedir, "bin", "cwtch", "lib", nullptr);
+      // /home/$USER/.local/lib/cwtch/
+      project->aot_library_path = g_build_filename(homedir, ".local", "lib", "cwtch", "libapp.so", nullptr);
       // /home/$USER/.local/share/cwtch/data
-      project->icu_data_path = g_build_filename(homedir, ".local", "share", "cwtch", "data", nullptr);
+      project->icu_data_path = g_build_filename(homedir, ".local", "share", "cwtch", "data", "icudtl.dat", nullptr);
+      gtk_window_set_icon_from_file(window,  g_build_filename(homedir, ".local", "share", "icons", "cwtch.png", nullptr), NULL);
     } else {
       // /usr/share/cwtch/data/flutter_assets
-      project->assets_path = g_build_filename("usr", "share", "cwtch", "data", "flutter_assets", nullptr);
+      project->assets_path = g_build_filename("/", "usr", "share", "cwtch", "data", "flutter_assets", nullptr);
       // /usr/lib/cwtch
-      project->aot_library_path = g_build_filename("usr", "lib", "cwtch", nullptr);
+      project->aot_library_path = g_build_filename("/", "usr", "lib", "cwtch", "libapp.so", nullptr);
       // /usr/share/cwtch/data
-      project->icu_data_path = g_build_filename("usr", "share", "cwtch", "data", nullptr);
+      project->icu_data_path = g_build_filename("/", "usr", "share", "cwtch", "data", "icudtl.dat", nullptr);
+      gtk_window_set_icon_from_file(window, "/usr/share/icons/cwtch.png", NULL);
     }
+  } else {
+    gtk_window_set_icon_from_file(window, "./cwtch.png", NULL);
   }
-
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
