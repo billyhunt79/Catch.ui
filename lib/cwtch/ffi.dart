@@ -195,17 +195,6 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<int> NumMessages(String profile, String handle) async {
-    var numMessagesC = library.lookup<NativeFunction<get_int_from_str_str_function>>("c_NumMessages");
-    // ignore: non_constant_identifier_names
-    final NumMessages = numMessagesC.asFunction<GetIntFromStrStrFn>();
-    final utf8profile = profile.toNativeUtf8();
-    final utf8handle = handle.toNativeUtf8();
-    int num = NumMessages(utf8profile, utf8profile.length, utf8handle, utf8handle.length);
-    return num;
-  }
-
-  // ignore: non_constant_identifier_names
   Future<String> GetMessage(String profile, String handle, int index) async {
     var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_function>>("c_GetMessage");
     // ignore: non_constant_identifier_names
@@ -215,18 +204,6 @@ class CwtchFfi implements Cwtch {
     Pointer<Utf8> jsonMessageBytes = GetMessage(utf8profile, utf8profile.length, utf8handle, utf8handle.length, index);
     String jsonMessage = jsonMessageBytes.toDartString();
     return jsonMessage;
-  }
-
-  // ignore: non_constant_identifier_names
-  Future<String> GetMessages(String profile, String handle, int start, int end) async {
-    var getMessagesC = library.lookup<NativeFunction<get_json_blob_from_str_str_int_int_function>>("c_GetMessages");
-    // ignore: non_constant_identifier_names
-    final GetMessages = getMessagesC.asFunction<GetJsonBlobFromStrStrIntIntFn>();
-    final utf8profile = profile.toNativeUtf8();
-    final utf8handle = handle.toNativeUtf8();
-    Pointer<Utf8> jsonMessagesBytes = GetMessages(utf8profile, utf8profile.length, utf8handle, utf8handle.length, start, end);
-    String jsonMessages = jsonMessagesBytes.toDartString();
-    return jsonMessages;
   }
 
   @override
@@ -270,17 +247,6 @@ class CwtchFfi implements Cwtch {
     final u1 = profileOnion.toNativeUtf8();
     final u2 = contactHandle.toNativeUtf8();
     BlockContact(u1, u1.length, u2, u2.length);
-  }
-
-  @override
-  // ignore: non_constant_identifier_names
-  void DebugResetContact(String profileOnion, String contactHandle) {
-    var debugResetContact = library.lookup<NativeFunction<string_string_to_void_function>>("c_DebugResetContact");
-    // ignore: non_constant_identifier_names
-    final DebugResetContact = debugResetContact.asFunction<VoidFromStringStringFn>();
-    final u1 = profileOnion.toNativeUtf8();
-    final u2 = contactHandle.toNativeUtf8();
-    DebugResetContact(u1, u1.length, u2, u2.length);
   }
 
   @override

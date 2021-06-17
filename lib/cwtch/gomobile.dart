@@ -87,19 +87,9 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<dynamic> NumMessages(String profile, String handle) {
-    return cwtchPlatform.invokeMethod("NumMessages", {"profile": profile, "contact": handle});
-  }
-
-  // ignore: non_constant_identifier_names
   Future<dynamic> GetMessage(String profile, String handle, int index) {
     print("gomobile.dart GetMessage " + index.toString());
     return cwtchPlatform.invokeMethod("GetMessage", {"profile": profile, "contact": handle, "index": index});
-  }
-
-  // ignore: non_constant_identifier_names
-  Future<dynamic> GetMessages(String profile, String handle, int start, int end) {
-    return cwtchPlatform.invokeMethod("GetMessage", {"profile": profile, "contact": handle, "start": start, "end": end});
   }
 
   @override
@@ -127,12 +117,6 @@ class CwtchGomobile implements Cwtch {
   // ignore: non_constant_identifier_names
   void BlockContact(String profileOnion, String contactHandle) {
     cwtchPlatform.invokeMethod("BlockContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
-  }
-
-  @override
-  // ignore: non_constant_identifier_names
-  void DebugResetContact(String profileOnion, String contactHandle) {
-    cwtchPlatform.invokeMethod("DebugResetContact", {"ProfileOnion": profileOnion, "handle": contactHandle});
   }
 
   @override

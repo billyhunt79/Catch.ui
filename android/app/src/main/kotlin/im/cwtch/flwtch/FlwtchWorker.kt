@@ -112,24 +112,12 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val pass = (a.get("pass") as? String) ?: ""
                 Cwtch.loadProfiles(pass)
             }
-            "NumMessages" -> {
-                val profile = (a.get("profile") as? String) ?: ""
-                val handle = (a.get("contact") as? String) ?: ""
-                return Result.success(Data.Builder().putLong("result", Cwtch.numMessages(profile, handle)).build())
-            }
             "GetMessage" -> {
                 val profile = (a.get("profile") as? String) ?: ""
                 val handle = (a.get("contact") as? String) ?: ""
                 val indexI = a.getInt("index")
                 Log.i("FlwtchWorker.kt", "indexI = $indexI")
                 return Result.success(Data.Builder().putString("result", Cwtch.getMessage(profile, handle, indexI.toLong())).build())
-            }
-            "GetMessages" -> {
-                val profile = (a.get("profile") as? String) ?: ""
-                val handle = (a.get("contact") as? String) ?: ""
-                val start = (a.get("start") as? Long) ?: 0
-                val end = (a.get("end") as? Long) ?: 0
-                return Result.success(Data.Builder().putString("result", Cwtch.getMessages(profile, handle, start, end)).build())
             }
             "UpdateMessageFlags" -> {
                 val profile = (a.get("profile") as? String) ?: ""
@@ -147,11 +135,6 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                 val profile = (a.get("ProfileOnion") as? String) ?: ""
                 val handle = (a.get("handle") as? String) ?: ""
                 Cwtch.blockContact(profile, handle)
-            }
-            "DebugResetContact" -> {
-                val profile = (a.get("ProfileOnion") as? String) ?: ""
-                val handle = (a.get("handle") as? String) ?: ""
-                Cwtch.debugResetContact(profile, handle)
             }
             "SendMessage" -> {
                 val profile = (a.get("ProfileOnion") as? String) ?: ""
