@@ -68,6 +68,16 @@ steps:
       - tar -czf cwtch-`cat ../VERSION`.tar.gz cwtch
       - rm -r cwtch
 
+  - name: test-build-android
+    image: cirrusci/flutter:dev
+    when: 
+      event: pull_request 
+    volumes:
+      - name: deps
+        path: /root/.pub-cache
+    commands:
+      - flutter build apk --debug
+
   - name: build-android
     image: cirrusci/flutter:dev
     when:

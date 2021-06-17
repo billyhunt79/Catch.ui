@@ -65,7 +65,6 @@ class CwtchNotifier {
         if (serverInfoState != null) {
           status = serverInfoState.status;
         }
-
         if (profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(data["GroupID"]) == null) {
           profileCN.getProfile(data["ProfileOnion"])?.contactList.add(ContactInfoState(data["ProfileOnion"], data["GroupID"],
               isInvitation: false, imagePath: data["PicturePath"], nickname: data["GroupName"], status: status, server: data["GroupServer"], isGroup: true, lastMessageTime: DateTime.now()));
@@ -197,6 +196,10 @@ class CwtchNotifier {
       case "ACNStatus":
         print("acn status: $data");
         torStatus.handleUpdate(int.parse(data["Progress"]), data["Status"]);
+        break;
+      case "ACNVersion":
+        print("acn version: $data");
+        torStatus.updateVersion(data["Data"]);
         break;
       case "UpdateServerInfo":
         profileCN.getProfile(data["ProfileOnion"])?.replaceServers(data["ServerList"]);

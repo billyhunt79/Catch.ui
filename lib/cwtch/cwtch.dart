@@ -32,9 +32,6 @@ abstract class Cwtch {
   void DebugResetContact(String profileOnion, String contactHandle);
 
   // ignore: non_constant_identifier_names
-  Future<dynamic> GetProfiles();
-
-  // ignore: non_constant_identifier_names
   Future<dynamic> NumMessages(String profile, String handle);
   // ignore: non_constant_identifier_names
   Future<dynamic> GetMessage(String profile, String handle, int index);

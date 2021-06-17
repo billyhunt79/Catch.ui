@@ -55,13 +55,11 @@ class FlwtchState extends State<Flwtch> {
 
   @override
   initState() {
-    print("Init state");
     super.initState();
 
     profs = ProfileListState();
     notificationClickChannel.setMethodCallHandler(_externalNotificationClicked);
     shutdownMethodChannel.setMethodCallHandler(shutdown);
-    print("initState set cwtch...");
     if (Platform.isAndroid) {
       var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
       cwtch = CwtchGomobile(cwtchNotifier);
@@ -72,9 +70,7 @@ class FlwtchState extends State<Flwtch> {
       var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
       cwtch = CwtchFfi(cwtchNotifier);
     }
-    print("initState cwtch.Start()...");
     cwtch.Start();
-    print("initState done!");
   }
 
   ChangeNotifierProvider<TorStatus> getTorStatusProvider() => ChangeNotifierProvider.value(value: globalTorStatus);
@@ -86,8 +82,6 @@ class FlwtchState extends State<Flwtch> {
 
   @override
   Widget build(BuildContext context) {
-    print("build()");
-    //appStatus = AppModel(cwtch: cwtch);
     globalSettings.initPackageInfo();
     return MultiProvider(
       providers: [
