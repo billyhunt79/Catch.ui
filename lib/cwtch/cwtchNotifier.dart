@@ -141,6 +141,11 @@ class CwtchNotifier {
           }
         }
         break;
+      case "MessageCounterResync":
+        var contactHandle = data["RemotePeer"];
+        if (contactHandle == null || contactHandle == "") contactHandle = data["GroupID"];
+        profileCN.getProfile(data["Identity"])?.contactList.getContact(contactHandle)!.totalMessages = int.parse(data["Data"]);
+        break;
       case "IndexedFailure":
         print("IndexedFailure: $data");
         var idx = data["Index"];
