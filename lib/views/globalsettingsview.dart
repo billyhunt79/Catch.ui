@@ -64,7 +64,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                               }).toList())),
                       SwitchListTile(
                         title: Text(AppLocalizations.of(context)!.settingTheme, style: TextStyle(color: settings.current().mainTextColor())),
-                        value: settings.current() == Opaque.light,
+                        value: settings.current() == "light",
                         onChanged: (bool value) {
                           if (value) {
                             settings.setLight();
