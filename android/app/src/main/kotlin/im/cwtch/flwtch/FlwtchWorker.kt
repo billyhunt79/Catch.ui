@@ -55,8 +55,9 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
 
                 if (Cwtch.startCwtch(appDir, torPath) != 0.toLong()) return Result.failure()
 
-                // infinite coroutine :)
+                Log.i("FlwtchWorker.kt", "startCwtch success, starting coroutine AppbusEvent loop...")
                 while(true) {
+                    Log.i("FlwtchWorker.kt", "while(true)getAppbusEvent()")
                     val evt = MainActivity.AppbusEvent(Cwtch.getAppBusEvent())
                     if (evt.EventType == "NewMessageFromPeer" || evt.EventType == "NewMessageFromGroup") {
                         val data = JSONObject(evt.Data)
@@ -213,11 +214,20 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
         val id = "flwtch"
         val title = "Flwtch"
         val cancel = "Shut down"//todo: translate
+        val channelId =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    createForegroundNotificationChannel(id, id)
+                } else {
+                    // If earlier version channel ID is not used
+                    // https://developer.android.com/reference/android/support/v4/app/NotificationCompat.Builder.html#NotificationCompat.Builder(android.content.Context)
+                    ""
+                }
+
         // This PendingIntent can be used to cancel the worker
         val intent = WorkManager.getInstance(applicationContext)
                 .createCancelPendingIntent(getId())
 
-        val notification = NotificationCompat.Builder(applicationContext, id)
+        val notification = NotificationCompat.Builder(applicationContext, channelId)
                 .setContentTitle(title)
                 .setTicker(title)
                 .setContentText(progress)
@@ -232,9 +242,17 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
+    private fun createForegroundNotificationChannel(channelId: String, channelName: String): String{
+        val chan = NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_NONE)
+        chan.lightColor = Color.MAGENTA
+        chan.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+        notificationManager.createNotificationChannel(chan)
+        return channelId
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun createMessageNotificationChannel(channelId: String, channelName: String): String{
-        val chan = NotificationChannel(channelId,
-                channelName, NotificationManager.IMPORTANCE_HIGH)
+        val chan = NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_HIGH)
         chan.lightColor = Color.MAGENTA
         chan.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
         notificationManager.createNotificationChannel(chan)
