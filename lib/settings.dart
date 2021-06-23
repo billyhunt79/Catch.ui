@@ -20,7 +20,7 @@ class Settings extends ChangeNotifier {
   bool experimentsEnabled = false;
   HashMap<String, bool> experiments = HashMap.identity();
 
-  late bool blockUnknownConnections;
+  bool blockUnknownConnections = false;
 
   /// Set the dark theme.
   void setDark() {
