@@ -28,7 +28,7 @@ steps:
       - name: deps
         path: /root/.pub-cache
     commands:
-      - fetch-tor.sh
+      - ./fetch-tor.sh
       - echo `git describe --tags` > VERSION
       - echo `date +%G-%m-%d-%H-%M` > BUILDDATE
       - flutter pub get
