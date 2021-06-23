@@ -83,7 +83,7 @@ class CwtchGomobile implements Cwtch {
 
   // ignore: non_constant_identifier_names
   void DeleteProfile(String onion, String pass) {
-    cwtchPlatform.invokeMethod("DeleteProfile", {"onion": onion, "pass": pass});
+    cwtchPlatform.invokeMethod("DeleteProfile", {"ProfileOnion": onion, "pass": pass});
   }
 
   // ignore: non_constant_identifier_names

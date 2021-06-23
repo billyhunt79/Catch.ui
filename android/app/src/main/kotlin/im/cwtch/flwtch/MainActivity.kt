@@ -142,6 +142,14 @@ class MainActivity: FlutterActivity() {
             myReceiver = MyBroadcastReceiver(mc)
             LocalBroadcastManager.getInstance(applicationContext).registerReceiver(myReceiver!!, filter)
         }
+
+        // ReconnectCwtchForeground which will resync counters and settings...
+        // We need to do this here because after a "pause" flutter is still running
+        // but we might have lost sync with the background process...
+        Log.i("MainActivity.kt", "Call ReconnectCwtchForeground")
+        val data: Data = Data.Builder().putString(FlwtchWorker.KEY_METHOD, "ReconnectCwtchForeground").putString(FlwtchWorker.KEY_ARGS, "{}").build()
+        val workRequest = OneTimeWorkRequestBuilder<FlwtchWorker>().setInputData(data).build()
+        WorkManager.getInstance(applicationContext).enqueue(workRequest)
     }
 
     override fun onStop() {

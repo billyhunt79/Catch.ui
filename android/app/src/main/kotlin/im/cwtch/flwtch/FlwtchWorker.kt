@@ -181,8 +181,8 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
             }
             "DeleteProfile" -> {
                 val profile = (a.get("ProfileOnion") as? String) ?: ""
-                val groupHandle = (a.get("pass") as? String) ?: ""
-                Cwtch.deleteProfile(profile, groupHandle)
+                val pass = (a.get("pass") as? String) ?: ""
+                Cwtch.deleteProfile(profile, pass)
             }
             "LeaveConversation" -> {
                 val profile = (a.get("ProfileOnion") as? String) ?: ""
