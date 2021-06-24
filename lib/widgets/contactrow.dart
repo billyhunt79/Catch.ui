@@ -80,17 +80,19 @@ class _ContactRowState extends State<ContactRow> {
           ]),
           onTap: () {
             setState(() {
-              var flwtch = Provider.of<FlwtchState>(context, listen: false);
-              flwtch.setState(() => flwtch.selectedConversation = contact.onion);
-              // case 2/3 handled by Double/TripleColumnView respectively
-              if (flwtch.columns.length == 1) _pushMessageView(contact.onion);
+              // requery instead of using contactinfostate directly because sometimes listview gets confused about data that resorts
+              Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(contact.onion)!.unreadMessages = 0;
+              // triggers update in Double/TripleColumnView
+              Provider.of<AppState>(context, listen: false).selectedConversation = contact.onion;
+              // if in singlepane mode, push to the stack
+              var isLandscape = Provider.of<AppState>(context, listen: false).isLandscape(context);
+              if (Provider.of<Settings>(context, listen: false).uiColumns(isLandscape).length == 1) _pushMessageView(contact.onion);
             });
           },
         ));
   }
 
   void _pushMessageView(String handle) {
-    Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(handle)!.unreadMessages = 0;
     var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
     Navigator.of(context).push(
       MaterialPageRoute<void>(

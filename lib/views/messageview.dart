@@ -42,10 +42,13 @@ class _MessageViewState extends State<MessageView> {
 
   @override
   Widget build(BuildContext context) {
+    var appState = Provider.of<AppState>(context);
     return WillPopScope(
         onWillPop: _onWillPop,
         child: Scaffold(
           appBar: AppBar(
+            // setting leading to null makes it do the default behaviour; container() hides it
+            leading: Provider.of<Settings>(context).uiColumns(appState.isLandscape(context)).length > 1 ? Container() : null,
             title: Text(Provider.of<ContactInfoState>(context).nickname),
             actions: [
               //IconButton(icon: Icon(Icons.chat), onPressed: _pushContactSettings),

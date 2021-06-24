@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../main.dart';
 import '../model.dart';
+import '../settings.dart';
 import 'contactsview.dart';
 import 'messageview.dart';
 
@@ -14,24 +15,25 @@ class DoubleColumnView extends StatefulWidget {
 class _DoubleColumnViewState extends State<DoubleColumnView> {
   @override
   Widget build(BuildContext context) {
-    var flwtch = Provider.of<FlwtchState>(context);
+    var flwtch = Provider.of<AppState>(context);
+    var cols = Provider.of<Settings>(context).uiColumns(true);
     return Flex(
       direction: Axis.horizontal,
       children: <Widget>[
         Flexible(
-          flex: flwtch.columns[0],
+          flex: cols[0],
           child: ContactsView(
             key: widget.key,
           ),
         ),
         Flexible(
-          flex: flwtch.columns[1],
-          child: flwtch.selectedConversation == ""
-              ? Center(child: Text(AppLocalizations.of(context)!.addContactFirst))
+          flex: cols[1],
+          child: flwtch.selectedConversation == null
+              ? Card(child:Center(child: Text(AppLocalizations.of(context)!.addContactFirst)))
               : //dev
               MultiProvider(providers: [
                   ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context)),
-                  ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(flwtch.selectedConversation)!),
+                  ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(flwtch.selectedConversation!)!),
                 ], child: Container(child: MessageView())),
         ),
       ],

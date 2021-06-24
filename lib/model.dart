@@ -64,6 +64,8 @@ class ProfileListState extends ChangeNotifier {
 class AppState extends ChangeNotifier {
   bool cwtchInit = false;
   String appError = "";
+  String? _selectedProfile;
+  String? _selectedConversation;
 
   void SetCwtchInit() {
     cwtchInit = true;
@@ -74,6 +76,20 @@ class AppState extends ChangeNotifier {
     appError = error;
     notifyListeners();
   }
+
+  String? get selectedProfile => _selectedProfile;
+  set selectedProfile(String? newVal) {
+    this._selectedProfile = newVal;
+    notifyListeners();
+  }
+
+  String? get selectedConversation => _selectedConversation;
+  set selectedConversation(String? newVal) {
+    this._selectedConversation = newVal;
+    notifyListeners();
+  }
+
+  bool isLandscape(BuildContext c) => MediaQuery.of(c).size.width > MediaQuery.of(c).size.height;
 }
 
 class ContactListState extends ChangeNotifier {
@@ -491,6 +507,8 @@ class MessageState extends ChangeNotifier {
   }
 
   set loaded(bool newVal) {
+    // quickly-arriving messages get discarded before loading sometimes
+    if (!hasListeners) return;
     this._loaded = newVal;
     notifyListeners();
   }
