@@ -38,10 +38,10 @@ class ProfileListState extends ChangeNotifier {
   List<ProfileInfoState> _profiles = [];
   int get num => _profiles.length;
 
-  void add(String onion, String name, String picture, String contactsJson, String serverJson, bool online) {
+  void add(String onion, String name, String picture, String contactsJson, String serverJson, bool online, bool encrypted) {
     var idx = _profiles.indexWhere((element) => element.onion == onion);
     if (idx == -1) {
-      _profiles.add(ProfileInfoState(onion: onion, nickname: name, imagePath: picture, contactsJson: contactsJson, serversJson: serverJson, online: online));
+      _profiles.add(ProfileInfoState(onion: onion, nickname: name, imagePath: picture, contactsJson: contactsJson, serversJson: serverJson, online: online, encrypted: encrypted));
     } else {
       _profiles[idx].updateFrom(onion, name, picture, contactsJson, serverJson, online);
     }
@@ -177,6 +177,10 @@ class ProfileInfoState extends ChangeNotifier {
   int _unreadMessages = 0;
   bool _online = false;
 
+  // assume profiles are encrypted...this will be set to false
+  // in the constructor if the profile is encrypted with the defacto password.
+  bool _encrypted = true;
+
   ProfileInfoState({
     required this.onion,
     nickname = "",
@@ -185,11 +189,13 @@ class ProfileInfoState extends ChangeNotifier {
     contactsJson = "",
     serversJson = "",
     online = false,
+    encrypted = true,
   }) {
     this._nickname = nickname;
     this._imagePath = imagePath;
     this._unreadMessages = unreadMessages;
     this._online = online;
+    this._encrypted = encrypted;
 
     if (contactsJson != null && contactsJson != "" && contactsJson != "null") {
       List<dynamic> contacts = jsonDecode(contactsJson);
@@ -242,6 +248,9 @@ class ProfileInfoState extends ChangeNotifier {
     this._online = newValue;
     notifyListeners();
   }
+
+  // Check encrypted status for profile info screen
+  bool get isEncrypted => this._encrypted;
 
   String get nickname => this._nickname;
   set nickname(String newValue) {

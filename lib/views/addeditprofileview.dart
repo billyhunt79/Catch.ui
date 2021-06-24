@@ -155,7 +155,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 visible: usePassword,
                                 child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                                   Visibility(
-                                      visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,
+                                      visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty && Provider.of<ProfileInfoState>(context).isEncrypted,
                                       child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                                         CwtchLabel(label: AppLocalizations.of(context)!.currentPasswordLabel),
                                         SizedBox(
@@ -165,7 +165,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                           controller: ctrlrOldPass,
                                           validator: (value) {
                                             // Password field can be empty when just updating the profile, not on creation
-                                            if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
+                                            if (Provider.of<ProfileInfoState>(context).isEncrypted && Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty && value.isEmpty && usePassword) {
                                               return AppLocalizations.of(context)!.passwordErrorEmpty;
                                             }
                                             if (Provider.of<ErrorHandler>(context).deleteProfileError == true) {
