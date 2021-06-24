@@ -244,7 +244,8 @@ steps:
       - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:builddate
       - echo $Env:pfx > codesign.pfx.b64
       - certutil -decode codesign.pfx.b64 codesign.pfx
-      - (Get-Content -path pubspec.yaml -Raw) -replace 'pfx_pass',"$Env:pfx_pass" > pubspec.yaml
+      - move pubspec.yaml pubspec.yaml.orig
+      - (Get-Content -path pubspec.yaml.orig -Raw) -replace 'pfx_pass',"$Env:pfx_pass" > pubspec.yaml
       - flutter pub run msix:create
       - mkdir deploy
       - move build\\windows\\runner\\Release $Env:builddir
