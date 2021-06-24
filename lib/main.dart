@@ -30,6 +30,7 @@ var globalAppState = AppState();
 void main() {
   print("main()");
   LicenseRegistry.addLicense(() => licenses());
+  WidgetsFlutterBinding.ensureInitialized();
   print("runApp()");
   runApp(Flwtch());
 }
@@ -55,11 +56,14 @@ class FlwtchState extends State<Flwtch> {
 
   @override
   initState() {
+    print("initState: running...");
     super.initState();
 
+    print("initState: registering notification, shutdown handlers...");
     profs = ProfileListState();
     notificationClickChannel.setMethodCallHandler(_externalNotificationClicked);
     shutdownMethodChannel.setMethodCallHandler(shutdown);
+    print("initState: creating cwtchnotifier, ffi");
     if (Platform.isAndroid) {
       var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
       cwtch = CwtchGomobile(cwtchNotifier);
@@ -70,7 +74,9 @@ class FlwtchState extends State<Flwtch> {
       var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState);
       cwtch = CwtchFfi(cwtchNotifier);
     }
+    print("initState: invoking cwtch.Start()");
     cwtch.Start();
+    print("initState: done!");
   }
 
   ChangeNotifierProvider<TorStatus> getTorStatusProvider() => ChangeNotifierProvider.value(value: globalTorStatus);
