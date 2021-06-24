@@ -45,12 +45,8 @@ dependencies:
   flutter_driver:
     sdk: flutter
 
-  window_size:
-    git:
-      url: git://github.com/google/flutter-desktop-embedding.git
-      path: plugins/window_size
-      ref: e48abe7c3e9ebfe0b81622167c5201d4e783bb81
-
+dev_dependencies:
+  msix: ^2.1.3
 # Uncomment to update lokalise translations (see README for list of deps to comment out bc incompatibilities)
 #dev_dependencies:
 #  flutter_lokalise: any
@@ -116,3 +112,19 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+
+msix_config:
+  display_name: Cwtch
+  publisher_display_name: Open Privacy Research Society
+  identity_name: im.cwtch.flwtch
+  msix_version: 1.0.0.0
+  certificate_path: codesign.pfx
+  certificate_password: pfx_pass
+  publisher: CN=Open Privacy Research Society, O=Open Privacy Research Society, L=Vancouver, S=British Columbia, C=CA
+  logo_path: cwtch.png
+  start_menu_icon_path: cwtch.png
+  tile_icon_path: assets\cwtch_title.png
+  icons_background_color: transparent
+  architecture: x64
+  capabilities: 'internetClient'
