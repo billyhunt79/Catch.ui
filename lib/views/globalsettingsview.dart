@@ -80,24 +80,33 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                         secondary: Icon(CwtchIcons.change_theme, color: settings.current().mainTextColor()),
                       ),
                       ListTile(
-                          title: Text(/*AppLocalizations.of(context)!.settingLanguage*/ "UI Columns", style: TextStyle(color: settings.current().mainTextColor())),
+                          title: Text(/*AppLocalizations.of(context)!.settingLanguage*/ "UI Columns in Portrait Mode", style: TextStyle(color: settings.current().mainTextColor())),
                           leading: Icon(Icons.table_chart, color: settings.current().mainTextColor()),
                           trailing: DropdownButton(
-                              value: "Single",
+                              value: settings.uiColumnModePortrait.toString(),
                               onChanged: (String? newValue) {
-                                if (newValue == "Double (1:2)") {
-                                  Provider.of<FlwtchState>(context).columns = [1, 2];
-                                } else if (newValue == "Double (1:4)") {
-                                  Provider.of<FlwtchState>(context).columns = [1, 4];
-                                } else {
-                                  Provider.of<FlwtchState>(context).columns = [1];
-                                }
+                                settings.uiColumnModePortrait = Settings.uiColumnModeFromString(newValue!);
+                                saveSettings(context);
                               },
-                              // TODO: Only allow in landscape?
-                              items: (Platform.isAndroid ? ["Single"] : ["Single", "Double (1:2)", "Double (1:4)"]).map<DropdownMenuItem<String>>((String value) {
+                              items: Settings.uiColumnModeOptions(false).map<DropdownMenuItem<String>>((DualpaneMode value) {
                                 return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
+                                  value: value.toString(),
+                                  child: Text(Settings.uiColumnModeToString(value)),
+                                );
+                              }).toList())),
+                      ListTile(
+                          title: Text(/*AppLocalizations.of(context)!.settingLanguage*/ "UI Columns in Landscape Mode", style: TextStyle(color: settings.current().mainTextColor())),
+                          leading: Icon(Icons.table_chart, color: settings.current().mainTextColor()),
+                          trailing: DropdownButton(
+                              value: settings.uiColumnModeLandscape.toString(),
+                              onChanged: (String? newValue) {
+                                settings.uiColumnModeLandscape = Settings.uiColumnModeFromString(newValue!);
+                                saveSettings(context);
+                              },
+                              items: Settings.uiColumnModeOptions(true).map<DropdownMenuItem<String>>((DualpaneMode value) {
+                                return DropdownMenuItem<String>(
+                                  value: value.toString(),
+                                  child: Text(Settings.uiColumnModeToString(value)),
                                 );
                               }).toList())),
                       SwitchListTile(

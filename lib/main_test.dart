@@ -13,7 +13,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glob/glob.dart';
-import 'package:glob/list_local_fs.dart';
+//import 'package:glob/list_local_fs.dart';
 
 var globalSettings = Settings(Locale("en", ''), Opaque.dark);
 var globalErrorHandler = ErrorHandler();
