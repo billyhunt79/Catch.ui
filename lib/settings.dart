@@ -19,6 +19,8 @@ class Settings extends ChangeNotifier {
   // explicitly set experiments to false until told otherwise...
   bool experimentsEnabled = false;
   HashMap<String, bool> experiments = HashMap.identity();
+  String _uiColumnModePortrait = "Single";
+  String _uiColumnModeLandscape = "Same";
 
   bool blockUnknownConnections = false;
 
@@ -131,6 +133,18 @@ class Settings extends ChangeNotifier {
   /// Turn off a specific experiment
   disableExperiment(String key) {
     experiments.update(key, (value) => false, ifAbsent: () => false);
+    notifyListeners();
+  }
+
+  String get uiColumnModePortrait => _uiColumnModePortrait;
+  set uiColumnModePortrait(String newval) {
+    this._uiColumnModePortrait = newval;
+    notifyListeners();
+  }
+
+  String get uiColumnModeLandscape => _uiColumnModeLandscape;
+  set uiColumnModeLandscape(String newval) {
+    this._uiColumnModeLandscape = newval;
     notifyListeners();
   }
 
