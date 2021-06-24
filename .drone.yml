@@ -245,7 +245,7 @@ steps:
       - echo $Env:pfx > codesign.pfx.b64
       - certutil -decode codesign.pfx.b64 codesign.pfx
       - move pubspec.yaml pubspec.yaml.orig
-      - (Get-Content -path pubspec.yaml.orig -Raw) -replace 'pfx_pass',"$Env:pfx_pass" > pubspec.yaml
+      - (Get-Content -path pubspec.yaml.orig -Raw) -replace 'pfx_pass',"$Env:pfx_pass" | Set-Content -path pubspec.yaml 
       - flutter pub run msix:create
       - mkdir deploy
       - move build\\windows\\runner\\Release $Env:builddir
