@@ -2,6 +2,7 @@ import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../settings.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Provides a styled Password Input Field for use in Form Widgets.
 // Callers must provide a text controller, label helper text and a validator.
@@ -22,9 +23,9 @@ class _CwtchTextFieldState extends State<CwtchPasswordField> {
   @override
   Widget build(BuildContext context) {
     // todo: translations
-    var label = "View Password";
+    var label = AppLocalizations.of(context)!.tooltipShowPassword;
     if (!obscureText) {
-      label = "Hide Password";
+      label = AppLocalizations.of(context)!.tooltipHidePassword;
     }
 
     return Consumer<Settings>(builder: (context, theme, child) {
