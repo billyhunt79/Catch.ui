@@ -51,7 +51,11 @@ class _TorStatusView extends State<TorStatusView> {
                             Provider.of<FlwtchState>(context, listen: false).cwtch.ResetTor();
                           },
                         ),
-                      )
+                      ),
+                      ListTile(
+                        title: Text(AppLocalizations.of(context)!.torVersion),
+                        subtitle: Text(torStatus.version),
+                      ),
                     ]))));
       });
     });

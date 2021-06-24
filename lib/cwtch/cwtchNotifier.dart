@@ -17,20 +17,27 @@ class CwtchNotifier {
   late ErrorHandler error;
   late TorStatus torStatus;
   late NotificationsManager notificationManager;
+  late AppState appState;
 
-  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN, NotificationsManager notificationManagerP) {
+  CwtchNotifier(ProfileListState pcn, Settings settingsCN, ErrorHandler errorCN, TorStatus torStatusCN, NotificationsManager notificationManagerP, AppState appStateCN) {
     profileCN = pcn;
     settings = settingsCN;
     error = errorCN;
     torStatus = torStatusCN;
     notificationManager = notificationManagerP;
+    appState = appStateCN;
   }
 
   void handleMessage(String type, dynamic data) {
     switch (type) {
+      case "CwtchStarted":
+        appState.SetCwtchInit();
+        break;
+      case "CwtchStartError":
+        appState.SetAppError(data["Error"]);
+        break;
       case "NewPeer":
-        profileCN.add(ProfileInfoState(
-            onion: data["Identity"], nickname: data["name"], imagePath: data["picture"], contactsJson: data["ContactsJson"], serversJson: data["ServerList"], online: data["Online"] == "true"));
+        profileCN.add(data["Identity"], data["name"], data["picture"], data["ContactsJson"], data["ServerList"], data["Online"] == "true");
         break;
       case "PeerCreated":
         profileCN.getProfile(data["ProfileOnion"])?.contactList.add(ContactInfoState(
@@ -57,7 +64,6 @@ class CwtchNotifier {
         if (serverInfoState != null) {
           status = serverInfoState.status;
         }
-
         if (profileCN.getProfile(data["ProfileOnion"])?.contactList.getContact(data["GroupID"]) == null) {
           profileCN.getProfile(data["ProfileOnion"])?.contactList.add(ContactInfoState(data["ProfileOnion"], data["GroupID"],
               isInvitation: false, imagePath: data["PicturePath"], nickname: data["GroupName"], status: status, server: data["GroupServer"], isGroup: true, lastMessageTime: DateTime.now()));
@@ -133,6 +139,11 @@ class CwtchNotifier {
           }
         }
         break;
+      case "MessageCounterResync":
+        var contactHandle = data["RemotePeer"];
+        if (contactHandle == null || contactHandle == "") contactHandle = data["GroupID"];
+        profileCN.getProfile(data["Identity"])?.contactList.getContact(contactHandle)!.totalMessages = int.parse(data["Data"]);
+        break;
       case "IndexedFailure":
         print("IndexedFailure: $data");
         var idx = data["Index"];
@@ -184,6 +195,10 @@ class CwtchNotifier {
       case "ACNStatus":
         print("acn status: $data");
         torStatus.handleUpdate(int.parse(data["Progress"]), data["Status"]);
+        break;
+      case "ACNVersion":
+        print("acn version: $data");
+        torStatus.updateVersion(data["Data"]);
         break;
       case "UpdateServerInfo":
         profileCN.getProfile(data["ProfileOnion"])?.replaceServers(data["ServerList"]);

@@ -67,12 +67,6 @@ class _MessageViewState extends State<MessageView> {
     return true;
   }
 
-  void _debugResetContact() {
-    Provider.of<FlwtchState>(context, listen: false)
-        .cwtch
-        .DebugResetContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).onion);
-  }
-
   void _pushContactSettings() {
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (BuildContext bcontext) {
@@ -193,12 +187,12 @@ class _MessageViewState extends State<MessageView> {
                         ),
                         ElevatedButton(
                           child: Text(AppLocalizations.of(bcontext)!.inviteBtn, semanticsLabel: AppLocalizations.of(bcontext)!.inviteBtn),
-                          onPressed: this.selectedContact == ""
-                              ? null
-                              : () {
-                                  this._sendInvitation();
-                                  Navigator.pop(bcontext);
-                                },
+                          onPressed: () {
+                            if (this.selectedContact != "") {
+                              this._sendInvitation();
+                            }
+                            Navigator.pop(bcontext);
+                          },
                         ),
                       ],
                     )),

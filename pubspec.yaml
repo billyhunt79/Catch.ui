@@ -15,7 +15,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.0.0+11
+version: 1.0.0+14
 
 environment:
   sdk: ">=2.12.0 <3.0.0"
@@ -51,16 +51,13 @@ dependencies:
       path: plugins/window_size
       ref: e48abe7c3e9ebfe0b81622167c5201d4e783bb81
 
+# Uncomment to update lokalise translations (see README for list of deps to comment out bc incompatibilities)
 #dev_dependencies:
 #  flutter_lokalise: any
-
-# alternatively: flutter pub run intl_translation:generate_from_arb --output-dir=lib/l10n --no-use-deferred-loading lib/intl/app_localizations.dart lib/l10n/intl_*.arb --api-token X --project-id Y
 #flutter_lokalise:
-#  project_id: ""
-#  api_token: ""
-#  include_tags:
-#    - tag1
-#    - tag2
+#  project_id: "737094205fceda35c50aa2.60364948"
+#  api_token: "0407300fe4aa1edf1c1818e56234589e74c83c59" # Read only api Token from Dan
+
 
 flutter_intl:
   enabled: true

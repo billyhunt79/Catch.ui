@@ -22,7 +22,7 @@ class Settings extends ChangeNotifier {
   String _uiColumnModePortrait = "Single";
   String _uiColumnModeLandscape = "Same";
 
-  late bool blockUnknownConnections;
+  bool blockUnknownConnections = false;
 
   /// Set the dark theme.
   void setDark() {
