@@ -121,7 +121,7 @@ msix_config:
   msix_version: 1.0.0.0
   certificate_path: codesign.pfx
   certificate_password: pfx_pass
-  publisher: CN=Open Privacy Research Society, O=Open Privacy Research Society, L=Vancouver, S=BC, C=CA
+  publisher: CN=Open Privacy Research Society, O=Open Privacy Research Society, L=Vancouver, S=British Columbia, C=CA
   logo_path: cwtch.png
   start_menu_icon_path: cwtch.png
   tile_icon_path: assets\cwtch_title.png

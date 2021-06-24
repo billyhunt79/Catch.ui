@@ -255,7 +255,7 @@ steps:
       - flutter pub run msix:create
       - mkdir deploy
       - mkdir deploy\$Env:builddir
-      - move "${Env:releasedir}cwtch.msix" "deploy\\${Env:builddir}\\${Env:msix}"
+      - powershell -command "move $Env:releasedir\cwtch.msix deploy\$Env:builddir\$Env:msix"
       - powershell -command "Compress-Archive -Path $Env:releasedir -DestinationPath deploy\$Env:builddir\$Env:zip"
       - powershell -command "(Get-FileHash deploy\$Env:builddir\$Env:zip -Algorithm sha512).Hash" > deploy\$Env:builddir\$Env:sha
       
