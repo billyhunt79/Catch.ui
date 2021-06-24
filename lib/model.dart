@@ -437,7 +437,8 @@ class ContactInfoState extends ChangeNotifier {
 
   bool isOnline() {
     if (this.isGroup == true) {
-      return this.status == "Synced";
+      // We now have an out of sync warning so we will mark these as online...
+      return this.status == "Authenticated" || this.status == "Synced";
     } else {
       return this.status == "Authenticated";
     }
