@@ -14,8 +14,8 @@ import 'package:provider/provider.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-var settingsEnglishDark = Settings(Locale("en", ''), Opaque.dark);
-var settingsEnglishLight = Settings(Locale("en", ''), Opaque.light);
+var settingsEnglishDark = Settings(Locale("en", ''), OpaqueDark());
+var settingsEnglishLight = Settings(Locale("en", ''), OpaqueLight());
 ChangeNotifierProvider<Settings> getSettingsEnglishDark() => ChangeNotifierProvider.value(value: settingsEnglishDark);
 
 void main() {

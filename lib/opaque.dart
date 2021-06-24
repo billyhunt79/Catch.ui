@@ -317,7 +317,7 @@ abstract class OpaqueThemeType {
 
 }
 
-class CwtchDark extends OpaqueThemeType {
+class OpaqueDark extends OpaqueThemeType {
   static final Color darkGreyPurple = Color(0xFF281831);
   static final Color deepPurple = Color(0xFF422850);
   static final Color mauvePurple = Color(0xFF8E64A5);
@@ -627,7 +627,7 @@ class CwtchDark extends OpaqueThemeType {
   }
 }
 
-class CwtchLight extends OpaqueThemeType {
+class OpaqueLight extends OpaqueThemeType {
   static final Color whitePurple = Color(0xFFFFFDFF);
   static final Color softPurple = Color(0xFFFDF3FC);
   static final Color purple = Color(0xFFDFB9DE);
