@@ -13,7 +13,7 @@ class SplashView extends StatelessWidget {
               body: Center(
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
                 Image(
-                  image: AssetImage("assets/knott.png"),
+                  image: AssetImage("assets/core/knott-white.png"),
                   filterQuality: FilterQuality.medium,
                   isAntiAlias: true,
                   width: 200,
