@@ -15,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:glob/glob.dart';
 //import 'package:glob/list_local_fs.dart';
 
-var globalSettings = Settings(Locale("en", ''), CwtchDark());
+var globalSettings = Settings(Locale("en", ''), OpaqueDark());
 var globalErrorHandler = ErrorHandler();
 
 void main() {

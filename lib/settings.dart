@@ -33,13 +33,13 @@ class Settings extends ChangeNotifier {
 
   /// Set the dark theme.
   void setDark() {
-    theme = CwtchDark();
+    theme = OpaqueDark();
     notifyListeners();
   }
 
   /// Set the Light theme.
   void setLight() {
-    theme = CwtchLight();
+    theme = OpaqueLight();
     notifyListeners();
   }
 
