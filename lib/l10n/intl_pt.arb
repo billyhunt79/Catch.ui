@@ -1,6 +1,8 @@
 {
     "@@locale": "pt",
-    "@@last_modified": "2021-06-24T22:33:44+02:00",
+    "@@last_modified": "2021-06-24T23:32:06+02:00",
+    "tooltipHidePassword": "Hide Password",
+    "tooltipShowPassword": "Show Password",
     "serverNotSynced": "Syncing New Messages (This can take some time)...",
     "groupInviteSettingsWarning": "You have been invited to join a group! Please enable the Group Chat Experiment in Settings to view this Invitation.",
     "shutdownCwtchAction": "Shutdown Cwtch",
