@@ -218,9 +218,14 @@ steps:
       - git describe --tags > VERSION
       - powershell -command "Get-Date -Format 'yyyy-MM-dd-HH-mm'" > BUILDDATE
       - .\fetch-libcwtch-go.ps1
-      -
+
   - name: build-windows
     image: openpriv/flutter-desktop:windows-sdk30-fdev2.3rc
+    environment:
+      pfx:
+        from_secret: pfx
+      pfx_pass:
+        from_secret: pfx_pass
     commands:
       - flutter pub get
         # flwtch-`cat VERSION`-`cat BUILDDATE`
@@ -237,6 +242,10 @@ steps:
       - $Env:sha = $Env:zip
       - $Env:sha += '.sha512'
       - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:builddate
+      - echo $Env:pfx > codesign.pfx.b64
+      - certutil -decode codesign.pfx.b64 codesign.pfx
+      - (Get-Content -path pubspec.yaml -Raw) -replace 'pfx_pass',"$Env:pfx_pass" > pubspec.yaml
+      - flutter pub run msix:create
       - mkdir deploy
       - move build\\windows\\runner\\Release $Env:builddir
       - copy windows\libCwtch.dll $Env:builddir
