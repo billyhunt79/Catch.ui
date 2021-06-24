@@ -37,12 +37,7 @@ dependencies:
   desktop_notifications: 0.5.0
 
   glob: any
-# todo: flutter_driver causes version conflict. eg https://github.com/flutter/flutter/issues/44829
-#   testing-related deps
-  integration_test: ^1.0.0
   flutter_test:
-    sdk: flutter
-  flutter_driver:
     sdk: flutter
 
 dev_dependencies:

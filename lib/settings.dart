@@ -9,6 +9,13 @@ import 'opaque.dart';
 
 const TapirGroupsExperiment = "tapir-groups-experiment";
 
+enum DualpaneMode {
+  Single,
+  Dual1to2,
+  Dual1to4,
+  CopyPortrait,
+}
+
 /// Settings govern the *Globally* relevant settings like Locale, Theme and Experiments.
 /// We also provide access to the version information here as it is also accessed from the
 /// Settings Pane.
@@ -19,6 +26,8 @@ class Settings extends ChangeNotifier {
   // explicitly set experiments to false until told otherwise...
   bool experimentsEnabled = false;
   HashMap<String, bool> experiments = HashMap.identity();
+  DualpaneMode _uiColumnModePortrait = DualpaneMode.Single;
+  DualpaneMode _uiColumnModeLandscape = DualpaneMode.CopyPortrait;
 
   bool blockUnknownConnections = false;
 
@@ -72,6 +81,10 @@ class Settings extends ChangeNotifier {
 
     // Set the internal experiments map. Casting from the Map<dynamic, dynamic> that we get from JSON
     experiments = new HashMap<String, bool>.from(settings["Experiments"]);
+
+    // single pane vs dual pane preferences
+    _uiColumnModePortrait = uiColumnModeFromString(settings["UIColumnModePortrait"]);
+    _uiColumnModeLandscape = uiColumnModeFromString(settings["UIColumnModeLandscape"]);
 
     // Push the experimental settings to Consumers of Settings
     notifyListeners();
@@ -134,6 +147,55 @@ class Settings extends ChangeNotifier {
     notifyListeners();
   }
 
+  DualpaneMode get uiColumnModePortrait => _uiColumnModePortrait;
+  set uiColumnModePortrait(DualpaneMode newval) {
+    this._uiColumnModePortrait = newval;
+    notifyListeners();
+  }
+
+  DualpaneMode get uiColumnModeLandscape => _uiColumnModeLandscape;
+  set uiColumnModeLandscape(DualpaneMode newval) {
+    this._uiColumnModeLandscape = newval;
+    notifyListeners();
+  }
+
+  List<int> uiColumns(bool isLandscape) {
+    var m = (!isLandscape || uiColumnModeLandscape == DualpaneMode.CopyPortrait) ? uiColumnModePortrait : uiColumnModeLandscape;
+    switch(m) {
+      case DualpaneMode.Single: return [1];
+      case DualpaneMode.Dual1to2: return [1, 2];
+      case DualpaneMode.Dual1to4: return [1, 4];
+    }
+    print("impossible column configuration: portrait/$uiColumnModePortrait landscape/$uiColumnModeLandscape");
+    return [1];
+  }
+
+  static List<DualpaneMode> uiColumnModeOptions(bool isLandscape) {
+    if (isLandscape) return [DualpaneMode.CopyPortrait, DualpaneMode.Single, DualpaneMode.Dual1to2, DualpaneMode.Dual1to4,];
+    else return [DualpaneMode.Single, DualpaneMode.Dual1to2, DualpaneMode.Dual1to4];
+  }
+
+  static DualpaneMode uiColumnModeFromString(String m) {
+    switch(m) {
+      case "DualpaneMode.Single": return DualpaneMode.Single;
+      case "DualpaneMode.Dual1to2": return DualpaneMode.Dual1to2;
+      case "DualpaneMode.Dual1to4": return DualpaneMode.Dual1to4;
+      case "DualpaneMode.CopyPortrait": return DualpaneMode.CopyPortrait;
+    }
+    print("Error: ui requested translation of column mode [$m] which doesn't exist");
+    return DualpaneMode.Single;
+  }
+
+  static String uiColumnModeToString(DualpaneMode m) {
+    // todo: translate
+    switch(m) {
+      case DualpaneMode.Single: return "Single";
+      case DualpaneMode.Dual1to2: return "Double (1:2)";
+      case DualpaneMode.Dual1to4: return "Double (1:4)";
+      case DualpaneMode.CopyPortrait: return "Same as portrait mode setting";
+    }
+  }
+
   /// Construct a default settings object.
   Settings(this.locale, this.theme);
 
@@ -150,7 +212,9 @@ class Settings extends ChangeNotifier {
       "ExperimentsEnabled": this.experimentsEnabled,
       "Experiments": experiments,
       "StateRootPane": 0,
-      "FirstTime": false
+      "FirstTime": false,
+      "UIColumnModePortrait": uiColumnModePortrait.toString(),
+      "UIColumnModeLandscape": uiColumnModeLandscape.toString(),
     };
   }
 }

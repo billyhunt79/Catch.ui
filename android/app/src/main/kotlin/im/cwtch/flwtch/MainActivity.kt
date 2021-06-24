@@ -136,7 +136,7 @@ class MainActivity: FlutterActivity() {
         super.onResume()
         Log.i("MainActivity.kt", "onResume")
         if (myReceiver == null) {
-            Log.i("MainActivity.kt", "onResume registering localbroadcastreceiver")
+            Log.i("MainActivity.kt", "onResume registering local broadcast receiver / event bus forwarder")
             val mc = MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CWTCH_EVENTBUS)
             val filter = IntentFilter("im.cwtch.flwtch.broadcast.SERVICE_EVENT_BUS")
             myReceiver = MyBroadcastReceiver(mc)
@@ -163,7 +163,7 @@ class MainActivity: FlutterActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        Log.i("MainActivity.kt", "onDestroy")
+        Log.i("MainActivity.kt", "onDestroy - cancelling all WORKER_TAG and pruning old work")
         WorkManager.getInstance(this).cancelAllWorkByTag(WORKER_TAG)
         WorkManager.getInstance(this).pruneWork()
     }
@@ -188,6 +188,8 @@ class MainActivity: FlutterActivity() {
         val Data = this.optString("Data")
     }
 
+    // MainActivity.MyBroadcastReceiver receives events from the Cwtch service via im.cwtch.flwtch.broadcast.SERVICE_EVENT_BUS Android local broadcast intents
+    // then it forwards them to the flutter ui engine using the CWTCH_EVENTBUS methodchannel
     class MyBroadcastReceiver(mc: MethodChannel) : BroadcastReceiver() {
         val eventBus: MethodChannel = mc
 
@@ -198,5 +200,4 @@ class MainActivity: FlutterActivity() {
             eventBus.invokeMethod(evtType, evtData)
         }
     }
-
 }

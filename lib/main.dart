@@ -45,10 +45,6 @@ class Flwtch extends StatefulWidget {
 class FlwtchState extends State<Flwtch> {
   final TextStyle biggerFont = const TextStyle(fontSize: 18);
   late Cwtch cwtch;
-  late ProfileInfoState selectedProfile;
-  String selectedConversation = "";
-  var columns = [1]; // default or 'single column' mode
-  //var columns = [1, 1, 2];
   late ProfileListState profs;
   final MethodChannel notificationClickChannel = MethodChannel('im.cwtch.flwtch/notificationClickHandler');
   final MethodChannel shutdownMethodChannel = MethodChannel('im.cwtch.flwtch/shutdown');
@@ -108,7 +104,7 @@ class FlwtchState extends State<Flwtch> {
             supportedLocales: AppLocalizations.supportedLocales,
             title: 'Cwtch',
             theme: mkThemeData(settings),
-            home: appState.cwtchInit == true ? (columns.length == 3 ? TripleColumnView() : ShiftRightFixer(child: ProfileMgrView())) : SplashView(),
+            home: appState.cwtchInit == true ? ShiftRightFixer(child: ProfileMgrView()) : SplashView(),
           ),
         );
       },
@@ -128,24 +124,38 @@ class FlwtchState extends State<Flwtch> {
     });
   }
 
+  // Invoked via notificationClickChannel by MyBroadcastReceiver in MainActivity.kt
+  // coder beware: args["RemotePeer"] is actually a handle, and could be eg a groupID
   Future<void> _externalNotificationClicked(MethodCall call) async {
     var args = jsonDecode(call.arguments);
     var profile = profs.getProfile(args["ProfileOnion"])!;
     var contact = profile.contactList.getContact(args["RemotePeer"])!;
     contact.unreadMessages = 0;
-    navKey.currentState?.push(
-      MaterialPageRoute<void>(
-        builder: (BuildContext builderContext) {
-          return MultiProvider(
-            providers: [
-              ChangeNotifierProvider.value(value: profile),
-              ChangeNotifierProvider.value(value: contact),
-            ],
-            builder: (context, child) => MessageView(),
-          );
-        },
-      ),
-    );
+
+    // single pane mode pushes; double pane mode reads AppState.selectedProfile/Conversation
+    var isLandscape = Provider.of<AppState>(navKey.currentContext!, listen: false).isLandscape(navKey.currentContext!);
+    if (Provider.of<Settings>(navKey.currentContext!, listen: false).uiColumns(isLandscape).length == 1) {
+      if (navKey.currentContext?.findAncestorWidgetOfExactType<MessageView>() != null) {
+        print("messageview already open; popping before pushing replacement");
+        navKey.currentState?.pop();
+      }
+      navKey.currentState?.push(
+        MaterialPageRoute<void>(
+          builder: (BuildContext builderContext) {
+            return MultiProvider(
+              providers: [
+                ChangeNotifierProvider.value(value: profile),
+                ChangeNotifierProvider.value(value: contact),
+              ],
+              builder: (context, child) => MessageView(),
+            );
+          },
+        ),
+      );
+    } else { //dual pane
+      Provider.of<AppState>(navKey.currentContext!, listen: false).selectedProfile = args["ProfileOnion"];
+      Provider.of<AppState>(navKey.currentContext!, listen: false).selectedConversation = args["RemotePeer"];
+    }
   }
 
   @override
