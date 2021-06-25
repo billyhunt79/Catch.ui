@@ -14,7 +14,6 @@ import 'messagebubbledecorations.dart';
 
 // Like MessageBubble but for displaying chat overlay 100/101 invitations
 // Offers the user an accept/reject button if they don't have a matching contact already
-// todo: Reject buttons currently aren't tracked and will reset when the message is reloaded
 class InvitationBubble extends StatefulWidget {
   @override
   InvitationBubbleState createState() => InvitationBubbleState();
@@ -35,6 +34,7 @@ class InvitationBubbleState extends State<InvitationBubble> {
     isAccepted = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).inviteTarget) != null;
     var prettyDate = "";
     var borderRadiousEh = 15.0;
+    var showGroupInvite = Provider.of<Settings>(context).isExperimentEnabled(TapirGroupsExperiment);
     rejected = Provider.of<MessageState>(context).flags & 0x01 == 0x01;
     var myKey = Provider.of<MessageState>(context).profileOnion + "::" + Provider.of<MessageState>(context).contactHandle + "::" + Provider.of<MessageState>(context).messageIndex.toString();
 
@@ -66,14 +66,18 @@ class InvitationBubbleState extends State<InvitationBubble> {
       return MalformedBubble();
     }
 
-    var wdgMessage = fromMe
+    var wdgMessage = isGroup && !showGroupInvite ?
+          Text(AppLocalizations.of(context)!.groupInviteSettingsWarning) :
+          fromMe
         ? senderInviteChrome(AppLocalizations.of(context)!.sendAnInvitation,
             isGroup ? Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageState>(context).inviteTarget)!.nickname : Provider.of<MessageState>(context).message, myKey)
         : (inviteChrome(isGroup ? AppLocalizations.of(context)!.inviteToGroup : AppLocalizations.of(context)!.contactSuggestion, Provider.of<MessageState>(context).inviteNick,
             Provider.of<MessageState>(context).inviteTarget, myKey));
 
     Widget wdgDecorations;
-    if (fromMe) {
+    if (isGroup && !showGroupInvite) {
+      wdgDecorations = Text('\u202F');
+    } else  if (fromMe) {
       wdgDecorations = MessageBubbleDecoration(ackd: Provider.of<MessageState>(context).ackd, errored: Provider.of<MessageState>(context).error, fromMe: fromMe, prettyDate: prettyDate);
     } else if (isAccepted) {
       wdgDecorations = Text(AppLocalizations.of(context)!.accepted + '\u202F');
@@ -109,7 +113,7 @@ class InvitationBubbleState extends State<InvitationBubble> {
                   child: Padding(
                       padding: EdgeInsets.all(9.0),
                       child: Wrap(runAlignment: WrapAlignment.spaceEvenly, alignment: WrapAlignment.spaceEvenly, runSpacing: 1.0, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                        Center(widthFactor: 1, child: Padding(padding: EdgeInsets.all(10.0), child: Icon(CwtchIcons.send_invite, size: 32))),
+                        Center(widthFactor: 1, child: Padding(padding: EdgeInsets.all(10.0), child: Icon(isGroup && !showGroupInvite ? CwtchIcons.enable_experiments :  CwtchIcons.send_invite, size: 32))),
                         Center(
                           widthFactor: 1.0,
                           child: Column(

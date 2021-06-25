@@ -33,13 +33,13 @@ class Settings extends ChangeNotifier {
 
   /// Set the dark theme.
   void setDark() {
-    theme = Opaque.dark;
+    theme = OpaqueDark();
     notifyListeners();
   }
 
   /// Set the Light theme.
   void setLight() {
-    theme = Opaque.light;
+    theme = OpaqueLight();
     notifyListeners();
   }
 
@@ -202,10 +202,7 @@ class Settings extends ChangeNotifier {
   /// Convert this Settings object to a JSON representation for serialization on the
   /// event bus.
   dynamic asJson() {
-    var themeString = "light";
-    if (theme == Opaque.dark) {
-      themeString = "dark";
-    }
+    var themeString = theme.identifier();
 
     return {
       "Locale": this.locale.languageCode,

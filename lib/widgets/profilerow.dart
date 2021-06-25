@@ -72,7 +72,7 @@ class _ProfileRowState extends State<ProfileRow> {
                 tooltip: AppLocalizations.of(context)!.editProfile + " " + profile.nickname,
                 icon: Icon(Icons.create, color: Provider.of<Settings>(context).current().mainTextColor()),
                 onPressed: () {
-                  _pushAddEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath);
+                  _pushAddEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath, encrypted: profile.isEncrypted);
                 },
               )
             ],
@@ -113,13 +113,13 @@ class _ProfileRowState extends State<ProfileRow> {
     );
   }
 
-  void _pushAddEditProfile({onion: "", displayName: "", profileImage: ""}) {
+  void _pushAddEditProfile({onion: "", displayName: "", profileImage: "", encrypted: true}) {
     Navigator.of(context).push(MaterialPageRoute<void>(
       builder: (BuildContext context) {
         return MultiProvider(
           providers: [
             ChangeNotifierProvider<ProfileInfoState>(
-              create: (_) => ProfileInfoState(onion: onion, nickname: displayName, imagePath: profileImage),
+              create: (_) => ProfileInfoState(onion: onion, nickname: displayName, imagePath: profileImage, encrypted: encrypted),
             ),
           ],
           builder: (context, widget) => AddEditProfileView(),

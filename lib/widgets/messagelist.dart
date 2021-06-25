@@ -19,6 +19,8 @@ class _MessageListState extends State<MessageList> {
     bool showEphemeralWarning = (Provider.of<ContactInfoState>(context).isGroup == false && Provider.of<ContactInfoState>(context).savePeerHistory != "SaveHistory");
     bool showOfflineWarning = Provider.of<ContactInfoState>(context).isOnline() == false;
     bool showMessageWarning = showEphemeralWarning || showOfflineWarning;
+    bool showSyncing = Provider.of<ContactInfoState>(context).isGroup == true && Provider.of<ContactInfoState>(context).status != "Synced";
+
     return RepaintBoundary(
         child: Container(
             child: Column(children: [
@@ -27,7 +29,10 @@ class _MessageListState extends State<MessageList> {
           child: Container(
             padding: EdgeInsets.all(5.0),
             color: Provider.of<Settings>(context).theme.defaultButtonActiveColor(),
-            child: showOfflineWarning
+            child: showSyncing ?
+                    Text(AppLocalizations.of(context)!.serverNotSynced,
+                    textAlign: TextAlign.center)
+                    : showOfflineWarning
                 ? Text(Provider.of<ContactInfoState>(context).isGroup ? AppLocalizations.of(context)!.serverConnectivityDisconnected : AppLocalizations.of(context)!.peerOfflineMessage,
                     textAlign: TextAlign.center)
                 // Only show the ephemeral status for peer conversations, not for groups...
@@ -50,6 +55,7 @@ class _MessageListState extends State<MessageList> {
                               alignment: Alignment.center,
                               image: AssetImage("assets/core/negative_heart_512px.png"),
                               colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.hilightElementTextColor(), BlendMode.srcIn))),
+                 // Don't load messages for syncing server...
                   child: ListView.builder(
                     controller: ctrlr1,
                     itemCount: Provider.of<ContactInfoState>(outerContext).totalMessages,

@@ -64,7 +64,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                               }).toList())),
                       SwitchListTile(
                         title: Text(AppLocalizations.of(context)!.settingTheme, style: TextStyle(color: settings.current().mainTextColor())),
-                        value: settings.current() == Opaque.light,
+                        value: settings.current().identifier() == "light",
                         onChanged: (bool value) {
                           if (value) {
                             settings.setLight();
@@ -169,13 +169,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                           )),
                       AboutListTile(
                         icon: Icon(Icons.info, color: settings.current().mainTextColor()),
-                        applicationIcon: Padding(
-                            padding: EdgeInsets.all(20),
-                            child: Image(
-                              image: AssetImage("assets/knott.png"),
-                              width: 128,
-                              height: 128,
-                            )),
+                        applicationIcon: Padding(padding:EdgeInsets.all(5), child: Icon(CwtchIcons.cwtch_knott)),
                         applicationName: "Cwtch (Flutter UI)",
                         applicationVersion: AppLocalizations.of(context)!.versionBuilddate.replaceAll("%1", EnvironmentConfig.BUILD_VER).replaceAll("%2", EnvironmentConfig.BUILD_DATE),
                         applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',

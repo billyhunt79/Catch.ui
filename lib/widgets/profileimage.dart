@@ -38,7 +38,7 @@ class _ProfileImageState extends State<ProfileImage> {
                         filterQuality: FilterQuality.medium,
                         // We need some theme specific blending here...we might want to consider making this a theme level attribute
                         colorBlendMode: !widget.maskOut
-                            ? Provider.of<Settings>(context).theme == Opaque.dark
+                            ? Provider.of<Settings>(context).theme.identifier() == "dark"
                                 ? BlendMode.softLight
                                 : BlendMode.darken
                             : BlendMode.srcOut,
