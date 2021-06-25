@@ -63,6 +63,7 @@ class ProfileListState extends ChangeNotifier {
 
 class AppState extends ChangeNotifier {
   bool cwtchInit = false;
+  // holds the return value of the Shutdown modal dialog
   bool cwtchIsClosing = false;
   String appError = "";
   String? _selectedProfile;
