@@ -87,7 +87,6 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     print("initState: running...");
     windowManager.addListener(this);
 
-
     print("initState: registering notification, shutdown handlers...");
     profs = ProfileListState();
     notificationClickChannel.setMethodCallHandler(_externalNotificationClicked);
@@ -307,8 +306,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     globalAppState.focus = false;
   }
 
-  void onWindowClose() {
-  }
+  void onWindowClose() {}
 
   @override
   void dispose() {

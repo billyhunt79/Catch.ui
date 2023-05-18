@@ -23,8 +23,7 @@ abstract class NotificationsManager {
 // NullNotificationsManager ignores all notification requests
 class NullNotificationsManager implements NotificationsManager {
   @override
-  Future<void> notify(
-      String message, String profile, int conversationId) async {}
+  Future<void> notify(String message, String profile, int conversationId) async {}
 }
 
 // Windows Notification Manager uses https://pub.dev/packages/desktoasts to implement
@@ -33,7 +32,6 @@ class WindowsNotificationManager implements NotificationsManager {
   bool active = false;
   bool initialized = false;
   late Future<void> Function(String, int) notificationSelectConvo;
-
 
   WindowsNotificationManager(Future<void> Function(String, int) notificationSelectConvo) {
     this.notificationSelectConvo = notificationSelectConvo;
@@ -83,28 +81,26 @@ class WindowsNotificationManager implements NotificationsManager {
        *  
         WinToast.instance().clear();
         await WinToast.instance().showToast(
-            toast: Toast(
-                duration: ToastDuration.short,
-                children: [
-              ToastChildAudio(source: ToastAudioSource.im),
-              ToastChildVisual(
-                  binding: ToastVisualBinding(children: [
-                ToastVisualBindingChildText(
-                  text: message,
-                  id: 1,
-                ),
-              ])),
-              ToastChildActions(children: [
-                ToastAction(
-                  content: "Open",
-                  arguments: jsonEncode(NotificationPayload(profile, conversationId)),
-                ),
-                ToastAction(
-                  content: "Close",
-                  arguments: "close",
-                ),
-              ]),
-            ]));
+            toast: Toast(duration: ToastDuration.short, children: [
+          ToastChildAudio(source: ToastAudioSource.im),
+          ToastChildVisual(
+              binding: ToastVisualBinding(children: [
+            ToastVisualBindingChildText(
+              text: message,
+              id: 1,
+            ),
+          ])),
+          ToastChildActions(children: [
+            ToastAction(
+              content: "Open",
+              arguments: jsonEncode(NotificationPayload(profile, conversationId)),
+            ),
+            ToastAction(
+              content: "Close",
+              arguments: "close",
+            ),
+          ]),
+        ]));
         active = false;
       }*/
     }
@@ -142,8 +138,7 @@ class NixNotificationManager implements NotificationsManager {
   Future<String> detectLinuxAssetsPath() async {
     var devStat = FileStat.stat("assets");
     var localStat = FileStat.stat("data/flutter_assets");
-    var homeStat = FileStat.stat((Platform.environment["HOME"] ?? "") +
-        "/.local/share/cwtch/data/flutter_assets");
+    var homeStat = FileStat.stat((Platform.environment["HOME"] ?? "") + "/.local/share/cwtch/data/flutter_assets");
     var rootStat = FileStat.stat("/usr/share/cwtch/data/flutter_assets");
 
     if ((await devStat).type == FileSystemEntityType.directory) {
@@ -151,16 +146,14 @@ class NixNotificationManager implements NotificationsManager {
     } else if ((await localStat).type == FileSystemEntityType.directory) {
       return path.join(Directory.current.path, "data/flutter_assets/");
     } else if ((await homeStat).type == FileSystemEntityType.directory) {
-      return (Platform.environment["HOME"] ?? "") +
-          "/.local/share/cwtch/data/flutter_assets/";
+      return (Platform.environment["HOME"] ?? "") + "/.local/share/cwtch/data/flutter_assets/";
     } else if ((await rootStat).type == FileSystemEntityType.directory) {
       return "/usr/share/cwtch/data/flutter_assets/";
     }
     return "";
   }
 
-  NixNotificationManager(
-      Future<void> Function(String, int) notificationSelectConvo) {
+  NixNotificationManager(Future<void> Function(String, int) notificationSelectConvo) {
     this.notificationSelectConvo = notificationSelectConvo;
     flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
@@ -171,26 +164,14 @@ class NixNotificationManager implements NotificationsManager {
         linuxAssetsPath = "";
       }
 
-      var linuxIcon =
-          FilePathLinuxIcon(path.join(linuxAssetsPath, 'assets/knott.png'));
+      var linuxIcon = FilePathLinuxIcon(path.join(linuxAssetsPath, 'assets/knott.png'));
 
-      final LinuxInitializationSettings initializationSettingsLinux =
-          LinuxInitializationSettings(
-              defaultActionName: 'Open notification',
-              defaultIcon: linuxIcon,
-              defaultSuppressSound: true);
+      final LinuxInitializationSettings initializationSettingsLinux = LinuxInitializationSettings(defaultActionName: 'Open notification', defaultIcon: linuxIcon, defaultSuppressSound: true);
 
       final InitializationSettings initializationSettings =
-          InitializationSettings(
-              android: null,
-              iOS: null,
-              macOS: DarwinInitializationSettings(defaultPresentSound: false),
-              linux: initializationSettingsLinux);
+          InitializationSettings(android: null, iOS: null, macOS: DarwinInitializationSettings(defaultPresentSound: false), linux: initializationSettingsLinux);
 
-      flutterLocalNotificationsPlugin
-          .resolvePlatformSpecificImplementation<
-              MacOSFlutterLocalNotificationsPlugin>()
-          ?.requestPermissions(
+      flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<MacOSFlutterLocalNotificationsPlugin>()?.requestPermissions(
             alert: true,
             badge: false,
             sound: false,
@@ -202,8 +183,7 @@ class NixNotificationManager implements NotificationsManager {
     });
   }
 
-  Future<void> notify(
-      String message, String profile, int conversationId) async {
+  Future<void> notify(String message, String profile, int conversationId) async {
     if (!globalAppState.focus) {
       // Warning: Only use title field on Linux, body field will render links as clickable
       await flutterLocalNotificationsPlugin.show(
@@ -211,11 +191,7 @@ class NixNotificationManager implements NotificationsManager {
           message,
           '',
           NotificationDetails(
-              linux: LinuxNotificationDetails(
-                  suppressSound: true,
-                  category: LinuxNotificationCategory.imReceived,
-                  icon: FilePathLinuxIcon(
-                      path.join(linuxAssetsPath, 'assets/knott.png')))),
+              linux: LinuxNotificationDetails(suppressSound: true, category: LinuxNotificationCategory.imReceived, icon: FilePathLinuxIcon(path.join(linuxAssetsPath, 'assets/knott.png')))),
           payload: jsonEncode(NotificationPayload(profile, conversationId)));
     }
   }
@@ -230,9 +206,7 @@ class NixNotificationManager implements NotificationsManager {
   }
 }
 
-NotificationsManager newDesktopNotificationsManager(
-    Future<void> Function(String profileOnion, int convoId)
-        notificationSelectConvo) {
+NotificationsManager newDesktopNotificationsManager(Future<void> Function(String profileOnion, int convoId) notificationSelectConvo) {
   // We don't want notifications in Dev Mode
   if (EnvironmentConfig.TEST_MODE) {
     return NullNotificationsManager();
@@ -242,22 +216,19 @@ NotificationsManager newDesktopNotificationsManager(
     try {
       return NixNotificationManager(notificationSelectConvo);
     } catch (e) {
-      EnvironmentConfig.debugLog(
-          "Failed to create LinuxNotificationManager. Switching off notifications.");
+      EnvironmentConfig.debugLog("Failed to create LinuxNotificationManager. Switching off notifications.");
     }
   } else if (Platform.isMacOS) {
     try {
       return NixNotificationManager(notificationSelectConvo);
     } catch (e) {
-      EnvironmentConfig.debugLog(
-          "Failed to create NixNotificationManager. Switching off notifications.");
+      EnvironmentConfig.debugLog("Failed to create NixNotificationManager. Switching off notifications.");
     }
   } else if (Platform.isWindows) {
     try {
       return WindowsNotificationManager(notificationSelectConvo);
     } catch (e) {
-      EnvironmentConfig.debugLog(
-          "Failed to create Windows desktoasts notification manager");
+      EnvironmentConfig.debugLog("Failed to create Windows desktoasts notification manager");
     }
   }
 
