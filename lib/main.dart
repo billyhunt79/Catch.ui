@@ -44,6 +44,8 @@ Future<void> main() async {
   print("Cwtch version: ${EnvironmentConfig.BUILD_VER} built on: ${EnvironmentConfig.BUILD_DATE}");
   LicenseRegistry.addLicense(() => licenses());
   WidgetsFlutterBinding.ensureInitialized();
+  // window_manager requires (await recommended but probably not required if not using immediately)
+  windowManager.ensureInitialized();
   print("runApp()");
   return runApp(Flwtch());
 }
@@ -104,9 +106,10 @@ class FlwtchState extends State<Flwtch> with WindowListener {
           new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, newDesktopNotificationsManager(_notificationSelectConvo), globalAppState, globalServersList, this);
       cwtch = CwtchFfi(cwtchNotifier);
     }
-    startConnectivityListener();
     print("initState: invoking cwtch.Start()");
     cwtch.Start();
+    print("initState: starting connectivityListener");
+    startConnectivityListener();
     print("initState: done!");
     super.initState();
   }
@@ -288,7 +291,8 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     );
     // On Gnome follows up a clicked notification with a "Cwtch is ready" notification that takes you to the app. AFAICT just because Gnome is bad
     // https://askubuntu.com/questions/1286206/how-to-skip-the-is-ready-notification-and-directly-open-apps-in-ubuntu-20-4
-    windowManager.focus();
+    await windowManager.show();
+    await windowManager.focus();
   }
 
   // using windowManager flutter plugin until proper lifecycle management lands in desktop
@@ -301,6 +305,9 @@ class FlwtchState extends State<Flwtch> with WindowListener {
   @override
   void onWindowBlur() {
     globalAppState.focus = false;
+  }
+
+  void onWindowClose() {
   }
 
   @override
