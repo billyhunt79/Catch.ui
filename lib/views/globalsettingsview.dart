@@ -740,6 +740,12 @@ String getLanguageFull(context, String languageCode, String? countryCode) {
   if (languageCode == "ja") {
     return AppLocalizations.of(context)!.localeJa;
   }
+  if (languageCode == "sv") {
+    return AppLocalizations.of(context)!.localeSv;
+  }
+  if (languageCode == "sw") {
+    return AppLocalizations.of(context)!.localeSw;
+  }
   return languageCode;
 }
 
