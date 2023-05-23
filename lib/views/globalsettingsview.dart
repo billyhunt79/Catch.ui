@@ -748,6 +748,9 @@ String getLanguageFull(context, String languageCode, String? countryCode) {
   if (languageCode == "sw") {
     return AppLocalizations.of(context)!.localeSw;
   }
+  if (languageCode == "uk") {
+    return AppLocalizations.of(context)!.localeUk;
+  }
   return languageCode;
 }
 
