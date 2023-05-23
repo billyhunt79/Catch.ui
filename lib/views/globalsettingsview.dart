@@ -129,9 +129,11 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                                     return DropdownMenuItem<String>(
                                       value: value.toString(),
                                       child: Text(
-                                          key: Key("dropdownLanguage" + value.languageCode),
-                                          getLanguageFull(context, value.languageCode, value.countryCode),
-                                          style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
+                                        key: Key("dropdownLanguage" + value.languageCode),
+                                        getLanguageFull(context, value.languageCode, value.countryCode),
+                                        style: settings.scaleFonts(defaultDropDownMenuItemTextStyle),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     );
                                   }).toList()))),
                       SwitchListTile(
@@ -739,6 +741,15 @@ String getLanguageFull(context, String languageCode, String? countryCode) {
   }
   if (languageCode == "ja") {
     return AppLocalizations.of(context)!.localeJa;
+  }
+  if (languageCode == "sv") {
+    return AppLocalizations.of(context)!.localeSv;
+  }
+  if (languageCode == "sw") {
+    return AppLocalizations.of(context)!.localeSw;
+  }
+  if (languageCode == "uk") {
+    return AppLocalizations.of(context)!.localeUk;
   }
   return languageCode;
 }
