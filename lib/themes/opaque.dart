@@ -184,6 +184,7 @@ ThemeData mkThemeData(Settings opaque) {
                 ? opaque.current().defaultButtonDisabledColor
                 : null),
         enableFeedback: true,
+        textStyle: MaterialStateProperty.all(opaque.scaleFonts(defaultTextButtonStyle)),
         padding: MaterialStateProperty.all(EdgeInsets.all(20)),
         shape: MaterialStateProperty.all(RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6.0),
@@ -193,9 +194,12 @@ ThemeData mkThemeData(Settings opaque) {
 
     scrollbarTheme: ScrollbarThemeData(isAlwaysShown: false, thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
     tabBarTheme: TabBarTheme(
-        labelColor: opaque.current().mainTextColor,
-        unselectedLabelColor: opaque.current().mainTextColor,
-        indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor))),
+      labelColor: opaque.current().mainTextColor,
+      unselectedLabelColor: opaque.current().mainTextColor,
+      indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor)),
+      labelStyle: opaque.scaleFonts(defaultTextButtonStyle),
+      unselectedLabelStyle: opaque.scaleFonts(defaultTextStyle),
+    ),
     dialogTheme: DialogTheme(
         backgroundColor: opaque.current().backgroundPaneColor,
         titleTextStyle: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, color: opaque.current().mainTextColor),
