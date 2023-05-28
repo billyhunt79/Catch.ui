@@ -81,7 +81,7 @@ ShowInstDetails show
 Section
 
     # define the output path for this file
-    SetOutPath $INSTDIR
+    SetOutPath "$INSTDIR"
 
     # define what to install and place it in the output path
     # Filler for .sh to populate with contents of deploy/windows
