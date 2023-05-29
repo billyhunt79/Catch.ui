@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cwtch/config.dart';
 import 'package:flutter/widgets.dart';
 
 enum ModalState { none, storageMigration, shutdown }
@@ -30,11 +31,13 @@ class AppState extends ChangeNotifier {
 
   void SetAppError(String error) {
     appError = error;
+    EnvironmentConfig.debugLog("App Error: ${appError}");
     notifyListeners();
   }
 
   void SetModalState(ModalState newState) {
     modalState = newState;
+    EnvironmentConfig.debugLog("Modal State: ${newState}");
     notifyListeners();
   }
 
