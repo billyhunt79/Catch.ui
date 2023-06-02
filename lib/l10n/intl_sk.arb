@@ -1,6 +1,10 @@
 {
     "@@locale": "sk",
-    "@@last_modified": "2023-05-15T21:16:36+02:00",
+    "@@last_modified": "2023-05-29T14:05:23+02:00",
+    "localeUk": "Ukrainian \/ українською",
+    "profileEnabledDescription": "Spustiť alebo zastaviť profil",
+    "localeSw": "Swahili \/ Kiswahili",
+    "localeSv": "Swedish \/ Svenska",
     "fontScalingDescription": "Adjust the relative font scaling factor applied to text and widgets.",
     "defaultScalingText": "Predvolená veľkosť textu (mierka):",
     "localeJa": "Japanese \/ 日本語",
@@ -383,6 +387,5 @@
     "createGroupBtn": " Vytvoriť",
     "defaultGroupName": "Úžasná Skupina",
     "createGroupTitle": "Vytvoriť Skupinu",
-    "profileEnabled": "Povoliť",
-    "profileEnabledDescription": "Spustiť alebo zastaviť profil"
+    "profileEnabled": "Povoliť"
 }

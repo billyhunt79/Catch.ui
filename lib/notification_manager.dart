@@ -6,7 +6,6 @@ import 'package:cwtch/main.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:win_toast/win_toast.dart';
-import 'package:desktop_notifications/desktop_notifications.dart' as linux_notifications;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_local_notifications_linux/flutter_local_notifications_linux.dart';
 import 'package:flutter_local_notifications_linux/src/model/hint.dart';
@@ -32,10 +31,33 @@ class NullNotificationsManager implements NotificationsManager {
 class WindowsNotificationManager implements NotificationsManager {
   bool active = false;
   bool initialized = false;
+  late Future<void> Function(String, int) notificationSelectConvo;
 
-  WindowsNotificationManager() {
+  WindowsNotificationManager(Future<void> Function(String, int) notificationSelectConvo) {
+    this.notificationSelectConvo = notificationSelectConvo;
     scheduleMicrotask(() async {
       initialized = await WinToast.instance().initialize(appName: 'cwtch', productName: 'Cwtch', companyName: 'Open Privacy Research Society');
+      /*
+       * WinToast 0.3.0 code for when we can compile it
+       *
+      var init = await WinToast.instance().initialize(
+        aumId: 'OpenPrivacyResearchSociety.Cwtch',
+        displayName: 'Cwtch',
+        iconPath: '', // TODO NEED ICON
+        clsid: 'cwtch',
+      );
+      WinToast.instance().setActivatedCallback((event) {
+        if (event.argument != "close") {
+          try {
+            Map<String, dynamic> payloadMap = jsonDecode(event.argument);
+            var payload = NotificationPayload.fromJson(payloadMap);
+            notificationSelectConvo(payload.profileOnion, payload.convoId);
+          } catch (e) {
+            /* it failed, is ok, may have been 'close'? */
+          }
+        }
+      });*/
+      initialized = true;
     });
   }
 
@@ -44,7 +66,8 @@ class WindowsNotificationManager implements NotificationsManager {
       if (!active) {
         active = true;
         WinToast.instance().clear();
-        final toast = await WinToast.instance().showToast(type: ToastType.text01, title: message);
+        final toast = await WinToast.instance().showToast(
+            type: ToastType.text01, title: message);
         toast?.eventStream.listen((event) {
           if (event is ActivatedEvent) {
             WinToast.instance().bringWindowToFront();
@@ -52,6 +75,34 @@ class WindowsNotificationManager implements NotificationsManager {
           active = false;
         });
       }
+
+      /*
+       * WinToast 0.3.0 code for when we can compile it
+       *  
+        WinToast.instance().clear();
+        await WinToast.instance().showToast(
+            toast: Toast(duration: ToastDuration.short, children: [
+          ToastChildAudio(source: ToastAudioSource.im),
+          ToastChildVisual(
+              binding: ToastVisualBinding(children: [
+            ToastVisualBindingChildText(
+              text: message,
+              id: 1,
+            ),
+          ])),
+          ToastChildActions(children: [
+            ToastAction(
+              content: "Open",
+              arguments: jsonEncode(NotificationPayload(profile, conversationId)),
+            ),
+            ToastAction(
+              content: "Close",
+              arguments: "close",
+            ),
+          ]),
+        ]));
+        active = false;
+      }*/
     }
   }
 }
@@ -113,12 +164,12 @@ class NixNotificationManager implements NotificationsManager {
         linuxAssetsPath = "";
       }
 
-      final MacOSInitializationSettings initializationSettingsMacOS = MacOSInitializationSettings(defaultPresentSound: false);
       var linuxIcon = FilePathLinuxIcon(path.join(linuxAssetsPath, 'assets/knott.png'));
 
       final LinuxInitializationSettings initializationSettingsLinux = LinuxInitializationSettings(defaultActionName: 'Open notification', defaultIcon: linuxIcon, defaultSuppressSound: true);
 
-      final InitializationSettings initializationSettings = InitializationSettings(android: null, iOS: null, macOS: initializationSettingsMacOS, linux: initializationSettingsLinux);
+      final InitializationSettings initializationSettings =
+          InitializationSettings(android: null, iOS: null, macOS: DarwinInitializationSettings(defaultPresentSound: false), linux: initializationSettingsLinux);
 
       flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<MacOSFlutterLocalNotificationsPlugin>()?.requestPermissions(
             alert: true,
@@ -126,7 +177,9 @@ class NixNotificationManager implements NotificationsManager {
             sound: false,
           );
 
-      await flutterLocalNotificationsPlugin.initialize(initializationSettings, onSelectNotification: selectNotification);
+      await flutterLocalNotificationsPlugin.initialize(
+        initializationSettings,
+      );
     });
   }
 
@@ -138,7 +191,7 @@ class NixNotificationManager implements NotificationsManager {
           message,
           '',
           NotificationDetails(
-              linux: LinuxNotificationDetails(suppressSound: true, category: LinuxNotificationCategory.imReceived(), icon: FilePathLinuxIcon(path.join(linuxAssetsPath, 'assets/knott.png')))),
+              linux: LinuxNotificationDetails(suppressSound: true, category: LinuxNotificationCategory.imReceived, icon: FilePathLinuxIcon(path.join(linuxAssetsPath, 'assets/knott.png')))),
           payload: jsonEncode(NotificationPayload(profile, conversationId)));
     }
   }
@@ -173,7 +226,7 @@ NotificationsManager newDesktopNotificationsManager(Future<void> Function(String
     }
   } else if (Platform.isWindows) {
     try {
-      return WindowsNotificationManager();
+      return WindowsNotificationManager(notificationSelectConvo);
     } catch (e) {
       EnvironmentConfig.debugLog("Failed to create Windows desktoasts notification manager");
     }
