@@ -38,8 +38,10 @@ class WindowsNotificationManager implements NotificationsManager {
   WindowsNotificationManager(Future<void> Function(String, int) notificationSelectConvo) {
     this.notificationSelectConvo = notificationSelectConvo;
     scheduleMicrotask(() async {
-      //initialized = await WinToast.instance().initialize(clsid: 'cwtch', displayName: 'Cwtch', aumId: 'Open Privacy Research Society', iconPath: '');
-      // initialize toast with you aumId, displayName and iconPath
+      initialized = await WinToast.instance().initialize(appName: 'cwtch', productName: 'Cwtch', companyName: 'Open Privacy Research Society');
+      /*
+       * WinToast 0.3.0 code for when we can compile it
+       *
       var init = await WinToast.instance().initialize(
         aumId: 'OpenPrivacyResearchSociety.Cwtch',
         displayName: 'Cwtch',
@@ -56,7 +58,7 @@ class WindowsNotificationManager implements NotificationsManager {
             /* it failed, is ok, may have been 'close'? */
           }
         }
-      });
+      });*/
       initialized = true;
     });
   }
@@ -65,6 +67,20 @@ class WindowsNotificationManager implements NotificationsManager {
     if (initialized && !globalAppState.focus) {
       if (!active) {
         active = true;
+        WinToast.instance().clear();
+        final toast = await WinToast.instance().showToast(
+            type: ToastType.text01, title: message);
+        toast?.eventStream.listen((event) {
+          if (event is ActivatedEvent) {
+            WinToast.instance().bringWindowToFront();
+          }
+          active = false;
+        });
+      }
+
+      /*
+       * WinToast 0.3.0 code for when we can compile it
+       *  
         WinToast.instance().clear();
         await WinToast.instance().showToast(
             toast: Toast(
@@ -90,7 +106,7 @@ class WindowsNotificationManager implements NotificationsManager {
               ]),
             ]));
         active = false;
-      }
+      }*/
     }
   }
 }

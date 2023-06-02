@@ -44,7 +44,11 @@ dependencies:
   url_launcher: ^6.0.18
   window_manager: ^0.3.2
   # notification plugins
-  win_toast: ^0.3.0
+  ## Somewhere between 0.0.2 and 0.3 they introduced a dependancy on a new Windows RT feature
+  ## Which can only be linked to with a new VC 17 compiler and we're suspicious only work on
+  ## Windows 2022 and newer... we can't seem to automate compiling on win server 2019 containers
+  ## So pinning to 0.0.2 for the forseeable future or until we change plugins
+  win_toast: ^0.0.2
   flutter_local_notifications: ^14.0.0+2
   dbus: ^0.7.8
   connectivity_plus:

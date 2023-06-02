@@ -924,10 +924,10 @@ packages:
     dependency: "direct main"
     description:
       name: win_toast
-      sha256: "371d62b17b30489cad41e831e6340c2777202d2b4b2fd55a14ffc566b3df7518"
+      sha256: "6349ef17a487d2ebf9caa51da1cb5a325f4cd7e5a601935ced456f3c00d1e64f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.0"
+    version: "0.0.2"
   window_manager:
     dependency: "direct main"
     description:
