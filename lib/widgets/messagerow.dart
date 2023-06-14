@@ -290,7 +290,9 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
                     )))));
 
     if (Provider.of<ContactInfoState>(context).newMarkerMsgIndex == widget.index) {
-      return Column(crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [Align(alignment: Alignment.center, child: _bubbleNew()), mr]);
+      return Column(
+          crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          children: [Align(alignment: Alignment.center, child: Padding(padding: EdgeInsets.all(5.0), child: _bubbleNew())), mr]);
     } else {
       return mr;
     }

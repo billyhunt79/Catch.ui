@@ -32,6 +32,9 @@ Feature: Basic Profile Management
     Scenario: Load Unencrypted Profile
         Given I wait until the widget with type 'ProfileMgrView' is present
         Then I expect a "ProfileRow" widget with text "Alice (Unencrypted)"
+        # This test is too short...if the test finishes before flutter has finished initializing then
+        # the framework gets very confused...
+        And I wait for 2 seconds
 
     Scenario: Create Encrypted Profile
         Given I wait until the widget with type 'ProfileMgrView' is present

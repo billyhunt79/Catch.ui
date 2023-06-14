@@ -5,6 +5,7 @@ Feature: Settings pane opens and can save settings persistently
     And I tap the 'OpenSettingsView' button
     And I wait until the text 'Cwtch Settings' is present
     And I take a screenshot
+    And I wait for 5 seconds
 
   Scenario: Change every setting (except Language)
     Given I wait until the widget with type 'ProfileMgrView' is present
