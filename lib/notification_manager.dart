@@ -66,8 +66,7 @@ class WindowsNotificationManager implements NotificationsManager {
       if (!active) {
         active = true;
         WinToast.instance().clear();
-        final toast = await WinToast.instance().showToast(
-            type: ToastType.text01, title: message);
+        final toast = await WinToast.instance().showToast(type: ToastType.text01, title: message);
         toast?.eventStream.listen((event) {
           if (event is ActivatedEvent) {
             WinToast.instance().bringWindowToFront();

@@ -59,7 +59,7 @@ class CwtchNotifier {
   }
 
   void handleMessage(String type, dynamic data) {
-    //EnvironmentConfig.debugLog("NewEvent $type $data");
+    // EnvironmentConfig.debugLog("NewEvent $type $data");
     switch (type) {
       case "CwtchStarted":
         appState.SetCwtchInit();
@@ -161,10 +161,8 @@ class CwtchNotifier {
         }
         break;
       case "DeleteContact":
-        profileCN.getProfile(data["ProfileOnion"])?.contactList.removeContact(data["ConversationID"]);
-        break;
-      case "DeleteGroup":
-        profileCN.getProfile(data["ProfileOnion"])?.contactList.removeContact(data["ConversationID"]);
+        var identifier = int.parse(data["ConversationID"]);
+        profileCN.getProfile(data["ProfileOnion"])?.contactList.removeContact(identifier);
         break;
       case "PeerStateChange":
         ContactInfoState? contact = profileCN.getProfile(data["ProfileOnion"])?.contactList.findContact(data["RemotePeer"]);
