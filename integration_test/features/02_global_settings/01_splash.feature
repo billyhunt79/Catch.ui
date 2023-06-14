@@ -11,3 +11,4 @@ Feature: Splash screen displays and then closes
     And I expect the file 'integration_test/env/temp/dev/ui.globals' to exist
     And I expect the folder 'integration_test/env/temp/dev/tor' to exist
     And I expect the file 'integration_test/env/temp/dev/tor/torrc' to exist
+    And I wait for 5 seconds

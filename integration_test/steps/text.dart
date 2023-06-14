@@ -43,14 +43,14 @@ StepDefinitionGeneric TorVersionPresent() {
       context.world.attach( versionString.substring(0,4), "text/plain", "Then I expect the Tor version to be present");
       //context.reporter.message("test!!!", MessageLevel.info);
       print("looking for version string $versionString");
+
       return await context.world.appDriver.waitUntil(() async {
-        await context.world.appDriver.waitForAppToSettle();
+        context.world.appDriver.waitForAppToSettle();
         final finder = context.world.appDriver.findBy(
           versionString.substring(0,4),
           FindType.text,
         );
-        final isP = context.world.appDriver.isPresent(finder);
-        return isP;
+        return await context.world.appDriver.isPresent(finder);
       });
     },
   );

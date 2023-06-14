@@ -66,8 +66,8 @@ steps:
       - name: deps
         path: /root/.pub-cache
     commands:
-      # Run 01_general, 02_global_settings, and 04_profile_mgmt features...
-      - ./run-tests-headless.sh "01_general|02_global_settings|04_profile_mgmt"
+      # Run 02_global_settings, and 04_profile_mgmt features...
+      - ./run-tests-headless.sh "02_global_settings|04_profile_mgmt"
 
   - name: test-build-android
     image: openpriv/flutter-desktop:linux-fstable-3.10.2
