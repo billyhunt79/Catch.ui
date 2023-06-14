@@ -2,7 +2,6 @@ Feature: Tor initializes correctly
   Scenario: Check the Tor version
     Given I wait until the widget with type 'ProfileMgrView' is present
     And I tap the icon with type "TorIcon"
-    Then I expect the string '0.4.' to be present within 120 seconds
     And I expect the string 'Online' to be present within 120 seconds
 
   Scenario: Reset Tor

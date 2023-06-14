@@ -122,7 +122,7 @@ StepDefinitionGeneric ExpectTextToBePresent() {
     (key, seconds, context) async {
       await context.world.appDriver.waitUntil(
         () async {
-          //await context.world.appDriver.waitForAppToSettle();
+          await context.world.appDriver.waitForAppToSettle();
 
           return context.world.appDriver.isPresent(
             context.world.appDriver.findBy(key, FindType.text),
