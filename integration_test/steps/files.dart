@@ -19,3 +19,16 @@ StepDefinitionGeneric FileExists() {
     },
   );
 }
+
+StepDefinitionGeneric WaitFileExists() {
+  return then1<String, FlutterWorld>(
+    RegExp(r'I wait for the file {string} to exist'),
+        (input1, context) async {
+      await context.world.appDriver.waitUntil(
+      () async {
+        await context.world.appDriver.waitForAppToSettle();
+        return File(input1).existsSync();
+      });
+    },
+  );
+}

@@ -33,7 +33,6 @@ StepDefinitionGeneric TorVersionPresent() {
             break;
           }
         }
-        print('File is now closed.');
       } catch (e) {
         print('Error: $e');
       }
@@ -44,12 +43,14 @@ StepDefinitionGeneric TorVersionPresent() {
       context.world.attach(versionString, "text/plain", "Then I expect the Tor version to be present");
       //context.reporter.message("test!!!", MessageLevel.info);
       print("looking for version string $versionString");
-      final finder = context.world.appDriver.findBy(
-        versionString,
-        FindType.text,
-      );
-      final isP = await context.world.appDriver.isPresent(finder);
-      context.expect(isP, true);
+      return await context.world.appDriver.waitUntil(() async {
+        final finder = context.world.appDriver.findBy(
+          versionString,
+          FindType.text,
+        );
+        final isP = await context.world.appDriver.isPresent(finder);
+        return isP;
+      });
     },
   );
 }

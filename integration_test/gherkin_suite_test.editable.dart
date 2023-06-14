@@ -56,6 +56,7 @@ void main() async {
     // files
     FolderExists(),
     FileExists(),
+    WaitFileExists(),
   ];
 
   var sb = StringBuffer();

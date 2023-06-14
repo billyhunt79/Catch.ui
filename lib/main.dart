@@ -78,6 +78,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
 
   @override
   initState() {
+    print("initState() started, setting up handlers");
     globalSettings = Settings(Locale("en", ''), CwtchDark());
     globalErrorHandler = ErrorHandler();
     globalTorStatus = TorStatus();
