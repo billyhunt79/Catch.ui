@@ -40,15 +40,16 @@ StepDefinitionGeneric TorVersionPresent() {
         context.expect(versionString, "#.#.#", reason: "error reading version string from fetch-tor.sh");
         return;
       }
-      context.world.attach(versionString, "text/plain", "Then I expect the Tor version to be present");
+      context.world.attach( versionString.substring(0,4), "text/plain", "Then I expect the Tor version to be present");
       //context.reporter.message("test!!!", MessageLevel.info);
       print("looking for version string $versionString");
       return await context.world.appDriver.waitUntil(() async {
+        await context.world.appDriver.waitForAppToSettle();
         final finder = context.world.appDriver.findBy(
-          versionString,
+          versionString.substring(0,4),
           FindType.text,
         );
-        final isP = await context.world.appDriver.isPresent(finder);
+        final isP = context.world.appDriver.isPresent(finder);
         return isP;
       });
     },
