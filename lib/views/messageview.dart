@@ -549,21 +549,21 @@ class _MessageViewState extends State<MessageView> {
           });
         });
 
-    var subscript = IconButton(
-        icon: Icon(Icons.subscript),
-        tooltip: AppLocalizations.of(context)!.tooltipSubscript,
-        onPressed: () {
-          setState(() {
-            var ctrlrCompose = Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose;
-            var selected = ctrlrCompose.selection.textInside(ctrlrCompose.text);
-            var selection = ctrlrCompose.selection;
-            var start = ctrlrCompose.selection.start;
-            var end = ctrlrCompose.selection.end;
-            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "_" + selected + "_");
-            ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 1, extentOffset: selection.start + 1);
-            Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
-          });
-        });
+    // var subscript = IconButton(
+    //     icon: Icon(Icons.subscript),
+    //     tooltip: AppLocalizations.of(context)!.tooltipSubscript,
+    //     onPressed: () {
+    //       setState(() {
+    //         var ctrlrCompose = Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose;
+    //         var selected = ctrlrCompose.selection.textInside(ctrlrCompose.text);
+    //         var selection = ctrlrCompose.selection;
+    //         var start = ctrlrCompose.selection.start;
+    //         var end = ctrlrCompose.selection.end;
+    //         ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "_" + selected + "_");
+    //         ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 1, extentOffset: selection.start + 1);
+    //         Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
+    //       });
+    //     });
 
     var strikethrough = IconButton(
         icon: Icon(Icons.format_strikethrough),
@@ -596,7 +596,7 @@ class _MessageViewState extends State<MessageView> {
 
     var formattingToolbar = Container(
         decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor),
-        child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [bold, italic, code, superscript, subscript, strikethrough, vline, preview]));
+        child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [bold, italic, code, superscript, strikethrough, vline, preview]));
 
     var textField = Container(
         decoration: BoxDecoration(border: Border(top: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor))),
