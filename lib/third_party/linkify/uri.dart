@@ -121,7 +121,7 @@ class UrlLinkifier extends Linkifier {
       Formatter(_boldRegex, BoldElement.new),
       Formatter(_italicRegex, ItalicElement.new),
       Formatter(_superRegex, SuperElement.new),
-      Formatter(_subRegex, SubElement.new),
+      // Formatter(_subRegex, SubElement.new),
       Formatter(_strikeRegex, StrikeElement.new)
     ];
 
