@@ -1,4 +1,5 @@
-/* Default linker script, for normal executables */
+/* Slightly Modified Default linker script, for normal executables */
+/* The only difference is that this version suppresses the .comment section. See DISCARD section`
 /* Copyright (C) 2014-2022 Free Software Foundation, Inc.
    Copying and distribution of this script, with or without modification,
    are permitted in any medium without royalty provided the copyright
