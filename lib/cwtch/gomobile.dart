@@ -415,4 +415,9 @@ class CwtchGomobile implements Cwtch {
   void AttemptReconnection(String profile, String onion) {
     cwtchPlatform.invokeMethod("PeerWithOnion", {"ProfileOnion": profile, "onion": onion});
   }
+
+  @override
+  Future<String> SearchConversations(String profile, String pattern) async {
+    return await cwtchPlatform.invokeMethod("SearchConversations", {"ProfileOnion": profile, "pattern": pattern});
+  }
 }

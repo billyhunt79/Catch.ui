@@ -7,6 +7,7 @@ import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/contactlist.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/profilelist.dart';
+import 'package:cwtch/models/search.dart';
 import 'package:cwtch/views/profileserversview.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/widgets/contactrow.dart';
@@ -15,7 +16,9 @@ import 'package:cwtch/widgets/textfield.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
+import '../config.dart';
 import '../main.dart';
+import '../models/message.dart';
 import '../settings.dart';
 import 'addcontactview.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -35,10 +38,23 @@ class ContactsView extends StatefulWidget {
 }
 
 // selectConversation can be called from anywhere to set the active conversation
-void selectConversation(BuildContext context, int handle) {
+void selectConversation(BuildContext context, int handle, int? messageIndex) {
+  int? index = null;
+
+  if (messageIndex != null) {
+    // this message is loaded
+    Provider.of<AppState>(context, listen: false).selectedSearchMessage = messageIndex;
+    Provider.of<AppState>(context, listen: false).initialScrollIndex = messageIndex!;
+    EnvironmentConfig.debugLog("Looked up index $messageIndex");
+  }
+
   if (handle == Provider.of<AppState>(context, listen: false).selectedConversation) {
+    if (messageIndex != null) {
+      Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: messageIndex, duration: Duration(milliseconds: 100));
+    }
     return;
   }
+
   // requery instead of using contactinfostate directly because sometimes listview gets confused about data that resorts
   var unread = Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(handle)!.unreadMessages;
   var previouslySelected = Provider.of<AppState>(context, listen: false).selectedConversation;
@@ -48,9 +64,12 @@ void selectConversation(BuildContext context, int handle) {
   Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(handle)!.selected();
 
   // triggers update in Double/TripleColumnView
-  Provider.of<AppState>(context, listen: false).initialScrollIndex = unread;
-  Provider.of<AppState>(context, listen: false).selectedConversation = handle;
   Provider.of<ContactInfoState>(context, listen: false).hoveredIndex = -1;
+  Provider.of<AppState>(context, listen: false).selectedConversation = handle;
+  if (index != null) {
+    Provider.of<AppState>(context, listen: false).initialScrollIndex = unread;
+  }
+
   // if in singlepane mode, push to the stack
   var isLandscape = Provider.of<AppState>(context, listen: false).isLandscape(context);
   if (Provider.of<Settings>(context, listen: false).uiColumns(isLandscape).length == 1) _pushMessageView(context, handle);
@@ -287,6 +306,10 @@ class _ContactsViewState extends State<ContactsView> {
       controller: ctrlrFilter,
       hintText: AppLocalizations.of(context)!.search,
       onChanged: (newVal) {
+        String profileHandle = Provider.of<ProfileInfoState>(context, listen: false).onion;
+        Provider.of<FlwtchState>(context, listen: false).cwtch.SearchConversations(profileHandle, newVal).then((value) {
+          Provider.of<ProfileInfoState>(context, listen: false).newSearch(value);
+        });
         Provider.of<ContactListState>(context, listen: false).filter = newVal;
       },
     );
@@ -294,7 +317,7 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   Widget _buildContactList() {
-    final tiles = Provider.of<ContactListState>(context).filteredList().map((ContactInfoState contact) {
+    var tilesSearchResult = Provider.of<ContactListState>(context).filteredList().map((ContactInfoState contact) {
       return MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: contact),
@@ -310,15 +333,28 @@ class _ContactsViewState extends State<ContactsView> {
       initialScroll = 0;
     }
 
+    if (showSearchBar) {
+      List<SearchResult> searchResults = Provider.of<ProfileInfoState>(context).activeSearchResults;
+      tilesSearchResult = searchResults.map((SearchResult searchResult) {
+        return MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(searchResult.conversationIdentifier)),
+            ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).serverList),
+          ],
+          builder: (context, child) => ContactRow(messageIndex: searchResult.messageIndex),
+        );
+      });
+    } else {}
+
     var contactList = ScrollablePositionedList.separated(
       itemScrollController: Provider.of<ProfileInfoState>(context).contactListScrollController,
-      itemCount: Provider.of<ContactListState>(context).numFiltered,
+      itemCount: tilesSearchResult.length,
       initialScrollIndex: initialScroll,
       shrinkWrap: true,
       physics: BouncingScrollPhysics(),
-      semanticChildCount: Provider.of<ContactListState>(context).numFiltered,
+      semanticChildCount: tilesSearchResult.length,
       itemBuilder: (context, index) {
-        return tiles.elementAt(index);
+        return tilesSearchResult.elementAt(index);
       },
       separatorBuilder: (BuildContext context, int index) {
         return Divider(height: 1);

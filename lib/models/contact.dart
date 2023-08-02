@@ -68,6 +68,7 @@ class ContactInfoState extends ChangeNotifier {
   MessageDraft _messageDraft = MessageDraft.empty();
 
   var _hoveredIndex = -1;
+  var _pendingScroll = -1;
 
   ContactInfoState(
     this.profileOnion,
@@ -435,6 +436,12 @@ class ContactInfoState extends ChangeNotifier {
   int get hoveredIndex => _hoveredIndex;
   set hoveredIndex(int newVal) {
     this._hoveredIndex = newVal;
+    notifyListeners();
+  }
+
+  int get pendingScroll => _pendingScroll;
+  set pendingScroll(int newVal) {
+    this._pendingScroll = newVal;
     notifyListeners();
   }
 

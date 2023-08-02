@@ -160,6 +160,7 @@ class ById implements CacheHandler {
     if (messageInfo == null) {
       return Future.value(null);
     }
+    EnvironmentConfig.debugLog("fetching $profileOnion $conversationIdentifier $id ${messageInfo.wrapper}");
     cache.addUnindexed(messageInfo);
     return Future.value(messageInfo);
   }
