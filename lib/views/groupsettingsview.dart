@@ -131,7 +131,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                   items: ConversationNotificationPolicy.values.map<DropdownMenuItem<ConversationNotificationPolicy>>((ConversationNotificationPolicy value) {
                                     return DropdownMenuItem<ConversationNotificationPolicy>(
                                       value: value,
-                                      child: Text(value.toName(context)),
+                                      child: Text(value.toName(context), style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
                                     );
                                   }).toList(),
                                   onChanged: (ConversationNotificationPolicy? newVal) {
