@@ -251,11 +251,11 @@ class _ContactsViewState extends State<ContactsView> {
         itemBuilder: (BuildContext context) => <PopupMenuEntry<ShareMenu>>[
           PopupMenuItem<ShareMenu>(
             value: ShareMenu.copyCode,
-            child: Text(AppLocalizations.of(context)!.copyAddress),
+            child: Text(AppLocalizations.of(context)!.copyAddress, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
           ),
           PopupMenuItem<ShareMenu>(
             value: ShareMenu.qrcode,
-            child: Text(AppLocalizations.of(context)!.shareMenuQRCode),
+            child: Text(AppLocalizations.of(context)!.shareMenuQRCode, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
           ),
         ],
       ));
