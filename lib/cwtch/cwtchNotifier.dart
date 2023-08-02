@@ -59,7 +59,7 @@ class CwtchNotifier {
   }
 
   void handleMessage(String type, dynamic data) {
-    //EnvironmentConfig.debugLog("NewEvent $type $data");
+    // EnvironmentConfig.debugLog("NewEvent $type $data");
     switch (type) {
       case "CwtchStarted":
         appState.SetCwtchInit();

@@ -517,6 +517,12 @@ class MainActivity: FlutterActivity() {
                 result.success(Cwtch.importProfile(file, pass))
                 return
             }
+            "SearchConversations" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val pattern: String = call.argument("pattern") ?: ""
+                result.success(Cwtch.searchConversations(profile, pattern))
+                return
+            }
             "ReconnectCwtchForeground" -> {
                 Cwtch.reconnectCwtchForeground()
             }
