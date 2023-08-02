@@ -59,7 +59,7 @@ class CwtchNotifier {
   }
 
   void handleMessage(String type, dynamic data) {
-    // EnvironmentConfig.debugLog("NewEvent $type $data");
+    //EnvironmentConfig.debugLog("NewEvent $type $data");
     switch (type) {
       case "CwtchStarted":
         appState.SetCwtchInit();
@@ -324,6 +324,7 @@ class CwtchNotifier {
         torStatus.updateVersion(data["Data"]);
         break;
       case "UpdateServerInfo":
+        EnvironmentConfig.debugLog("NewEvent  UpdateServerInfo $type $data");
         profileCN.getProfile(data["ProfileOnion"])?.replaceServers(data["ServerList"]);
         break;
       case "TokenManagerInfo":
@@ -459,6 +460,12 @@ class CwtchNotifier {
         if (key == "circuit") {
           profileCN.getProfile(data["ProfileOnion"])?.contactList.findContact(handle)?.acnCircuit = data["Data"];
         }
+        break;
+      case "SearchResult":
+        String searchID = data["SearchID"];
+        var conversationIdentifier = int.parse(data["ConversationID"]);
+        var messageIndex = int.parse(data["RowIndex"]);
+        profileCN.getProfile(data["ProfileOnion"])?.handleSearchResult(searchID, conversationIdentifier, messageIndex);
         break;
       default:
         EnvironmentConfig.debugLog("unhandled event: $type");

@@ -10,20 +10,33 @@ import 'package:cwtch/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../main.dart';
+import '../models/message.dart';
 import '../settings.dart';
 import 'package:intl/intl.dart';
 
 class ContactRow extends StatefulWidget {
+  int? messageIndex;
+
+  ContactRow({this.messageIndex});
   @override
   _ContactRowState createState() => _ContactRowState();
 }
 
 class _ContactRowState extends State<ContactRow> {
   bool isHover = false;
+  Message? cachedMessage = null;
 
   @override
   Widget build(BuildContext context) {
     var contact = Provider.of<ContactInfoState>(context);
+
+    if (widget.messageIndex != null && this.cachedMessage == null) {
+      messageHandler(context, Provider.of<ProfileInfoState>(context, listen: false).onion, contact.identifier, ByIndex(widget.messageIndex!)).then((value) {
+        setState(() {
+          this.cachedMessage = value;
+        });
+      });
+    }
 
     // Only groups have a sync status
     Widget? syncStatus;
@@ -37,11 +50,19 @@ class _ContactRowState extends State<ContactRow> {
           ));
     }
 
+    bool selected = Provider.of<AppState>(context).selectedConversation == contact.identifier;
+    if (selected && widget.messageIndex != null) {
+      if (selected && widget.messageIndex == Provider.of<AppState>(context).selectedSearchMessage) {
+        selected = true;
+      } else {
+        selected = false;
+      }
+    }
     return InkWell(
       enableFeedback: true,
       splashFactory: InkSplash.splashFactory,
       child: Ink(
-          color: Provider.of<AppState>(context).selectedConversation == contact.identifier ? Provider.of<Settings>(context).theme.backgroundHilightElementColor : Colors.transparent,
+          color: selected ? Provider.of<Settings>(context).theme.backgroundHilightElementColor : Colors.transparent,
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Padding(
                 padding: const EdgeInsets.all(6.0), //border size
@@ -85,6 +106,17 @@ class _ContactRowState extends State<ContactRow> {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(color: contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor)),
                         ),
+                        // we need to ignore the child widget in this context, otherwise gesture events will flow down...
+                        IgnorePointer(
+                            ignoring: true,
+                            child: Visibility(
+                              visible: this.cachedMessage != null,
+                              maintainSize: false,
+                              maintainInteractivity: false,
+                              maintainSemantics: false,
+                              maintainState: false,
+                              child: this.cachedMessage == null ? CircularProgressIndicator() : this.cachedMessage!.getPreviewWidget(context),
+                            )),
                         Container(
                           padding: EdgeInsets.all(0),
                           child: contact.isInvitation == true
@@ -124,7 +156,7 @@ class _ContactRowState extends State<ContactRow> {
                                       icon: Icon(Icons.block, color: Provider.of<Settings>(context).theme.mainTextColor),
                                       onPressed: () {},
                                     )
-                                  : Text(dateToNiceString(contact.lastMessageTime))),
+                                  : Text(dateToNiceString(widget.messageIndex == null ? contact.lastMessageTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())))),
                         ),
                       ],
                     ))),
@@ -149,7 +181,7 @@ class _ContactRowState extends State<ContactRow> {
           ])),
       onTap: () {
         setState(() {
-          selectConversation(context, contact.identifier);
+          selectConversation(context, contact.identifier, widget.messageIndex);
         });
       },
       onHover: (hover) {

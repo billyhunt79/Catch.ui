@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cwtch/config.dart';
 import 'package:cwtch/models/remoteserver.dart';
+import 'package:cwtch/models/search.dart';
 import 'package:flutter/widgets.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
@@ -10,6 +11,7 @@ import '../views/contactsview.dart';
 import 'contact.dart';
 import 'contactlist.dart';
 import 'filedownloadprogress.dart';
+import 'message.dart';
 import 'messagecache.dart';
 import 'profileservers.dart';
 
@@ -88,6 +90,23 @@ class ProfileInfoState extends ChangeNotifier {
       if (this._contacts.num > 0) {
         this._contacts.updateLastMessageTime(this._contacts.contacts.first.identifier, this._contacts.contacts.first.lastMessageTime);
       }
+    }
+  }
+
+  // Code for managing the state of the profile-wide search feature...
+  String activeSearchID = "";
+  List<SearchResult> activeSearchResults = List.empty(growable: true);
+
+  void newSearch(String activeSearchID) {
+    this.activeSearchID = activeSearchID;
+    this.activeSearchResults.clear();
+    notifyListeners();
+  }
+
+  void handleSearchResult(String searchID, int conversationIdentifier, int messageIndex) {
+    if (searchID == activeSearchID) {
+      activeSearchResults.add(SearchResult(searchID: searchID, conversationIdentifier: conversationIdentifier, messageIndex: messageIndex));
+      notifyListeners();
     }
   }
 

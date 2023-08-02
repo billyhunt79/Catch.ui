@@ -788,7 +788,7 @@ class CwtchFfi implements Cwtch {
   @override
   // ignore: non_constant_identifier_names
   Future<String> GetMessageByID(String profile, int handle, int index) async {
-    var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_int_int_function>>("c_GetMessageByID");
+    var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_int_int_function>>("c_GetMessageById");
     // ignore: non_constant_identifier_names
     final GetMessage = getMessageC.asFunction<GetJsonBlobFromStrIntIntFn>();
     final utf8profile = profile.toNativeUtf8();
@@ -1026,5 +1026,21 @@ class CwtchFfi implements Cwtch {
     PeerWithOnionF(utf8profile, utf8profile.length, utf8onion, utf8onion.length);
     malloc.free(utf8profile);
     malloc.free(utf8onion);
+  }
+
+  @override
+  Future<String> SearchConversations(String profile, String pattern) async {
+    var searchConversationsC = library.lookup<NativeFunction<string_string_to_string_function>>("c_SearchConversations");
+    // ignore: non_constant_identifier_names
+    final SearchConversations = searchConversationsC.asFunction<StringFromStringStringFn>();
+    final utf8profile = profile.toNativeUtf8();
+    final utf8pattern = pattern.toNativeUtf8();
+    EnvironmentConfig.debugLog("Searching for $profile $pattern");
+    Pointer<Utf8> searchIDRaw = SearchConversations(utf8profile, utf8profile.length, utf8pattern, utf8pattern.length);
+    String searchID = searchIDRaw.toDartString();
+    _UnsafeFreePointerAnyUseOfThisFunctionMustBeDoubleApproved(searchIDRaw);
+    malloc.free(utf8profile);
+    malloc.free(utf8pattern);
+    return searchID;
   }
 }

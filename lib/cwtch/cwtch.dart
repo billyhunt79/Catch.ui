@@ -143,4 +143,7 @@ abstract class Cwtch {
   Future<String> TranslateMessage(String profile, int conversation, int message, String language);
 
   bool IsBlodeuweddSupported();
+
+  // ignore: non_constant_identifier_names
+  Future<String> SearchConversations(String profile, String pattern);
 }
