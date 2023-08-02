@@ -14,6 +14,7 @@ import 'package:cwtch/models/message_draft.dart';
 import 'package:cwtch/models/messagecache.dart';
 import 'package:cwtch/models/messages/quotedmessage.dart';
 import 'package:cwtch/models/profile.dart';
+import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/third_party/linkify/flutter_linkify.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:cwtch/widgets/messageloadingbubble.dart';
@@ -619,11 +620,9 @@ class _MessageViewState extends State<MessageView> {
                   maxLengthEnforcement: MaxLengthEnforcement.enforced,
                   maxLines: 3,
                   onFieldSubmitted: _sendMessage,
-                  style: TextStyle(
-                    fontFamily: "Inter",
-                    fontSize: 12.0 * Provider.of<Settings>(context).fontScaling,
-                    fontWeight: FontWeight.w300,
-                  ),
+                  style: Provider.of<Settings>(context).scaleFonts(defaultMessageTextStyle).copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
                   enabled: true, // always allow editing...
 
                   onChanged: (String x) {
@@ -633,7 +632,8 @@ class _MessageViewState extends State<MessageView> {
                   },
                   decoration: InputDecoration(
                       hintText: AppLocalizations.of(context)!.placeholderEnterMessage,
-                      hintStyle: TextStyle(fontFamily: "Inter", fontSize: 10.0 * Provider.of<Settings>(context).fontScaling, color: Provider.of<Settings>(context).theme.sendHintTextColor),
+                      hintStyle:
+                          Provider.of<Settings>(context).scaleFonts(defaultMessageTextStyle).copyWith(color: Provider.of<Settings>(context).theme.sendHintTextColor, fontWeight: FontWeight.bold),
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
                       enabled: true,

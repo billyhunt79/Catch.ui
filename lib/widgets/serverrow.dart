@@ -1,7 +1,6 @@
-import 'package:cwtch/main.dart';
 import 'package:cwtch/models/servers.dart';
+import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/views/addeditservers.dart';
-import 'package:cwtch/widgets/profileimage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -43,7 +42,8 @@ class _ServerRowState extends State<ServerRow> {
                   Text(
                     server.description,
                     semanticsLabel: server.description,
-                    style: TextStyle(fontFamily: "Inter", fontSize: 10.0 * Provider.of<Settings>(context).fontScaling)
+                    style: Provider.of<Settings>(context)
+                        .scaleFonts(defaultFormLabelTextStyle)
                         .apply(color: server.running ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor : Provider.of<Settings>(context).theme.portraitOfflineBorderColor),
                     softWrap: true,
                     overflow: TextOverflow.ellipsis,
@@ -55,7 +55,9 @@ class _ServerRowState extends State<ServerRow> {
                         server.onion,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: server.running ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor : Provider.of<Settings>(context).theme.portraitOfflineBorderColor),
+                        style: Provider.of<Settings>(context)
+                            .scaleFonts(defaultFormLabelTextStyle)
+                            .copyWith(color: server.running ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor : Provider.of<Settings>(context).theme.portraitOfflineBorderColor),
                       )))
                 ],
               )),

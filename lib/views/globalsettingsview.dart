@@ -230,7 +230,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                                   EnvironmentConfig.debugLog("Font Scaling: $value");
                                 },
                                 min: 0.5,
-                                divisions: 6,
+                                divisions: 12,
                                 max: 2.0,
                                 activeColor: settings.current().defaultButtonColor,
                                 thumbColor: settings.current().mainTextColor,
@@ -467,6 +467,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                                       testKey: Key("DownloadFolderPicker"),
                                       label: AppLocalizations.of(context)!.settingDownloadFolder,
                                       initialValue: settings.downloadPath,
+                                      textStyle: settings.scaleFonts(defaultDropDownMenuItemTextStyle),
                                       description: AppLocalizations.of(context)!.fileSharingSettingsDownloadFolderDescription,
                                       tooltip: AppLocalizations.of(context)!.fileSharingSettingsDownloadFolderTooltip,
                                       onSave: (newVal) {

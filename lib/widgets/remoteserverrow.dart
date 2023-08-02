@@ -3,6 +3,7 @@ import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/profileservers.dart';
 import 'package:cwtch/models/remoteserver.dart';
 import 'package:cwtch/models/servers.dart';
+import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/views/addeditservers.dart';
 import 'package:cwtch/views/remoteserverview.dart';
 import 'package:cwtch/widgets/profileimage.dart';
@@ -50,7 +51,9 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
                     Text(
                       description,
                       semanticsLabel: description,
-                      style: TextStyle(fontFamily: "Inter", fontSize: 10.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold)
+                      style: Provider.of<Settings>(context)
+                          .scaleFonts(defaultFormLabelTextStyle)
+                          .copyWith(fontWeight: FontWeight.bold)
                           .apply(color: running ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor : Provider.of<Settings>(context).theme.portraitOfflineBorderColor),
                       softWrap: true,
                       overflow: TextOverflow.ellipsis,

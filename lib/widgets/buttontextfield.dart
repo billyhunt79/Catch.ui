@@ -14,6 +14,7 @@ class CwtchButtonTextField extends StatefulWidget {
     this.labelText,
     this.testKey,
     this.onChanged,
+    this.textStyle,
   });
   final TextEditingController controller;
   final Function()? onPressed;
@@ -22,6 +23,7 @@ class CwtchButtonTextField extends StatefulWidget {
   final String tooltip;
   final bool readonly;
   final Key? testKey;
+  final TextStyle? textStyle;
   String? labelText;
 
   @override
@@ -56,7 +58,7 @@ class _CwtchButtonTextFieldState extends State<CwtchButtonTextField> {
             enableIMEPersonalizedLearning: false,
             onChanged: widget.onChanged,
             maxLines: 1,
-            style: TextStyle(overflow: TextOverflow.clip),
+            style: widget.textStyle == null ? TextStyle(overflow: TextOverflow.clip) : widget.textStyle,
             decoration: InputDecoration(
                 labelText: widget.labelText,
                 labelStyle: TextStyle(color: theme.current().mainTextColor, backgroundColor: theme.current().textfieldBackgroundColor),

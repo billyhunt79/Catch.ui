@@ -1,3 +1,4 @@
+import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,7 +65,7 @@ class _CwtchTextFieldState extends State<CwtchTextField> {
             scrollController: _scrollController,
             enableIMEPersonalizedLearning: false,
             focusNode: _focusNode,
-            style: TextStyle(overflow: TextOverflow.clip),
+            style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle).copyWith(overflow: TextOverflow.clip),
             decoration: InputDecoration(
                 errorMaxLines: 2,
                 hintText: widget.hintText,

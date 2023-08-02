@@ -20,6 +20,7 @@ import '../config.dart';
 import '../main.dart';
 import '../models/message.dart';
 import '../settings.dart';
+import '../themes/opaque.dart';
 import 'addcontactview.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -183,21 +184,15 @@ class _ContactsViewState extends State<ContactsView> {
                   itemBuilder: (BuildContext context) => <PopupMenuEntry<ProfileStatusMenu>>[
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.available,
-                      child: Text(
-                        AppLocalizations.of(context)!.availabilityStatusAvailable!,
-                      ),
+                      child: Text(AppLocalizations.of(context)!.availabilityStatusAvailable!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
                     ),
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.away,
-                      child: Text(
-                        AppLocalizations.of(context)!.availabilityStatusAway!,
-                      ),
+                      child: Text(AppLocalizations.of(context)!.availabilityStatusAway!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
                     ),
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.busy,
-                      child: Text(
-                        AppLocalizations.of(context)!.availabilityStatusBusy!,
-                      ),
+                      child: Text(AppLocalizations.of(context)!.availabilityStatusBusy!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
                     ),
                   ],
                 ),
@@ -256,11 +251,11 @@ class _ContactsViewState extends State<ContactsView> {
         itemBuilder: (BuildContext context) => <PopupMenuEntry<ShareMenu>>[
           PopupMenuItem<ShareMenu>(
             value: ShareMenu.copyCode,
-            child: Text(AppLocalizations.of(context)!.copyAddress),
+            child: Text(AppLocalizations.of(context)!.copyAddress, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
           ),
           PopupMenuItem<ShareMenu>(
             value: ShareMenu.qrcode,
-            child: Text(AppLocalizations.of(context)!.shareMenuQRCode),
+            child: Text(AppLocalizations.of(context)!.shareMenuQRCode, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
           ),
         ],
       ));

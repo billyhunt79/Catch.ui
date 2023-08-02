@@ -14,7 +14,8 @@ class CwtchFolderPicker extends StatefulWidget {
   final String description;
   final Function(String)? onSave;
   final Key? testKey;
-  const CwtchFolderPicker({Key? key, this.testKey, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = ""}) : super(key: key);
+  final TextStyle? textStyle;
+  const CwtchFolderPicker({Key? key, this.testKey, this.textStyle, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = ""}) : super(key: key);
 
   @override
   _CwtchFolderPickerState createState() => _CwtchFolderPickerState();
@@ -40,6 +41,7 @@ class _CwtchFolderPickerState extends State<CwtchFolderPicker> {
             child: CwtchButtonTextField(
               testKey: widget.testKey,
               controller: ctrlrVal,
+              textStyle: widget.textStyle,
               readonly: Platform.isAndroid,
               onPressed: Provider.of<AppState>(context).disableFilePicker
                   ? null

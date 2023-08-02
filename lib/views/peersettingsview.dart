@@ -14,6 +14,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../main.dart';
+import '../themes/opaque.dart';
 
 /// Peer Settings View Provides  way to Configure .
 class PeerSettingsView extends StatefulWidget {
@@ -242,7 +243,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                     items: [AppLocalizations.of(context)!.savePeerHistory, AppLocalizations.of(context)!.dontSavePeerHistory].map<DropdownMenuItem<String>>((String value) {
                                       return DropdownMenuItem<String>(
                                         value: value,
-                                        child: Text(value),
+                                        child: Text(value, style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
                                       );
                                     }).toList())),
                             ListTile(
@@ -254,7 +255,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                   items: ConversationNotificationPolicy.values.map<DropdownMenuItem<ConversationNotificationPolicy>>((ConversationNotificationPolicy value) {
                                     return DropdownMenuItem<ConversationNotificationPolicy>(
                                       value: value,
-                                      child: Text(value.toName(context)),
+                                      child: Text(value.toName(context), style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
                                     );
                                   }).toList(),
                                   onChanged: (ConversationNotificationPolicy? newVal) {
