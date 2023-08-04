@@ -232,6 +232,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                                 min: 0.5,
                                 divisions: 12,
                                 max: 2.0,
+                                label: '${settings.fontScaling * 100}%',
                                 activeColor: settings.current().defaultButtonColor,
                                 thumbColor: settings.current().mainTextColor,
                                 overlayColor: MaterialStateProperty.all(settings.current().mainTextColor),
