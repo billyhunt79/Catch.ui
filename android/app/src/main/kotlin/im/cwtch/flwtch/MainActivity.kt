@@ -343,7 +343,7 @@ class MainActivity: FlutterActivity() {
                 return
             }
 
-            "RestartSharing" -> {
+            "RestartFileShare" -> {
                 val profile: String = call.argument("ProfileOnion") ?: ""
                 val filepath: String = call.argument("filekey") ?: ""
                 result.success(Cwtch.restartFileShare(profile, filepath))
@@ -354,6 +354,13 @@ class MainActivity: FlutterActivity() {
                 val profile: String = call.argument("ProfileOnion") ?: ""
                 val filepath: String = call.argument("filekey") ?: ""
                 result.success(Cwtch.stopFileShare(profile, filepath))
+                return
+            }
+
+            "DeleteServerInfo" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val handle: String = call.argument("handle") ?: ""
+                result.success(Cwtch.deleteServerInfo(profile, handle))
                 return
             }
 

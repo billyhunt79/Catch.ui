@@ -53,6 +53,7 @@ class Settings extends ChangeNotifier {
   NotificationPolicy _notificationPolicy = NotificationPolicy.DefaultAll;
   NotificationContent _notificationContent = NotificationContent.SimpleEvent;
 
+  bool preserveHistoryByDefault = false;
   bool blockUnknownConnections = false;
   bool streamerMode = false;
   String _downloadPath = "";
@@ -131,13 +132,14 @@ class Settings extends ChangeNotifier {
     switchLocaleByCode(settings["Locale"]);
 
     // Decide whether to enable Experiments
-    _fontScaling = double.parse(settings["FontScaling"].toString()).clamp(0.5, 2.0);
+    _fontScaling = double.parse(settings["FontScaling"].toString() ?? "1.0").clamp(0.5, 2.0);
 
     blockUnknownConnections = settings["BlockUnknownConnections"] ?? false;
     streamerMode = settings["StreamerMode"] ?? false;
 
     // Decide whether to enable Experiments
     experimentsEnabled = settings["ExperimentsEnabled"] ?? false;
+    preserveHistoryByDefault = settings["DefaultSaveHistory"] ?? false;
 
     // Set the internal experiments map. Casting from the Map<dynamic, dynamic> that we get from JSON
     experiments = new HashMap<String, bool>.from(settings["Experiments"]);
@@ -205,6 +207,18 @@ class Settings extends ChangeNotifier {
 
   setStreamerMode(bool newSteamerMode) {
     streamerMode = newSteamerMode;
+    notifyListeners();
+  }
+
+  /// Preserve the History of all Conversations By Default (can be overridden for specific conversations)
+  setPreserveHistoryDefault() {
+    preserveHistoryByDefault = true;
+    notifyListeners();
+  }
+
+  /// Delete the History of all Conversations By Default (can be overridden for specific conversations)
+  setDeleteHistoryDefault() {
+    preserveHistoryByDefault = false;
     notifyListeners();
   }
 
@@ -472,7 +486,8 @@ class Settings extends ChangeNotifier {
       "UseTorCache": _useTorCache,
       "TorCacheDir": _torCacheDir,
       "BlodeuweddPath": _blodeuweddPath,
-      "FontScaling": _fontScaling
+      "FontScaling": _fontScaling,
+      "DefaultSaveHistory": preserveHistoryByDefault
     };
   }
 }

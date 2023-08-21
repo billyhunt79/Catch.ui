@@ -146,4 +146,5 @@ abstract class Cwtch {
 
   // ignore: non_constant_identifier_names
   Future<String> SearchConversations(String profile, String pattern);
+  void DeleteServerInfo(String profile, String handle);
 }

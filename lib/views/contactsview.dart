@@ -385,6 +385,7 @@ class _ContactsViewState extends State<ContactsView> {
 
     Navigator.of(context).push(
       PageRouteBuilder(
+        settings: RouteSettings(name: "profileremoteservers"),
         pageBuilder: (bcontext, a1, a2) {
           return MultiProvider(
             providers: [ChangeNotifierProvider.value(value: profileInfoState), Provider.value(value: Provider.of<FlwtchState>(context))],

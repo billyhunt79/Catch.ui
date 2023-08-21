@@ -20,6 +20,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../errorHandler.dart';
 import '../main.dart';
 import '../config.dart';
+import '../models/appstate.dart';
+import '../themes/opaque.dart';
 
 /// Pane to add or edit a server
 class RemoteServerView extends StatefulWidget {
@@ -91,12 +93,26 @@ class _RemoteServerViewState extends State<RemoteServerView> {
                 SizedBox(
                   height: 20,
                 ),
-
+                Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
+                  Tooltip(
+                      message: serverInfoState.groups.isNotEmpty ? AppLocalizations.of(context)!.cannotDeleteServerIfActiveGroups : AppLocalizations.of(context)!.leaveConversation,
+                      child: ElevatedButton.icon(
+                        onPressed: serverInfoState.groups.isNotEmpty ? null :  () {
+                          showAlertDialog(context);
+                        },
+                        icon: Icon(CwtchIcons.leave_group),
+                        label: Text(
+                          AppLocalizations.of(context)!.deleteBtn,
+                          style: settings.scaleFonts(defaultTextButtonStyle),
+                        ),
+                      ))
+                ]),
                 Padding(
                   padding: EdgeInsets.all(8),
                   child: Text(AppLocalizations.of(context)!.groupsOnThisServerLabel),
                 ),
-                Expanded(child: _buildGroupsList(serverInfoState))
+                Expanded(child: _buildGroupsList(serverInfoState)),
+
               ])));
     });
   }
@@ -146,4 +162,41 @@ class _RemoteServerViewState extends State<RemoteServerView> {
               )))
         ]));
   }
+}
+
+showAlertDialog(BuildContext context) {
+  // set up the buttons
+  Widget cancelButton = ElevatedButton(
+    child: Text(AppLocalizations.of(context)!.cancel),
+    onPressed: () {
+      Navigator.of(context).pop(); // dismiss dialog
+    },
+  );
+  Widget continueButton = ElevatedButton(
+    style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+    child: Text(AppLocalizations.of(context)!.deleteServerConfirmBtn),
+    onPressed: () {
+      var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;
+      var serverInfoState = Provider.of<RemoteServerInfoState>(context, listen: false);
+      Provider.of<FlwtchState>(context, listen: false).cwtch.DeleteServerInfo(profileOnion, serverInfoState.onion);
+      Navigator.popUntil(context, (route) => route.settings.name == "profileremoteservers");
+    },
+  );
+
+  // set up the AlertDialog
+  AlertDialog alert = AlertDialog(
+    title: Text(AppLocalizations.of(context)!.deleteServerConfirmBtn),
+    actions: [
+      cancelButton,
+      continueButton,
+    ],
+  );
+
+  // show the dialog
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return alert;
+    },
+  );
 }
