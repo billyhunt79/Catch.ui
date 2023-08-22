@@ -132,7 +132,11 @@ class Settings extends ChangeNotifier {
     switchLocaleByCode(settings["Locale"]);
 
     // Decide whether to enable Experiments
-    _fontScaling = double.parse(settings["FontScaling"].toString() ?? "1.0").clamp(0.5, 2.0);
+    var fontScale = settings["FontScaling"];
+    if (fontScale == null) {
+        fontScale = 1.0;
+    }
+    _fontScaling = double.parse(fontScale.toString()).clamp(0.5, 2.0);
 
     blockUnknownConnections = settings["BlockUnknownConnections"] ?? false;
     streamerMode = settings["StreamerMode"] ?? false;
