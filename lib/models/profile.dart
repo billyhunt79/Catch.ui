@@ -67,9 +67,11 @@ class ProfileInfoState extends ChangeNotifier {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
         this._unreadMessages += contact["numUnread"] as int;
+
+
         return ContactInfoState(this.onion, contact["identifier"], contact["onion"],
             nickname: contact["name"],
-            localNickname: contact["localname"],
+            localNickname: contact["attributes"]?["local.profile.name"] ?? "", // contact may not have a local name
             status: contact["status"],
             imagePath: contact["picture"],
             defaultImagePath: contact["isGroup"] ? contact["picture"] : contact["defaultPicture"],

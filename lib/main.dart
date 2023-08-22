@@ -109,7 +109,11 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     print("initState: invoking cwtch.Start()");
     cwtch.Start();
     print("initState: starting connectivityListener");
-    startConnectivityListener();
+    if (EnvironmentConfig.TEST_MODE == false) {
+      startConnectivityListener();
+    } else {
+      connectivityStream = null;
+    }
     print("initState: done!");
     super.initState();
   }

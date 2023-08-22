@@ -880,7 +880,7 @@ class CwtchFfi implements Cwtch {
 
   @override
   void RestartSharing(String profile, String filekey) {
-    var restartSharingC = library.lookup<NativeFunction<void_from_string_string_function>>("c_RestartSharing");
+    var restartSharingC = library.lookup<NativeFunction<void_from_string_string_function>>("c_RestartFileShare");
     // ignore: non_constant_identifier_names
     final RestartSharing = restartSharingC.asFunction<VoidFromStringStringFn>();
     final utf8profile = profile.toNativeUtf8();
@@ -903,6 +903,18 @@ class CwtchFfi implements Cwtch {
   }
 
   @override
+  void DeleteServerInfo(String profile, String handle) {
+    var deleteServerInfoC = library.lookup<NativeFunction<void_from_string_string_function>>("c_DeleteServerInfo");
+    // ignore: non_constant_identifier_names
+    final StopSharing = deleteServerInfoC.asFunction<VoidFromStringStringFn>();
+    final utf8profile = profile.toNativeUtf8();
+    final ut8handle = handle.toNativeUtf8();
+    StopSharing(utf8profile, utf8profile.length, ut8handle, ut8handle.length);
+    malloc.free(utf8profile);
+    malloc.free(ut8handle);
+  }
+
+  @override
   void UpdateSettings(String json) {
     var updateSettings = library.lookup<NativeFunction<string_to_void_function>>("c_UpdateSettings");
     // ignore: non_constant_identifier_names
@@ -911,6 +923,9 @@ class CwtchFfi implements Cwtch {
     UpdateSettingsFn(u1, u1.length);
     malloc.free(u1);
   }
+
+
+
 
   @override
   bool IsServersCompiled() {

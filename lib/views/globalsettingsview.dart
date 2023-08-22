@@ -350,6 +350,24 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                         inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
                         secondary: Icon(CwtchIcons.block_unknown, color: settings.current().mainTextColor),
                       ),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context)!.defaultPreserveHistorySetting),
+                        subtitle: Text(AppLocalizations.of(context)!.preserveHistorySettingDescription),
+                        value: settings.preserveHistoryByDefault,
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.setPreserveHistoryDefault();
+                          } else {
+                            settings.setDeleteHistoryDefault();
+                          }
+
+                          // Save Settings...
+                          saveSettings(context);
+                        },
+                        activeTrackColor: settings.theme.defaultButtonColor,
+                        inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                        secondary: Icon(CwtchIcons.block_unknown, color: settings.current().mainTextColor),
+                      ),
                       SizedBox(
                         height: 40,
                       ),

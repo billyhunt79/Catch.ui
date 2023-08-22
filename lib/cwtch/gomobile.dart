@@ -352,13 +352,19 @@ class CwtchGomobile implements Cwtch {
 
   @override
   void RestartSharing(String profile, String filekey) {
-    cwtchPlatform.invokeMethod("RestartSharing", {"ProfileOnion": profile, "filekey": filekey});
+    cwtchPlatform.invokeMethod("RestartFileShare", {"ProfileOnion": profile, "filekey": filekey});
   }
 
   @override
   void StopSharing(String profile, String filekey) {
     cwtchPlatform.invokeMethod("StopSharing", {"ProfileOnion": profile, "filekey": filekey});
   }
+
+  @override
+  void DeleteServerInfo(String profile, String handle) {
+    cwtchPlatform.invokeMethod("DeleteServerInfo", {"ProfileOnion": profile, "handle": handle});
+  }
+
 
   @override
   void UpdateSettings(String json) {
