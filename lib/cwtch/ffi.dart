@@ -924,9 +924,6 @@ class CwtchFfi implements Cwtch {
     malloc.free(u1);
   }
 
-
-
-
   @override
   bool IsServersCompiled() {
     return library.providesSymbol("c_LoadServers");

@@ -217,12 +217,12 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                 subtitle: Text(AppLocalizations.of(context)!.savePeerHistoryDescription),
                                 leading: Icon(CwtchIcons.peer_history, color: settings.current().mainTextColor),
                                 trailing: DropdownButton(
-                                    value: (Provider.of<ContactInfoState>(context).savePeerHistory == "DefaultDeleteHistory" ||
-                                        Provider.of<ContactInfoState>(context).savePeerHistory == "HistoryDefault")
-                                        ? AppLocalizations.of(context)!.conversationNotificationPolicyDefault
-                                        : (Provider.of<ContactInfoState>(context).savePeerHistory == "SaveHistory"
-                                            ? AppLocalizations.of(context)!.savePeerHistory
-                                            : AppLocalizations.of(context)!.dontSavePeerHistory),
+                                    value:
+                                        (Provider.of<ContactInfoState>(context).savePeerHistory == "DefaultDeleteHistory" || Provider.of<ContactInfoState>(context).savePeerHistory == "HistoryDefault")
+                                            ? AppLocalizations.of(context)!.conversationNotificationPolicyDefault
+                                            : (Provider.of<ContactInfoState>(context).savePeerHistory == "SaveHistory"
+                                                ? AppLocalizations.of(context)!.savePeerHistory
+                                                : AppLocalizations.of(context)!.dontSavePeerHistory),
                                     onChanged: (newValue) {
                                       setState(() {
                                         // Set whether or not to dave the Contact History...
@@ -234,7 +234,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                         const HistoryDefault = "HistoryDefault";
 
                                         // NOTE: .savePeerHistory is used to show ephemeral warnings so it's state is important to update.
-                                        if(newValue == AppLocalizations.of(context)!.conversationNotificationPolicyDefault) {
+                                        if (newValue == AppLocalizations.of(context)!.conversationNotificationPolicyDefault) {
                                           Provider.of<ContactInfoState>(context, listen: false).savePeerHistory = HistoryDefault;
                                           Provider.of<FlwtchState>(context, listen: false).cwtch.SetConversationAttribute(profileOnion, identifier, SaveHistoryKey, HistoryDefault);
                                         } else if (newValue == AppLocalizations.of(context)!.savePeerHistory) {
@@ -246,7 +246,11 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                         }
                                       });
                                     },
-                                    items: [AppLocalizations.of(context)!.conversationNotificationPolicyDefault, AppLocalizations.of(context)!.savePeerHistory, AppLocalizations.of(context)!.dontSavePeerHistory].map<DropdownMenuItem<String>>((String value) {
+                                    items: [
+                                      AppLocalizations.of(context)!.conversationNotificationPolicyDefault,
+                                      AppLocalizations.of(context)!.savePeerHistory,
+                                      AppLocalizations.of(context)!.dontSavePeerHistory
+                                    ].map<DropdownMenuItem<String>>((String value) {
                                       return DropdownMenuItem<String>(
                                         value: value,
                                         child: Text(value, style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),

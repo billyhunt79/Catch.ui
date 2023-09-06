@@ -134,7 +134,7 @@ class Settings extends ChangeNotifier {
     // Decide whether to enable Experiments
     var fontScale = settings["FontScaling"];
     if (fontScale == null) {
-        fontScale = 1.0;
+      fontScale = 1.0;
     }
     _fontScaling = double.parse(fontScale.toString()).clamp(0.5, 2.0);
 

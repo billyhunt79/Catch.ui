@@ -365,7 +365,6 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("DeleteServerInfo", {"ProfileOnion": profile, "handle": handle});
   }
 
-
   @override
   void UpdateSettings(String json) {
     cwtchPlatform.invokeMethod("UpdateSettings", {"json": json});

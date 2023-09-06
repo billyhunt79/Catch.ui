@@ -97,9 +97,11 @@ class _RemoteServerViewState extends State<RemoteServerView> {
                   Tooltip(
                       message: serverInfoState.groups.isNotEmpty ? AppLocalizations.of(context)!.cannotDeleteServerIfActiveGroups : AppLocalizations.of(context)!.leaveConversation,
                       child: ElevatedButton.icon(
-                        onPressed: serverInfoState.groups.isNotEmpty ? null :  () {
-                          showAlertDialog(context);
-                        },
+                        onPressed: serverInfoState.groups.isNotEmpty
+                            ? null
+                            : () {
+                                showAlertDialog(context);
+                              },
                         icon: Icon(CwtchIcons.leave_group),
                         label: Text(
                           AppLocalizations.of(context)!.deleteBtn,
@@ -112,7 +114,6 @@ class _RemoteServerViewState extends State<RemoteServerView> {
                   child: Text(AppLocalizations.of(context)!.groupsOnThisServerLabel),
                 ),
                 Expanded(child: _buildGroupsList(serverInfoState)),
-
               ])));
     });
   }
