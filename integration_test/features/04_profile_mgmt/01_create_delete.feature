@@ -74,7 +74,7 @@ Feature: Basic Profile Management
         When I tap the "IconButton" widget with tooltip "Edit Profile Alice (Encrypted)"
         Then I expect the text 'Display Name' to be present
         Then I fill the "displayNameFormElement" field with "Carol (Encrypted)"
-        And I tap the "button" widget with label "Save Profile"
+        And I tap the widget that contains the text "Save Profile"
         And I wait until the widget with type 'ProfileMgrView' is present
         Then I expect a "ProfileRow" widget with text "Carol (Encrypted)"
 
@@ -90,7 +90,7 @@ Feature: Basic Profile Management
          When I tap the "IconButton" widget with tooltip "Edit Profile Carol (Encrypted)"
          Then I expect the text 'Display Name' to be present
          Then I fill the "currentPasswordFormElement" field with "password1"
-         When I tap the button that contains the text "Delete"
+         And I tap the widget that contains the text "Delete"
          Then I wait for 2 seconds
          When I tap the "button" widget with label "Really Delete Profile"
          And I wait until the widget with type 'ProfileMgrView' is present

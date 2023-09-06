@@ -68,7 +68,6 @@ class ProfileInfoState extends ChangeNotifier {
       this._contacts.addAll(contacts.map((contact) {
         this._unreadMessages += contact["numUnread"] as int;
 
-
         return ContactInfoState(this.onion, contact["identifier"], contact["onion"],
             nickname: contact["name"],
             localNickname: contact["attributes"]?["local.profile.name"] ?? "", // contact may not have a local name

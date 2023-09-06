@@ -892,7 +892,7 @@ class CwtchFfi implements Cwtch {
 
   @override
   void StopSharing(String profile, String filekey) {
-    var stopSharingC = library.lookup<NativeFunction<void_from_string_string_function>>("c_StopSharing");
+    var stopSharingC = library.lookup<NativeFunction<void_from_string_string_function>>("c_StopFileShare");
     // ignore: non_constant_identifier_names
     final StopSharing = stopSharingC.asFunction<VoidFromStringStringFn>();
     final utf8profile = profile.toNativeUtf8();
@@ -923,9 +923,6 @@ class CwtchFfi implements Cwtch {
     UpdateSettingsFn(u1, u1.length);
     malloc.free(u1);
   }
-
-
-
 
   @override
   bool IsServersCompiled() {

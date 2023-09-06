@@ -51,7 +51,9 @@ class _FileSharingViewState extends State<FileSharingView> {
               semanticChildCount: sharedFiles.length,
               itemBuilder: (context, index) {
                 String filekey = sharedFiles[index]["FileKey"];
-                EnvironmentConfig.debugLog("$sharedFiles " + sharedFiles[index].toString());
+                // This makes the UI *very* slow when enabled. But can be useful for debugging
+                // Uncomment if necessary.
+                // EnvironmentConfig.debugLog("$sharedFiles " + sharedFiles[index].toString());
                 return SwitchListTile(
                     title: Text(sharedFiles[index]["Path"]),
                     subtitle: Text(sharedFiles[index]["DateShared"]),
