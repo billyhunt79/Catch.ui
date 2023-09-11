@@ -366,7 +366,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                         },
                         activeTrackColor: settings.theme.defaultButtonColor,
                         inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
-                        secondary: Icon(CwtchIcons.block_unknown, color: settings.current().mainTextColor),
+                        secondary: Icon(CwtchIcons.peer_history, color: settings.current().mainTextColor),
                       ),
                       SizedBox(
                         height: 40,
