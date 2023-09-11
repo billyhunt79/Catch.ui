@@ -1,6 +1,6 @@
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/themes/juniper.dart';
@@ -635,7 +635,18 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                             }
                           },
                         ),
-                      )
+                      ),
+                      Visibility(
+                          visible: EnvironmentConfig.BUILD_VER == dev_version,
+                          child: FutureBuilder(
+                              future: Provider.of<FlwtchState>(context).cwtch.PlatformChannelInfo(),
+                              builder: (context, snapshot) {
+                                if (snapshot.hasData) {
+                                  HashMap<String, String> data = snapshot.data as HashMap<String, String>;
+                                  return getPlatformInfo(settings, data);
+                                }
+                                return Container();
+                              }))
                     ]))));
       });
     });
@@ -663,6 +674,22 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
       builder: (BuildContext context) {
         return alert;
       },
+    );
+  }
+
+  getPlatformInfo(settings, HashMap<String, String> platformChannelInfo) {
+    var sortedKeys = platformChannelInfo.keys.toList();
+    sortedKeys.sort();
+    var widgets = List<Widget>.empty(growable: true);
+    sortedKeys.forEach((element) {
+      widgets.add(ListTile(
+        leading: Icon(Icons.android, color: settings.current().mainTextColor),
+        title: Text(element),
+        subtitle: Text(platformChannelInfo[element]!),
+      ));
+    });
+    return Column(
+      children: widgets,
     );
   }
 }

@@ -29,7 +29,7 @@ import org.json.JSONObject
 import java.nio.file.Files
 import java.nio.file.Paths
 import java.util.concurrent.TimeUnit
-
+import kotlinx.coroutines.*
 
 class MainActivity: FlutterActivity() {
     override fun provideSplashScreen(): SplashScreen? = SplashView()
@@ -38,6 +38,7 @@ class MainActivity: FlutterActivity() {
     // Channel to get app info
     private val CHANNEL_APP_INFO = "test.flutter.dev/applicationInfo"
     private val CALL_APP_INFO = "getNativeLibDir"
+    private val CALL_SERVICE_INFO = "getForegroundServiceInfo"
     private val ANDROID_SETTINGS_CHANNEL_NAME = "androidSettings"
     private val ANDROID_SETTINGS_CHANGE_NAME= "androidSettingsChanged"
     private var andoidSettingsChangeChannel: MethodChannel? = null
@@ -189,7 +190,9 @@ class MainActivity: FlutterActivity() {
         when (call.method) {
             CALL_APP_INFO -> result.success(getNativeLibDir())
                     ?: result.error("Unavailable", "nativeLibDir not available", null);
-            else -> result.notImplemented()
+            CALL_SERVICE_INFO -> result.success(getForegroundServiceInfo())
+                    ?: result.error("Unavailable", "nativeLibDir not available", null);
+           else -> result.notImplemented()
         }
     }
 
@@ -222,6 +225,26 @@ class MainActivity: FlutterActivity() {
                 "im.cwtch.flwtch", // Must be app name
                 PackageManager.GET_SHARED_LIBRARY_FILES)
         return ainfo.nativeLibraryDir
+    }
+
+
+    fun getForegroundServiceInfo(): HashMap<String,String> {
+        Log.d("MainActivity.kt", "getForgegroundServiceInfo called...")
+        var hashMap : HashMap<String, String>
+                = HashMap<String, String> ();
+        val workmanager = WorkManager.getInstance(this);
+        if (workmanager != null) {
+            runBlocking {
+                var lastCancelAllTime = workmanager.getLastCancelAllTimeMillis().await();
+                hashMap.put("workmanager.lastCancelAllTime", lastCancelAllTime.toString());
+            }
+            val works = workmanager.getWorkInfosByTag(WORKER_TAG).get()
+            for (workInfo in works) {
+                hashMap.put("workmanager.${workInfo.id}.state", workInfo.state.toString());
+            }
+        }
+        Log.d("MainActivity.kt", "getForgegroundServiceInfo finished...")
+        return hashMap
     }
 
     // receives messages from the ForegroundService (which provides, ironically enough, the backend)

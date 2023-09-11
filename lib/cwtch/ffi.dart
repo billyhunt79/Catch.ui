@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
@@ -1054,5 +1055,10 @@ class CwtchFfi implements Cwtch {
     malloc.free(utf8profile);
     malloc.free(utf8pattern);
     return searchID;
+  }
+
+  @override
+  Future<HashMap<String, String>> PlatformChannelInfo() {
+    throw HashMap<String, String>();
   }
 }
