@@ -1059,6 +1059,6 @@ class CwtchFfi implements Cwtch {
 
   @override
   Future<HashMap<String, String>> PlatformChannelInfo() {
-    throw HashMap<String, String>();
+    return Future.value(HashMap<String, String>());
   }
 }
