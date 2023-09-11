@@ -50,13 +50,18 @@ class ConnectivityPlusLinuxPlugin extends ConnectivityPlatform {
 
   Future<void> _startListenConnectivity() async {
     _client ??= createClient();
-    await _client!.connect();
-    _addConnectivity(_client!);
-    _client!.propertiesChanged.listen((properties) {
-      if (properties.contains('Connectivity')) {
-        _addConnectivity(_client!);
-      }
-    });
+    try {
+      await _client!.connect();
+      _addConnectivity(_client!);
+      _client!.propertiesChanged.listen((properties) {
+        if (properties.contains('Connectivity')) {
+          _addConnectivity(_client!);
+        }
+      });
+    } catch (e) {
+      // This will just cause connectivity manager to not have any listenable sources, this should not impact core functionality.
+      print("Dbus or NetworkManager support is unavailable. Cwtch will be unable to efficiently respond to changes in Networking State, however core functionality will be unimpacted.");
+    }
   }
 
   void _addConnectivity(NetworkManagerClient client) {
