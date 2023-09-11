@@ -1,10 +1,14 @@
 // To handle profiles that are "unencrypted" (i.e don't require a password to open) we currently create a profile with a defacto, hardcoded password.
 // Details: https://docs.openprivacy.ca/cwtch-security-handbook/profile_encryption_and_storage.html
+import 'dart:collection';
+
 const DefaultPassword = "be gay do crime";
 
 const LastMessageSeenTimeKey = "profile.lastMessageSeenTime";
 
 abstract class Cwtch {
+  Future<HashMap<String, String>> PlatformChannelInfo();
+
   // ignore: non_constant_identifier_names
   Future<void> Start();
   // ignore: non_constant_identifier_names

@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:convert';
 
 import 'package:cwtch/config.dart';
@@ -31,6 +32,23 @@ class CwtchGomobile implements Cwtch {
   String androidHomeDirectoryStr = "";
   late CwtchNotifier cwtchNotifier;
   bool _isL10nInit = false;
+
+  @override
+  Future<HashMap<String, String>> PlatformChannelInfo() async {
+    HashMap<String, String> info = HashMap<String, String>();
+
+    info.addAll({"appInfoPlatform.name": appInfoPlatform.name});
+    info.addAll({"appInfoPlatform.codec": appInfoPlatform.codec.toString()});
+    EnvironmentConfig.debugLog("getting foreground service info...");
+    appInfoPlatform.invokeMapMethod('getForegroundServiceInfo').then((foregroundServiceInfoMap) {
+      EnvironmentConfig.debugLog("parsing foreground service info...");
+      foregroundServiceInfoMap?.entries.forEach((element) {
+        info.addAll({element.key.toString(): element.value.toString()});
+      });
+    });
+    EnvironmentConfig.debugLog("returning foreground service info...");
+    return info;
+  }
 
   CwtchGomobile(CwtchNotifier _cwtchNotifier) {
     print("gomobile.dart: CwtchGomobile()");
