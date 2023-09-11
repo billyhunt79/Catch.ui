@@ -296,7 +296,7 @@ class NetworkManagerClient {
 
     // Big old grody Hack
     // DBus/nm doesnt seem to offer a way to deter ine if dbus is available on system
-    // worse the first connections get triggered in dbus_client onListen an isn't a catahable exception so crashes the app
+    // worse the first connections get triggered in dbus_client onListen an isn't a catchable exception so crashes the app
     // this is a hacky way to force an exception on thread if dbus isn't available and bail with out crashing
     try {
       await _root.client.getNameOwner(_root.name);
