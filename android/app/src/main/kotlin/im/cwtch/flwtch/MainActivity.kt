@@ -390,8 +390,21 @@ class MainActivity: FlutterActivity() {
                 val onion: String = call.argument("onion") ?: ""
                 Cwtch.peerWithOnion(profile, onion)
             }
-
-
+            "QueueJoinServer" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val onion: String = call.argument("onion") ?: ""
+                Cwtch.peerWithOnion(profile, onion)
+            }
+            "DisconnectFromPeer" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val onion: String = call.argument("onion") ?: ""
+                Cwtch.peerWithOnion(profile, onion)
+            }
+            "DisconnectFromServer" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val onion: String = call.argument("onion") ?: ""
+                Cwtch.peerWithOnion(profile, onion)
+            }
             "CreateProfile" -> {
                 val nick: String = call.argument("nick") ?: ""
                 val pass: String = call.argument("pass") ?: ""
