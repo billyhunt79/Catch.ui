@@ -47,21 +47,39 @@ class _MessageListState extends State<MessageList> {
     // With the message cache in place this is no longer necessary
     bool loadMessages = true;
 
-    var reconnectButton = Visibility(
-        visible: isP2P,
-        child: Padding(
-            padding: EdgeInsets.all(2),
-            child: Tooltip(
+    // if it's been more than 2 minutes since we last clicked the button let users click the button again
+    // OR if users have never clicked the button AND they appear offline, then they can click the button
+    // NOTE: all these listeners are false...this is not ideal, but if they were true we would end up rebuilding the message view every tick (which would kill performance)
+    // any significant changes in state e.g. peer offline or button clicks will trigger a rebuild anyway
+    bool canReconnect = DateTime.now().difference(Provider.of<ContactInfoState>(context, listen: false).lastRetryTime).abs() > Duration(seconds: 60) ||
+        Provider.of<ProfileInfoState>(context, listen: false).appearOffline &&
+            (Provider.of<ContactInfoState>(context, listen: false).lastRetryTime == Provider.of<ContactInfoState>(context, listen: false).loaded);
+
+    var reconnectButton = Padding(
+        padding: EdgeInsets.all(2),
+        child: canReconnect
+            ? Tooltip(
                 message: AppLocalizations.of(context)!.retryConnectionTooltip,
                 child: ElevatedButton(
                   style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
                   child: Text(AppLocalizations.of(context)!.retryConnection),
                   onPressed: () {
-                    Provider.of<FlwtchState>(context, listen: false)
-                        .cwtch
-                        .AttemptReconnection(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).onion);
+                    if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
+                      Provider.of<FlwtchState>(context, listen: false)
+                          .cwtch
+                          .AttemptReconnectionServer(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).server!);
+                    } else {
+                      Provider.of<FlwtchState>(context, listen: false)
+                          .cwtch
+                          .AttemptReconnection(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).onion);
+                    }
+                    Provider.of<ContactInfoState>(context, listen: false).lastRetryTime = DateTime.now();
+                    setState(() {
+                      // force update of this view...otherwise the button won't be removed fast enough...
+                    });
                   },
-                ))));
+                ))
+            : CircularProgressIndicator(color: Provider.of<Settings>(context).theme.defaultButtonTextColor));
 
     return RepaintBoundary(
         child: Container(

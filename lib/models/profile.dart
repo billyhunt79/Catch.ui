@@ -33,6 +33,7 @@ class ProfileInfoState extends ChangeNotifier {
 
   bool _autostart = true;
   bool _enabled = false;
+  bool _appearOffline = false;
 
   ProfileInfoState({
     required this.onion,
@@ -45,6 +46,7 @@ class ProfileInfoState extends ChangeNotifier {
     online = false,
     autostart = true,
     encrypted = true,
+    appearOffline = false,
     String,
   }) {
     this._nickname = nickname;
@@ -57,6 +59,7 @@ class ProfileInfoState extends ChangeNotifier {
     if (autostart) {
       this._enabled = true;
     }
+    this._appearOffline = appearOffline;
     this._encrypted = encrypted;
 
     _contacts.connectServers(this._servers);
@@ -175,9 +178,14 @@ class ProfileInfoState extends ChangeNotifier {
   }
 
   bool get autostart => this._autostart;
-
   set autostart(bool newVal) {
     this._autostart = newVal;
+    notifyListeners();
+  }
+
+  bool get appearOffline => this._appearOffline;
+  set appearOffline(bool newVal) {
+    this._appearOffline = newVal;
     notifyListeners();
   }
 

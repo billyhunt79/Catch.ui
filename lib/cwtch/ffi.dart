@@ -45,6 +45,9 @@ typedef VoidFromStringIntStringStringStringFn = void Function(Pointer<Utf8>, int
 typedef void_from_string_string_int_int_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int64, Int64);
 typedef VoidFromStringStringIntIntFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int, int);
 
+typedef void_from_string_bool_bool_bool = Void Function(Pointer<Utf8>, Int32, Bool, Bool, Bool);
+typedef VoidFromStringBoolBoolBool = void Function(Pointer<Utf8>, int, bool, bool, bool);
+
 typedef void_from_string_string_byte_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int8);
 typedef VoidFromStringStringByteFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int);
 
@@ -1042,6 +1045,42 @@ class CwtchFfi implements Cwtch {
   }
 
   @override
+  void AttemptReconnectionServer(String profile, String onion) {
+    // ignore: non_constant_identifier_names
+    var queueJoinServerC = library.lookup<NativeFunction<void_from_string_string_function>>("c_QueueJoinServer");
+    final QueueJoinServerC = queueJoinServerC.asFunction<VoidFromStringStringFn>();
+    final utf8profile = profile.toNativeUtf8();
+    final utf8onion = onion.toNativeUtf8();
+    QueueJoinServerC(utf8profile, utf8profile.length, utf8onion, utf8onion.length);
+    malloc.free(utf8profile);
+    malloc.free(utf8onion);
+  }
+
+  @override
+  void DisconnectFromPeer(String profile, String onion) {
+    // ignore: non_constant_identifier_names
+    var disconnectFromPeerC = library.lookup<NativeFunction<void_from_string_string_function>>("c_DisconnectFromPeer");
+    final DisconnectFromPeerC = disconnectFromPeerC.asFunction<VoidFromStringStringFn>();
+    final utf8profile = profile.toNativeUtf8();
+    final utf8onion = onion.toNativeUtf8();
+    DisconnectFromPeerC(utf8profile, utf8profile.length, utf8onion, utf8onion.length);
+    malloc.free(utf8profile);
+    malloc.free(utf8onion);
+  }
+
+  @override
+  void DisconnectFromServer(String profile, String onion) {
+    // ignore: non_constant_identifier_names
+    var disconnectFromServerC = library.lookup<NativeFunction<void_from_string_string_function>>("c_DisconnectFromServer");
+    final DisconnectFromServerC = disconnectFromServerC.asFunction<VoidFromStringStringFn>();
+    final utf8profile = profile.toNativeUtf8();
+    final utf8onion = onion.toNativeUtf8();
+    DisconnectFromServerC(utf8profile, utf8profile.length, utf8onion, utf8onion.length);
+    malloc.free(utf8profile);
+    malloc.free(utf8onion);
+  }
+
+  @override
   Future<String> SearchConversations(String profile, String pattern) async {
     var searchConversationsC = library.lookup<NativeFunction<string_string_to_string_function>>("c_SearchConversations");
     // ignore: non_constant_identifier_names
@@ -1060,5 +1099,16 @@ class CwtchFfi implements Cwtch {
   @override
   Future<HashMap<String, String>> PlatformChannelInfo() {
     return Future.value(HashMap<String, String>());
+  }
+
+  @override
+  void ConfigureConnections(String profile, bool listen, bool peers, bool servers) {
+    var configureConnections = library.lookup<NativeFunction<void_from_string_bool_bool_bool>>("c_ConfigureConnections");
+    // ignore: non_constant_identifier_names
+    final ConfigureConnections = configureConnections.asFunction<VoidFromStringBoolBoolBool>();
+    final utf8profile = profile.toNativeUtf8();
+    ConfigureConnections(utf8profile, utf8profile.length, listen, peers, servers);
+    malloc.free(utf8profile);
+    return;
   }
 }

@@ -46,6 +46,9 @@ abstract class Cwtch {
   void UnblockContact(String profileOnion, int contactHandle);
 
   void AttemptReconnection(String profileOnion, String onion);
+  void AttemptReconnectionServer(String profileOnion, String onion);
+  void DisconnectFromPeer(String profileOnion, String onion);
+  void DisconnectFromServer(String profileOnion, String onion);
 
   // ignore: non_constant_identifier_names
   Future<dynamic> GetMessage(String profile, int handle, int index);
@@ -151,4 +154,6 @@ abstract class Cwtch {
   // ignore: non_constant_identifier_names
   Future<String> SearchConversations(String profile, String pattern);
   void DeleteServerInfo(String profile, String handle);
+
+  void ConfigureConnections(String onion, bool listen, bool peers, bool servers);
 }

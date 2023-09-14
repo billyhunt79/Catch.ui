@@ -121,7 +121,6 @@ class _ContactsViewState extends State<ContactsView> {
         child: Scaffold(
             endDrawerEnableOpenDragGesture: false,
             drawerEnableOpenDragGesture: false,
-
             appBar: AppBar(
               leading: Stack(children: [
                 Align(
@@ -154,7 +153,6 @@ class _ContactsViewState extends State<ContactsView> {
                       }),
                 )
               ]),
-
               title: Row(children: [
                 PopupMenuButton<ProfileStatusMenu>(
                   icon: ProfileImage(
@@ -351,7 +349,10 @@ class _ContactsViewState extends State<ContactsView> {
       physics: BouncingScrollPhysics(),
       semanticChildCount: tilesSearchResult.length,
       itemBuilder: (context, index) {
-        return tilesSearchResult.elementAt(index);
+        if (tilesSearchResult.length > index) {
+          return tilesSearchResult.elementAt(index);
+        }
+        return Container();
       },
       separatorBuilder: (BuildContext context, int index) {
         return Divider(height: 1);

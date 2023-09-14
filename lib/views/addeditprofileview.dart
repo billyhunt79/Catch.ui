@@ -237,6 +237,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       Provider.of<ProfileInfoState>(context).enabled = value;
                                       if (value) {
                                         Provider.of<FlwtchState>(context, listen: false).cwtch.ActivatePeerEngine(Provider.of<ProfileInfoState>(context).onion);
+                                        if (Provider.of<ProfileInfoState>(context).appearOffline == false) {
+                                          Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(Provider.of<ProfileInfoState>(context).onion, true, true, true);
+                                        }
                                       } else {
                                         Provider.of<FlwtchState>(context, listen: false).cwtch.DeactivatePeerEngine(Provider.of<ProfileInfoState>(context).onion);
                                       }
@@ -258,6 +261,25 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     Provider.of<FlwtchState>(context, listen: false)
                                         .cwtch
                                         .SetProfileAttribute(Provider.of<ProfileInfoState>(context).onion, "profile.autostart", value ? "true" : "false");
+                                  }
+                                },
+                                activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,
+                                inactiveTrackColor: Provider.of<Settings>(context).theme.defaultButtonDisabledColor,
+                                secondary: Icon(CwtchIcons.favorite_24dp, color: Provider.of<Settings>(context).current().mainTextColor),
+                              ),
+
+                              // Auto start
+                              SwitchListTile(
+                                title: Text(AppLocalizations.of(context)!.profileAppearOffline, style: TextStyle(color: Provider.of<Settings>(context).current().mainTextColor)),
+                                subtitle: Text(AppLocalizations.of(context)!.profileAppearOfflineDescription),
+                                value: Provider.of<ProfileInfoState>(context).appearOffline,
+                                onChanged: (bool value) {
+                                  Provider.of<ProfileInfoState>(context).appearOffline = value;
+
+                                  if (!Provider.of<ProfileInfoState>(context).onion.isEmpty) {
+                                    Provider.of<FlwtchState>(context, listen: false)
+                                        .cwtch
+                                        .SetProfileAttribute(Provider.of<ProfileInfoState>(context).onion, "profile.appear-offline", value ? "true" : "false");
                                   }
                                 },
                                 activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,

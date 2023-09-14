@@ -406,6 +406,13 @@ class MainActivity: FlutterActivity() {
                 val profile: String = call.argument("profile") ?: ""
                 Cwtch.activatePeerEngine(profile)
             }
+            "ConfigureConnections" -> {
+                val profile: String = call.argument("profile") ?: ""
+                val listen: Boolean = call.argument("listen") ?: false
+                val peers: Boolean = call.argument("peers") ?: false
+                val servers: Boolean = call.argument("servers") ?: false
+                Cwtch.configureConnections(profile, listen, peers, servers)
+            }
             "DeactivatePeerEngine" -> {
                 val profile: String = call.argument("profile") ?: ""
                 Cwtch.deactivatePeerEngine(profile)

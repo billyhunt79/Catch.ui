@@ -70,6 +70,9 @@ class ContactInfoState extends ChangeNotifier {
   var _hoveredIndex = -1;
   var _pendingScroll = -1;
 
+  DateTime _lastRetryTime = DateTime.now();
+  DateTime loaded = DateTime.now();
+
   ContactInfoState(
     this.profileOnion,
     this.identifier,
@@ -123,6 +126,12 @@ class ContactInfoState extends ChangeNotifier {
   String? get acnCircuit => this._acnCircuit;
 
   MessageDraft get messageDraft => this._messageDraft;
+
+  DateTime get lastRetryTime => this._lastRetryTime;
+  set lastRetryTime(DateTime lastRetryTime) {
+    this._lastRetryTime = lastRetryTime;
+    notifyListeners();
+  }
 
   set antispamTickets(int antispamTickets) {
     this._antispamTickets = antispamTickets;
