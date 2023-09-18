@@ -234,11 +234,14 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     subtitle: Text(AppLocalizations.of(context)!.profileEnabledDescription),
                                     value: Provider.of<ProfileInfoState>(context).enabled,
                                     onChanged: (bool value) {
-                                      Provider.of<ProfileInfoState>(context).enabled = value;
+                                      Provider.of<ProfileInfoState>(context, listen: false).enabled = value;
                                       if (value) {
-                                        Provider.of<FlwtchState>(context, listen: false).cwtch.ActivatePeerEngine(Provider.of<ProfileInfoState>(context).onion);
+                                        Provider.of<FlwtchState>(context, listen: false).cwtch.ActivatePeerEngine(Provider.of<ProfileInfoState>(context, listen: false).onion);
+                                        if (Provider.of<ProfileInfoState>(context, listen: false).appearOffline == false) {
+                                          Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(Provider.of<ProfileInfoState>(context, listen: false).onion, true, true, true);
+                                        }
                                       } else {
-                                        Provider.of<FlwtchState>(context, listen: false).cwtch.DeactivatePeerEngine(Provider.of<ProfileInfoState>(context).onion);
+                                        Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
                                       }
                                     },
                                     activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,
@@ -252,12 +255,35 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 subtitle: Text(AppLocalizations.of(context)!.profileAutostartDescription),
                                 value: Provider.of<ProfileInfoState>(context).autostart,
                                 onChanged: (bool value) {
-                                  Provider.of<ProfileInfoState>(context).autostart = value;
+                                  Provider.of<ProfileInfoState>(context, listen: false).autostart = value;
 
-                                  if (!Provider.of<ProfileInfoState>(context).onion.isEmpty) {
+                                  if (!Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty) {
                                     Provider.of<FlwtchState>(context, listen: false)
                                         .cwtch
-                                        .SetProfileAttribute(Provider.of<ProfileInfoState>(context).onion, "profile.autostart", value ? "true" : "false");
+                                        .SetProfileAttribute(Provider.of<ProfileInfoState>(context, listen: false).onion, "profile.autostart", value ? "true" : "false");
+                                  }
+                                },
+                                activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,
+                                inactiveTrackColor: Provider.of<Settings>(context).theme.defaultButtonDisabledColor,
+                                secondary: Icon(CwtchIcons.favorite_24dp, color: Provider.of<Settings>(context).current().mainTextColor),
+                              ),
+
+                              // Auto start
+                              SwitchListTile(
+                                title: Text(AppLocalizations.of(context)!.profileAppearOffline, style: TextStyle(color: Provider.of<Settings>(context).current().mainTextColor)),
+                                subtitle: Text(AppLocalizations.of(context)!.profileAppearOfflineDescription),
+                                value: Provider.of<ProfileInfoState>(context).appearOffline,
+                                onChanged: (bool value) {
+                                  Provider.of<ProfileInfoState>(context, listen: false).appearOffline = value;
+                                  var onion = Provider.of<ProfileInfoState>(context, listen: false).onion;
+                                  if (!onion.isEmpty) {
+                                    Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", value ? "true" : "false");
+                                    // if the profile is already enabled, then cycle the peer engine...
+                                    if (value == true && Provider.of<ProfileInfoState>(context, listen: false).enabled) {
+                                      Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
+                                      Provider.of<FlwtchState>(context, listen: false).cwtch.ActivatePeerEngine(onion);
+                                      Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
+                                    }
                                   }
                                 },
                                 activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,

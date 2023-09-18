@@ -106,6 +106,26 @@ class _MessageViewState extends State<MessageView> {
           splashRadius: Material.defaultSplashRadius / 2, icon: Icon(CwtchIcons.manage_files), tooltip: AppLocalizations.of(context)!.manageSharedFiles, onPressed: _pushFileSharingSettings));
     }
 
+    if (Provider.of<ContactInfoState>(context, listen: false).isOnline()) {
+      appBarButtons.add(IconButton(
+          splashRadius: Material.defaultSplashRadius / 2,
+          icon: Icon(Icons.speaker_notes_off),
+          tooltip: AppLocalizations.of(context)!.contactDisconnect,
+          onPressed: () {
+            if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
+              Provider.of<FlwtchState>(context, listen: false)
+                  .cwtch
+                  .DisconnectFromServer(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).server!);
+            } else {
+              Provider.of<FlwtchState>(context, listen: false)
+                  .cwtch
+                  .DisconnectFromPeer(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).onion);
+            }
+            // reset the disconnect button to allow for immediate connection...
+            Provider.of<ContactInfoState>(context, listen: false).lastRetryTime = DateTime.now().subtract(Duration(minutes: 2));
+          }));
+    }
+
     var profile = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
     var conversation = Provider.of<ContactInfoState>(context, listen: false).identifier;
 

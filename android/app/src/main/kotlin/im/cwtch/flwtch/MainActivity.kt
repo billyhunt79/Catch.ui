@@ -390,8 +390,21 @@ class MainActivity: FlutterActivity() {
                 val onion: String = call.argument("onion") ?: ""
                 Cwtch.peerWithOnion(profile, onion)
             }
-
-
+            "QueueJoinServer" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val onion: String = call.argument("onion") ?: ""
+                Cwtch.peerWithOnion(profile, onion)
+            }
+            "DisconnectFromPeer" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val onion: String = call.argument("onion") ?: ""
+                Cwtch.peerWithOnion(profile, onion)
+            }
+            "DisconnectFromServer" -> {
+                val profile: String = call.argument("ProfileOnion") ?: ""
+                val onion: String = call.argument("onion") ?: ""
+                Cwtch.peerWithOnion(profile, onion)
+            }
             "CreateProfile" -> {
                 val nick: String = call.argument("nick") ?: ""
                 val pass: String = call.argument("pass") ?: ""
@@ -405,6 +418,13 @@ class MainActivity: FlutterActivity() {
             "ActivatePeerEngine" -> {
                 val profile: String = call.argument("profile") ?: ""
                 Cwtch.activatePeerEngine(profile)
+            }
+            "ConfigureConnections" -> {
+                val profile: String = call.argument("profile") ?: ""
+                val listen: Boolean = call.argument("listen") ?: false
+                val peers: Boolean = call.argument("peers") ?: false
+                val servers: Boolean = call.argument("servers") ?: false
+                Cwtch.configureConnections(profile, listen, peers, servers)
             }
             "DeactivatePeerEngine" -> {
                 val profile: String = call.argument("profile") ?: ""

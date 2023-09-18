@@ -440,7 +440,27 @@ class CwtchGomobile implements Cwtch {
   }
 
   @override
+  void AttemptReconnectionServer(String profile, String onion) {
+    cwtchPlatform.invokeMethod("QueueJoinServer", {"ProfileOnion": profile, "onion": onion});
+  }
+
+  @override
+  void DisconnectFromPeer(String profile, String onion) {
+    cwtchPlatform.invokeMethod("DisconnectFromPeer", {"ProfileOnion": profile, "onion": onion});
+  }
+
+  @override
+  void DisconnectFromServer(String profile, String onion) {
+    cwtchPlatform.invokeMethod("DisconnectFromServer", {"ProfileOnion": profile, "onion": onion});
+  }
+
+  @override
   Future<String> SearchConversations(String profile, String pattern) async {
     return await cwtchPlatform.invokeMethod("SearchConversations", {"ProfileOnion": profile, "pattern": pattern});
+  }
+
+  @override
+  void ConfigureConnections(String profile, bool listen, bool peers, bool servers) {
+    cwtchPlatform.invokeMethod("ConfigureConnections", {"ProfileOnion": profile, "listen": listen, "peers": peers, "servers": servers});
   }
 }

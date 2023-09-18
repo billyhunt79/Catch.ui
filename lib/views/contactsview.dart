@@ -25,11 +25,12 @@ import 'addcontactview.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import 'addeditprofileview.dart';
 import 'messageview.dart';
 
 enum ShareMenu { copyCode, qrcode }
 
-enum ProfileStatusMenu { available, away, busy }
+enum ProfileStatusMenu { available, away, busy, appearOffline, editProfile }
 
 class ContactsView extends StatefulWidget {
   const ContactsView({Key? key}) : super(key: key);
@@ -154,17 +155,17 @@ class _ContactsViewState extends State<ContactsView> {
                 )
               ]),
               title: Row(children: [
-                ProfileImage(
-                  imagePath: Provider.of<Settings>(context).isExperimentEnabled(ImagePreviewsExperiment)
-                      ? Provider.of<ProfileInfoState>(context).imagePath
-                      : Provider.of<ProfileInfoState>(context).defaultImagePath,
-                  diameter: 42,
-                  border: Provider.of<ProfileInfoState>(context).getBorderColor(Provider.of<Settings>(context).theme),
-                  badgeTextColor: Colors.red,
-                  badgeColor: Colors.red,
-                ),
                 PopupMenuButton<ProfileStatusMenu>(
-                  icon: Icon(Icons.online_prediction),
+                  icon: ProfileImage(
+                    imagePath: Provider.of<Settings>(context).isExperimentEnabled(ImagePreviewsExperiment)
+                        ? Provider.of<ProfileInfoState>(context).imagePath
+                        : Provider.of<ProfileInfoState>(context).defaultImagePath,
+                    diameter: 42,
+                    border: Provider.of<ProfileInfoState>(context).getBorderColor(Provider.of<Settings>(context).theme),
+                    badgeTextColor: Colors.red,
+                    badgeColor: Colors.red,
+                  ),
+                  iconSize: 42,
                   tooltip: AppLocalizations.of(context)!.availabilityStatusTooltip,
                   splashRadius: Material.defaultSplashRadius / 2,
                   onSelected: (ProfileStatusMenu item) {
@@ -179,6 +180,26 @@ class _ContactsViewState extends State<ContactsView> {
                       case ProfileStatusMenu.busy:
                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-status", "busy");
                         break;
+                      case ProfileStatusMenu.appearOffline:
+                        Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.ActivatePeerEngine(onion);
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
+                        break;
+                      case ProfileStatusMenu.editProfile:
+                        Navigator.of(context).push(
+                          PageRouteBuilder(
+                            pageBuilder: (bcontext, a1, a2) {
+                              return MultiProvider(
+                                providers: [
+                                  ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context, listen: false)),
+                                ],
+                                builder: (context, widget) => AddEditProfileView(key: Key('addprofile')),
+                              );
+                            },
+                            transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
+                            transitionDuration: Duration(milliseconds: 200),
+                          ),
+                        );
                     }
                   },
                   itemBuilder: (BuildContext context) => <PopupMenuEntry<ProfileStatusMenu>>[
@@ -193,6 +214,15 @@ class _ContactsViewState extends State<ContactsView> {
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.busy,
                       child: Text(AppLocalizations.of(context)!.availabilityStatusBusy!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                    ),
+                    PopupMenuItem<ProfileStatusMenu>(
+                      value: ProfileStatusMenu.appearOffline,
+                      child: Text(AppLocalizations.of(context)!.profileAppearOffline!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                    ),
+                    PopupMenuDivider(),
+                    PopupMenuItem<ProfileStatusMenu>(
+                      value: ProfileStatusMenu.editProfile,
+                      child: Text(AppLocalizations.of(context)!.editProfile!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
                     ),
                   ],
                 ),
@@ -349,7 +379,10 @@ class _ContactsViewState extends State<ContactsView> {
       physics: BouncingScrollPhysics(),
       semanticChildCount: tilesSearchResult.length,
       itemBuilder: (context, index) {
-        return tilesSearchResult.elementAt(index);
+        if (tilesSearchResult.length > index) {
+          return tilesSearchResult.elementAt(index);
+        }
+        return Container();
       },
       separatorBuilder: (BuildContext context, int index) {
         return Divider(height: 1);

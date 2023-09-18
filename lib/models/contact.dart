@@ -70,6 +70,9 @@ class ContactInfoState extends ChangeNotifier {
   var _hoveredIndex = -1;
   var _pendingScroll = -1;
 
+  DateTime _lastRetryTime = DateTime.now();
+  DateTime loaded = DateTime.now();
+
   ContactInfoState(
     this.profileOnion,
     this.identifier,
@@ -123,6 +126,12 @@ class ContactInfoState extends ChangeNotifier {
   String? get acnCircuit => this._acnCircuit;
 
   MessageDraft get messageDraft => this._messageDraft;
+
+  DateTime get lastRetryTime => this._lastRetryTime;
+  set lastRetryTime(DateTime lastRetryTime) {
+    this._lastRetryTime = lastRetryTime;
+    notifyListeners();
+  }
 
   set antispamTickets(int antispamTickets) {
     this._antispamTickets = antispamTickets;
@@ -422,6 +431,9 @@ class ContactInfoState extends ChangeNotifier {
           return theme.portraitOnlineAwayColor;
         case ProfileStatusMenu.busy:
           return theme.portraitOnlineBusyColor;
+        default:
+          // noop not a valid status...
+          break;
       }
     }
     return theme.portraitOfflineBorderColor;
@@ -453,6 +465,8 @@ class ContactInfoState extends ChangeNotifier {
         return AppLocalizations.of(context)!.availabilityStatusAway;
       case ProfileStatusMenu.busy:
         return AppLocalizations.of(context)!.availabilityStatusBusy;
+      default:
+        throw UnimplementedError("not a valid status");
     }
   }
 }
