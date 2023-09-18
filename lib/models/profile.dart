@@ -4,8 +4,10 @@ import 'package:cwtch/config.dart';
 import 'package:cwtch/models/remoteserver.dart';
 import 'package:cwtch/models/search.dart';
 import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
+import '../main.dart';
 import '../themes/opaque.dart';
 import '../views/contactsview.dart';
 import 'contact.dart';
@@ -472,6 +474,21 @@ class ProfileInfoState extends ChangeNotifier {
         return theme.portraitOnlineAwayColor;
       case ProfileStatusMenu.busy:
         return theme.portraitOnlineBusyColor;
+      default:
+        throw UnimplementedError("not a valid status");
     }
+  }
+
+  // during deactivation it is possible that the event bus is cleaned up prior to statuses being updated
+  // this method nicely cleans up our current state so that the UI functions as expected.
+  // FIXME: Cwtch should be sending these events prior to shutting down the engine...
+  void deactivatePeerEngine(BuildContext context) {
+    Provider.of<FlwtchState>(context, listen: false).cwtch.DeactivatePeerEngine(onion);
+    this.contactList.contacts.forEach((element) {
+      element.status = "Disconnected";
+    });
+    this.serverList.servers.forEach((element) {
+      element.status = "Disconnected";
+    });
   }
 }

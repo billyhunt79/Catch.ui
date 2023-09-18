@@ -431,6 +431,9 @@ class ContactInfoState extends ChangeNotifier {
           return theme.portraitOnlineAwayColor;
         case ProfileStatusMenu.busy:
           return theme.portraitOnlineBusyColor;
+        default:
+          // noop not a valid status...
+          break;
       }
     }
     return theme.portraitOfflineBorderColor;
@@ -462,6 +465,8 @@ class ContactInfoState extends ChangeNotifier {
         return AppLocalizations.of(context)!.availabilityStatusAway;
       case ProfileStatusMenu.busy:
         return AppLocalizations.of(context)!.availabilityStatusBusy;
+      default:
+        throw UnimplementedError("not a valid status");
     }
   }
 }

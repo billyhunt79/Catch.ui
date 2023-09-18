@@ -25,11 +25,12 @@ import 'addcontactview.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import 'addeditprofileview.dart';
 import 'messageview.dart';
 
 enum ShareMenu { copyCode, qrcode }
 
-enum ProfileStatusMenu { available, away, busy }
+enum ProfileStatusMenu { available, away, busy, appearOffline, editProfile }
 
 class ContactsView extends StatefulWidget {
   const ContactsView({Key? key}) : super(key: key);
@@ -179,6 +180,26 @@ class _ContactsViewState extends State<ContactsView> {
                       case ProfileStatusMenu.busy:
                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-status", "busy");
                         break;
+                      case ProfileStatusMenu.appearOffline:
+                        Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.ActivatePeerEngine(onion);
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
+                        break;
+                      case ProfileStatusMenu.editProfile:
+                        Navigator.of(context).push(
+                          PageRouteBuilder(
+                            pageBuilder: (bcontext, a1, a2) {
+                              return MultiProvider(
+                                providers: [
+                                  ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context, listen: false)),
+                                ],
+                                builder: (context, widget) => AddEditProfileView(key: Key('addprofile')),
+                              );
+                            },
+                            transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
+                            transitionDuration: Duration(milliseconds: 200),
+                          ),
+                        );
                     }
                   },
                   itemBuilder: (BuildContext context) => <PopupMenuEntry<ProfileStatusMenu>>[
@@ -193,6 +214,15 @@ class _ContactsViewState extends State<ContactsView> {
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.busy,
                       child: Text(AppLocalizations.of(context)!.availabilityStatusBusy!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                    ),
+                    PopupMenuItem<ProfileStatusMenu>(
+                      value: ProfileStatusMenu.appearOffline,
+                      child: Text(AppLocalizations.of(context)!.profileAppearOffline!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                    ),
+                    PopupMenuDivider(),
+                    PopupMenuItem<ProfileStatusMenu>(
+                      value: ProfileStatusMenu.editProfile,
+                      child: Text(AppLocalizations.of(context)!.editProfile!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
                     ),
                   ],
                 ),

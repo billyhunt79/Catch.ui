@@ -192,7 +192,7 @@ ThemeData mkThemeData(Settings opaque) {
       ),
     ),
 
-    scrollbarTheme: ScrollbarThemeData(isAlwaysShown: false, thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
+    scrollbarTheme: ScrollbarThemeData(thumbVisibility: MaterialStateProperty.all(false), thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
     tabBarTheme: TabBarTheme(
       labelColor: opaque.current().mainTextColor,
       unselectedLabelColor: opaque.current().mainTextColor,
