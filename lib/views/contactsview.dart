@@ -182,7 +182,6 @@ class _ContactsViewState extends State<ContactsView> {
                         break;
                       case ProfileStatusMenu.appearOffline:
                         Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
-                        Provider.of<FlwtchState>(context, listen: false).cwtch.ActivatePeerEngine(onion);
                         Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
                         break;
                       case ProfileStatusMenu.editProfile:
