@@ -230,7 +230,7 @@ class _ContactsViewState extends State<ContactsView> {
                         break;
                       case ProfileStatusMenu.disableProfile:
                         Provider.of<ProfileInfoState>(context, listen: false).enabled = false;
-                        Provider.of<FlwtchState>(context, listen: false).cwtch.DeactivatePeerEngine(onion);
+                        Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
                         break;
                     }
                   },
