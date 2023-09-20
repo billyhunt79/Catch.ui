@@ -155,5 +155,5 @@ abstract class Cwtch {
   Future<String> SearchConversations(String profile, String pattern);
   void DeleteServerInfo(String profile, String handle);
 
-  void ConfigureConnections(String onion, bool listen, bool peers, bool servers);
+  Future<void> ConfigureConnections(String onion, bool listen, bool peers, bool servers);
 }

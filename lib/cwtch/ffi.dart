@@ -1102,7 +1102,7 @@ class CwtchFfi implements Cwtch {
   }
 
   @override
-  void ConfigureConnections(String profile, bool listen, bool peers, bool servers) {
+  Future<void> ConfigureConnections(String profile, bool listen, bool peers, bool servers) async {
     var configureConnections = library.lookup<NativeFunction<void_from_string_bool_bool_bool>>("c_ConfigureConnections");
     // ignore: non_constant_identifier_names
     final ConfigureConnections = configureConnections.asFunction<VoidFromStringBoolBoolBool>();

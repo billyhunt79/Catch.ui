@@ -460,7 +460,8 @@ class CwtchGomobile implements Cwtch {
   }
 
   @override
-  void ConfigureConnections(String profile, bool listen, bool peers, bool servers) {
+  Future<void> ConfigureConnections(String profile, bool listen, bool peers, bool servers) async {
     cwtchPlatform.invokeMethod("ConfigureConnections", {"ProfileOnion": profile, "listen": listen, "peers": peers, "servers": servers});
+    return;
   }
 }
