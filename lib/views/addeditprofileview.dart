@@ -286,6 +286,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                         if (value == true && Provider.of<ProfileInfoState>(context, listen: false).enabled) {
                                           Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
                                           Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
+                                        } else {
+                                          Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, true, true, true);
                                         }
                                       }
                                     },

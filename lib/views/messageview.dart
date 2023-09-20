@@ -109,7 +109,7 @@ class _MessageViewState extends State<MessageView> {
     if (Provider.of<ContactInfoState>(context, listen: false).isOnline()) {
       appBarButtons.add(IconButton(
           splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(Icons.speaker_notes_off),
+          icon: Icon(CwtchIcons.disconnect_from_contact),
           tooltip: AppLocalizations.of(context)!.contactDisconnect,
           onPressed: () {
             if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
@@ -146,7 +146,7 @@ class _MessageViewState extends State<MessageView> {
       if (showFileSharing) {
         appBarButtons.add(IconButton(
           splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(CwtchIcons.attached_file_2, size: 26, color: Provider.of<Settings>(context).theme.mainTextColor),
+          icon: Icon(CwtchIcons.attached_file_3, size: 26, color: Provider.of<Settings>(context).theme.mainTextColor),
           tooltip: AppLocalizations.of(context)!.tooltipSendFile,
           onPressed: Provider.of<AppState>(context).disableFilePicker
               ? null
