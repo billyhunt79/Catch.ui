@@ -486,6 +486,8 @@ class ProfileInfoState extends ChangeNotifier {
     Provider.of<FlwtchState>(context, listen: false).cwtch.DeactivatePeerEngine(onion);
     this.contactList.contacts.forEach((element) {
       element.status = "Disconnected";
+      // reset retry time to allow for instant reconnection...
+      element.lastRetryTime = element.loaded;
     });
     this.serverList.servers.forEach((element) {
       element.status = "Disconnected";
