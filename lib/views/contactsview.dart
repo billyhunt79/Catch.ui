@@ -8,6 +8,7 @@ import 'package:cwtch/models/contactlist.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/profilelist.dart';
 import 'package:cwtch/models/search.dart';
+import 'package:cwtch/views/globalsettingsview.dart';
 import 'package:cwtch/views/profileserversview.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/widgets/contactrow.dart';
@@ -30,7 +31,7 @@ import 'messageview.dart';
 
 enum ShareMenu { copyCode, qrcode }
 
-enum ProfileStatusMenu { available, away, busy, appearOffline, editProfile }
+enum ProfileStatusMenu { available, away, busy, appearOnline, appearOffline, allowUnknownContacts, blockUnknownContacts, enableProfile, disableProfile, editProfile }
 
 class ContactsView extends StatefulWidget {
   const ContactsView({Key? key}) : super(key: key);
@@ -117,6 +118,9 @@ class _ContactsViewState extends State<ContactsView> {
 
   @override
   Widget build(BuildContext context) {
+    var enabled = Provider.of<ProfileInfoState>(context, listen: false).enabled;
+    var appearOffline = Provider.of<ProfileInfoState>(context, listen: false).appearOffline;
+    var settings = Provider.of<Settings>(context, listen: false);
     return ScaffoldMessenger(
         key: scaffoldKey,
         child: Scaffold(
@@ -181,6 +185,8 @@ class _ContactsViewState extends State<ContactsView> {
                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-status", "busy");
                         break;
                       case ProfileStatusMenu.appearOffline:
+                        Provider.of<ProfileInfoState>(context, listen: false).appearOffline = true;
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", "true");
                         Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
                         Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
                         break;
@@ -199,29 +205,131 @@ class _ContactsViewState extends State<ContactsView> {
                             transitionDuration: Duration(milliseconds: 200),
                           ),
                         );
+                        break;
+                      case ProfileStatusMenu.appearOnline:
+                        Provider.of<ProfileInfoState>(context, listen: false).appearOffline = false;
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", "false");
+                        // we only need to toggle all connections on here..
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, true, true, true);
+                        break;
+                      case ProfileStatusMenu.allowUnknownContacts:
+                        settings.blockUnknownConnections = false;
+                        saveSettings(context);
+                        break;
+                      case ProfileStatusMenu.blockUnknownContacts:
+                        settings.blockUnknownConnections = true;
+                        saveSettings(context);
+                        break;
+                      case ProfileStatusMenu.enableProfile:
+                        Provider.of<ProfileInfoState>(context, listen: false).enabled = true;
+                        if (Provider.of<ProfileInfoState>(context, listen: false).appearOffline) {
+                          Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
+                        } else {
+                          Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, true, true, true);
+                        }
+                        break;
+                      case ProfileStatusMenu.disableProfile:
+                        Provider.of<ProfileInfoState>(context, listen: false).enabled = false;
+                        Provider.of<FlwtchState>(context, listen: false).cwtch.DeactivatePeerEngine(onion);
+                        break;
                     }
                   },
                   itemBuilder: (BuildContext context) => <PopupMenuEntry<ProfileStatusMenu>>[
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.available,
-                      child: Text(AppLocalizations.of(context)!.availabilityStatusAvailable!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                      enabled: enabled,
+                      child: Row(children: [
+                        Icon(
+                          CwtchIcons.account_circle_24px,
+                          color: Colors.white,
+                        ),
+                        Expanded(
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusAvailable!,
+                                textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
                     ),
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.away,
-                      child: Text(AppLocalizations.of(context)!.availabilityStatusAway!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                      enabled: enabled,
+                      child: Row(children: [
+                        Icon(
+                          CwtchIcons.account_circle_24px,
+                          color: Colors.yellowAccent,
+                        ),
+                        Expanded(
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusAway!,
+                                textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
                     ),
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.busy,
-                      child: Text(AppLocalizations.of(context)!.availabilityStatusBusy!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
-                    ),
-                    PopupMenuItem<ProfileStatusMenu>(
-                      value: ProfileStatusMenu.appearOffline,
-                      child: Text(AppLocalizations.of(context)!.profileAppearOffline!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                      enabled: enabled,
+                      child: Row(children: [
+                        Icon(
+                          CwtchIcons.account_circle_24px,
+                          color: Colors.redAccent,
+                        ),
+                        Expanded(
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusBusy!,
+                                textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
                     ),
                     PopupMenuDivider(),
                     PopupMenuItem<ProfileStatusMenu>(
+                      value: ProfileStatusMenu.appearOffline,
+                      enabled: enabled && !appearOffline,
+                      child: Row(children: [
+                        Icon(CwtchIcons.disconnect_from_contact),
+                        Expanded(
+                            child: Text(AppLocalizations.of(context)!.profileAppearOffline!,
+                                textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
+                    ),
+                    PopupMenuItem<ProfileStatusMenu>(
+                      value: ProfileStatusMenu.appearOnline,
+                      enabled: enabled && appearOffline,
+                      child: Row(children: [
+                        Icon(CwtchIcons.disconnect_from_contact),
+                        Expanded(
+                            child: Text(AppLocalizations.of(context)!.profileAppearOnline!,
+                                textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
+                    ),
+                    PopupMenuDivider(),
+                    PopupMenuItem<ProfileStatusMenu>(
+                      value: !settings.blockUnknownConnections ? ProfileStatusMenu.blockUnknownContacts : ProfileStatusMenu.allowUnknownContacts,
+                      child: Row(children: [
+                        Icon(
+                          CwtchIcons.block_unknown,
+                          color: settings.theme.mainTextColor,
+                        ),
+                        Expanded(
+                            child: Text((settings.blockUnknownConnections ? AppLocalizations.of(context)!.profileAllowUnknownContacts! : AppLocalizations.of(context)!.profileBlockUnknownContacts!),
+                                textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
+                    ),
+                    PopupMenuDivider(),
+                    PopupMenuItem<ProfileStatusMenu>(
+                      value: enabled ? ProfileStatusMenu.disableProfile : ProfileStatusMenu.enableProfile,
+                      child: Row(children: [
+                        Icon(CwtchIcons.favorite_24dp, color: settings.theme.mainTextColor),
+                        Expanded(
+                            child: Text((enabled ? AppLocalizations.of(context)!.profileDisableProfile! : AppLocalizations.of(context)!.profileEnableProfile!),
+                                textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
+                    ),
+                    PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.editProfile,
-                      child: Text(AppLocalizations.of(context)!.editProfile!, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)),
+                      enabled: true,
+                      child: Row(children: [
+                        Icon(
+                          CwtchIcons.edit_24px,
+                          color: settings.theme.mainTextColor,
+                        ),
+                        Expanded(
+                            child:
+                                Text(AppLocalizations.of(context)!.editProfile!, textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                      ]),
                     ),
                   ],
                 ),
