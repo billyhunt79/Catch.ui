@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/main.dart';
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
@@ -62,6 +63,7 @@ class CwtchNotifier {
     // EnvironmentConfig.debugLog("NewEvent $type $data");
     switch (type) {
       case "CwtchStarted":
+        flwtchState.cwtch.LoadProfiles(DefaultPassword);
         appState.SetCwtchInit();
         break;
       case "CwtchStartError":
