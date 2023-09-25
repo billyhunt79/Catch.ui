@@ -50,14 +50,14 @@ class Formatter {
 
 // regex to match **bold**
 final _boldRegex = RegExp(
-  r'^(.*?)(\*\*([^*]*)\*\*)',
+  r'^(.*?)(\*\*([^*]+)\*\*)',
   caseSensitive: false,
   dotAll: true,
 );
 
 // regex to match *italic*
 final _italicRegex = RegExp(
-  r'^(.*?)(\*([^*]*)\*)',
+  r'^(.*?)(\*([^*]+)\*)',
   caseSensitive: false,
   dotAll: true,
 );

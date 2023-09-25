@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../models/redaction.dart';
 import '../settings.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -20,7 +21,7 @@ class MessageBubbleDecoration extends StatefulWidget {
 class _MessageBubbleDecoration extends State<MessageBubbleDecoration> {
   @override
   Widget build(BuildContext context) {
-    var prettyDate = DateFormat.yMd(Platform.localeName).add_jm().format(widget.messageDate.toLocal());
+    var prettyDate = prettyDateString(context, widget.messageDate.toLocal());
 
     return Center(
         widthFactor: 1.0,
