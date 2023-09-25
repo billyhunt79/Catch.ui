@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cwtch/controllers/open_link_modal.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/message.dart';
+import 'package:cwtch/models/redaction.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/third_party/linkify/flutter_linkify.dart';
 import 'package:cwtch/models/profile.dart';
@@ -39,7 +40,7 @@ class MessageBubbleState extends State<MessageBubble> {
     if (!fromMe) {
       ContactInfoState? contact = Provider.of<ProfileInfoState>(context).contactList.findContact(Provider.of<MessageMetadata>(context).senderHandle);
       if (contact != null) {
-        senderDisplayStr = contact.nickname;
+        senderDisplayStr = redactedNick(context, contact.onion, contact.nickname);
       } else {
         senderDisplayStr = Provider.of<MessageMetadata>(context).senderHandle;
       }

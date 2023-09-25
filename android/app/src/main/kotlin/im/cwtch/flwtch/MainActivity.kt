@@ -515,7 +515,7 @@ class MainActivity: FlutterActivity() {
                 val profile: String = call.argument("ProfileOnion") ?: ""
                 val server: String = call.argument("server") ?: ""
                 val groupName: String = call.argument("groupName") ?: ""
-                Cwtch.startGroup(profile, server, groupName)
+                Cwtch.startGroup(profile, groupName, server)
             }
             "DeleteProfile" -> {
                 val profile: String = call.argument("ProfileOnion") ?: ""

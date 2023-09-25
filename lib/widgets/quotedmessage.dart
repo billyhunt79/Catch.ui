@@ -9,6 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../models/redaction.dart';
 import '../settings.dart';
 import 'messageBubbleWidgetHelpers.dart';
 import 'messagebubbledecorations.dart';
@@ -38,7 +39,7 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
     if (!fromMe) {
       ContactInfoState? contact = Provider.of<ProfileInfoState>(context).contactList.findContact(Provider.of<MessageMetadata>(context).senderHandle);
       if (contact != null) {
-        senderDisplayStr = contact.nickname;
+        senderDisplayStr = redactedNick(context, contact.onion, contact.nickname);
       } else {
         senderDisplayStr = Provider.of<MessageMetadata>(context).senderHandle;
       }

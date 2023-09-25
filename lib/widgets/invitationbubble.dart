@@ -13,6 +13,7 @@ import '../main.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../models/redaction.dart';
 import '../settings.dart';
 import 'messageBubbleWidgetHelpers.dart';
 import 'messagebubbledecorations.dart';
@@ -50,7 +51,7 @@ class InvitationBubbleState extends State<InvitationBubble> {
     if (!fromMe) {
       ContactInfoState? contact = Provider.of<ProfileInfoState>(context).contactList.findContact(Provider.of<MessageMetadata>(context).senderHandle);
       if (contact != null) {
-        senderDisplayStr = contact.nickname;
+        senderDisplayStr = redactedNick(context, contact.onion, contact.nickname);
       } else {
         senderDisplayStr = Provider.of<MessageMetadata>(context).senderHandle;
       }

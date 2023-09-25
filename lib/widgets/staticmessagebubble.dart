@@ -5,6 +5,7 @@ import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../models/redaction.dart';
 import '../settings.dart';
 import 'messageBubbleWidgetHelpers.dart';
 import 'messagebubbledecorations.dart';
@@ -33,7 +34,7 @@ class StaticMessageBubbleState extends State<StaticMessageBubble> {
     if (!fromMe) {
       ContactInfoState? contact = widget.profile.contactList.findContact(widget.metadata.senderHandle);
       if (contact != null) {
-        senderDisplayStr = contact.nickname;
+        senderDisplayStr = redactedNick(context, contact.onion, contact.nickname);
       } else {
         senderDisplayStr = widget.metadata.senderHandle;
       }

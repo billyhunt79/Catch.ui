@@ -18,6 +18,7 @@ import '../main.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../models/redaction.dart';
 import '../settings.dart';
 import 'messagebubbledecorations.dart';
 
@@ -126,7 +127,7 @@ class FileBubbleState extends State<FileBubble> {
     if (!fromMe) {
       ContactInfoState? contact = Provider.of<ProfileInfoState>(context).contactList.findContact(Provider.of<MessageMetadata>(context).senderHandle);
       if (contact != null) {
-        senderDisplayStr = contact.nickname;
+        senderDisplayStr = redactedNick(context, contact.onion, contact.nickname);
         senderIsContact = true;
       } else {
         senderDisplayStr = Provider.of<MessageMetadata>(context).senderHandle;

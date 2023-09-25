@@ -6,6 +6,16 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../settings.dart';
 import 'package:intl/intl.dart';
 
+String redactedNick(BuildContext context, String handle, String nick) {
+  var settings = Provider.of<Settings>(context, listen: false);
+  if (settings.streamerMode) {
+    if (handle == nick) {
+      return handle.substring(0, 7) + "...";
+    }
+  }
+  return nick;
+}
+
 String prettyDateString(BuildContext context, DateTime date) {
   var settings = Provider.of<Settings>(context, listen: false);
   if (settings.streamerMode) {

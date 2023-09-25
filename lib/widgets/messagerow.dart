@@ -20,6 +20,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../main.dart';
 import '../models/messagecache.dart';
+import '../models/redaction.dart';
 import '../settings.dart';
 
 class MessageRow extends StatefulWidget {
@@ -73,7 +74,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
     if (!fromMe) {
       ContactInfoState? contact = Provider.of<ProfileInfoState>(context).contactList.findContact(Provider.of<MessageMetadata>(context).senderHandle);
       if (contact != null) {
-        senderDisplayStr = contact.nickname;
+        senderDisplayStr = redactedNick(context, contact.onion, contact.nickname);
       } else {
         senderDisplayStr = Provider.of<MessageMetadata>(context).senderHandle;
       }
