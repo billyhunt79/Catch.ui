@@ -1,0 +1,32 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../settings.dart';
+import 'package:intl/intl.dart';
+
+String prettyDateString(BuildContext context, DateTime date) {
+  var settings = Provider.of<Settings>(context, listen: false);
+  if (settings.streamerMode) {
+    var now = DateTime.now();
+    if (date.millisecondsSinceEpoch == 0) {
+      return AppLocalizations.of(context)!.conversationNotificationPolicyNever;
+    }
+    if (now.difference(date).abs().inDays > 1) {
+      return AppLocalizations.of(context)!.xDaysAgo.replaceAll("\$days", now.difference(date).abs().inDays.toString());
+    }
+    if (now.difference(date).abs().inHours > 1) {
+      return AppLocalizations.of(context)!.xHoursAgo.replaceAll("\$hours", now.difference(date).abs().inHours.toString());
+    }
+    if (now.difference(date).abs().inMinutes > 1) {
+      return AppLocalizations.of(context)!.xMinutesAgo.replaceAll("\$minutes", now.difference(date).abs().inMinutes.toString());
+    }
+    // This updates too frequently and looks a little silly. Leaving here as documentation, just in case we want this for something else...
+    // if (now.difference(date).abs().inSeconds > 1) {
+    //   return AppLocalizations.of(context)!.xSecondsAgo.replaceAll("\$seconds", now.difference(date).abs().inSeconds.toString());
+    // }
+    return AppLocalizations.of(context)!.now;
+  }
+  return DateFormat.yMd(Platform.localeName).add_jm().format(date);
+}

@@ -637,6 +637,10 @@ class _MessageViewState extends State<MessageView> {
                   enableIMEPersonalizedLearning: false,
                   minLines: 1,
                   maxLength: max(1, (isGroup ? GroupMessageLengthMax : P2PMessageLengthMax) - numberOfBytesMoreThanChar),
+                  autocorrect: true,
+                  buildCounter: (context, {currentLength = 0, isFocused = true, maxLength}) {
+                    return Text("$currentLength/$maxLength", style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
+                  },
                   maxLengthEnforcement: MaxLengthEnforcement.enforced,
                   maxLines: 3,
                   onFieldSubmitted: _sendMessage,

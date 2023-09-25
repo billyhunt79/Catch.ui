@@ -4,6 +4,8 @@ import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/contactlist.dart';
 import 'package:cwtch/models/profile.dart';
+import 'package:cwtch/models/redaction.dart';
+import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/views/contactsview.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/widgets/profileimage.dart';
@@ -126,6 +128,7 @@ class _ContactRowState extends State<ContactRow> {
                                       child: TextButton.icon(
                                         label: Text(
                                           AppLocalizations.of(context)!.tooltipAcceptContactRequest,
+                                          style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
                                         ),
                                         icon: Icon(
                                           Icons.favorite,
@@ -139,7 +142,7 @@ class _ContactRowState extends State<ContactRow> {
                                       child: TextButton.icon(
                                         label: Text(
                                           AppLocalizations.of(context)!.tooltipRejectContactRequest,
-                                          style: TextStyle(decoration: TextDecoration.underline),
+                                          style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
                                         ),
                                         style: ButtonStyle(
                                             backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
@@ -148,7 +151,7 @@ class _ContactRowState extends State<ContactRow> {
                                         onPressed: _btnReject,
                                       ))
                                 ])
-                              : (contact.isBlocked != null && contact.isBlocked
+                              : (contact.isBlocked
                                   ? IconButton(
                                       padding: EdgeInsets.zero,
                                       splashRadius: Material.defaultSplashRadius / 2,
@@ -156,7 +159,7 @@ class _ContactRowState extends State<ContactRow> {
                                       icon: Icon(Icons.block, color: Provider.of<Settings>(context).theme.mainTextColor),
                                       onPressed: () {},
                                     )
-                                  : Text(dateToNiceString(widget.messageIndex == null ? contact.lastMessageTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())))),
+                                  : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())))),
                         ),
                       ],
                     ))),
@@ -210,17 +213,5 @@ class _ContactRowState extends State<ContactRow> {
     } else {
       Provider.of<FlwtchState>(context, listen: false).cwtch.BlockContact(Provider.of<ContactInfoState>(context, listen: false).profileOnion, contact.identifier);
     }
-  }
-
-  String dateToNiceString(DateTime date) {
-    if (date.millisecondsSinceEpoch == 0) {
-      return AppLocalizations.of(context)!.conversationNotificationPolicyNever;
-    }
-    // If the last message was over a day ago, just state the date
-    if (DateTime.now().difference(date).inDays > 0) {
-      return DateFormat.yMd(Platform.localeName).format(date.toLocal());
-    }
-    // Otherwise just state the time.
-    return DateFormat.Hm(Platform.localeName).format(date.toLocal());
   }
 }
