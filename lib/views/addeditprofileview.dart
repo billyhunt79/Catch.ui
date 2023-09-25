@@ -274,7 +274,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                   // FIXME don't show the disable switch in test mode...this is a bug relating to scrolling things into view
                                   visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty && (EnvironmentConfig.TEST_MODE == false),
                                   child: SwitchListTile(
-                                    title: Text(AppLocalizations.of(context)!.profileAppearOffline, style: TextStyle(color: Provider.of<Settings>(context).current().mainTextColor)),
+                                    title: Text(AppLocalizations.of(context)!.profileOfflineAtStart, style: TextStyle(color: Provider.of<Settings>(context).current().mainTextColor)),
                                     subtitle: Text(AppLocalizations.of(context)!.profileAppearOfflineDescription),
                                     value: Provider.of<ProfileInfoState>(context).appearOffline,
                                     onChanged: (bool value) {

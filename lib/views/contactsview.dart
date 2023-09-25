@@ -187,7 +187,6 @@ class _ContactsViewState extends State<ContactsView> {
                         break;
                       case ProfileStatusMenu.appearOffline:
                         Provider.of<ProfileInfoState>(context, listen: false).appearOffline = true;
-                        Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", "true");
                         Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
                         Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
                         break;
@@ -209,7 +208,6 @@ class _ContactsViewState extends State<ContactsView> {
                         break;
                       case ProfileStatusMenu.appearOnline:
                         Provider.of<ProfileInfoState>(context, listen: false).appearOffline = false;
-                        Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", "false");
                         // we only need to toggle all connections on here..
                         Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, true, true, true);
                         break;
