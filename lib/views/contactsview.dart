@@ -20,6 +20,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import '../config.dart';
 import '../main.dart';
 import '../models/message.dart';
+import '../models/redaction.dart';
 import '../settings.dart';
 import '../themes/opaque.dart';
 import 'addcontactview.dart';
@@ -337,7 +338,10 @@ class _ContactsViewState extends State<ContactsView> {
                   width: 10,
                 ),
                 Expanded(
-                    child: Text("%1 » %2".replaceAll("%1", Provider.of<ProfileInfoState>(context).nickname).replaceAll("%2", AppLocalizations.of(context)!.titleManageContacts),
+                    child: Text(
+                        "%1 » %2"
+                            .replaceAll("%1", redactedNick(context, Provider.of<ProfileInfoState>(context).onion, Provider.of<ProfileInfoState>(context).nickname))
+                            .replaceAll("%2", AppLocalizations.of(context)!.titleManageContacts),
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                             color: Provider.of<Settings>(context).current().mainTextColor,
