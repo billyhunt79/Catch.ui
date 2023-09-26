@@ -4,6 +4,8 @@ import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../settings.dart';
+
 bool noFilter(ContactInfoState peer) {
   return true;
 }
@@ -37,7 +39,7 @@ class _DropdownContactsState extends State<DropdownContacts> {
               value: contact.onion,
               child: Text(
                 contact.nickname,
-                style: defaultTextStyle,
+                style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle),
               ));
         }).toList(),
         onChanged: (String? newVal) {
