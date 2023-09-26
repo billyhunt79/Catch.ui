@@ -464,4 +464,10 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("ConfigureConnections", {"ProfileOnion": profile, "listen": listen, "peers": peers, "servers": servers});
     return;
   }
+
+  @override
+  void PublishServerUpdate(String profile) {
+    cwtchPlatform.invokeMethod("PublishServerUpdate", {"ProfileOnion": profile});
+  }
+
 }

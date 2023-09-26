@@ -375,8 +375,13 @@ class CwtchNotifier {
                 status: status,
                 isGroup: true,
                 lastMessageTime: DateTime.now()));
+
             profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(identifier, DateTime.fromMillisecondsSinceEpoch(0));
           }
+          // request a new server update...
+          // NOTE: In the future this should also update the TokenManagerInfo
+          // This is not currently communicated by ServerUpdateInfo (but it probably should be)git
+          flwtchState.cwtch.PublishServerUpdate(data["ProfileOnion"]);
         }
         break;
       case "ServerStateChange":
