@@ -1,7 +1,10 @@
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/profile.dart';
+import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../settings.dart';
 
 bool noFilter(ContactInfoState peer) {
   return true;
@@ -32,7 +35,12 @@ class _DropdownContactsState extends State<DropdownContacts> {
         isExpanded: true, // magic property
         value: this.selected,
         items: Provider.of<ProfileInfoState>(context, listen: false).contactList.contacts.where(widget.filter).map<DropdownMenuItem<String>>((ContactInfoState contact) {
-          return DropdownMenuItem<String>(value: contact.onion, child: Text(contact.nickname));
+          return DropdownMenuItem<String>(
+              value: contact.onion,
+              child: Text(
+                contact.nickname,
+                style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle),
+              ));
         }).toList(),
         onChanged: (String? newVal) {
           setState(() {
