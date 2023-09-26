@@ -159,7 +159,7 @@ class _ContactRowState extends State<ContactRow> {
                                       icon: Icon(Icons.block, color: Provider.of<Settings>(context).theme.mainTextColor),
                                       onPressed: () {},
                                     )
-                                  : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())))),
+                                  : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageSentTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())))),
                         ),
                       ],
                     ))),

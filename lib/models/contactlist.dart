@@ -82,7 +82,7 @@ class ContactListState extends ChangeNotifier {
       if (!a.isInvitation && b.isInvitation) return 1;
 
       // special sorting for contacts with no messages in either history
-      if (a.lastMessageTime.millisecondsSinceEpoch == 0 && b.lastMessageTime.millisecondsSinceEpoch == 0) {
+      if (a.lastMessageReceivedTime.millisecondsSinceEpoch == 0 && b.lastMessageReceivedTime.millisecondsSinceEpoch == 0) {
         // online contacts first
         if (a.isOnline() && !b.isOnline()) return -1;
         if (!a.isOnline() && b.isOnline()) return 1;
@@ -90,27 +90,27 @@ class ContactListState extends ChangeNotifier {
         return a.onion.toString().compareTo(b.onion.toString());
       }
       // finally... most recent history first
-      if (a.lastMessageTime.millisecondsSinceEpoch == 0) return 1;
-      if (b.lastMessageTime.millisecondsSinceEpoch == 0) return -1;
-      return b.lastMessageTime.compareTo(a.lastMessageTime);
+      if (a.lastMessageReceivedTime.millisecondsSinceEpoch == 0) return 1;
+      if (b.lastMessageReceivedTime.millisecondsSinceEpoch == 0) return -1;
+      return b.lastMessageReceivedTime.compareTo(a.lastMessageReceivedTime);
     });
     //<todo> if(changed) {
     notifyListeners();
     //} </todo>
   }
-
-  void updateLastMessageTime(int forIdentifier, DateTime newMessageTime) {
+  
+  void updateLastMessageReceivedTime(int forIdentifier, DateTime newMessageTime) {
     var contact = getContact(forIdentifier);
     if (contact == null) return;
 
     // Assert that the new time is after the current last message time AND that
     // new message time is before the current time.
-    if (newMessageTime.isAfter(contact.lastMessageTime)) {
+    if (newMessageTime.isAfter(contact.lastMessageReceivedTime)) {
       if (newMessageTime.isBefore(DateTime.now().toLocal())) {
-        contact.lastMessageTime = newMessageTime;
+        contact.lastMessageReceivedTime = newMessageTime;
       } else {
         // Otherwise set the last message time to now...
-        contact.lastMessageTime = DateTime.now().toLocal();
+        contact.lastMessageReceivedTime = DateTime.now().toLocal();
       }
       resort();
     }
@@ -144,7 +144,7 @@ class ContactListState extends ChangeNotifier {
 
   void newMessage(int identifier, int messageID, DateTime timestamp, String senderHandle, String senderImage, bool isAuto, String data, String contenthash, bool selectedConversation) {
     getContact(identifier)?.newMessage(identifier, messageID, timestamp, senderHandle, senderImage, isAuto, data, contenthash, selectedConversation);
-    updateLastMessageTime(identifier, DateTime.now());
+    updateLastMessageReceivedTime(identifier, DateTime.now());
   }
 
   int cacheMemUsage() {

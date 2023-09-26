@@ -158,7 +158,7 @@ class CwtchNotifier {
               lastMessageTime: DateTime.now(),
               notificationPolicy: data["notificationPolicy"] ?? "ConversationNotificationPolicy.Default"));
 
-          profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(int.parse(data["ConversationID"]), DateTime.now());
+          profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageReceivedTime(int.parse(data["ConversationID"]), DateTime.now());
         }
         break;
       case "PeerDeleted":
@@ -376,7 +376,7 @@ class CwtchNotifier {
                 isGroup: true,
                 lastMessageTime: DateTime.now()));
 
-            profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageTime(identifier, DateTime.fromMillisecondsSinceEpoch(0));
+            profileCN.getProfile(data["ProfileOnion"])?.contactList.updateLastMessageReceivedTime(identifier, DateTime.fromMillisecondsSinceEpoch(0));
           }
           // request a new server update...
           // NOTE: In the future this should also update the TokenManagerInfo
