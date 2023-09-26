@@ -1,3 +1,4 @@
+import 'package:cwtch/config.dart';
 import 'package:flutter/widgets.dart';
 
 import 'contact.dart';
@@ -40,6 +41,21 @@ class ContactListState extends ChangeNotifier {
   void add(ContactInfoState newContact) {
     _contacts.add(newContact);
     if (newContact.isGroup) {
+      // Copy the current known antispam value for the server
+      // to the new contact. This lets us send messages straight away without
+      // waiting for another update (or restarting the peer)...
+      // Note for NEW servers we expect TokenServerInfo events to arrive after adding the group
+      // this flow is only for existing servers...
+      // FIXME: in Cwtch 1.14
+      // NOTE: This is a bit hacky. Ideally this information would be stored per
+      // Server not per Group, and creating a group would also trigger sharing
+      // this information...on the backend all the accounting is done correctly.
+      var otherGroups = servers?.getServer(newContact.server ?? "")?.groups;
+      if (otherGroups != null && otherGroups.isNotEmpty) {
+        EnvironmentConfig.debugLog("sharing antispam tickets to new group. FIXME: in Cwtch 1.14");
+        var antispamTickets = otherGroups[0].antispamTickets;
+        _contacts.last!.antispamTickets = antispamTickets;
+      }
       servers?.addGroup(newContact);
     }
     resort();

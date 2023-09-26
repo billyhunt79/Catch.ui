@@ -573,8 +573,8 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
                       AboutListTile(
                           icon: appIcon,
                           applicationIcon: Padding(padding: EdgeInsets.all(5), child: Icon(CwtchIcons.cwtch_knott)),
-                          applicationName: "Cwtch (Flutter UI)",
-                          applicationLegalese: '\u{a9} 2021 Open Privacy Research Society',
+                          applicationName: "Cwtch UI",
+                          applicationLegalese: '\u{a9} 2021-2023 Open Privacy Research Society',
                           aboutBoxChildren: <Widget>[
                             Padding(
                               padding: EdgeInsets.fromLTRB(24.0 + 10.0 + (appIcon.size ?? 24.0), 16.0, 0.0, 0.0),

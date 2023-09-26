@@ -1111,4 +1111,14 @@ class CwtchFfi implements Cwtch {
     malloc.free(utf8profile);
     return;
   }
+
+  @override
+  void PublishServerUpdate(String profile) {
+    var publishServerUpdate = library.lookup<NativeFunction<string_to_void_function>>("c_PublishServerUpdate");
+    // ignore: non_constant_identifier_names
+    final PublishServerUpdate = publishServerUpdate.asFunction<StringFn>();
+    final utf8profile = profile.toNativeUtf8();
+    PublishServerUpdate(utf8profile, utf8profile.length);
+    malloc.free(utf8profile);
+  }
 }
