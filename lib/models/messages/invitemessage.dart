@@ -32,9 +32,13 @@ class InviteMessage extends Message {
           } else {
             var parts = this.content.toString().split("||");
             if (parts.length == 2) {
-              var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
-              inviteTarget = jsonObj['GroupID'];
-              inviteNick = jsonObj['GroupName'];
+              try {
+                var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
+                inviteTarget = jsonObj['GroupID'];
+                inviteNick = jsonObj['GroupName'];
+              } catch (e) {
+                return MessageRow(MalformedBubble(), index);
+              }
             } else {
               return MessageRow(MalformedBubble(), index);
             }
@@ -58,9 +62,13 @@ class InviteMessage extends Message {
           } else {
             var parts = this.content.toString().split("||");
             if (parts.length == 2) {
-              var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
-              inviteTarget = jsonObj['GroupID'];
-              inviteNick = jsonObj['GroupName'];
+              try {
+                var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
+                inviteTarget = jsonObj['GroupID'];
+                inviteNick = jsonObj['GroupName'];
+              } catch (e) {
+                return MalformedBubble();
+              }
             } else {
               return MalformedBubble();
             }

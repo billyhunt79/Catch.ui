@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 /// Only one draft is stored per conversation.
 class MessageDraft extends ChangeNotifier {
   QuotedReference? _quotedReference;
-
+  int? _inviteHandle;
   TextEditingController ctrlCompose = TextEditingController();
 
   static MessageDraft empty() {
@@ -29,6 +29,15 @@ class MessageDraft extends ChangeNotifier {
     notifyListeners();
   }
 
+  void attachInvite(int handle) {
+    this._inviteHandle = handle;
+    notifyListeners();
+  }
+
+  int? getInviteHandle() {
+    return this._inviteHandle;
+  }
+
   QuotedReference? getQuotedMessage() {
     return this._quotedReference;
   }
@@ -41,6 +50,7 @@ class MessageDraft extends ChangeNotifier {
   void clearDraft() {
     this._quotedReference = null;
     this.ctrlCompose.clear();
+    this._inviteHandle = null;
     notifyListeners();
   }
 
@@ -48,6 +58,10 @@ class MessageDraft extends ChangeNotifier {
   void dispose() {
     ctrlCompose.dispose();
     super.dispose();
+  }
+
+  void clearInvite() {
+    this._inviteHandle = null;
   }
 }
 
