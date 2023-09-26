@@ -1,5 +1,6 @@
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/profile.dart';
+import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -32,7 +33,12 @@ class _DropdownContactsState extends State<DropdownContacts> {
         isExpanded: true, // magic property
         value: this.selected,
         items: Provider.of<ProfileInfoState>(context, listen: false).contactList.contacts.where(widget.filter).map<DropdownMenuItem<String>>((ContactInfoState contact) {
-          return DropdownMenuItem<String>(value: contact.onion, child: Text(contact.nickname));
+          return DropdownMenuItem<String>(
+              value: contact.onion,
+              child: Text(
+                contact.nickname,
+                style: defaultTextStyle,
+              ));
         }).toList(),
         onChanged: (String? newVal) {
           setState(() {
