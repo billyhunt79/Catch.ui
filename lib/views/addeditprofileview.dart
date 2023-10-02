@@ -276,19 +276,12 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                   child: SwitchListTile(
                                     title: Text(AppLocalizations.of(context)!.profileOfflineAtStart, style: TextStyle(color: Provider.of<Settings>(context).current().mainTextColor)),
                                     subtitle: Text(AppLocalizations.of(context)!.profileAppearOfflineDescription),
-                                    value: Provider.of<ProfileInfoState>(context).appearOffline,
+                                    value: Provider.of<ProfileInfoState>(context).appearOfflineAtStartup,
                                     onChanged: (bool value) {
-                                      Provider.of<ProfileInfoState>(context, listen: false).appearOffline = value;
+                                      Provider.of<ProfileInfoState>(context, listen: false).appearOfflineAtStartup = value;
                                       var onion = Provider.of<ProfileInfoState>(context, listen: false).onion;
                                       if (!onion.isEmpty) {
                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", value ? "true" : "false");
-                                        // if the profile is already enabled, then cycle the peer engine...
-                                        if (value == true && Provider.of<ProfileInfoState>(context, listen: false).enabled) {
-                                          Provider.of<ProfileInfoState>(context, listen: false).deactivatePeerEngine(context);
-                                          Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, false, false, false);
-                                        } else {
-                                          Provider.of<FlwtchState>(context, listen: false).cwtch.ConfigureConnections(onion, true, true, true);
-                                        }
                                       }
                                     },
                                     activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,
