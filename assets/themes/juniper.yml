@@ -1,0 +1,47 @@
+---
+
+themes:
+  name: juniper
+  dark:
+    colors:
+      background: 0x1B1B1B
+      backgroundAlt: 0x494949
+      header: 0x1B1B1B
+      userBubble: 0x373737
+      peerBubble: 0x494949
+      font: 0xFFFFFF
+      settings: 0xFFFDFF
+      accent: 0x9E6A56
+      accentAlt: 0x845A48
+    theme:
+      backgroundMainColor: background  # darkGreyPurple
+      backgroundPaneColor: header  # darkGreyPurple
+      topbarColor: header  # darkGreyPurple
+      mainTextColor: font  # whiteishPurple
+      defaultButtonColor: accent  # hotPink
+      textfieldHintColor: mainTextColor  # TODO pick
+      toolbarIconColor: settings  # whiteishPurple
+      messageFromMeBackgroundColor: userBubble  # mauvePurple
+      messageFromMeTextColor: font  # whiteishPurple
+      messageFromOtherBackgroundColor: peerBubble  # deepPurple
+      messageFromOtherTextColor: font  # whiteishPurple
+      textfieldBackgroundColor: peerBubble
+      textfieldBorderColor: userBubble
+      backgroundHilightElementColor: accent
+      sendHintTextColor: accentAlt
+      hilightElementColor: accentAlt
+      defaultButtonTextColor: mainTextColor
+      defaultButtonDisabledColor: peerBubble
+      defaultButtonDisabledTextColor: peerBubble
+      textfieldErrorColor: accent
+      scrollbarDefaultColor: accent
+      portraitBackgroundColor: header
+      portraitOnlineBorderColor: font
+      portraitOfflineBorderColor: peerBubble
+      portraitBlockedBorderColor: peerBubble
+      portraitBlockedTextColor: peerBubble
+      portraitContactBadgeColor: accent
+      portraitContactBadgeTextColor: mainTextColor
+      portraitProfileBadgeColor: accent
+      portraitProfileBadgeTextColor: mainTextColor
+      dropShadowColor: accentAlt

@@ -1,0 +1,49 @@
+---
+
+themes:
+  name: pumpkin
+  dark:
+    colors:
+      background: 0x281831
+      header: 0x281831
+      userBubble: 0xB53D00
+      peerBubble: 0x422850
+      font: 0xFFFFFF
+      settings: 0xFFFBF6
+      accent: 0x8E64A5
+    theme:
+      backgroundMainColor: background  # darkGreyPurple
+      backgroundPaneColor: header  # darkGreyPurple
+      defaultButtonColor: accent  # hotPink
+      mainTextColor: font  # whiteishPurple
+      messageFromMeBackgroundColor: userBubble  #  mauvePurple
+      messageFromMeTextColor: font  # whiteishPurple
+      messageFromOtherBackgroundColor: peerBubble  # deepPurple
+      messageFromOtherTextColor: font  # whiteishPurple
+      textfieldHintColor: mainTextColor
+      toolbarIconColor: settings  # whiteishPurple
+      topbarColor: header  # darkGreyPurple
+  light:
+    colors:
+      background: 0xFFFBF6
+      header: 0xFF9800
+      userBubble: 0xFF9800
+      peerBubble: 0xD8C7E1
+      font: 0x281831
+      settings: 0x281831
+      accent: 0x8E64A5
+    theme:
+      backgroundMainColor: background  # whitePurple
+      backgroundPaneColor: background  # whitePurple
+      defaultButtonColor: accent  # hotPink
+      dropShadowColor: peerBubble
+      mainTextColor: settings
+      messageFromMeBackgroundColor: userBubble  # brightPurple
+      messageFromMeTextColor: font  # mainTextColor
+      messageFromOtherBackgroundColor: peerBubble  # purple
+      messageFromOtherTextColor: font  # darkPurple
+      portraitContactBadgeColor: accent
+      scrollbarDefaultColor: accent
+      textfieldHintColor: font
+      toolbarIconColor: settings  # darkPurple
+      topbarColor: header  # softPurple

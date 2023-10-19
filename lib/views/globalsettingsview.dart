@@ -3,18 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/servers.dart';
-import 'package:cwtch/themes/juniper.dart';
 import 'package:cwtch/widgets/folderpicker.dart';
 import 'package:cwtch/themes/cwtch.dart';
-import 'package:cwtch/themes/ghost.dart';
-import 'package:cwtch/themes/mermaid.dart';
-import 'package:cwtch/themes/midnight.dart';
-import 'package:cwtch/themes/neon1.dart';
-import 'package:cwtch/themes/neon2.dart';
 import 'package:cwtch/themes/opaque.dart';
-import 'package:cwtch/themes/pumpkin.dart';
-import 'package:cwtch/themes/vampire.dart';
-import 'package:cwtch/themes/witch.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
@@ -809,23 +800,23 @@ String getThemeName(context, String theme) {
   switch (theme) {
     case cwtch_theme:
       return AppLocalizations.of(context)!.themeNameCwtch;
-    case ghost_theme:
+    case "ghost":
       return AppLocalizations.of(context)!.themeNameGhost;
-    case mermaid_theme:
+    case "mermaid":
       return AppLocalizations.of(context)!.themeNameMermaid;
-    case midnight_theme:
+    case "midnight":
       return AppLocalizations.of(context)!.themeNameMidnight;
-    case neon1_theme:
+    case "neon1":
       return AppLocalizations.of(context)!.themeNameNeon1;
-    case neon2_theme:
+    case "neon2":
       return AppLocalizations.of(context)!.themeNameNeon2;
-    case pumpkin_theme:
+    case "pumpkin":
       return AppLocalizations.of(context)!.themeNamePumpkin;
-    case vampire_theme:
+    case "vampire":
       return AppLocalizations.of(context)!.themeNameVampire;
-    case witch_theme:
+    case "witch":
       return AppLocalizations.of(context)!.themeNameWitch;
-    case juniper_theme:
+    case "juniper":
       return "Juniper"; // Juniper is a noun, and doesn't get subject to translation...
   }
   return theme;

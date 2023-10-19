@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 
 import 'opaque.dart';
 
+// hard coded fallback theme
+//    - Used if needed briefly at startup before themes loaded
+//    - Used as basis for other themes if they don't override all the colors
+
 const cwtch_theme = "cwtch";
 
 final Color darkGreyPurple = Color(0xFF281831);

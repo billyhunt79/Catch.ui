@@ -1,0 +1,68 @@
+---
+colors:
+  darkDarkBlue: 0x000051
+  darkLightBlue: 0x1A237E
+  white: 0xFFFFFF
+  darkBlue: 0xAAB6FE
+  lighterDarkBlue: 0xC3CCFE
+  lightBlue: 0xE8EAF6
+
+themes:
+  name: ghost
+  dark:
+    colors:
+      background: 0x0D0D1F
+      header: 0x0D0D1F
+      userBubble: darkLightBlue
+      peerBubble: darkDarkBlue
+      font: white
+      settings: 0xDFFFD
+      accent: darkLightBlue  # Color(0xFFD20070)
+    theme:
+      backgroundHilightElementColor: darkDarkBlue
+      backgroundMainColor: background
+      backgroundPaneColor: header
+      defaultButtonColor: accent
+      dropShadowColor: darkBlue
+      mainTextColor: font
+      messageFromMeBackgroundColor: userBubble
+      messageFromMeTextColor: font
+      messageFromOtherBackgroundColor: peerBubble
+      messageFromOtherTextColor: font
+      scrollbarDefaultColor: darkLightBlue
+      sendHintTextColor: darkBlue
+      textfieldBackgroundColor: peerBubble
+      textfieldBorderColor: userBubble
+      textfieldHintColor: mainTextColor
+      toolbarIconColor: settings
+      topbarColor: header
+  light:
+    colors:
+      background: 0xFDFDFF
+      header: darkBlue
+      userBubble: darkBlue
+      peerBubble: lightBlue
+      font: 0x0D0D1F
+      settings: 0x0D0D1F
+      accent: darkBlue
+    theme:
+      backgroundHilightElementColor: peerBubble
+      backgroundMainColor: background
+      backgroundPaneColor: background
+      defaultButtonColor: accent
+      defaultButtonActiveColor: lighterDarkBlue
+      defaultButtonDisabledColor: peerBubble
+      dropShadowColor: darkBlue
+      mainTextColor: settings
+      messageFromMeBackgroundColor: userBubble
+      messageFromMeTextColor: font
+      messageFromOtherBackgroundColor: peerBubble
+      messageFromOtherTextColor: font
+      portraitContactBadgeColor: accent
+      scrollbarDefaultColor: accent
+      sendHintTextColor: lightBlue
+      textfieldBackgroundColor: peerBubble
+      textfieldBorderColor: userBubble
+      textfieldHintColor: font
+      toolbarIconColor: settings
+      topbarColor: header

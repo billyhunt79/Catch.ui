@@ -1,0 +1,55 @@
+---
+
+themes:
+  name: witch
+  dark:
+    colors:
+      background: 0x0E1E0E
+      header: 0x0E1E0E
+      userBubble: 0x1B5E20
+      peerBubble: 0x003300
+      font: 0xFFFFFF
+      settings: 0xFDFFFD
+      accent: 0xD20070
+    theme:
+      backgroundHilightElementColor: peerBubble
+      backgroundMainColor: background  # darkGreyPurple
+      backgroundPaneColor: header  # darkGreyPurple
+      defaultButtonColor: accent  # hotPink
+      mainTextColor: font  # whiteishPurple
+      messageFromMeBackgroundColor: userBubble  #  mauvePurple
+      messageFromMeTextColor: font  # whiteishPurple
+      messageFromOtherBackgroundColor: peerBubble  # deepPurple
+      messageFromOtherTextColor: font  # whiteishPurple
+      scrollbarDefaultColor: accent
+      textfieldBackgroundColor: peerBubble
+      textfieldBorderColor: userBubble
+      textfieldHintColor: mainTextColor
+      toolbarIconColor: settings  # whiteishPurple
+      topbarColor: header  # darkGreyPurple
+  light:
+    colors:
+      background: 0xFDFFFD
+      header: 0x80E27E
+      userBubble: 0x80E27E
+      peerBubble: 0xE8F5E9
+      font: 0x0E1E0E
+      settings: 0x0E1E0E
+      accent: 0xD20070
+    theme:
+      backgroundHilightElementColor: peerBubble
+      backgroundMainColor: background  # whitePurple
+      backgroundPaneColor: background  # whitePurple
+      defaultButtonColor: accent  # hotPink
+      mainTextColor: settings
+      messageFromMeBackgroundColor: userBubble  # brightPurple
+      messageFromMeTextColor: font  # mainTextColor
+      messageFromOtherBackgroundColor: peerBubble  # purple
+      messageFromOtherTextColor: font  # darkPurple
+      portraitContactBadgeColor: accent
+      scrollbarDefaultColor: accent
+      textfieldBackgroundColor: peerBubble
+      textfieldBorderColor: userBubble
+      textfieldHintColor: font
+      toolbarIconColor: settings  # darkPurple
+      topbarColor: header  # softPurple

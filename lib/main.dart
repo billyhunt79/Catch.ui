@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:isolate';
 import 'package:cwtch/config.dart';
 import 'package:cwtch/notification_manager.dart';
 import 'package:cwtch/themes/cwtch.dart';
@@ -107,7 +108,12 @@ class FlwtchState extends State<Flwtch> with WindowListener {
       cwtch = CwtchFfi(cwtchNotifier);
     }
     print("initState: invoking cwtch.Start()");
-    cwtch.Start();
+    // Cwtch.start can take time, we don't want it blocking first splash screen draw, so postpone a smidge to let splash render
+    Future.delayed(const Duration(milliseconds: 50), () {
+      print("actually invoking cwtch.cwtch()!!!");
+      cwtch.Start();
+      LoadAssetThemes();
+    });
     print("initState: starting connectivityListener");
     if (EnvironmentConfig.TEST_MODE == false) {
       startConnectivityListener();

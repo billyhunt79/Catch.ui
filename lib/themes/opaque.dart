@@ -3,19 +3,10 @@ import 'dart:ui';
 import 'dart:core';
 
 import 'package:cwtch/themes/cwtch.dart';
-import 'package:cwtch/themes/juniper.dart';
-import 'package:cwtch/themes/mermaid.dart';
-import 'package:cwtch/themes/neon1.dart';
-import 'package:cwtch/themes/pumpkin.dart';
-import 'package:cwtch/themes/vampire.dart';
-import 'package:cwtch/themes/witch.dart';
+import 'package:cwtch/themes/yamltheme.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/settings.dart';
 import 'package:flutter/services.dart';
-
-import 'ghost.dart';
-import 'midnight.dart';
-import 'neon2.dart';
 
 const mode_light = "light";
 const mode_dark = "dark";
@@ -27,20 +18,13 @@ final TextStyle defaultTextStyle = TextStyle(fontFamily: "Inter", fontWeight: Fo
 final TextStyle defaultTextButtonStyle = defaultTextStyle.copyWith(fontWeight: FontWeight.bold);
 final TextStyle defaultDropDownMenuItemTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 16);
 
-final themes = {
-  cwtch_theme: {mode_light: CwtchLight(), mode_dark: CwtchDark()},
-  ghost_theme: {mode_light: GhostLight(), mode_dark: GhostDark()},
-  juniper_theme: {mode_light: Juniper(), mode_dark: Juniper()},
-  mermaid_theme: {mode_light: MermaidLight(), mode_dark: MermaidDark()},
-  midnight_theme: {mode_light: MidnightLight(), mode_dark: MidnightDark()},
-  neon1_theme: {mode_light: Neon1Light(), mode_dark: Neon1Dark()},
-  neon2_theme: {mode_light: Neon2Light(), mode_dark: Neon2Dark()},
-  pumpkin_theme: {mode_light: PumpkinLight(), mode_dark: PumpkinDark()},
-  vampire_theme: {mode_light: VampireLight(), mode_dark: VampireDark()},
-  witch_theme: {mode_light: WitchLight(), mode_dark: WitchDark()},
-};
+Map<String, Map<String, OpaqueThemeType>> themes = Map();
 
-OpaqueThemeType getTheme(String themeId, String mode) {
+LoadAssetThemes() async {
+  themes = await loadYamlThemes();
+}
+
+OpaqueThemeType getTheme(String themeId, String mode)  {
   if (themeId == "") {
     themeId = cwtch_theme;
   }
@@ -53,8 +37,15 @@ OpaqueThemeType getTheme(String themeId, String mode) {
     mode = mode_dark;
   }
 
-  var theme = themes[themeId]?[mode];
+  var theme = themes[themeId]?[mode] ?? themes[themeId]?[flipMode(mode)];
   return theme ?? CwtchDark();
+}
+
+String flipMode(String mode) {
+  if (mode == mode_dark) {
+    return mode_light;
+  }
+  return mode_dark;
 }
 
 Color lighten(Color color, [double amount = 0.15]) {
