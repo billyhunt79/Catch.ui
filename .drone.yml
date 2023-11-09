@@ -323,7 +323,7 @@ steps:
       - flutter pub get
       - mkdir deploy
       - ./fetch-libcwtch-go-macos.sh
-      - gem install --user-install cocoapods
+      # - gem install --user-install cocoapods
 
   - name: build-macos
     commands:
