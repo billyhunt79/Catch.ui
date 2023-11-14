@@ -300,7 +300,8 @@ steps:
     commands:
       - mkdir ~/.ssh
       - echo $buildbot_key_b64 > ~/.ssh/id_rsa.b64
-      - base64 -d ~/.ssh/id_rsa.b64 > ~/.ssh/id_rsa
+      - ls -lh ~/.ssh/id_rsa.b64
+      - base64 -d -i ~/.ssh/id_rsa.b64 -o ~/.ssh/id_rsa
       - chmod 400 ~/.ssh/id_rsa
       # force by pass of ssh host key check, less secure
       - ssh-keyscan -H git.openprivacy.ca >> ~/.ssh/known_hosts
@@ -319,20 +320,21 @@ steps:
       - ./fetch-tor-macos.sh
       - echo `git describe --tags --abbrev=1` > VERSION
       - echo `git log -1 --format=%cd --date=format:%G-%m-%d-%H-%M` > COMMIT_DATE
-      - export PATH=$PATH:/Users/Dan/development/flutter/bin
+      - export PATH=$PATH:/Users/drone/development/flutter/bin
       - flutter pub get
       - mkdir deploy
       - ./fetch-libcwtch-go-macos.sh
-      - gem install --user-install cocoapods
+      # Drone builds in container directories and gem seems to have some weird side effects so have to manually re install these locally
+      - gem install --user-install ffi -v 1.15.5 -- --enable-libffi-alloc
+      # currently unneeded to reinstall but was, and may be again? so saving
+      #- gem install --user-install cocoapods -v 1.11.3
 
   - name: build-macos
     commands:
-      - export PATH=$PATH:/Users/Dan/development/flutter/bin
-      - export GEM_HOME=$HOME/.gem
+      - export PATH=$PATH:/Users/drone/bin/flutter/bin
       - export PATH=$GEM_HOME/ruby/2.6.0/bin:$PATH
-      - flutter config --enable-macos-desktop
       - flutter build macos --dart-define BUILD_VER=`cat VERSION` --dart-define BUILD_DATE=`cat COMMIT_DATE`
-      - export PATH=$PATH:/usr/local/bin #create-dmg
+      - export PATH=$PATH:/opt/homebrew/bin/ #create-dmg
       - macos/package-release.sh
       - mkdir -p deploy
       - mv Cwtch.dmg deploy/Cwtch-`cat VERSION`.dmg
