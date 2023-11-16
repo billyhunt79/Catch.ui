@@ -13,7 +13,8 @@ rm -r macos_dmg
 mkdir macos_dmg
 cp -r "build/macos/Build/Products/Release/Cwtch.app" macos_dmg/
 # prep DMG with pregenerated components from GUI supportred run of create-dmg
-cp macos/dmg/.* macos_dmg/
+cp macos/dmg/.DS_Store macos_dmg/
+cp macos/dmg/.VolumeIcon.icns macos_dmg/
 ln -s /Applications macos_dmg/Applications
 hdiutil create -fs HFS+ -volname Cwtch -srcfolder macos_dmg Cwtch.dmg
 
