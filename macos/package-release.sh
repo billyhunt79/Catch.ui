@@ -4,7 +4,7 @@
 
 cp libCwtch.x64.dylib build/macos/Build/Products/Release/Cwtch.app/Contents/Frameworks/
 cp libCwtch.arm64.dylib build/macos/Build/Products/Release/Cwtch.app/Contents/Frameworks/
-cp -r macos/Tor build/macos/Build/Products/Release/Cwtch.app/Contents/MacOS/
+cp -r macos/tor build/macos/Build/Products/Release/Cwtch.app/Contents/MacOS/
 
 
 
@@ -16,7 +16,9 @@ cp -r "build/macos/Build/Products/Release/Cwtch.app" macos_dmg/
 cp macos/dmg/.DS_Store macos_dmg/
 cp macos/dmg/.VolumeIcon.icns macos_dmg/
 ln -s /Applications macos_dmg/Applications
-hdiutil create -fs HFS+ -volname Cwtch -srcfolder macos_dmg Cwtch.dmg
+hdiutil create -fs HFS+ -volname Cwtch -srcfolder macos_dmg Cwtch.tmp.dmg
+# compress
+hdiutil convert Cwtch.tmp.dmg  -format UDZO -imagekey zlib-level=9 -o  Cwtch.dmg
 
 # create-dmg requires GUI and is therefore less suited to automated builds, preserving here for
 # manual runs to generate new .DS_Store and .VolumeIcon.icns for capture to the dmg dir for automated reuse

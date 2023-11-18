@@ -2,4 +2,4 @@
 
 # Script to run cwtch directly from package tarball directory
 
-exec env LD_LIBRARY_PATH=./lib/:./lib/Tor ./lib/cwtch
+exec env LD_LIBRARY_PATH=./lib/:./lib/tor ./lib/cwtch
