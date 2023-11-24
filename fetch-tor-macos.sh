@@ -1,7 +1,7 @@
 #!/bin/sh
 
 cd macos
-curl https://archive.torproject.org/tor-package-archive/torbrowser/13.0.1/tor-expert-bundle-macos-aarch64-13.0.1.tar.gz --output tor.tar.gz
+curl https://git.openprivacy.ca/openprivacy/buildfiles/raw/branch/master/tor/tor-macos-0.4.7.8.tar.gz --output tor.tar.gz
 tar -xzf tor.tar.gz
-chmod a+x tor/tor
+chmod a+x Tor/tor.real
 cd ..

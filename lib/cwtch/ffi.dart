@@ -177,44 +177,44 @@ class CwtchFfi implements Cwtch {
         cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, ".cwtch");
       }
 
-      if (await File("linux/tor/tor").exists()) {
-        bundledTor = "linux/tor/tor";
-      } else if (await File("lib/tor/tor").exists()) {
-        bundledTor = "lib/tor/tor";
-      } else if (await File(path.join(home, ".local/lib/cwtch/tor/tor")).exists()) {
-        bundledTor = path.join(home, ".local/lib/cwtch/tor/tor");
-      } else if (await File("/usr/lib/cwtch/tor/tor").exists()) {
-        bundledTor = "/usr/lib/cwtch/tor/tor";
+      if (await File("linux/Tor/tor").exists()) {
+        bundledTor = "linux/Tor/tor";
+      } else if (await File("lib/Tor/tor").exists()) {
+        bundledTor = "lib/Tor/tor";
+      } else if (await File(path.join(home, ".local/lib/cwtch/Tor/tor")).exists()) {
+        bundledTor = path.join(home, ".local/lib/cwtch/Tor/tor");
+      } else if (await File("/usr/lib/cwtch/Tor/tor").exists()) {
+        bundledTor = "/usr/lib/cwtch/Tor/tor";
       } else {
         bundledTor = "tor";
       }
     } else if (Platform.isWindows) {
       cwtchDir = envVars['CWTCH_DIR'] ?? path.join(envVars['UserProfile']!, ".cwtch");
-      String currentTor = path.join(Directory.current.absolute.path, "tor\\tor\\tor.exe");
+      String currentTor = path.join(Directory.current.absolute.path, "Tor\\Tor\\tor.exe");
       if (await File(currentTor).exists()) {
         bundledTor = currentTor;
       } else {
         String exeDir = path.dirname(Platform.resolvedExecutable);
-        bundledTor = path.join(exeDir, "tor\\tor\\tor.exe");
+        bundledTor = path.join(exeDir, "Tor\\Tor\\tor.exe");
       }
     } else if (Platform.isMacOS) {
       cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, "Library/Application Support/Cwtch");
-      if (await File("Cwtch.app/Contents/MacOS/tor/tor").exists()) {
-        bundledTor = "Cwtch.app/Contents/MacOS/tor/tor";
-      } else if (await File("/Applications/Cwtch.app/Contents/MacOS/tor/tor").exists()) {
-        bundledTor = "/Applications/Cwtch.app/Contents/MacOS/tor/tor";
-      } else if (await File("/Volumes/Cwtch/Cwtch.app/Contents/MacOS/tor/tor").exists()) {
-        bundledTor = "/Volumes/Cwtch/Cwtch.app/Contents/MacOS/tor/tor";
-      } else if (await File("/Applications/Tor Browser.app/Contents/MacOS/tor/tor").exists()) {
-        bundledTor = "/Applications/Tor Browser.app/Contents/MacOS/tor/tor";
+      if (await File("Cwtch.app/Contents/MacOS/Tor/tor.real").exists()) {
+        bundledTor = "Cwtch.app/Contents/MacOS/Tor/tor.real";
+      } else if (await File("/Applications/Cwtch.app/Contents/MacOS/Tor/tor.real").exists()) {
+        bundledTor = "/Applications/Cwtch.app/Contents/MacOS/Tor/tor.real";
+      } else if (await File("/Volumes/Cwtch/Cwtch.app/Contents/MacOS/Tor/tor.real").exists()) {
+        bundledTor = "/Volumes/Cwtch/Cwtch.app/Contents/MacOS/Tor/tor.real";
+      } else if (await File("/Applications/Tor Browser.app/Contents/MacOS/Tor/tor.real").exists()) {
+        bundledTor = "/Applications/Tor Browser.app/Contents/MacOS/Tor/tor.real";
         print("We couldn't find Tor in the Cwtch app directory, however we can fall back to the Tor Browser binary");
       } else {
         var splitPath = path.split(dirname(Platform.script.path));
         if (splitPath[0] == "/" && splitPath[1] == "Applications") {
           var appName = splitPath[2];
           print("We're running in /Applications in a non standard app name: $appName");
-          if (await File("/Applications/$appName/Contents/MacOS/tor/tor").exists()) {
-            bundledTor = "/Applications/$appName/Contents/MacOS/tor/tor";
+          if (await File("/Applications/$appName/Contents/MacOS/Tor/tor.real").exists()) {
+            bundledTor = "/Applications/$appName/Contents/MacOS/Tor/tor.real";
           }
         }
       }
