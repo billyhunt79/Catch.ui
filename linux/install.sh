@@ -29,6 +29,8 @@ mkdir -p $INSTALL_PREFIX/share/cwtch
 cp -r data $INSTALL_PREFIX/share/cwtch
 
 mkdir -p $INSTALL_PREFIX/lib/cwtch
+rm -r $INSTALL_PREFIX/lib/cwtch/tor
+rm -r $INSTALL_PREFIX/lib/cwtch/Tor
 cp -r lib/* $INSTALL_PREFIX/lib/cwtch
 
 mkdir -p $INSTALL_PREFIX/share/applications
