@@ -6,6 +6,8 @@ import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/services.dart';
 import 'package:yaml/yaml.dart';
+import 'package:path/path.dart' as path;
+
 
 
 Future<Map<String, Map<String, OpaqueThemeType>>> loadYamlThemes() async {
@@ -23,8 +25,9 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadYamlThemes() async {
       var data = await loadYamlTheme(themefile);
 
       if (data != null) {
-        // remove "assets/themes" and ".yml" from name
-        themes[themefile.substring(14, themefile.length - 4)] = data;
+        // remove "assets/themes" and "theme.yml" from name
+        var themename = themefile.substring(14, themefile.lastIndexOf("/"));
+        themes[themename] = data;
       }
     } catch (e) {
       print("Failed to load theme: $themefile with exception: $e");
@@ -34,7 +37,6 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadYamlThemes() async {
 }
 
 Future<YamlMap?> readAssetYamlTheme(String themefile) async {
-  print("loading theme: $themefile...");
   final contents = await rootBundle.loadString(themefile);
   return loadYaml(contents);
 }
@@ -90,6 +92,14 @@ class YmlTheme extends OpaqueThemeType {
     return Color(0xFF000000 + val as int);
   }
 
+  String? getImage(String name) {
+    var val = yml["themes"][mode]["theme"]?[name];
+    if (val != null) {
+      return path.join("assets", "themes", yml["themes"]["name"],  val);
+    }
+    return null;
+  }
+
   get backgroundMainColor => getColor("backgroundMainColor") ?? fallbackTheme.backgroundMainColor;
   get backgroundPaneColor => getColor("backgroundPaneColor") ?? fallbackTheme.backgroundPaneColor;
   get topbarColor => getColor("topbarColor") ?? fallbackTheme.topbarColor;
@@ -123,4 +133,8 @@ class YmlTheme extends OpaqueThemeType {
   get messageFromMeTextColor => getColor("messageFromMeTextColor") ?? fallbackTheme.messageFromMeTextColor;
   get messageFromOtherBackgroundColor => getColor("messageFromOtherBackgroundColor") ?? fallbackTheme.messageFromOtherBackgroundColor;
   get messageFromOtherTextColor => getColor("messageFromOtherTextColor") ?? fallbackTheme.messageFromOtherTextColor;
+
+  // Images
+
+  get chatImage => getImage("chatImage") ?? fallbackTheme.chatImage;
 }

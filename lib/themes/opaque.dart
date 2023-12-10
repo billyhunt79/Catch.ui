@@ -118,6 +118,10 @@ abstract class OpaqueThemeType {
   get messageFromOtherBackgroundColor => red;
   get messageFromOtherTextColor => red;
 
+  // Images
+
+  get chatImage => null;
+
   // Sizes
   double contactOnionTextSize() {
     return 18;

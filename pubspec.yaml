@@ -107,6 +107,16 @@ flutter:
     - assets/profiles/
     - assets/servers/
     - assets/themes/
+    - assets/themes/cwtch/
+    - assets/themes/ghost/
+    - assets/themes/juniper/
+    - assets/themes/mermaid/
+    - assets/themes/midnight/
+    - assets/themes/neon1/
+    - assets/themes/neon2/
+    - assets/themes/pumpkin/
+    - assets/themes/vampire/
+    - assets/themes/witch/
 
   fonts:
     - family:  Cwtch

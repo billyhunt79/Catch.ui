@@ -4,6 +4,7 @@ import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/message.dart';
 import 'package:cwtch/models/messagecache.dart';
 import 'package:cwtch/models/profile.dart';
+import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/widgets/messageloadingbubble.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -115,7 +116,12 @@ class _MessageListState extends State<MessageList> {
                       // Only show broken heart is the contact is offline...
                       decoration: BoxDecoration(
                           image: Provider.of<ContactInfoState>(outerContext).isOnline()
-                              ? null
+                                ? (Provider.of<Settings>(context).theme.chatImage != null) ?
+                                  DecorationImage(
+                                      repeat: ImageRepeat.repeat,
+                                      image: AssetImage(Provider.of<Settings>(context).theme.chatImage),
+                                      colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.hilightElementColor.withOpacity(0.15), BlendMode.srcIn))
+                                  : null
                               : DecorationImage(
                                   fit: BoxFit.scaleDown,
                                   alignment: Alignment.center,
