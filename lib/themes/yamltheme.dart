@@ -139,6 +139,7 @@ class YmlTheme extends OpaqueThemeType {
 
   get chatImage => getImage("chatImage") ?? fallbackTheme.chatImage;
 
+
   ImageProvider loadImage(String key) {
     File f = File(key);
     if (f.existsSync()) {
@@ -147,5 +148,4 @@ class YmlTheme extends OpaqueThemeType {
       return AssetImage(key);
     }
   }
-
 }
