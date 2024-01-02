@@ -116,8 +116,8 @@ class _MessageListState extends State<MessageList> {
                       // Only show broken heart is the contact is offline...
                       decoration: BoxDecoration(
                           image: Provider.of<ContactInfoState>(outerContext).isOnline()
-                                ? (Provider.of<Settings>(context).theme.chatImage != null) ?
-                                  DecorationImage(
+                              ? (Provider.of<Settings>(context).theme.chatImage != null)
+                                  ? DecorationImage(
                                       repeat: ImageRepeat.repeat,
                                       image: AssetImage(Provider.of<Settings>(context).theme.chatImage),
                                       colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.hilightElementColor.withOpacity(0.15), BlendMode.srcIn))

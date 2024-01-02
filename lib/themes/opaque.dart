@@ -24,7 +24,7 @@ LoadAssetThemes() async {
   themes = await loadYamlThemes();
 }
 
-OpaqueThemeType getTheme(String themeId, String mode)  {
+OpaqueThemeType getTheme(String themeId, String mode) {
   if (themeId == "") {
     themeId = cwtch_theme;
   }
