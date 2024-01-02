@@ -231,7 +231,6 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   int get totalMessages => this._totalMessages;
-  int get totalMessages => this._totalMessages;
 
   set totalMessages(int newVal) {
     this._totalMessages = newVal;
