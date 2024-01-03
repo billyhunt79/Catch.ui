@@ -75,6 +75,7 @@ class _MessageListState extends State<MessageList> {
                           .AttemptReconnection(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).onion);
                     }
                     Provider.of<ContactInfoState>(context, listen: false).lastRetryTime = DateTime.now();
+                    Provider.of<ContactInfoState>(context, listen: false).contactEvents.add(ContactEvent("Actively Retried Connection"));
                     setState(() {
                       // force update of this view...otherwise the button won't be removed fast enough...
                     });

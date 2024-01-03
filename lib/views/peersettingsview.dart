@@ -84,6 +84,13 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
           }
         }
 
+        List<Widget> evWidgets = Provider.of<ContactInfoState>(context, listen: false).contactEvents.map((ev) {
+          return ListTile(
+            title: Text(ev.summary, style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)),
+            subtitle: Text(ev.timestamp.toLocal().toIso8601String(), style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)),
+          );
+        }).toList();
+
         return Scrollbar(
             trackVisibility: true,
             controller: peerSettingsScrollController,
@@ -319,8 +326,11 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                       style: settings.scaleFonts(defaultTextButtonStyle.copyWith(decoration: TextDecoration.underline)),
                                     ),
                                   ))
-                            ])
-                          ])
+                            ]),
+                          ]),
+                          Column(
+                            children: evWidgets,
+                          )
                         ])))));
       });
     });

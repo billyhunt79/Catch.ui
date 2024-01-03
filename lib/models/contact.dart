@@ -75,6 +75,8 @@ class ContactInfoState extends ChangeNotifier {
   DateTime _lastRetryTime = DateTime.now();
   DateTime loaded = DateTime.now();
 
+  List<ContactEvent> contactEvents = List.empty(growable: true);
+
   ContactInfoState(
     this.profileOnion,
     this.identifier,
@@ -198,6 +200,7 @@ class ContactInfoState extends ChangeNotifier {
 
   set status(String newVal) {
     this._status = newVal;
+    this.contactEvents.add(ContactEvent("Update Peer Status Received: $newVal"));
     notifyListeners();
   }
 
@@ -484,5 +487,13 @@ class ContactInfoState extends ChangeNotifier {
       default:
         throw UnimplementedError("not a valid status");
     }
+  }
+}
+
+class ContactEvent {
+  String summary;
+  late DateTime timestamp;
+  ContactEvent(this.summary) {
+    this.timestamp = DateTime.now();
   }
 }
