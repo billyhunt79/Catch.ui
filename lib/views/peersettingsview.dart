@@ -329,7 +329,6 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                   ))
                             ]),
                           ]),
-
                           Visibility(
                               visible: EnvironmentConfig.BUILD_VER == dev_version,
                               maintainSize: false,
