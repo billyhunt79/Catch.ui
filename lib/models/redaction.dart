@@ -39,5 +39,5 @@ String prettyDateString(BuildContext context, DateTime date) {
     // }
     return AppLocalizations.of(context)!.now;
   }
-  return DateFormat.yMd(Platform.localeName).add_jm().format(date);
+  return DateFormat.yMd(Platform.localeName).add_jm().format(date.toLocal());
 }

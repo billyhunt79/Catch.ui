@@ -125,6 +125,7 @@ class _MessageViewState extends State<MessageView> {
             }
             // reset the disconnect button to allow for immediate connection...
             Provider.of<ContactInfoState>(context, listen: false).lastRetryTime = DateTime.now().subtract(Duration(minutes: 2));
+            Provider.of<ContactInfoState>(context, listen: false).contactEvents.add(ContactEvent("Disconnect from Peer"));
           }));
     }
 

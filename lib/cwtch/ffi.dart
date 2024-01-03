@@ -268,6 +268,8 @@ class CwtchFfi implements Cwtch {
   // Called on object being disposed to (presumably on app close) to close the isolate that's listening to libcwtch-go events
   @override
   void dispose() {
+    EnvironmentConfig.debugLog("tearing down cwtch FFI isolate");
+    library.close();
     cwtchIsolate.kill(priority: Isolate.immediate);
   }
 
@@ -1120,5 +1122,12 @@ class CwtchFfi implements Cwtch {
     final utf8profile = profile.toNativeUtf8();
     PublishServerUpdate(utf8profile, utf8profile.length);
     malloc.free(utf8profile);
+  }
+
+  @override
+  bool IsLoaded() {
+    bool check = library.providesSymbol("c_UpdateSettings");
+    EnvironmentConfig.debugLog("Checking that the FFI Interface is Correctly Loaded... $check");
+    return check;
   }
 }

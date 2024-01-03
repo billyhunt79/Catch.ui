@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:cwtch/config.dart';
 import 'package:cwtch/models/remoteserver.dart';
@@ -248,8 +249,22 @@ class ProfileInfoState extends ChangeNotifier {
         if (profileContact != null) {
           profileContact.status = contact["status"];
 
-          var newCount = contact["numMessages"];
+          var newCount = contact["numMessages"] as int;
           if (newCount != profileContact.totalMessages) {
+            if (newCount < profileContact.totalMessages) {
+              // on Android, when sharing a file the UI may be briefly unloaded for the
+              // OS to display the file management/selection screen. Afterwards a
+              // call to ReconnectCwtchForeground will be made which will refresh all values (including count of numMessages)
+              // **at the same time** the foreground will increment .totalMessages and send a new message to the backend.
+              // This will result in a negative number of messages being calculated here, and an incorrect totalMessage count.
+              // This bug is exacerbated in debug mode, and when multiple files are sent in succession. Both cases result in multiple ReconnectCwtchForeground
+              // events that have the potential to conflict with currentMessageCounts.
+              // Note that *if* a new message came in at the same time, we would be unable to distinguish this case - as such this is specific instance of a more general problem
+              // TODO: A true-fix to this bug is to implement a syncing step in the foreground where totalMessages and inFlightMessages can be distinguished
+              // This requires a change to the backend to confirm submission of an inFlightMessage, which will be implemented in #664
+              EnvironmentConfig.debugLog("Conflicting message counts: $newCount ${profileContact.totalMessages}");
+              newCount = max(newCount, profileContact.totalMessages);
+            }
             profileContact.messageCache.addFrontIndexGap(newCount - profileContact.totalMessages);
           }
           profileContact.totalMessages = newCount;

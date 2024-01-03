@@ -30,22 +30,27 @@ class LocalIndexMessage {
     this.messageId = messageId;
     this.cacheOnly = cacheOnly;
     this.isLoading = isLoading;
-    if (isLoading) {
-      loader = Completer<void>();
-      loaded = loader.future;
+    loader = Completer<void>();
+    loaded = loader.future;
+    if (!isLoading) {
+      loader.complete(); // complete this
     }
   }
 
   void finishLoad(int messageId) {
     this.messageId = messageId;
-    isLoading = false;
-    loader.complete(true);
+    if (!loader.isCompleted) {
+      isLoading = false;
+      loader.complete(true);
+    }
   }
 
   void failLoad() {
     this.messageId = null;
-    isLoading = false;
-    loader.complete(true);
+    if (!loader.isCompleted) {
+      isLoading = false;
+      loader.complete(true);
+    }
   }
 
   Future<void> waitForLoad() {
@@ -95,7 +100,7 @@ class MessageCache extends ChangeNotifier {
     this._storageMessageCount = newval;
   }
 
-  // On android reconnect, if backend supplied message count > UI message count, add the differnce to the front of the index
+  // On android reconnect, if backend supplied message count > UI message count, add the difference to the front of the index
   void addFrontIndexGap(int count) {
     this._indexUnsynced = count;
   }

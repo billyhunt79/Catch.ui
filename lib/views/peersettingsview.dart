@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:ui';
+import 'package:cwtch/config.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
@@ -83,6 +84,13 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
             );
           }
         }
+
+        List<Widget> evWidgets = Provider.of<ContactInfoState>(context, listen: false).contactEvents.map((ev) {
+          return ListTile(
+            title: Text(ev.summary, style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)),
+            subtitle: Text(ev.timestamp.toLocal().toIso8601String(), style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)),
+          );
+        }).toList();
 
         return Scrollbar(
             trackVisibility: true,
@@ -319,8 +327,14 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                       style: settings.scaleFonts(defaultTextButtonStyle.copyWith(decoration: TextDecoration.underline)),
                                     ),
                                   ))
-                            ])
-                          ])
+                            ]),
+                          ]),
+                          Visibility(
+                              visible: EnvironmentConfig.BUILD_VER == dev_version,
+                              maintainSize: false,
+                              child: Column(
+                                children: evWidgets,
+                              ))
                         ])))));
       });
     });
