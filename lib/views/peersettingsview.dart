@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:ui';
+import 'package:cwtch/config.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
@@ -328,9 +329,12 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                   ))
                             ]),
                           ]),
-                          Column(
-                            children: evWidgets,
-                          )
+                          Visibility(
+                              visible: EnvironmentConfig.BUILD_VER == dev_version,
+                              maintainSize: false,
+                              child: Column(
+                                children: evWidgets,
+                              ))
                         ])))));
       });
     });
