@@ -82,20 +82,25 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
           appBar: AppBar(
               title: Text(AppLocalizations.of(context)!.cwtchSettingsTitle),
               bottom: TabBar(
+                isScrollable: true,
                 tabs: [
                   Tab(
+                      key: Key("OpenSettingsAppearance"),
                       icon: Icon(Icons.palette),
                       text: AppLocalizations.of(context)!
                           .settingsGroupAppearance),
                   Tab(
+                      key: Key("OpenSettingsBehaviour"),
                       icon: Icon(Icons.settings),
                       text:
                           AppLocalizations.of(context)!.settingGroupBehaviour),
                   Tab(
+                      key: Key("OpenSettingsExperiments"),
                       icon: Icon(CwtchIcons.enable_experiments),
                       text: AppLocalizations.of(context)!
                           .settingsGroupExperiments),
-                  Tab(icon: Icon(Icons.info), text: "About"),
+                  Tab(icon: Icon(Icons.info), text: AppLocalizations.of(context)!
+                      .settingsGroupAbout),
                 ],
               )),
           body: _buildSettingsList(),
@@ -110,7 +115,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
         return TabBarView(children: [
           // ***** Appearance
           Scrollbar(
-              key: Key("SettingsView"),
+              key: Key("AppearanceSettingsView"),
               trackVisibility: true,
               controller: settingsListScrollController,
               child: SingleChildScrollView(
@@ -355,7 +360,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
 
           // **** Behaviour
           Scrollbar(
-              key: Key("SettingsView"),
+              key: Key("BehaviourSettingsView"),
               trackVisibility: true,
               controller: settingsListScrollController,
               child: SingleChildScrollView(
@@ -500,7 +505,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
 
           // ****** Experiments
           Scrollbar(
-              key: Key("SettingsView"),
+              key: Key("ExperimentsSettingsView"),
               trackVisibility: true,
               controller: settingsListScrollController,
               child: SingleChildScrollView(
@@ -825,7 +830,7 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
 
           // **** About
           Scrollbar(
-              key: Key("SettingsView"),
+              key: Key("AboutSettingsView"),
               trackVisibility: true,
               controller: settingsListScrollController,
               child: SingleChildScrollView(
