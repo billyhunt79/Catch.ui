@@ -96,7 +96,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
                   Provider.of<ContactInfoState>(context, listen: false).notifyMessageDraftUpdate();
                   setState(() {});
                 },
-                icon: Icon(Icons.reply, color: Provider.of<Settings>(context).theme.dropShadowColor)));
+                icon: Icon(Icons.reply, color: Provider.of<Settings>(context).theme.chatReactionIconColor)));
 
     var settings = Provider.of<Settings>(context);
     var pis = Provider.of<ProfileInfoState>(context);
@@ -119,7 +119,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
                 onPressed: () {
                   modalShowReplies(context, AppLocalizations.of(context)!.headingReplies, AppLocalizations.of(context)!.messageNoReplies, settings, pis, cis, borderColor, cache, messageID);
                 },
-                icon: Icon(CwtchIcons.view_replies, color: Provider.of<Settings>(context).theme.dropShadowColor)));
+                icon: Icon(CwtchIcons.view_replies, color: Provider.of<Settings>(context).theme.chatReactionIconColor)));
 
     var profile = Provider.of<ProfileInfoState>(context, listen: false);
     var conversation = Provider.of<ContactInfoState>(context, listen: false);
@@ -143,7 +143,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
                   Provider.of<FlwtchState>(context, listen: false).cwtch.TranslateMessage(profile.onion, conversation.identifier, message.messageID, "French");
                   modalShowTranslation(context, profile, settings);
                 },
-                icon: Icon(Icons.translate, color: Provider.of<Settings>(context).theme.dropShadowColor)));
+                icon: Icon(Icons.translate, color: Provider.of<Settings>(context).theme.chatReactionIconColor)));
 
     Widget wdgSpacer = Flexible(flex: 1, child: SizedBox(width: Platform.isAndroid ? 20 : 60, height: 10));
     var widgetRow = <Widget>[];

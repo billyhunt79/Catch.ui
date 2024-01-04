@@ -113,6 +113,7 @@ abstract class OpaqueThemeType {
   get dropShadowColor => red;
 
   get toolbarIconColor => red;
+  get chatReactionIconColor => red;
   get messageFromMeBackgroundColor => red;
   get messageFromMeTextColor => red;
   get messageFromOtherBackgroundColor => red;
@@ -121,6 +122,8 @@ abstract class OpaqueThemeType {
   // Images
 
   get chatImage => null;
+
+  ImageProvider loadImage(String key) { return AssetImage(""); }
 
   // Sizes
   double contactOnionTextSize() {
