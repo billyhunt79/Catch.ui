@@ -12,9 +12,16 @@ Feature: Settings pane opens and can save settings persistently
     Given I tap the 'OpenSettingsView' button
     And I wait until the text 'Use Light Themes' is present
     When I tap the widget that contains the text "Use Light Themes"
-    And I tap the widget that contains the text "Block Unknown Contacts"
     And I tap the widget that contains the text "Streamer/Presentation Mode"
-    And I tap the widget that contains the text "Enable Experiments"
+    And I expect the switch that contains the text "Streamer/Presentation Mode" to be checked
+    Then I expect the switch that contains the text "Use Light Themes" to be checked
+    When I tap the 'OpenSettingsBehaviour' button
+    And I wait until the text 'Notification Policy' is present
+    When I tap the widget that contains the text "Block Unknown Contacts"
+    And I expect the switch that contains the text "Block Unknown Contacts" to be checked
+    When I tap the 'OpenSettingsExperiments' button
+    And I wait until the text 'Enable Experiments' is present
+    When I tap the widget that contains the text "Enable Experiments"
     Then I wait until the text 'Enable Group Chat' is present
     And I tap the widget that contains the text "Enable Group Chat"
     And I tap the widget that contains the text "Hosting Servers"
@@ -24,9 +31,6 @@ Feature: Settings pane opens and can save settings persistently
     And I wait until the text 'Download Folder' is present
     And I fill the "DownloadFolderPicker" field with "/this/is/a/test"
     And I tap the widget that contains the text "Enable Clickable Links"
-    Then I expect the switch that contains the text "Use Light Themes" to be checked
-    And I expect the switch that contains the text "Block Unknown Contacts" to be checked
-    And I expect the switch that contains the text "Streamer/Presentation Mode" to be checked
     And I expect the switch that contains the text "Enable Experiments" to be checked
     And I expect the switch that contains the text "Enable Group Chat" to be checked
     # Not every version of Cwtch Supports Hosting Servers..
@@ -42,8 +46,14 @@ Feature: Settings pane opens and can save settings persistently
     Given I tap the 'OpenSettingsView' button
     And I wait until the text 'Use Light Themes' is present
     Then I expect the switch that contains the text "Use Light Themes" to be checked
-    And I expect the switch that contains the text "Block Unknown Contacts" to be checked
     And I expect the switch that contains the text "Streamer/Presentation Mode" to be checked
+    When I tap the 'OpenSettingsBehaviour' button
+    And I wait until the text 'Notification Policy' is present
+    And I expect the switch that contains the text "Block Unknown Contacts" to be checked
+    And I expect the switch that contains the text "Block Unknown Contacts" to be checked
+    When I tap the 'OpenSettingsExperiments' button
+    And I wait until the text 'Enable Experiments' is present
+    And I wait until the text 'Enable Experiments' is present
     And I expect the switch that contains the text "Enable Experiments" to be checked
     And I expect the switch that contains the text "Enable Group Chat" to be checked
     # And I expect the switch that contains the text "Hosting Servers" to be checked
