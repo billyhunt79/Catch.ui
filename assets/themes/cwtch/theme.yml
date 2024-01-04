@@ -54,6 +54,7 @@ themes:
       portraitProfileBadgeTextColor: whiteishPurple
       scrollbarDefaultColor: purple
       sendHintTextColor: mauvePurple
+      chatReactionIconColor: mauvePurple
       textfieldBackgroundColor: deepPurple
       textfieldBorderColor: deepPurple
       textfieldErrorColor: hotPink
@@ -94,6 +95,7 @@ themes:
       portraitProfileBadgeTextColor: whitePurple
       scrollbarDefaultColor: accent
       sendHintTextColor: purple
+      chatReactionIconColor: purple
       textfieldBackgroundColor: purple
       textfieldBorderColor: purple
       textfieldErrorColor: hotPink

@@ -74,6 +74,7 @@ class CwtchDark extends OpaqueThemeType {
   get portraitProfileBadgeTextColor => whiteishPurple;
   get scrollbarDefaultColor => purple;
   get sendHintTextColor => mauvePurple;
+  get chatReactionIconColor => mauvePurple;
   get textfieldBackgroundColor => deepPurple;
   get textfieldBorderColor => deepPurple;
   get textfieldErrorColor => hotPink;
@@ -118,6 +119,7 @@ class CwtchLight extends OpaqueThemeType {
   get portraitProfileBadgeTextColor => whitePurple;
   get scrollbarDefaultColor => accent;
   get sendHintTextColor => purple;
+  get chatReactionIconColor => purple;
   get textfieldBackgroundColor => purple;
   get textfieldBorderColor => purple;
   get textfieldErrorColor => hotPink;
