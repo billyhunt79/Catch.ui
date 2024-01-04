@@ -383,19 +383,6 @@ class ProfileInfoState extends ChangeNotifier {
       if (this._downloads[fileKey]!.interrupted) {
         return true;
       }
-
-      if (this._downloads[fileKey]!.requested != null) {
-        if (DateTime.now().difference(this._downloads[fileKey]!.requested!) > Duration(minutes: 1)) {
-          this._downloads[fileKey]!.requested = null;
-          this._downloads[fileKey]!.interrupted = true;
-          return true;
-        }
-        if (DateTime.now().difference(this._downloads[fileKey]!.lastUpdate) > Duration(minutes: 1)) {
-          this._downloads[fileKey]!.requested = null;
-          this._downloads[fileKey]!.interrupted = true;
-          return true;
-        }
-      }
     }
     return false;
   }

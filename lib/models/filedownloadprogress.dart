@@ -3,12 +3,22 @@ class FileDownloadProgress {
   int chunksTotal = 1;
   bool complete = false;
   bool gotManifest = false;
-  bool interrupted = false;
+  bool _interrupted = false;
+
+  // we keep track of both an explicit interrupt flag (for when a request fails or is explicitly cancelled)
+  set interrupted(isInterrupted) {
+    this._interrupted = isInterrupted;
+  }
+
+  // but we have a fuzzy get which depends on lastUpdate, if the file isn't complete, but the last update was more
+  // that 30 seconds ago, we consider this download as failed.
+  get interrupted => _interrupted || (DateTime.now().difference(lastUpdate).abs().inSeconds > 30 && !complete);
+
   String? downloadedTo;
   DateTime? timeStart;
   DateTime? timeEnd;
   DateTime? requested;
-  DateTime lastUpdate = DateTime.now();
+  DateTime lastUpdate = DateTime.fromMillisecondsSinceEpoch(0);
 
   FileDownloadProgress(this.chunksTotal, this.timeStart);
 
