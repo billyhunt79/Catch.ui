@@ -14,6 +14,8 @@ abstract class Cwtch {
   // ignore: non_constant_identifier_names
   Future<void> ReconnectCwtchForeground();
 
+  String getAssetsDir();
+
   // ignore: non_constant_identifier_names
   void CreateProfile(String nick, String pass, bool autostart);
 
