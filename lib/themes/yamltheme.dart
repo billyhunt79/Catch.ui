@@ -7,8 +7,11 @@ import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:yaml/yaml.dart';
 import 'package:path/path.dart' as path;
+
+import '../main.dart';
 
 Future<Map<String, Map<String, OpaqueThemeType>>> loadYamlThemes() async {
   final manifestJson = await rootBundle.loadString('AssetManifest.json');
@@ -139,13 +142,22 @@ class YmlTheme extends OpaqueThemeType {
 
   get chatImage => getImage("chatImage") ?? fallbackTheme.chatImage;
 
-
-  ImageProvider loadImage(String key) {
+  ImageProvider loadImage(String key, {BuildContext? context}) {
     File f = File(key);
     if (f.existsSync()) {
       return FileImage(f);
-    } else {
-      return AssetImage(key);
     }
+
+    if (context != null) {
+      File af = File(path.join(Provider
+          .of<FlwtchState>(context, listen: false)
+          .cwtch
+          .getAssetsDir(), key));
+      if (af.existsSync()) {
+        return FileImage(af);
+      }
+    }
+
+    return AssetImage(key);
   }
 }

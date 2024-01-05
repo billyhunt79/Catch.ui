@@ -134,6 +134,7 @@ class CwtchFfi implements Cwtch {
   late Isolate cwtchIsolate;
   ReceivePort _receivePort = ReceivePort();
   bool _isL10nInit = false;
+  String _assetsDir = path.join(Directory.current.path, "data", "flutter_assets");
 
   static String getLibraryPath() {
     if (Platform.isWindows) {
@@ -183,8 +184,10 @@ class CwtchFfi implements Cwtch {
         bundledTor = "lib/Tor/tor";
       } else if (await File(path.join(home, ".local/lib/cwtch/Tor/tor")).exists()) {
         bundledTor = path.join(home, ".local/lib/cwtch/Tor/tor");
+        _assetsDir = path.join(home, ".local", "share", "cwtch", "data", "flutter_assets");
       } else if (await File("/usr/lib/cwtch/Tor/tor").exists()) {
         bundledTor = "/usr/lib/cwtch/Tor/tor";
+        _assetsDir = path.join("usr", "share", "cwtch", "data", "flutter_assets");
       } else {
         bundledTor = "tor";
       }
@@ -193,14 +196,18 @@ class CwtchFfi implements Cwtch {
       String currentTor = path.join(Directory.current.absolute.path, "Tor\\Tor\\tor.exe");
       if (await File(currentTor).exists()) {
         bundledTor = currentTor;
+        _assetsDir = path.join(Directory.current.absolute.path, "data", "flutter_assets");
       } else {
         String exeDir = path.dirname(Platform.resolvedExecutable);
         bundledTor = path.join(exeDir, "Tor\\Tor\\tor.exe");
+        _assetsDir = path.join(exeDir, "data", "flutter_assets");
       }
     } else if (Platform.isMacOS) {
       cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, "Library/Application Support/Cwtch");
+      _assetsDir = "/Applications/Cwtch.app/Contents/Frameworks/App.framework/Versions/Current/Resources/flutter_assets/";
       if (await File("Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
         bundledTor = "Cwtch.app/Contents/MacOS/Tor/tor";
+        _assetsDir = "Cwtch.app/Contents/Frameworks/App.framework/Versions/Current/Resources/flutter_assets/";
       } else if (await File("/Applications/Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
         bundledTor = "/Applications/Cwtch.app/Contents/MacOS/Tor/tor";
       } else if (await File("/Volumes/Cwtch/Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
@@ -255,6 +262,10 @@ class CwtchFfi implements Cwtch {
       var env = jsonDecode(message);
       cwtchNotifier.handleMessage(env["EventType"], env["Data"]);
     });
+  }
+
+  String getAssetsDir() {
+    return _assetsDir;
   }
 
   // ignore: non_constant_identifier_names
