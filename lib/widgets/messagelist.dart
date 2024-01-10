@@ -121,7 +121,7 @@ class _MessageListState extends State<MessageList> {
                                   ? DecorationImage(
                                       repeat: ImageRepeat.repeat,
                                       image: Provider.of<Settings>(context, listen: false).theme.loadImage(Provider.of<Settings>(context, listen: false).theme.chatImage, context: context),
-                                      colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.hilightElementColor.withOpacity(0.15), BlendMode.srcIn))
+                                      colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.chatImageColor, BlendMode.srcIn))
                                   : null
                               : DecorationImage(
                                   fit: BoxFit.scaleDown,

@@ -140,6 +140,7 @@ class YmlTheme extends OpaqueThemeType {
 
   // Images
 
+  get chatImageColor => getColor("chatImageColor") ?? fallbackTheme.chatImageColor;
   get chatImage => getImage("chatImage") ?? fallbackTheme.chatImage;
 
   ImageProvider loadImage(String key, {BuildContext? context}) {

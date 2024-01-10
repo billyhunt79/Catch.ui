@@ -121,6 +121,7 @@ abstract class OpaqueThemeType {
 
   // Images
 
+  get chatImageColor => red;
   get chatImage => null;
 
   ImageProvider loadImage(String key, {BuildContext? context}) { return AssetImage(""); }

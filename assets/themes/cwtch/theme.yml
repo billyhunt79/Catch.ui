@@ -61,6 +61,7 @@ themes:
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      chatImageColor: purple
   light:
     colors:
       background: whitePurple
@@ -102,3 +103,4 @@ themes:
       textfieldHintColor: font
       toolbarIconColor: settings  # darkPurple
       topbarColor: header  # softPurple
+      chatImageColor: purple
