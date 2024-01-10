@@ -43,6 +43,7 @@ class Settings extends ChangeNotifier {
   Locale locale;
   late PackageInfo packageInfo;
   OpaqueThemeType theme;
+  bool _themeImages = false;
 
   // explicitly set experiments to false until told otherwise...
   bool experimentsEnabled = false;
@@ -92,6 +93,12 @@ class Settings extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get themeImages => _themeImages;
+  set themeImages(bool newVal) {
+    _themeImages = newVal;
+    notifyListeners();
+  }
+
   /// Get access to the current theme.
   OpaqueThemeType current() {
     return theme;
@@ -127,6 +134,7 @@ class Settings extends ChangeNotifier {
   handleUpdate(dynamic settings) {
     // Set Theme and notify listeners
     this.setTheme(settings["Theme"], settings["ThemeMode"] ?? mode_dark);
+    _themeImages = settings["ThemeImages"] ?? false;
 
     // Set Locale and notify listeners
     switchLocaleByCode(settings["Locale"]);
@@ -469,6 +477,7 @@ class Settings extends ChangeNotifier {
       "Locale": this.locale.toString(),
       "Theme": theme.theme,
       "ThemeMode": theme.mode,
+      "ThemeImages": _themeImages,
       "PreviousPid": -1,
       "BlockUnknownConnections": blockUnknownConnections,
       "NotificationPolicy": _notificationPolicy.toString(),

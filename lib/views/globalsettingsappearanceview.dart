@@ -144,6 +144,24 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                     .current()
                                     .mainTextColor),
                           ),
+                          SwitchListTile(
+                            title: Text(
+                                AppLocalizations.of(context)!.settingsThemeImages),
+                            subtitle: Text(AppLocalizations.of(context)!
+                                .settingsThemeImagesDescription),
+                            value: settings.themeImages,
+                            onChanged: (bool value) {
+                              settings.themeImages = value;// Save Settings...
+                              saveSettings(context);
+                            },
+                            activeTrackColor: settings.theme.defaultButtonColor,
+                            inactiveTrackColor:
+                            settings.theme.defaultButtonDisabledColor,
+                            secondary: Icon(Icons.image,
+                                color: settings
+                                    .current()
+                                    .mainTextColor),
+                          ),
                           ListTile(
                               title: Text(AppLocalizations.of(context)!
                                   .settingUIColumnPortrait),
