@@ -2,6 +2,7 @@ import 'dart:collection';
 import 'dart:convert';
 
 import 'package:cwtch/config.dart';
+import 'package:cwtch/models/acl.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'dart:async';
@@ -478,5 +479,13 @@ class CwtchGomobile implements Cwtch {
   @override
   bool IsLoaded() {
     return true;
+  }
+
+  @override
+  Future<AccessControlList> GetConversationAccessControlList(String profile, int conversation) async {
+    return await cwtchPlatform.invokeMethod("GetConversationAttribute", {"ProfileOnion": profile, "conversation": conversation}).then((dynamic json) {
+      AccessControlList acl = AccessControl.FromJson(json);
+      return acl;
+    });
   }
 }

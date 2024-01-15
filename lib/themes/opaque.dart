@@ -123,7 +123,9 @@ abstract class OpaqueThemeType {
 
   get chatImage => null;
 
-  ImageProvider loadImage(String key, {BuildContext? context}) { return AssetImage(""); }
+  ImageProvider loadImage(String key, {BuildContext? context}) {
+    return AssetImage("");
+  }
 
   // Sizes
   double contactOnionTextSize() {

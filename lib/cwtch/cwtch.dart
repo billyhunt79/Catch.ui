@@ -2,6 +2,8 @@
 // Details: https://docs.openprivacy.ca/cwtch-security-handbook/profile_encryption_and_storage.html
 import 'dart:collection';
 
+import '../models/acl.dart';
+
 const DefaultPassword = "be gay do crime";
 
 const LastMessageSeenTimeKey = "profile.lastMessageSeenTime";
@@ -158,6 +160,8 @@ abstract class Cwtch {
   void DeleteServerInfo(String profile, String handle);
   void PublishServerUpdate(String onion);
   Future<void> ConfigureConnections(String onion, bool listen, bool peers, bool servers);
+
+  Future<AccessControlList> GetConversationAccessControlList(String profile, int conversation);
 
   bool IsLoaded();
 }

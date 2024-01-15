@@ -149,10 +149,7 @@ class YmlTheme extends OpaqueThemeType {
     }
 
     if (context != null) {
-      File af = File(path.join(Provider
-          .of<FlwtchState>(context, listen: false)
-          .cwtch
-          .getAssetsDir(), key));
+      File af = File(path.join(Provider.of<FlwtchState>(context, listen: false).cwtch.getAssetsDir(), key));
       if (af.existsSync()) {
         return FileImage(af);
       }

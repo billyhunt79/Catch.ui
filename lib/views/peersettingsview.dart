@@ -92,6 +92,12 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
           );
         }).toList();
 
+        ProfileInfoState profileInfoState = Provider.of<ProfileInfoState>(context, listen: false);
+        ContactInfoState contact = Provider.of<ContactInfoState>(context, listen: false);
+        Provider.of<FlwtchState>(context, listen: false).cwtch.GetConversationAccessControlList(profileInfoState.onion, contact.identifier).then((value) {
+          EnvironmentConfig.debugLog("acl: ${jsonEncode(value)}");
+        });
+
         return Scrollbar(
             trackVisibility: true,
             controller: peerSettingsScrollController,

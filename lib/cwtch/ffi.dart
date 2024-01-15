@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:io' show Platform;
 import 'package:cwtch/cwtch/cwtchNotifier.dart';
+import 'package:cwtch/models/acl.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:ffi/ffi.dart';
@@ -1140,5 +1141,18 @@ class CwtchFfi implements Cwtch {
     bool check = library.providesSymbol("c_UpdateSettings");
     EnvironmentConfig.debugLog("Checking that the FFI Interface is Correctly Loaded... $check");
     return check;
+  }
+
+  @override
+  Future<AccessControlList> GetConversationAccessControlList(String profile, int conversation) {
+    var getConversationACLC = library.lookup<NativeFunction<get_json_blob_from_str_int_function>>("c_GetConversationAccessControlList");
+    // ignore: non_constant_identifier_names
+    final GetConversationACL = getConversationACLC.asFunction<GetJsonBlobFromStrIntFn>();
+    final utf8profile = profile.toNativeUtf8();
+    Pointer<Utf8> aclRaw = GetConversationACL(utf8profile, utf8profile.length, conversation);
+    AccessControlList acl = AccessControl.FromJson(aclRaw.toDartString());
+    _UnsafeFreePointerAnyUseOfThisFunctionMustBeDoubleApproved(aclRaw);
+    malloc.free(utf8profile);
+    return Future.value(acl);
   }
 }

@@ -15,301 +15,186 @@ class GlobalSettingsAppearanceView extends StatefulWidget {
 }
 
 class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceView> {
-
   ScrollController settingsListScrollController = ScrollController();
 
   Widget build(BuildContext context) {
     return Consumer<Settings>(builder: (ccontext, settings, child) {
-      return LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints viewportConstraints) {
-            return Scrollbar(
-                key: Key("AppearanceSettingsView"),
-                trackVisibility: true,
+      return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
+        return Scrollbar(
+            key: Key("AppearanceSettingsView"),
+            trackVisibility: true,
+            controller: settingsListScrollController,
+            child: SingleChildScrollView(
+                clipBehavior: Clip.antiAlias,
                 controller: settingsListScrollController,
-                child: SingleChildScrollView(
-                    clipBehavior: Clip.antiAlias,
-                    controller: settingsListScrollController,
-                    padding: EdgeInsets.symmetric(vertical: 0, horizontal: 20),
-                    child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: viewportConstraints.maxHeight,
-                        ),
-                        child: Column(children: [
-                          ListTile(
-                              title: Text(
-                                  AppLocalizations.of(context)!.settingLanguage),
-                              leading: Icon(CwtchIcons.change_language,
-                                  color: settings
-                                      .current()
-                                      .mainTextColor),
-                              trailing: Container(
-                                  width: MediaQuery
-                                      .of(context)
-                                      .size
-                                      .width / 4,
-                                  child: DropdownButton(
-                                      key: Key("languagelist"),
-                                      isExpanded: true,
-                                      value: Provider
-                                          .of<Settings>(context)
-                                          .locale
-                                          .toString(),
-                                      onChanged: (String? newValue) {
-                                        setState(() {
-                                          EnvironmentConfig.debugLog(
-                                              "setting language: $newValue");
-                                          settings.switchLocaleByCode(newValue!);
-                                          saveSettings(context);
-                                        });
-                                      },
-                                      items: AppLocalizations.supportedLocales
-                                          .map<DropdownMenuItem<String>>(
-                                              (Locale value) {
-                                            return DropdownMenuItem<String>(
-                                              value: value.toString(),
-                                              child: Text(
-                                                key: Key("dropdownLanguage" +
-                                                    value.languageCode),
-                                                getLanguageFull(
-                                                    context,
-                                                    value.languageCode,
-                                                    value.countryCode),
-                                                style: settings.scaleFonts(
-                                                    defaultDropDownMenuItemTextStyle),
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            );
-                                          }).toList()))),
-                          SwitchListTile(
-                            title:
-                            Text(AppLocalizations.of(context)!.settingTheme),
-                            value: settings
-                                .current()
-                                .mode == mode_light,
-                            onChanged: (bool value) {
-                              if (value) {
-                                settings.setTheme(
-                                    settings.theme.theme, mode_light);
-                              } else {
-                                settings.setTheme(
-                                    settings.theme.theme, mode_dark);
-                              }
+                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: viewportConstraints.maxHeight,
+                    ),
+                    child: Column(children: [
+                      ListTile(
+                          title: Text(AppLocalizations.of(context)!.settingLanguage),
+                          leading: Icon(CwtchIcons.change_language, color: settings.current().mainTextColor),
+                          trailing: Container(
+                              width: MediaQuery.of(context).size.width / 4,
+                              child: DropdownButton(
+                                  key: Key("languagelist"),
+                                  isExpanded: true,
+                                  value: Provider.of<Settings>(context).locale.toString(),
+                                  onChanged: (String? newValue) {
+                                    setState(() {
+                                      EnvironmentConfig.debugLog("setting language: $newValue");
+                                      settings.switchLocaleByCode(newValue!);
+                                      saveSettings(context);
+                                    });
+                                  },
+                                  items: AppLocalizations.supportedLocales.map<DropdownMenuItem<String>>((Locale value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value.toString(),
+                                      child: Text(
+                                        key: Key("dropdownLanguage" + value.languageCode),
+                                        getLanguageFull(context, value.languageCode, value.countryCode),
+                                        style: settings.scaleFonts(defaultDropDownMenuItemTextStyle),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    );
+                                  }).toList()))),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context)!.settingTheme),
+                        value: settings.current().mode == mode_light,
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.setTheme(settings.theme.theme, mode_light);
+                          } else {
+                            settings.setTheme(settings.theme.theme, mode_dark);
+                          }
 
 // Save Settings...
-                              saveSettings(context);
-                            },
-                            activeTrackColor: settings.theme.defaultButtonColor,
-                            inactiveTrackColor:
-                            settings.theme.defaultButtonDisabledColor,
-                            secondary: Icon(CwtchIcons.change_theme,
-                                color: settings
-                                    .current()
-                                    .mainTextColor),
+                          saveSettings(context);
+                        },
+                        activeTrackColor: settings.theme.defaultButtonColor,
+                        inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                        secondary: Icon(CwtchIcons.change_theme, color: settings.current().mainTextColor),
+                      ),
+                      ListTile(
+                        title: Text(AppLocalizations.of(context)!.themeColorLabel),
+                        trailing: Container(
+                            width: MediaQuery.of(context).size.width / 4,
+                            child: DropdownButton<String>(
+                                key: Key("DropdownTheme"),
+                                isExpanded: true,
+                                value: Provider.of<Settings>(context).theme.theme,
+                                onChanged: (String? newValue) {
+                                  setState(() {
+                                    settings.setTheme(newValue!, settings.theme.mode);
+                                    saveSettings(context);
+                                  });
+                                },
+                                items: themes.keys.map<DropdownMenuItem<String>>((String themeId) {
+                                  return DropdownMenuItem<String>(
+                                    value: themeId,
+                                    child: Text(getThemeName(context, themeId), style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)), //"ddi_$themeId", key: Key("ddi_$themeId")),
+                                  );
+                                }).toList())),
+                        leading: Icon(Icons.palette, color: settings.current().mainTextColor),
+                      ),
+                      ListTile(
+                          title: Text(AppLocalizations.of(context)!.settingUIColumnPortrait),
+                          leading: Icon(Icons.table_chart, color: settings.current().mainTextColor),
+                          trailing: Container(
+                              width: MediaQuery.of(context).size.width / 4,
+                              child: DropdownButton(
+                                  isExpanded: true,
+                                  value: settings.uiColumnModePortrait.toString(),
+                                  onChanged: (String? newValue) {
+                                    settings.uiColumnModePortrait = Settings.uiColumnModeFromString(newValue!);
+                                    saveSettings(context);
+                                  },
+                                  items: Settings.uiColumnModeOptions(false).map<DropdownMenuItem<String>>((DualpaneMode value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value.toString(),
+                                      child: Text(Settings.uiColumnModeToString(value, context), style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
+                                    );
+                                  }).toList()))),
+                      ListTile(
+                          title: Text(
+                            AppLocalizations.of(context)!.settingUIColumnLandscape,
+                            textWidthBasis: TextWidthBasis.longestLine,
+                            softWrap: true,
                           ),
-                          ListTile(
-                            title: Text(
-                                AppLocalizations.of(context)!.themeColorLabel),
-                            trailing: Container(
-                                width: MediaQuery
-                                    .of(context)
-                                    .size
-                                    .width / 4,
-                                child: DropdownButton<String>(
-                                    key: Key("DropdownTheme"),
-                                    isExpanded: true,
-                                    value: Provider
-                                        .of<Settings>(context)
-                                        .theme
-                                        .theme,
-                                    onChanged: (String? newValue) {
-                                      setState(() {
-                                        settings.setTheme(
-                                            newValue!, settings.theme.mode);
-                                        saveSettings(context);
-                                      });
-                                    },
-                                    items: themes.keys
-                                        .map<DropdownMenuItem<String>>(
-                                            (String themeId) {
-                                          return DropdownMenuItem<String>(
-                                            value: themeId,
-                                            child: Text(
-                                                getThemeName(context, themeId),
-                                                style: settings.scaleFonts(
-                                                    defaultDropDownMenuItemTextStyle)), //"ddi_$themeId", key: Key("ddi_$themeId")),
-                                          );
-                                        }).toList())),
-                            leading: Icon(Icons.palette,
-                                color: settings
-                                    .current()
-                                    .mainTextColor),
-                          ),
-                          ListTile(
-                              title: Text(AppLocalizations.of(context)!
-                                  .settingUIColumnPortrait),
-                              leading: Icon(Icons.table_chart,
-                                  color: settings
-                                      .current()
-                                      .mainTextColor),
-                              trailing: Container(
-                                  width: MediaQuery
-                                      .of(context)
-                                      .size
-                                      .width / 4,
+                          leading: Icon(Icons.stay_primary_landscape, color: settings.current().mainTextColor),
+                          trailing: Container(
+                              width: MediaQuery.of(context).size.width / 4,
+                              child: Container(
+                                  width: MediaQuery.of(context).size.width / 4,
                                   child: DropdownButton(
                                       isExpanded: true,
-                                      value: settings.uiColumnModePortrait
-                                          .toString(),
+                                      value: settings.uiColumnModeLandscape.toString(),
                                       onChanged: (String? newValue) {
-                                        settings.uiColumnModePortrait =
-                                            Settings.uiColumnModeFromString(
-                                                newValue!);
+                                        settings.uiColumnModeLandscape = Settings.uiColumnModeFromString(newValue!);
                                         saveSettings(context);
                                       },
-                                      items: Settings.uiColumnModeOptions(false)
-                                          .map<DropdownMenuItem<String>>(
-                                              (DualpaneMode value) {
-                                            return DropdownMenuItem<String>(
-                                              value: value.toString(),
-                                              child: Text(
-                                                  Settings.uiColumnModeToString(
-                                                      value, context),
-                                                  style: settings.scaleFonts(
-                                                      defaultDropDownMenuItemTextStyle)),
-                                            );
-                                          }).toList()))),
-                          ListTile(
-                              title: Text(
-                                AppLocalizations.of(context)!
-                                    .settingUIColumnLandscape,
-                                textWidthBasis: TextWidthBasis.longestLine,
-                                softWrap: true,
-                              ),
-                              leading: Icon(Icons.stay_primary_landscape,
-                                  color: settings
-                                      .current()
-                                      .mainTextColor),
-                              trailing: Container(
-                                  width: MediaQuery
-                                      .of(context)
-                                      .size
-                                      .width / 4,
-                                  child: Container(
-                                      width:
-                                      MediaQuery
-                                          .of(context)
-                                          .size
-                                          .width / 4,
-                                      child: DropdownButton(
-                                          isExpanded: true,
-                                          value: settings.uiColumnModeLandscape
-                                              .toString(),
-                                          onChanged: (String? newValue) {
-                                            settings.uiColumnModeLandscape =
-                                                Settings.uiColumnModeFromString(
-                                                    newValue!);
-                                            saveSettings(context);
-                                          },
-                                          items:
-                                          Settings.uiColumnModeOptions(true)
-                                              .map<DropdownMenuItem<String>>(
-                                                  (DualpaneMode value) {
-                                                return DropdownMenuItem<String>(
-                                                  value: value.toString(),
-                                                  child: Text(
-                                                      Settings.uiColumnModeToString(
-                                                          value, context),
-                                                      overflow: TextOverflow.ellipsis,
-                                                      style: settings.scaleFonts(
-                                                          defaultDropDownMenuItemTextStyle)),
-                                                );
-                                              }).toList())))),
-                          ListTile(
-                            title: Text(
-                                AppLocalizations.of(context)!.defaultScalingText),
-                            subtitle: Text(AppLocalizations.of(context)!
-                                .fontScalingDescription),
-                            trailing: Container(
-                                width: MediaQuery
-                                    .of(context)
-                                    .size
-                                    .width / 4,
-                                child: Slider(
-                                    onChanged: (double value) {
-                                      settings.fontScaling = value;
+                                      items: Settings.uiColumnModeOptions(true).map<DropdownMenuItem<String>>((DualpaneMode value) {
+                                        return DropdownMenuItem<String>(
+                                          value: value.toString(),
+                                          child: Text(Settings.uiColumnModeToString(value, context), overflow: TextOverflow.ellipsis, style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
+                                        );
+                                      }).toList())))),
+                      ListTile(
+                        title: Text(AppLocalizations.of(context)!.defaultScalingText),
+                        subtitle: Text(AppLocalizations.of(context)!.fontScalingDescription),
+                        trailing: Container(
+                            width: MediaQuery.of(context).size.width / 4,
+                            child: Slider(
+                                onChanged: (double value) {
+                                  settings.fontScaling = value;
 // Save Settings...
-                                      saveSettings(context);
-                                      EnvironmentConfig.debugLog(
-                                          "Font Scaling: $value");
-                                    },
-                                    min: 0.5,
-                                    divisions: 12,
-                                    max: 2.0,
-                                    label: '${settings.fontScaling * 100}%',
-                                    activeColor:
-                                    settings
-                                        .current()
-                                        .defaultButtonColor,
-                                    thumbColor: settings
-                                        .current()
-                                        .mainTextColor,
-                                    overlayColor: MaterialStateProperty.all(
-                                        settings
-                                            .current()
-                                            .mainTextColor),
-                                    inactiveColor:
-                                    settings.theme.defaultButtonDisabledColor,
-                                    value: settings.fontScaling)),
-                            leading: Icon(Icons.format_size,
-                                color: settings
-                                    .current()
-                                    .mainTextColor),
-                          ),
-                          SwitchListTile(
-                            title: Text(
-                                AppLocalizations.of(context)!.streamerModeLabel),
-                            subtitle: Text(AppLocalizations.of(context)!
-                                .descriptionStreamerMode),
-                            value: settings.streamerMode,
-                            onChanged: (bool value) {
-                              settings.setStreamerMode(value);
+                                  saveSettings(context);
+                                  EnvironmentConfig.debugLog("Font Scaling: $value");
+                                },
+                                min: 0.5,
+                                divisions: 12,
+                                max: 2.0,
+                                label: '${settings.fontScaling * 100}%',
+                                activeColor: settings.current().defaultButtonColor,
+                                thumbColor: settings.current().mainTextColor,
+                                overlayColor: MaterialStateProperty.all(settings.current().mainTextColor),
+                                inactiveColor: settings.theme.defaultButtonDisabledColor,
+                                value: settings.fontScaling)),
+                        leading: Icon(Icons.format_size, color: settings.current().mainTextColor),
+                      ),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context)!.streamerModeLabel),
+                        subtitle: Text(AppLocalizations.of(context)!.descriptionStreamerMode),
+                        value: settings.streamerMode,
+                        onChanged: (bool value) {
+                          settings.setStreamerMode(value);
 // Save Settings...
-                              saveSettings(context);
-                            },
-                            activeTrackColor: settings.theme.defaultButtonColor,
-                            inactiveTrackColor:
-                            settings.theme.defaultButtonDisabledColor,
-                            secondary: Icon(CwtchIcons.streamer_bunnymask,
-                                color: settings
-                                    .current()
-                                    .mainTextColor),
-                          ),
-                          SwitchListTile(
-                            title: Text(AppLocalizations.of(context)!
-                                .formattingExperiment),
-                            subtitle: Text(AppLocalizations.of(context)!
-                                .messageFormattingDescription),
-                            value: settings
-                                .isExperimentEnabled(FormattingExperiment),
-                            onChanged: (bool value) {
-                              if (value) {
-                                settings.enableExperiment(FormattingExperiment);
-                              } else {
-                                settings.disableExperiment(FormattingExperiment);
-                              }
-                              saveSettings(context);
-                            },
-                            activeTrackColor:
-                            settings.theme.defaultButtonActiveColor,
-                            inactiveTrackColor:
-                            settings.theme.defaultButtonDisabledColor,
-                            secondary: Icon(Icons.text_fields,
-                                color: settings
-                                    .current()
-                                    .mainTextColor),
-                          ),
-                        ]))));
-          });
+                          saveSettings(context);
+                        },
+                        activeTrackColor: settings.theme.defaultButtonColor,
+                        inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                        secondary: Icon(CwtchIcons.streamer_bunnymask, color: settings.current().mainTextColor),
+                      ),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context)!.formattingExperiment),
+                        subtitle: Text(AppLocalizations.of(context)!.messageFormattingDescription),
+                        value: settings.isExperimentEnabled(FormattingExperiment),
+                        onChanged: (bool value) {
+                          if (value) {
+                            settings.enableExperiment(FormattingExperiment);
+                          } else {
+                            settings.disableExperiment(FormattingExperiment);
+                          }
+                          saveSettings(context);
+                        },
+                        activeTrackColor: settings.theme.defaultButtonActiveColor,
+                        inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                        secondary: Icon(Icons.text_fields, color: settings.current().mainTextColor),
+                      ),
+                    ]))));
+      });
     });
   }
 
