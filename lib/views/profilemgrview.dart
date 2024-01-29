@@ -360,7 +360,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                     Tooltip(
                         message: AppLocalizations.of(context)!.tooltipUnlockProfiles,
                         child: TextButton.icon(
-                          icon: Icon(CwtchIcons.lock_open_24px, color: Provider.of<Settings>(context).current().mainTextColor),
+                          icon: Icon(CwtchIcons.lock_open_24px, color: Provider.of<Settings>(context).current().defaultButtonTextColor),
                           style: TextButton.styleFrom(
                             minimumSize: Size(MediaQuery.of(context).size.width * 0.79, 80),
                             maximumSize: Size(MediaQuery.of(context).size.width * 0.8, 80),
@@ -369,7 +369,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                           label: Text(
                             AppLocalizations.of(context)!.unlock,
                             semanticsLabel: AppLocalizations.of(context)!.unlock,
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            style: TextStyle(fontWeight: FontWeight.bold, color: Provider.of<Settings>(context).current().defaultButtonTextColor),
                           ),
                           onPressed: () {
                             _modalUnlockProfiles();
