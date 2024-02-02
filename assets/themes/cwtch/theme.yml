@@ -61,6 +61,8 @@ themes:
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      snackbarBackgroundColor: accent
+      snackbarTextColor: whiteishPurple
       chatImageColor: purple
   light:
     colors:

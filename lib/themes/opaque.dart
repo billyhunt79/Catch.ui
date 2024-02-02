@@ -7,6 +7,9 @@ import 'package:cwtch/themes/yamltheme.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/settings.dart';
 import 'package:flutter/services.dart';
+import 'package:path/path.dart' as path;
+
+const custom_themes_subdir = "themes";
 
 const mode_light = "light";
 const mode_dark = "dark";
@@ -20,8 +23,10 @@ final TextStyle defaultDropDownMenuItemTextStyle = TextStyle(fontFamily: "Inter"
 
 Map<String, Map<String, OpaqueThemeType>> themes = Map();
 
-LoadAssetThemes() async {
-  themes = await loadYamlThemes();
+LoadThemes(String cwtchDir) async {
+  themes = await loadBuiltinThemes();
+  final customThemes = await loadCustomThemes(path.join(cwtchDir, custom_themes_subdir));
+  themes.addAll(customThemes);
 }
 
 OpaqueThemeType getTheme(String themeId, String mode) {
@@ -118,6 +123,9 @@ abstract class OpaqueThemeType {
   get messageFromMeTextColor => red;
   get messageFromOtherBackgroundColor => red;
   get messageFromOtherTextColor => red;
+
+  get snackbarBackgroundColor => red;
+  get snackbarTextColor => red;
 
   // Images
 
@@ -241,5 +249,15 @@ ThemeData mkThemeData(Settings opaque) {
         splashColor: opaque.current().defaultButtonActiveColor),
     textSelectionTheme: TextSelectionThemeData(
         cursorColor: opaque.current().defaultButtonActiveColor, selectionColor: opaque.current().defaultButtonActiveColor, selectionHandleColor: opaque.current().defaultButtonActiveColor),
+    popupMenuTheme: PopupMenuThemeData(
+      color: opaque
+          .current()
+          .backgroundPaneColor
+          .withOpacity(0.9),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: opaque.current().snackbarBackgroundColor,
+      contentTextStyle: TextStyle(color: opaque.current().snackbarTextColor),
+    )
   );
 }

@@ -1,12 +1,20 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:path/path.dart' as path;
 
 import '../config.dart';
+import '../controllers/filesharing.dart';
 import '../cwtch_icons_icons.dart';
+import '../main.dart';
+import '../models/appstate.dart';
 import '../settings.dart';
 import '../themes/cwtch.dart';
 import '../themes/opaque.dart';
+import '../themes/yamltheme.dart';
+import '../widgets/folderpicker.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsAppearanceView extends StatefulWidget {
@@ -15,7 +23,6 @@ class GlobalSettingsAppearanceView extends StatefulWidget {
 }
 
 class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceView> {
-
   ScrollController settingsListScrollController = ScrollController();
 
   Widget build(BuildContext context) {
@@ -123,50 +130,66 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                         .theme,
                                     onChanged: (String? newValue) {
                                       setState(() {
-                                        settings.setTheme(
-                                            newValue!, settings.theme.mode);
-                                        saveSettings(context);
-                                      });
-                                    },
-                                    items: themes.keys
-                                        .map<DropdownMenuItem<String>>(
-                                            (String themeId) {
-                                          return DropdownMenuItem<String>(
-                                            value: themeId,
-                                            child: Text(
-                                                getThemeName(context, themeId),
-                                                style: settings.scaleFonts(
-                                                    defaultDropDownMenuItemTextStyle)), //"ddi_$themeId", key: Key("ddi_$themeId")),
-                                          );
-                                        }).toList())),
-                            leading: Icon(Icons.palette,
-                                color: settings
-                                    .current()
-                                    .mainTextColor),
-                          ),
-                          SwitchListTile(
-                            title: Text(
-                                AppLocalizations.of(context)!.settingsThemeImages),
-                            subtitle: Text(AppLocalizations.of(context)!
-                                .settingsThemeImagesDescription),
-                            value: settings.themeImages,
-                            onChanged: (bool value) {
-                              settings.themeImages = value;// Save Settings...
-                              saveSettings(context);
-                            },
-                            activeTrackColor: settings.theme.defaultButtonColor,
-                            inactiveTrackColor:
-                            settings.theme.defaultButtonDisabledColor,
-                            secondary: Icon(Icons.image,
-                                color: settings
-                                    .current()
-                                    .mainTextColor),
-                          ),
-                          ListTile(
-                              title: Text(AppLocalizations.of(context)!
-                                  .settingUIColumnPortrait),
-                              leading: Icon(Icons.table_chart,
-                                  color: settings
+                                    settings.setTheme(newValue!, settings.theme.mode);
+                                    saveSettings(context);
+                                  });
+                                },
+                                items: themes.keys.map<DropdownMenuItem<String>>((String themeId) {
+                                  return DropdownMenuItem<String>(
+                                    value: themeId,
+                                    child: Text(getThemeName(context, themeId), style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)), //"ddi_$themeId", key: Key("ddi_$themeId")),
+                                  );
+                                }).toList())),
+                        leading: Icon(Icons.palette, color: settings.current().mainTextColor),
+                      ),
+                          Visibility(
+                            // TODO: Android support needs gomobile support for reading / writing themes, and ideally importing from a .zip or .tar.gz
+                            visible: !Platform.isAndroid,
+                            child: ListTile(
+                          leading: Icon(Icons.palette, color: Provider.of<Settings>(context).theme.messageFromMeTextColor),
+                          title: Text(AppLocalizations.of(context)!.settingsImportThemeTitle),
+                          subtitle: Text(AppLocalizations.of(context)!.settingsImportThemeDescription),
+                          //AppLocalizations.of(
+                          //context)!
+                          //.fileSharingSettingsDownloadFolderDescription,
+                          trailing: Container(
+                              width: MediaQuery.of(context).size.width / 4,
+                              child: ElevatedButton.icon(
+                                label: Text(AppLocalizations.of(context)!.settingsImportThemeButton),
+                                onPressed: Provider.of<AppState>(context).disableFilePicker
+                                    ? null
+                                    : () async {
+                                        if (Platform.isAndroid) {
+                                          return;
+                                        }
+                                        var selectedDirectory = await showSelectDirectoryPicker(context);
+                                        if (selectedDirectory != null) {
+                                          selectedDirectory += path.separator;
+                                          final customThemeDir = path.join(await Provider.of<FlwtchState>(context, listen: false).cwtch.getCwtchDir(), custom_themes_subdir);
+                                          importThemeCheck(context, settings, customThemeDir, selectedDirectory);
+                                        } else {
+                                          // User canceled the picker
+                                        }
+                                      },
+                                //onChanged: widget.onSave,
+                                icon: Icon(Icons.folder),
+                                //tooltip: widget.tooltip,
+                              )))),
+                      SwitchListTile(
+                        title: Text(AppLocalizations.of(context)!.settingsThemeImages),
+                        subtitle: Text(AppLocalizations.of(context)!.settingsThemeImagesDescription),
+                        value: settings.themeImages,
+                        onChanged: (bool value) {
+                          settings.themeImages = value; // Save Settings...
+                          saveSettings(context);
+                        },
+                        activeTrackColor: settings.theme.defaultButtonColor,
+                        inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                        secondary: Icon(Icons.image, color: settings.current().mainTextColor),
+                      ),
+                      ListTile(
+                          title: Text(AppLocalizations.of(context)!.settingUIColumnPortrait),
+                          leading: Icon(Icons.table_chart, color: settings
                                       .current()
                                       .mainTextColor),
                               trailing: Container(
@@ -434,5 +457,98 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
         return "Juniper"; // Juniper is a noun, and doesn't get subject to translation...
     }
     return theme;
+  }
+
+  void importThemeCheck(BuildContext context, Settings settings, String themesDir, String newThemeDirectory) async {
+    // check is theme
+    final srcDir = Directory(newThemeDirectory);
+    String themeName = path.basename(newThemeDirectory);
+
+    File themeFile = File(path.join(newThemeDirectory, "theme.yml"));
+
+    if (!themeFile.existsSync()) {
+      // error, isnt valid theme, no .yml theme file found
+      SnackBar err = SnackBar(content: Text(AppLocalizations.of(context)!.settingsThemeErrorInvalid.replaceAll("\$themeName", themeName)));
+      ScaffoldMessenger.of(context).showSnackBar(err);
+      return;
+    }
+
+    Directory targetDir = Directory(path.join(themesDir, themeName));
+    // check if exists
+    if (themes.containsKey(themeName) || targetDir.existsSync()) {
+      _modalConfirmOverwriteCustomTheme(srcDir, targetDir, themesDir, themeName, settings);
+    } else {
+      importTheme(srcDir, targetDir, themesDir, themeName, settings);
+    }
+  }
+
+  void importTheme(Directory srcDir, Directory targetDir, String themesDir, String themeName, Settings settings) async {
+    if (!targetDir.existsSync()) {
+      targetDir = await targetDir.create();
+    }
+
+    // importTheme(newVal)
+    await for (var entity in srcDir.list(recursive: false)) {
+      if (entity is File) {
+        entity.copySync(path.join(targetDir.path, path.basename(entity.path)));
+      }
+    }
+
+    var data = await loadFileYamlTheme(path.join(targetDir.path, "theme.yml"), targetDir.path);
+    if (data != null) {
+      themes[themeName] = data;
+    }
+
+    if (settings.current().theme == themeName) {
+      settings.setTheme(themeName, settings.current().mode);
+    }
+  }
+
+  void _modalConfirmOverwriteCustomTheme(Directory srcDir, Directory targetDir, String themesDir, String themeName, Settings settings) {
+    showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (BuildContext context) {
+          return Padding(
+              padding: MediaQuery.of(context).viewInsets,
+              child: RepaintBoundary(
+                  child: Container(
+                      height: Platform.isAndroid ? 250 : 200, // bespoke value courtesy of the [TextField] docs
+                      child: Center(
+                          child: Padding(
+                              padding: EdgeInsets.all(10.0),
+                              child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: <Widget>[
+                                Text(AppLocalizations.of(context)!.settingThemeOverwriteQuestion.replaceAll("\$themeName", themeName)),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Spacer(),
+                                    Expanded(
+                                        child: ElevatedButton(
+                                      child: Text(AppLocalizations.of(context)!.settingThemeOverwriteConfirm, semanticsLabel: AppLocalizations.of(context)!.settingThemeOverwriteConfirm),
+                                      onPressed: () {
+                                        importTheme(srcDir, targetDir, themesDir, themeName, settings);
+
+                                        Navigator.pop(context);
+                                      },
+                                    )),
+                                    SizedBox(
+                                      width: 20,
+                                    ),
+                                    Expanded(
+                                        child: ElevatedButton(
+                                      child: Text(AppLocalizations.of(context)!.cancel, semanticsLabel: AppLocalizations.of(context)!.cancel),
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                    )),
+                                    Spacer(),
+                                  ],
+                                )
+                              ]))))));
+        });
   }
 }
