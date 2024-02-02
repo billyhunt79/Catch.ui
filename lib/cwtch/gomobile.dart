@@ -30,6 +30,7 @@ class CwtchGomobile implements Cwtch {
   late Future<dynamic> androidLibraryDir;
   late Future<dynamic> androidHomeDirectory;
   String androidHomeDirectoryStr = "";
+  String _cwtchDir = "";
   late CwtchNotifier cwtchNotifier;
   bool _isL10nInit = false;
 
@@ -55,6 +56,8 @@ class CwtchGomobile implements Cwtch {
     cwtchNotifier = _cwtchNotifier;
     cwtchNotifier.setMessageSeenCallback((String profile, int conversation, DateTime time) => {this.SetConversationAttribute(profile, conversation, LastMessageSeenTimeKey, time.toIso8601String())});
     androidHomeDirectory = getApplicationDocumentsDirectory();
+
+
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
 
     // Method channel to receive libcwtch-go events via Kotlin and dispatch them to _handleAppbusEvent (sends to cwtchNotifier)
@@ -67,15 +70,20 @@ class CwtchGomobile implements Cwtch {
     return "";
   }
 
+  Future<String> getCwtchDir() async {
+    androidHomeDirectoryStr = (await androidHomeDirectory).path;
+    var _cwtchDir = path.join(androidHomeDirectoryStr, ".cwtch");
+    if (EnvironmentConfig.BUILD_VER == dev_version) {
+      _cwtchDir = path.join(_cwtchDir, "dev");
+    }
+    return androidHomeDirectoryStr;
+  }
+
   // ignore: non_constant_identifier_names
   Future<void> Start() async {
     print("gomobile.dart: Start()...");
-    androidHomeDirectoryStr = (await androidHomeDirectory).path;
-    var cwtchDir = path.join(androidHomeDirectoryStr, ".cwtch");
-    if (EnvironmentConfig.BUILD_VER == dev_version) {
-      cwtchDir = path.join(cwtchDir, "dev");
-    }
     String torPath = path.join(await androidLibraryDir, "libtor.so");
+    String cwtchDir = await getCwtchDir();
     print("gomobile.dart: Start invokeMethod Start($cwtchDir, $torPath)...");
     cwtchPlatform.invokeMethod("Start", {"appDir": cwtchDir, "torPath": torPath});
   }

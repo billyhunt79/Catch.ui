@@ -1,6 +1,12 @@
 {
     "@@locale": "ro",
-    "@@last_modified": "2024-01-10T06:54:15+01:00",
+    "@@last_modified": "2024-02-02T08:42:10+01:00",
+    "settingsImportThemeButton": "Import Theme",
+    "settingsImportThemeDescription": "Select theme directory to import for use in Cwtch",
+    "settingsImportThemeTitle": "Import Theme",
+    "settingsThemeErrorInvalid": "Error: Could not import $themeName, theme.yml missing, not a theme directory",
+    "settingThemeOverwriteQuestion": "Theme $themeName already exists, confirm overwrite?",
+    "settingThemeOverwriteConfirm": "Confirm",
     "settingsThemeImagesDescription": "Enable display of images from themes",
     "settingsThemeImages": "Theme Images",
     "settingsGroupAbout": "About",

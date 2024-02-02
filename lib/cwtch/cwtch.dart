@@ -14,6 +14,8 @@ abstract class Cwtch {
   // ignore: non_constant_identifier_names
   Future<void> ReconnectCwtchForeground();
 
+  Future<String> getCwtchDir();
+
   String getAssetsDir();
 
   // ignore: non_constant_identifier_names

@@ -7,13 +7,14 @@ import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:glob/list_local_fs.dart';
 import 'package:provider/provider.dart';
 import 'package:yaml/yaml.dart';
 import 'package:path/path.dart' as path;
 
 import '../main.dart';
 
-Future<Map<String, Map<String, OpaqueThemeType>>> loadYamlThemes() async {
+Future<Map<String, Map<String, OpaqueThemeType>>> loadBuiltinThemes() async {
   final manifestJson = await rootBundle.loadString('AssetManifest.json');
   final themesList = json.decode(manifestJson).keys.where((String key) => key.startsWith('assets/themes'));
 
@@ -25,7 +26,7 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadYamlThemes() async {
     }
 
     try {
-      var data = await loadYamlTheme(themefile);
+      var data = await loadAssetYamlTheme(themefile);
 
       if (data != null) {
         // remove "assets/themes" and "theme.yml" from name
@@ -39,24 +40,71 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadYamlThemes() async {
   return themes;
 }
 
+Future<Map<String, Map<String, OpaqueThemeType>>> loadCustomThemes(String themesDirPath) async {
+
+  Map<String, Map<String, OpaqueThemeType>> themes = Map();
+
+  Directory themesDir = Directory(themesDirPath);
+  if (! themesDir.existsSync()) {
+    themesDir = await themesDir.create();
+  }
+  await themesDir.list(recursive: false).forEach( (themeDir) async {
+    //final themeDir = Directory(path.join(themesDir, themedir));
+    File themefile = File(path.join(themeDir.path, "theme.yml"));
+    if (themefile.existsSync()) {
+      try {
+        var data = await loadFileYamlTheme(themefile.path, themeDir.path);
+
+        if (data != null) {
+          themes[path.basename(themeDir.path)] = data;
+        }
+      } catch (e) {
+        print("Failed to load theme: $themefile with exception: $e");
+      }
+    }
+  });
+  
+  return themes;
+}
+
 Future<YamlMap?> readAssetYamlTheme(String themefile) async {
   final contents = await rootBundle.loadString(themefile);
   return loadYaml(contents);
 }
 
-Future<Map<String, OpaqueThemeType>?> loadYamlTheme(String themefile) async {
+Future<Map<String, OpaqueThemeType>?> loadAssetYamlTheme(String themefile) async {
   final yml = await readAssetYamlTheme(themefile);
 
   if (yml == null) {
-    print("failed to load theme: $themefile");
+    print("Error: failed to load theme: $themefile");
     return null;
   }
+  return loadYamlTheme(yml);
+}
+
+Future<Map<String, OpaqueThemeType>?> loadFileYamlTheme(String themefile, String assetsDir) async {
+  final file = File(themefile);
+  if (!file.existsSync()) {
+    print("Error: theme file: $themefile does not exist");
+    return null;
+  }
+  final contents = file.readAsStringSync();
+  final yml = await loadYaml(contents);
+  if (yml == null) {
+    print("Error: failed to load theme: $themefile");
+    return null;
+  }
+  return loadYamlTheme(yml, assetsDir);
+}
+
+
+Future<Map<String, OpaqueThemeType>?> loadYamlTheme(YamlMap yml, [String? assetsDir]) async {
   Map<String, OpaqueThemeType> subthemes = Map();
   if ((yml["themes"] as YamlMap).containsKey(mode_dark)) {
-    subthemes[mode_dark] = YmlTheme(yml, yml["themes"]["name"], mode_dark);
+    subthemes[mode_dark] = YmlTheme(yml, yml["themes"]["name"], mode_dark, assetsDir);
   }
   if ((yml["themes"] as YamlMap).containsKey(mode_light)) {
-    subthemes[mode_light] = YmlTheme(yml, yml["themes"]["name"], mode_light);
+    subthemes[mode_light] = YmlTheme(yml, yml["themes"]["name"], mode_light, assetsDir);
   }
   return subthemes;
 }
@@ -65,12 +113,14 @@ class YmlTheme extends OpaqueThemeType {
   late YamlMap yml;
   late String mode;
   late String theme;
+  late String? assetsDir;
   late OpaqueThemeType fallbackTheme;
 
-  YmlTheme(YamlMap yml, theme, mode) {
+  YmlTheme(YamlMap yml, theme, mode, assetsDir) {
     this.yml = yml;
     this.theme = theme;
     this.mode = mode;
+    this.assetsDir = assetsDir;
     if (mode == mode_dark) {
       fallbackTheme = CwtchDark();
     } else {
@@ -92,13 +142,22 @@ class YmlTheme extends OpaqueThemeType {
     if (!(val is int)) {
       return null;
     }
-    return Color(0xFF000000 + val as int);
+
+    if ( val <= 0xFFFFFF) {
+      return Color(0xFF000000 + val);
+    } else {
+      return Color(val);
+    }
   }
 
   String? getImage(String name) {
     var val = yml["themes"][mode]["theme"]?[name];
     if (val != null) {
-      return path.join("assets", "themes", yml["themes"]["name"], val);
+      if (assetsDir == null) {
+        return path.join("assets", "themes", yml["themes"]["name"], val);
+      } else {
+        return val;
+      }
     }
     return null;
   }
@@ -137,6 +196,8 @@ class YmlTheme extends OpaqueThemeType {
   get messageFromMeTextColor => getColor("messageFromMeTextColor") ?? fallbackTheme.messageFromMeTextColor;
   get messageFromOtherBackgroundColor => getColor("messageFromOtherBackgroundColor") ?? fallbackTheme.messageFromOtherBackgroundColor;
   get messageFromOtherTextColor => getColor("messageFromOtherTextColor") ?? fallbackTheme.messageFromOtherTextColor;
+  get snackbarBackgroundColor => getColor("snackbarBackgroundColor") ?? fallbackTheme.snackbarBackgroundColor;
+  get snackbarTextColor => getColor("snackbarTextColor") ?? fallbackTheme.snackbarTextColor;
 
   // Images
 
@@ -147,6 +208,14 @@ class YmlTheme extends OpaqueThemeType {
     File f = File(key);
     if (f.existsSync()) {
       return FileImage(f);
+    }
+
+    final assetsDir = this.assetsDir;
+    if (assetsDir != null) {
+      File f = File(path.join(assetsDir, key));
+      if (f.existsSync()) {
+        return FileImage(f);
+      }
     }
 
     if (context != null) {

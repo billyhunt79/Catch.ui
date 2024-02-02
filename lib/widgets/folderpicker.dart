@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:provider/provider.dart';
 import '../settings.dart';
 import 'buttontextfield.dart';
+import 'package:path/path.dart' as path;
 import 'cwtchlabel.dart';
 
 class CwtchFolderPicker extends StatefulWidget {
@@ -15,7 +16,8 @@ class CwtchFolderPicker extends StatefulWidget {
   final Function(String)? onSave;
   final Key? testKey;
   final TextStyle? textStyle;
-  const CwtchFolderPicker({Key? key, this.testKey, this.textStyle, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = ""}) : super(key: key);
+  final IconData icon;
+  const CwtchFolderPicker({Key? key, this.testKey, this.textStyle, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = "", this.icon = Icons.file_download}) : super(key: key);
 
   @override
   _CwtchFolderPickerState createState() => _CwtchFolderPickerState();
@@ -33,7 +35,7 @@ class _CwtchFolderPickerState extends State<CwtchFolderPicker> {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-        leading: Icon(Icons.file_download, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16),
+        leading: Icon(widget.icon, color: Provider.of<Settings>(context).theme.messageFromMeTextColor),
         title: Text(widget.label),
         subtitle: Text(widget.description),
         trailing: Container(
@@ -53,7 +55,7 @@ class _CwtchFolderPickerState extends State<CwtchFolderPicker> {
                       var selectedDirectory = await showSelectDirectoryPicker(context);
                       if (selectedDirectory != null) {
                         //File directory = File(selectedDirectory);
-                        selectedDirectory += "/";
+                        selectedDirectory += path.separator  ;
                         ctrlrVal.text = selectedDirectory;
                         if (widget.onSave != null) {
                           widget.onSave!(selectedDirectory);

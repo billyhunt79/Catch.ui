@@ -81,6 +81,8 @@ class CwtchDark extends OpaqueThemeType {
   get textfieldHintColor => mainTextColor;
   get toolbarIconColor => settings; //whiteishPurple;
   get topbarColor => header; //darkGreyPurple;
+  get snackbarBackgroundColor => accent;
+  get snackbarTextColor => whitePurple;
   get chatImageColor => purple;
 }
 
@@ -127,5 +129,7 @@ class CwtchLight extends OpaqueThemeType {
   get textfieldHintColor => font;
   get toolbarIconColor => settings; //darkPurple;
   get topbarColor => header; //softPurple;
+  get snackbarBackgroundColor => accent;
+  get snackbarTextColor => whitePurple;
   get chatImageColor => purple;
 }

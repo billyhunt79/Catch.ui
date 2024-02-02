@@ -135,6 +135,7 @@ class CwtchFfi implements Cwtch {
   ReceivePort _receivePort = ReceivePort();
   bool _isL10nInit = false;
   String _assetsDir = path.join(Directory.current.path, "data", "flutter_assets");
+  String _cwtchDir = "";
 
   static String getLibraryPath() {
     if (Platform.isWindows) {
@@ -169,13 +170,12 @@ class CwtchFfi implements Cwtch {
     String home = "";
     String bundledTor = "";
     Map<String, String> envVars = Platform.environment;
-    String cwtchDir = "";
     if (Platform.isLinux) {
       home = envVars['HOME'] ?? "";
       if (EnvironmentConfig.TEST_MODE) {
-        cwtchDir = envVars['CWTCH_HOME']!;
+        _cwtchDir = envVars['CWTCH_HOME']!;
       } else {
-        cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, ".cwtch");
+        _cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, ".cwtch");
       }
 
       if (await File("linux/Tor/tor").exists()) {
@@ -192,7 +192,7 @@ class CwtchFfi implements Cwtch {
         bundledTor = "tor";
       }
     } else if (Platform.isWindows) {
-      cwtchDir = envVars['CWTCH_DIR'] ?? path.join(envVars['UserProfile']!, ".cwtch");
+      _cwtchDir = envVars['CWTCH_DIR'] ?? path.join(envVars['UserProfile']!, ".cwtch");
       String currentTor = path.join(Directory.current.absolute.path, "Tor\\Tor\\tor.exe");
       if (await File(currentTor).exists()) {
         bundledTor = currentTor;
@@ -203,7 +203,7 @@ class CwtchFfi implements Cwtch {
         _assetsDir = path.join(exeDir, "data", "flutter_assets");
       }
     } else if (Platform.isMacOS) {
-      cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, "Library/Application Support/Cwtch");
+      _cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, "Library/Application Support/Cwtch");
       _assetsDir = "/Applications/Cwtch.app/Contents/Frameworks/App.framework/Versions/Current/Resources/flutter_assets/";
       if (await File("Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
         bundledTor = "Cwtch.app/Contents/MacOS/Tor/tor";
@@ -232,27 +232,27 @@ class CwtchFfi implements Cwtch {
     // if macOs and release build and no profile and is dev profile
     // copy dev profile to release profile
     if (Platform.isMacOS && EnvironmentConfig.BUILD_VER != dev_version) {
-      var devProfileExists = await Directory(path.join(cwtchDir, "dev", "profiles")).exists();
-      var releaseProfileExists = await Directory(path.join(cwtchDir, "profiles")).exists();
+      var devProfileExists = await Directory(path.join(_cwtchDir, "dev", "profiles")).exists();
+      var releaseProfileExists = await Directory(path.join(_cwtchDir, "profiles")).exists();
       if (devProfileExists && !releaseProfileExists) {
         print("MacOS one time dev -> release profile migration...");
-        await Process.run("cp", ["-r", "-p", path.join(cwtchDir, "dev", "profiles"), cwtchDir]);
-        await Process.run("cp", ["-r", "-p", path.join(cwtchDir, "dev", "SALT"), cwtchDir]);
-        await Process.run("cp", ["-r", "-p", path.join(cwtchDir, "dev", "ui.globals"), cwtchDir]);
+        await Process.run("cp", ["-r", "-p", path.join(_cwtchDir, "dev", "profiles"), _cwtchDir]);
+        await Process.run("cp", ["-r", "-p", path.join(_cwtchDir, "dev", "SALT"), _cwtchDir]);
+        await Process.run("cp", ["-r", "-p", path.join(_cwtchDir, "dev", "ui.globals"), _cwtchDir]);
       }
     }
 
     if (EnvironmentConfig.BUILD_VER == dev_version) {
-      cwtchDir = path.join(cwtchDir, "dev");
+      _cwtchDir = path.join(_cwtchDir, "dev");
     }
 
-    print("StartCwtch( cwtchdir: $cwtchDir, torPath: $bundledTor )");
+    print("StartCwtch( cwtchdir: $_cwtchDir, torPath: $bundledTor )");
 
     var startCwtchC = library.lookup<NativeFunction<start_cwtch_function>>("c_StartCwtch");
     // ignore: non_constant_identifier_names
     final StartCwtch = startCwtchC.asFunction<StartCwtchFn>();
 
-    final utf8CwtchDir = cwtchDir.toNativeUtf8();
+    final utf8CwtchDir = _cwtchDir.toNativeUtf8();
     StartCwtch(utf8CwtchDir, utf8CwtchDir.length, bundledTor.toNativeUtf8(), bundledTor.length);
     malloc.free(utf8CwtchDir);
 
@@ -266,6 +266,10 @@ class CwtchFfi implements Cwtch {
 
   String getAssetsDir() {
     return _assetsDir;
+  }
+
+  Future<String> getCwtchDir() async {
+    return _cwtchDir;
   }
 
   // ignore: non_constant_identifier_names
