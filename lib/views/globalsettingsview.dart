@@ -27,14 +27,12 @@ class GlobalSettingsView extends StatefulWidget {
 }
 
 class _GlobalSettingsViewState extends State<GlobalSettingsView> {
-
   ScrollController settingsListScrollController = ScrollController();
 
   @override
   void dispose() {
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -46,23 +44,10 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
               bottom: TabBar(
                 isScrollable: true,
                 tabs: [
-                  Tab(
-                      key: Key("OpenSettingsAppearance"),
-                      icon: Icon(Icons.palette),
-                      text: AppLocalizations.of(context)!
-                          .settingsGroupAppearance),
-                  Tab(
-                      key: Key("OpenSettingsBehaviour"),
-                      icon: Icon(Icons.settings),
-                      text:
-                          AppLocalizations.of(context)!.settingGroupBehaviour),
-                  Tab(
-                      key: Key("OpenSettingsExperiments"),
-                      icon: Icon(CwtchIcons.enable_experiments),
-                      text: AppLocalizations.of(context)!
-                          .settingsGroupExperiments),
-                  Tab(icon: Icon(Icons.info), text: AppLocalizations.of(context)!
-                      .settingsGroupAbout),
+                  Tab(key: Key("OpenSettingsAppearance"), icon: Icon(Icons.palette), text: AppLocalizations.of(context)!.settingsGroupAppearance),
+                  Tab(key: Key("OpenSettingsBehaviour"), icon: Icon(Icons.settings), text: AppLocalizations.of(context)!.settingGroupBehaviour),
+                  Tab(key: Key("OpenSettingsExperiments"), icon: Icon(CwtchIcons.enable_experiments), text: AppLocalizations.of(context)!.settingsGroupExperiments),
+                  Tab(icon: Icon(Icons.info), text: AppLocalizations.of(context)!.settingsGroupAbout),
                 ],
               )),
           body: _buildSettingsList(),
@@ -71,15 +56,11 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
 
   Widget _buildSettingsList() {
     return Consumer<Settings>(builder: (ccontext, settings, child) {
-      return LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints viewportConstraints) {
+      return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
         return TabBarView(children: [
           GlobalSettingsAppearanceView(),
-
           GlobalSettingsBehaviourView(),
-
           GlobalSettingsExperimentsView(),
-
           GlobalSettingsAboutView(),
         ]);
       });
@@ -90,7 +71,5 @@ class _GlobalSettingsViewState extends State<GlobalSettingsView> {
 /// Send an UpdateGlobalSettings to the Event Bus
 saveSettings(context) {
   var settings = Provider.of<Settings>(context, listen: false);
-  Provider.of<FlwtchState>(context, listen: false)
-      .cwtch
-      .UpdateSettings(jsonEncode(settings.asJson()));
+  Provider.of<FlwtchState>(context, listen: false).cwtch.UpdateSettings(jsonEncode(settings.asJson()));
 }

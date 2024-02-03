@@ -41,14 +41,13 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadBuiltinThemes() async {
 }
 
 Future<Map<String, Map<String, OpaqueThemeType>>> loadCustomThemes(String themesDirPath) async {
-
   Map<String, Map<String, OpaqueThemeType>> themes = Map();
 
   Directory themesDir = Directory(themesDirPath);
-  if (! themesDir.existsSync()) {
+  if (!themesDir.existsSync()) {
     themesDir = await themesDir.create();
   }
-  await themesDir.list(recursive: false).forEach( (themeDir) async {
+  await themesDir.list(recursive: false).forEach((themeDir) async {
     //final themeDir = Directory(path.join(themesDir, themedir));
     File themefile = File(path.join(themeDir.path, "theme.yml"));
     if (themefile.existsSync()) {
@@ -63,7 +62,7 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadCustomThemes(String themes
       }
     }
   });
-  
+
   return themes;
 }
 
@@ -96,7 +95,6 @@ Future<Map<String, OpaqueThemeType>?> loadFileYamlTheme(String themefile, String
   }
   return loadYamlTheme(yml, assetsDir);
 }
-
 
 Future<Map<String, OpaqueThemeType>?> loadYamlTheme(YamlMap yml, [String? assetsDir]) async {
   Map<String, OpaqueThemeType> subthemes = Map();
@@ -143,7 +141,7 @@ class YmlTheme extends OpaqueThemeType {
       return null;
     }
 
-    if ( val <= 0xFFFFFF) {
+    if (val <= 0xFFFFFF) {
       return Color(0xFF000000 + val);
     } else {
       return Color(val);
@@ -219,10 +217,7 @@ class YmlTheme extends OpaqueThemeType {
     }
 
     if (context != null) {
-      File af = File(path.join(Provider
-          .of<FlwtchState>(context, listen: false)
-          .cwtch
-          .getAssetsDir(), key));
+      File af = File(path.join(Provider.of<FlwtchState>(context, listen: false).cwtch.getAssetsDir(), key));
       if (af.existsSync()) {
         return FileImage(af);
       }
