@@ -17,7 +17,8 @@ class CwtchFolderPicker extends StatefulWidget {
   final Key? testKey;
   final TextStyle? textStyle;
   final IconData icon;
-  const CwtchFolderPicker({Key? key, this.testKey, this.textStyle, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = "", this.icon = Icons.file_download}) : super(key: key);
+  const CwtchFolderPicker({Key? key, this.testKey, this.textStyle, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = "", this.icon = Icons.file_download})
+      : super(key: key);
 
   @override
   _CwtchFolderPickerState createState() => _CwtchFolderPickerState();
@@ -55,7 +56,7 @@ class _CwtchFolderPickerState extends State<CwtchFolderPicker> {
                       var selectedDirectory = await showSelectDirectoryPicker(context);
                       if (selectedDirectory != null) {
                         //File directory = File(selectedDirectory);
-                        selectedDirectory += path.separator  ;
+                        selectedDirectory += path.separator;
                         ctrlrVal.text = selectedDirectory;
                         if (widget.onSave != null) {
                           widget.onSave!(selectedDirectory);

@@ -132,7 +132,9 @@ abstract class OpaqueThemeType {
   get chatImageColor => red;
   get chatImage => null;
 
-  ImageProvider loadImage(String key, {BuildContext? context}) { return AssetImage(""); }
+  ImageProvider loadImage(String key, {BuildContext? context}) {
+    return AssetImage("");
+  }
 
   // Sizes
   double contactOnionTextSize() {
@@ -142,122 +144,117 @@ abstract class OpaqueThemeType {
 
 ThemeData mkThemeData(Settings opaque) {
   return ThemeData(
-    hoverColor: opaque.current().backgroundHilightElementColor.withOpacity(0.5),
-    visualDensity: VisualDensity.adaptivePlatformDensity,
-    primarySwatch: Colors.red,
-    primaryIconTheme: IconThemeData(
-      color: opaque.current().mainTextColor,
-    ),
-    primaryColor: opaque.current().mainTextColor,
-    canvasColor: opaque.current().backgroundMainColor,
-    backgroundColor: opaque.current().backgroundMainColor,
-    highlightColor: opaque.current().hilightElementColor,
-    iconTheme: IconThemeData(
-      color: opaque.current().toolbarIconColor,
-    ),
-    cardColor: opaque.current().backgroundMainColor,
-    appBarTheme: AppBarTheme(
-        systemOverlayStyle: SystemUiOverlayStyle(
-          // Status bar color
-          statusBarColor: opaque.current().topbarColor,
-          // Status bar brightness (optional)
-          statusBarIconBrightness: opaque.current().mode == mode_light ? Brightness.dark : Brightness.light, // For Android (dark icons)
-          statusBarBrightness: opaque.current().mode == mode_light ? Brightness.dark : Brightness.light, // For iOS (dark icons)
-        ),
-        backgroundColor: opaque.current().topbarColor,
-        iconTheme: IconThemeData(
-          color: opaque.current().mainTextColor,
-        ),
-        titleTextStyle: TextStyle(fontWeight: FontWeight.bold, fontFamily: "Inter", color: opaque.current().mainTextColor, fontSize: opaque.fontScaling * 18.0),
-        actionsIconTheme: IconThemeData(
-          color: opaque.current().mainTextColor,
-        )),
-
-    //bottomNavigationBarTheme: BottomNavigationBarThemeData(type: BottomNavigationBarType.fixed, backgroundColor: opaque.current().backgroundHilightElementColor),  // Can't determine current use
-    textButtonTheme: TextButtonThemeData(
-      style: ButtonStyle(
-          backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor),
-          foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor),
-          overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor),
-          padding: MaterialStateProperty.all(EdgeInsets.all(20))),
-    ),
-    hintColor: opaque.current().textfieldHintColor,
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.disabled) ? opaque.current().defaultButtonDisabledColor : opaque.current().defaultButtonColor),
-        foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor),
-        overlayColor: MaterialStateProperty.resolveWith((states) => (states.contains(MaterialState.pressed) && states.contains(MaterialState.hovered))
-            ? opaque.current().defaultButtonActiveColor
-            : states.contains(MaterialState.disabled)
-                ? opaque.current().defaultButtonDisabledColor
-                : null),
-        enableFeedback: true,
-        textStyle: MaterialStateProperty.all(opaque.scaleFonts(defaultTextButtonStyle)),
-        padding: MaterialStateProperty.all(EdgeInsets.all(20)),
-        shape: MaterialStateProperty.all(RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6.0),
-        )),
+      hoverColor: opaque.current().backgroundHilightElementColor.withOpacity(0.5),
+      visualDensity: VisualDensity.adaptivePlatformDensity,
+      primarySwatch: Colors.red,
+      primaryIconTheme: IconThemeData(
+        color: opaque.current().mainTextColor,
       ),
-    ),
+      primaryColor: opaque.current().mainTextColor,
+      canvasColor: opaque.current().backgroundMainColor,
+      backgroundColor: opaque.current().backgroundMainColor,
+      highlightColor: opaque.current().hilightElementColor,
+      iconTheme: IconThemeData(
+        color: opaque.current().toolbarIconColor,
+      ),
+      cardColor: opaque.current().backgroundMainColor,
+      appBarTheme: AppBarTheme(
+          systemOverlayStyle: SystemUiOverlayStyle(
+            // Status bar color
+            statusBarColor: opaque.current().topbarColor,
+            // Status bar brightness (optional)
+            statusBarIconBrightness: opaque.current().mode == mode_light ? Brightness.dark : Brightness.light, // For Android (dark icons)
+            statusBarBrightness: opaque.current().mode == mode_light ? Brightness.dark : Brightness.light, // For iOS (dark icons)
+          ),
+          backgroundColor: opaque.current().topbarColor,
+          iconTheme: IconThemeData(
+            color: opaque.current().mainTextColor,
+          ),
+          titleTextStyle: TextStyle(fontWeight: FontWeight.bold, fontFamily: "Inter", color: opaque.current().mainTextColor, fontSize: opaque.fontScaling * 18.0),
+          actionsIconTheme: IconThemeData(
+            color: opaque.current().mainTextColor,
+          )),
 
-    scrollbarTheme: ScrollbarThemeData(thumbVisibility: MaterialStateProperty.all(false), thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
-    tabBarTheme: TabBarTheme(
-      labelColor: opaque.current().mainTextColor,
-      unselectedLabelColor: opaque.current().mainTextColor,
-      indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor)),
-      labelStyle: opaque.scaleFonts(defaultTextButtonStyle),
-      unselectedLabelStyle: opaque.scaleFonts(defaultTextStyle),
-    ),
-    dialogTheme: DialogTheme(
-        backgroundColor: opaque.current().backgroundPaneColor,
-        titleTextStyle: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, color: opaque.current().mainTextColor),
-        contentTextStyle: TextStyle(
-          fontFamily: "Inter",
-          color: opaque.current().mainTextColor,
-        )),
-    textTheme: TextTheme(
-      // NOTE: The following font scales were arrived at after consulting the material text scale
-      // docs: https://m3.material.io/styles/typography/type-scale-tokens and some trial and error
-      displaySmall: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 14.0, color: opaque.current().mainTextColor),
-      displayMedium: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
-      displayLarge: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 18.0, color: opaque.current().mainTextColor),
-      titleSmall: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
-      titleLarge: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 18.0, color: opaque.current().mainTextColor),
-      titleMedium: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 20.0, color: opaque.current().mainTextColor),
-      bodySmall: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 12.0, color: opaque.current().mainTextColor),
-      bodyMedium: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 14.0, color: opaque.current().mainTextColor),
-      bodyLarge: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
-      headlineSmall: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 24.0, color: opaque.current().mainTextColor),
-      headlineMedium: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 26.0, color: opaque.current().mainTextColor),
-      headlineLarge: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 28.0, color: opaque.current().mainTextColor),
-      labelSmall: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w100, fontSize: opaque.fontScaling * 14.0, color: opaque.current().mainTextColor),
-      labelMedium: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w300, fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
-      labelLarge: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w200, fontSize: opaque.fontScaling * 18.0, color: opaque.current().mainTextColor),
-    ),
-    switchTheme: SwitchThemeData(
-      overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor),
-      thumbColor: MaterialStateProperty.all(opaque.current().mainTextColor),
-      trackColor: MaterialStateProperty.all(opaque.current().dropShadowColor),
-    ),
-    // the only way to change the text Selection Context Menu Color ?!
-    brightness: opaque.current().mode == mode_dark ? Brightness.dark : Brightness.light,
-    floatingActionButtonTheme: FloatingActionButtonThemeData(
-        foregroundColor: opaque.current().mainTextColor,
-        backgroundColor: opaque.current().defaultButtonColor,
-        hoverColor: opaque.current().defaultButtonActiveColor,
-        enableFeedback: true,
-        splashColor: opaque.current().defaultButtonActiveColor),
-    textSelectionTheme: TextSelectionThemeData(
-        cursorColor: opaque.current().defaultButtonActiveColor, selectionColor: opaque.current().defaultButtonActiveColor, selectionHandleColor: opaque.current().defaultButtonActiveColor),
-    popupMenuTheme: PopupMenuThemeData(
-      color: opaque
-          .current()
-          .backgroundPaneColor
-          .withOpacity(0.9),
-    ),
-    snackBarTheme: SnackBarThemeData(
-      backgroundColor: opaque.current().snackbarBackgroundColor,
-      contentTextStyle: TextStyle(color: opaque.current().snackbarTextColor),
-    )
-  );
+      //bottomNavigationBarTheme: BottomNavigationBarThemeData(type: BottomNavigationBarType.fixed, backgroundColor: opaque.current().backgroundHilightElementColor),  // Can't determine current use
+      textButtonTheme: TextButtonThemeData(
+        style: ButtonStyle(
+            backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor),
+            foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor),
+            overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor),
+            padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      ),
+      hintColor: opaque.current().textfieldHintColor,
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.disabled) ? opaque.current().defaultButtonDisabledColor : opaque.current().defaultButtonColor),
+          foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor),
+          overlayColor: MaterialStateProperty.resolveWith((states) => (states.contains(MaterialState.pressed) && states.contains(MaterialState.hovered))
+              ? opaque.current().defaultButtonActiveColor
+              : states.contains(MaterialState.disabled)
+                  ? opaque.current().defaultButtonDisabledColor
+                  : null),
+          enableFeedback: true,
+          textStyle: MaterialStateProperty.all(opaque.scaleFonts(defaultTextButtonStyle)),
+          padding: MaterialStateProperty.all(EdgeInsets.all(20)),
+          shape: MaterialStateProperty.all(RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6.0),
+          )),
+        ),
+      ),
+      scrollbarTheme: ScrollbarThemeData(thumbVisibility: MaterialStateProperty.all(false), thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
+      tabBarTheme: TabBarTheme(
+        labelColor: opaque.current().mainTextColor,
+        unselectedLabelColor: opaque.current().mainTextColor,
+        indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor)),
+        labelStyle: opaque.scaleFonts(defaultTextButtonStyle),
+        unselectedLabelStyle: opaque.scaleFonts(defaultTextStyle),
+      ),
+      dialogTheme: DialogTheme(
+          backgroundColor: opaque.current().backgroundPaneColor,
+          titleTextStyle: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, color: opaque.current().mainTextColor),
+          contentTextStyle: TextStyle(
+            fontFamily: "Inter",
+            color: opaque.current().mainTextColor,
+          )),
+      textTheme: TextTheme(
+        // NOTE: The following font scales were arrived at after consulting the material text scale
+        // docs: https://m3.material.io/styles/typography/type-scale-tokens and some trial and error
+        displaySmall: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 14.0, color: opaque.current().mainTextColor),
+        displayMedium: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
+        displayLarge: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 18.0, color: opaque.current().mainTextColor),
+        titleSmall: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
+        titleLarge: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 18.0, color: opaque.current().mainTextColor),
+        titleMedium: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 20.0, color: opaque.current().mainTextColor),
+        bodySmall: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 12.0, color: opaque.current().mainTextColor),
+        bodyMedium: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 14.0, color: opaque.current().mainTextColor),
+        bodyLarge: TextStyle(fontFamily: "Inter", fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
+        headlineSmall: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 24.0, color: opaque.current().mainTextColor),
+        headlineMedium: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 26.0, color: opaque.current().mainTextColor),
+        headlineLarge: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: opaque.fontScaling * 28.0, color: opaque.current().mainTextColor),
+        labelSmall: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w100, fontSize: opaque.fontScaling * 14.0, color: opaque.current().mainTextColor),
+        labelMedium: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w300, fontSize: opaque.fontScaling * 16.0, color: opaque.current().mainTextColor),
+        labelLarge: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w200, fontSize: opaque.fontScaling * 18.0, color: opaque.current().mainTextColor),
+      ),
+      switchTheme: SwitchThemeData(
+        overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor),
+        thumbColor: MaterialStateProperty.all(opaque.current().mainTextColor),
+        trackColor: MaterialStateProperty.all(opaque.current().dropShadowColor),
+      ),
+      // the only way to change the text Selection Context Menu Color ?!
+      brightness: opaque.current().mode == mode_dark ? Brightness.dark : Brightness.light,
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+          foregroundColor: opaque.current().mainTextColor,
+          backgroundColor: opaque.current().defaultButtonColor,
+          hoverColor: opaque.current().defaultButtonActiveColor,
+          enableFeedback: true,
+          splashColor: opaque.current().defaultButtonActiveColor),
+      textSelectionTheme: TextSelectionThemeData(
+          cursorColor: opaque.current().defaultButtonActiveColor, selectionColor: opaque.current().defaultButtonActiveColor, selectionHandleColor: opaque.current().defaultButtonActiveColor),
+      popupMenuTheme: PopupMenuThemeData(
+        color: opaque.current().backgroundPaneColor.withOpacity(0.9),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: opaque.current().snackbarBackgroundColor,
+        contentTextStyle: TextStyle(color: opaque.current().snackbarTextColor),
+      ));
 }

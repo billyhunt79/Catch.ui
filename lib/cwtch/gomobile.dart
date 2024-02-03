@@ -57,7 +57,6 @@ class CwtchGomobile implements Cwtch {
     cwtchNotifier.setMessageSeenCallback((String profile, int conversation, DateTime time) => {this.SetConversationAttribute(profile, conversation, LastMessageSeenTimeKey, time.toIso8601String())});
     androidHomeDirectory = getApplicationDocumentsDirectory();
 
-
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
 
     // Method channel to receive libcwtch-go events via Kotlin and dispatch them to _handleAppbusEvent (sends to cwtchNotifier)
