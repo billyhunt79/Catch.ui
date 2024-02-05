@@ -110,7 +110,6 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     print("initState: invoking cwtch.Start()");
     // Cwtch.start can take time, we don't want it blocking first splash screen draw, so postpone a smidge to let splash render
     Future.delayed(const Duration(milliseconds: 50), () async {
-      print("actually invoking cwtch.cwtch()!!!");
       await cwtch.Start();
       LoadThemes(await cwtch.getCwtchDir());
     });
