@@ -63,6 +63,7 @@ class CwtchDark extends OpaqueThemeType {
   get messageFromMeTextColor => font; //whiteishPurple;
   get messageFromOtherBackgroundColor => peerBubble; //deepPurple;
   get messageFromOtherTextColor => font; //whiteishPurple;
+  get messageSelectionColor => accent;
   get portraitBackgroundColor => deepPurple;
   get portraitBlockedBorderColor => lightGrey;
   get portraitBlockedTextColor => lightGrey;
@@ -70,6 +71,8 @@ class CwtchDark extends OpaqueThemeType {
   get portraitContactBadgeTextColor => whiteishPurple;
   get portraitOfflineBorderColor => purple;
   get portraitOnlineBorderColor => whiteishPurple;
+  get portraitOnlineAwayColor => Color(0xFFFFF59D);
+  get portraitOnlineBusyColor => Color(0xFFEF9A9A);
   get portraitProfileBadgeColor => hotPink;
   get portraitProfileBadgeTextColor => whiteishPurple;
   get scrollbarDefaultColor => purple;
@@ -79,8 +82,11 @@ class CwtchDark extends OpaqueThemeType {
   get textfieldBorderColor => deepPurple;
   get textfieldErrorColor => hotPink;
   get textfieldHintColor => mainTextColor;
+  get textfieldSelectionColor => accent;
   get toolbarIconColor => settings; //whiteishPurple;
   get topbarColor => header; //darkGreyPurple;
+  get menuBackgroundColor => accent;
+  get menuTextColor => darkGreyPurple;
   get snackbarBackgroundColor => accent;
   get snackbarTextColor => whitePurple;
   get chatImageColor => purple;
@@ -111,6 +117,7 @@ class CwtchLight extends OpaqueThemeType {
   get messageFromMeTextColor => font; //mainTextColor;
   get messageFromOtherBackgroundColor => peerBubble; //purple;
   get messageFromOtherTextColor => font; //darkPurple;
+  get messageSelectionColor => accent;
   get portraitBackgroundColor => softPurple;
   get portraitBlockedBorderColor => softGrey;
   get portraitBlockedTextColor => softGrey;
@@ -118,6 +125,8 @@ class CwtchLight extends OpaqueThemeType {
   get portraitContactBadgeTextColor => whitePurple;
   get portraitOfflineBorderColor => greyPurple;
   get portraitOnlineBorderColor => greyPurple;
+  get portraitOnlineAwayColor => Color(0xFFFFF59D);
+  get portraitOnlineBusyColor => Color(0xFFEF9A9A);
   get portraitProfileBadgeColor => accent;
   get portraitProfileBadgeTextColor => whitePurple;
   get scrollbarDefaultColor => accent;
@@ -127,8 +136,11 @@ class CwtchLight extends OpaqueThemeType {
   get textfieldBorderColor => purple;
   get textfieldErrorColor => hotPink;
   get textfieldHintColor => font;
+  get textfieldSelectionColor => accent;
   get toolbarIconColor => settings; //darkPurple;
   get topbarColor => header; //softPurple;
+  get menuBackgroundColor => accent;
+  get menuTextColor => whitePurple;
   get snackbarBackgroundColor => accent;
   get snackbarTextColor => whitePurple;
   get chatImageColor => purple;

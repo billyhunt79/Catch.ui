@@ -47,39 +47,46 @@ class _CwtchTextFieldState extends State<CwtchTextField> {
       return Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(),
-          child: TextFormField(
-            key: widget.testKey,
-            controller: widget.controller,
-            validator: widget.validator,
-            onChanged: widget.onChanged,
-            autofocus: widget.autofocus,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            textAlign: widget.number ? TextAlign.end : TextAlign.start,
-            keyboardType: widget.multiLine
-                ? TextInputType.multiline
-                : widget.number
-                    ? TextInputType.number
-                    : TextInputType.text,
-            inputFormatters: widget.number ? <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly] : null,
-            maxLines: widget.multiLine ? null : 1,
-            scrollController: _scrollController,
-            enableIMEPersonalizedLearning: false,
-            focusNode: _focusNode,
-            style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle).copyWith(overflow: TextOverflow.clip),
-            decoration: InputDecoration(
-                errorMaxLines: 2,
-                hintText: widget.hintText,
-                hintStyle: TextStyle(color: (theme.current().mainTextColor as Color).withOpacity(0.5)),
-                floatingLabelBehavior: FloatingLabelBehavior.never,
-                filled: true,
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0)),
-                focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
-                errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
-                errorStyle: TextStyle(color: theme.current().textfieldErrorColor, fontWeight: FontWeight.bold, overflow: TextOverflow.visible),
-                fillColor: theme.current().textfieldBackgroundColor,
-                contentPadding: EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0))),
-          ));
+          // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
+          child: Theme(
+              data: Theme.of(context).copyWith(
+                textButtonTheme: TextButtonThemeData(
+                  style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.menuBackgroundColor)),
+                ),
+              ),
+              child: TextFormField(
+                key: widget.testKey,
+                controller: widget.controller,
+                validator: widget.validator,
+                onChanged: widget.onChanged,
+                autofocus: widget.autofocus,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                textAlign: widget.number ? TextAlign.end : TextAlign.start,
+                keyboardType: widget.multiLine
+                    ? TextInputType.multiline
+                    : widget.number
+                        ? TextInputType.number
+                        : TextInputType.text,
+                inputFormatters: widget.number ? <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly] : null,
+                maxLines: widget.multiLine ? null : 1,
+                scrollController: _scrollController,
+                enableIMEPersonalizedLearning: false,
+                focusNode: _focusNode,
+                style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle).copyWith(overflow: TextOverflow.clip),
+                decoration: InputDecoration(
+                    errorMaxLines: 2,
+                    hintText: widget.hintText,
+                    hintStyle: TextStyle(color: (theme.current().mainTextColor as Color).withOpacity(0.5)),
+                    floatingLabelBehavior: FloatingLabelBehavior.never,
+                    filled: true,
+                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0)),
+                    focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
+                    errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
+                    errorStyle: TextStyle(color: theme.current().textfieldErrorColor, fontWeight: FontWeight.bold, overflow: TextOverflow.visible),
+                    fillColor: theme.current().textfieldBackgroundColor,
+                    contentPadding: EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0))),
+              )));
     });
   }
 }
