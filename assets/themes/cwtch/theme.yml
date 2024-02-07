@@ -43,6 +43,7 @@ themes:
       messageFromMeTextColor: font  # whiteishPurple
       messageFromOtherBackgroundColor: peerBubble  # deepPurple
       messageFromOtherTextColor: font  # whiteishPurple
+      messageSelectionColor: accent
       portraitBackgroundColor: deepPurple
       portraitBlockedBorderColor: lightGrey
       portraitBlockedTextColor: lightGrey
@@ -50,6 +51,8 @@ themes:
       portraitContactBadgeTextColor: whiteishPurple
       portraitOfflineBorderColor: purple
       portraitOnlineBorderColor: whiteishPurple
+      portraitOnlineAwayColor: 0xFFFFF59D
+      portraitOnlineBusyColor: 0xFFEF9A9A
       portraitProfileBadgeColor: hotPink
       portraitProfileBadgeTextColor: whiteishPurple
       scrollbarDefaultColor: purple
@@ -59,8 +62,10 @@ themes:
       textfieldBorderColor: deepPurple
       textfieldErrorColor: hotPink
       textfieldHintColor: mainTextColor
+      textfieldSelectionColor: accent
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      menuBackgroundColor: accent;
       snackbarBackgroundColor: accent
       snackbarTextColor: whiteishPurple
       chatImageColor: purple
@@ -87,6 +92,7 @@ themes:
       messageFromMeTextColor: font  # mainTextColor
       messageFromOtherBackgroundColor: peerBubble  # purple
       messageFromOtherTextColor: font  # darkPurple
+      messageSelectionColor: 0x80FF80
       portraitBackgroundColor: softPurple
       portraitBlockedBorderColor: softGrey
       portraitBlockedTextColor: softGrey
@@ -94,6 +100,8 @@ themes:
       portraitContactBadgeTextColor: whitePurple
       portraitOfflineBorderColor: greyPurple
       portraitOnlineBorderColor: greyPurple
+      portraitOnlineAwayColor: 0xFFFFF59D
+      portraitOnlineBusyColor: 0xFFEF9A9A
       portraitProfileBadgeColor: accent
       portraitProfileBadgeTextColor: whitePurple
       scrollbarDefaultColor: accent
@@ -103,6 +111,10 @@ themes:
       textfieldBorderColor: purple
       textfieldErrorColor: hotPink
       textfieldHintColor: font
+      textfieldSelectionColor: accent
       toolbarIconColor: settings  # darkPurple
       topbarColor: header  # softPurple
+      menuBackgroundColor: accent;
+      snackbarBackgroundColor: accent
+      snackbarTextColor: whitePurple
       chatImageColor: purple

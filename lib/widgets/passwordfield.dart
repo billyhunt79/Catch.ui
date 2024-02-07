@@ -38,45 +38,52 @@ class _CwtchPasswordTextFieldState extends State<CwtchPasswordField> {
     }
 
     return Consumer<Settings>(builder: (context, theme, child) {
-      return TextFormField(
-        autofocus: widget.autofocus,
-        controller: widget.controller,
-        validator: widget.validator,
-        obscureText: obscureText,
-        obscuringCharacter: '*',
-        enableIMEPersonalizedLearning: false,
-        autofillHints: widget.autoFillHints,
-        autovalidateMode: AutovalidateMode.always,
-        onFieldSubmitted: widget.action,
-        enableSuggestions: false,
-        autocorrect: false,
-        decoration: InputDecoration(
-          suffixIcon: IconButton(
-            onPressed: () {
-              setState(() {
-                obscureText = !obscureText;
-              });
-            },
-            icon: Icon((obscureText ? CwtchIcons.eye_closed : CwtchIcons.eye_open), semanticLabel: label),
-            tooltip: label,
-            color: theme.current().mainTextColor,
-            highlightColor: theme.current().defaultButtonColor,
-            focusColor: theme.current().defaultButtonActiveColor,
-            splashColor: theme.current().defaultButtonActiveColor,
-            splashRadius: Material.defaultSplashRadius / 2,
+      // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
+      return Theme(
+          data: Theme.of(context).copyWith(
+            textButtonTheme: TextButtonThemeData(
+              style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.menuBackgroundColor)),
+            ),
           ),
-          errorStyle: TextStyle(
-            color: theme.current().textfieldErrorColor,
-            fontWeight: FontWeight.bold,
-          ),
-          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0)),
-          focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
-          errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
-          filled: true,
-          fillColor: theme.current().textfieldBackgroundColor,
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0)),
-        ),
-      );
+          child: TextFormField(
+            autofocus: widget.autofocus,
+            controller: widget.controller,
+            validator: widget.validator,
+            obscureText: obscureText,
+            obscuringCharacter: '*',
+            enableIMEPersonalizedLearning: false,
+            autofillHints: widget.autoFillHints,
+            autovalidateMode: AutovalidateMode.always,
+            onFieldSubmitted: widget.action,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: InputDecoration(
+              suffixIcon: IconButton(
+                onPressed: () {
+                  setState(() {
+                    obscureText = !obscureText;
+                  });
+                },
+                icon: Icon((obscureText ? CwtchIcons.eye_closed : CwtchIcons.eye_open), semanticLabel: label),
+                tooltip: label,
+                color: theme.current().mainTextColor,
+                highlightColor: theme.current().defaultButtonColor,
+                focusColor: theme.current().defaultButtonActiveColor,
+                splashColor: theme.current().defaultButtonActiveColor,
+                splashRadius: Material.defaultSplashRadius / 2,
+              ),
+              errorStyle: TextStyle(
+                color: theme.current().textfieldErrorColor,
+                fontWeight: FontWeight.bold,
+              ),
+              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0)),
+              focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
+              errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
+              filled: true,
+              fillColor: theme.current().textfieldBackgroundColor,
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0)),
+            ),
+          ));
     });
   }
 }

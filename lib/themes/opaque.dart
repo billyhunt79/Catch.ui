@@ -99,6 +99,7 @@ abstract class OpaqueThemeType {
   get textfieldBorderColor => red;
   get textfieldHintColor => red;
   get textfieldErrorColor => red;
+  get textfieldSelectionColor => red;
   get scrollbarDefaultColor => red;
   get portraitBackgroundColor => red;
   get portraitOnlineBorderColor => red;
@@ -123,6 +124,9 @@ abstract class OpaqueThemeType {
   get messageFromMeTextColor => red;
   get messageFromOtherBackgroundColor => red;
   get messageFromOtherTextColor => red;
+  get messageSelectionColor => red;
+
+  get menuBackgroundColor => red;
 
   get snackbarBackgroundColor => red;
   get snackbarTextColor => red;
@@ -142,11 +146,33 @@ abstract class OpaqueThemeType {
   }
 }
 
+// Borrowed from Stackoverflow
+MaterialColor getMaterialColor(Color color) {
+  final int red = color.red;
+  final int green = color.green;
+  final int blue = color.blue;
+
+  final Map<int, Color> shades = {
+    50: Color.fromRGBO(red, green, blue, .1),
+    100: Color.fromRGBO(red, green, blue, .2),
+    200: Color.fromRGBO(red, green, blue, .3),
+    300: Color.fromRGBO(red, green, blue, .4),
+    400: Color.fromRGBO(red, green, blue, .5),
+    500: Color.fromRGBO(red, green, blue, .6),
+    600: Color.fromRGBO(red, green, blue, .7),
+    700: Color.fromRGBO(red, green, blue, .8),
+    800: Color.fromRGBO(red, green, blue, .9),
+    900: Color.fromRGBO(red, green, blue, 1),
+  };
+
+  return MaterialColor(color.value, shades);
+}
+
 ThemeData mkThemeData(Settings opaque) {
   return ThemeData(
       hoverColor: opaque.current().backgroundHilightElementColor.withOpacity(0.5),
       visualDensity: VisualDensity.adaptivePlatformDensity,
-      primarySwatch: Colors.red,
+      primarySwatch: getMaterialColor(opaque.current().topbarColor),
       primaryIconTheme: IconThemeData(
         color: opaque.current().mainTextColor,
       ),
@@ -249,7 +275,7 @@ ThemeData mkThemeData(Settings opaque) {
           enableFeedback: true,
           splashColor: opaque.current().defaultButtonActiveColor),
       textSelectionTheme: TextSelectionThemeData(
-          cursorColor: opaque.current().defaultButtonActiveColor, selectionColor: opaque.current().defaultButtonActiveColor, selectionHandleColor: opaque.current().defaultButtonActiveColor),
+          cursorColor: opaque.current().textfieldSelectionColor, selectionColor: opaque.current().textfieldSelectionColor, selectionHandleColor: opaque.current().textfieldSelectionColor),
       popupMenuTheme: PopupMenuThemeData(
         color: opaque.current().backgroundPaneColor.withOpacity(0.9),
       ),
