@@ -16,7 +16,6 @@ colors:
   pink: 0xE85DA1  # not in new: active button color
   hotPink: 0xD20070  # #D01972)
   softGrey: 0xB3B6B3  # not in new theme: blocked
-
 themes:
   name: cwtch
   dark:
@@ -43,7 +42,6 @@ themes:
       messageFromMeTextColor: font  # whiteishPurple
       messageFromOtherBackgroundColor: peerBubble  # deepPurple
       messageFromOtherTextColor: font  # whiteishPurple
-      messageSelectionColor: accent
       portraitBackgroundColor: deepPurple
       portraitBlockedBorderColor: lightGrey
       portraitBlockedTextColor: lightGrey
@@ -51,8 +49,6 @@ themes:
       portraitContactBadgeTextColor: whiteishPurple
       portraitOfflineBorderColor: purple
       portraitOnlineBorderColor: whiteishPurple
-      portraitOnlineAwayColor: 0xFFFFF59D
-      portraitOnlineBusyColor: 0xFFEF9A9A
       portraitProfileBadgeColor: hotPink
       portraitProfileBadgeTextColor: whiteishPurple
       scrollbarDefaultColor: purple
@@ -62,21 +58,18 @@ themes:
       textfieldBorderColor: deepPurple
       textfieldErrorColor: hotPink
       textfieldHintColor: mainTextColor
-      textfieldSelectionColor: accent
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
-      menuBackgroundColor: accent;
-      snackbarBackgroundColor: accent
-      snackbarTextColor: whiteishPurple
-      chatImageColor: purple
+      chatImage: CwtchDark.png
+      chatImageColor: peerBubble
   light:
     colors:
       background: whitePurple
       header: softPurple
       userBubble: purple
       peerBubble: softPurple
-      font: darkPurple
-      settings: darkPurple
+      font: 0x281831
+      settings: 0x281831
       accent: hotPink
     theme:
       backgroundHilightElementColor: softPurple
@@ -92,16 +85,13 @@ themes:
       messageFromMeTextColor: font  # mainTextColor
       messageFromOtherBackgroundColor: peerBubble  # purple
       messageFromOtherTextColor: font  # darkPurple
-      messageSelectionColor: 0x80FF80
       portraitBackgroundColor: softPurple
       portraitBlockedBorderColor: softGrey
       portraitBlockedTextColor: softGrey
       portraitContactBadgeColor: accent
       portraitContactBadgeTextColor: whitePurple
       portraitOfflineBorderColor: greyPurple
-      portraitOnlineBorderColor: greyPurple
-      portraitOnlineAwayColor: 0xFFFFF59D
-      portraitOnlineBusyColor: 0xFFEF9A9A
+      portraitOnlineBorderColor: font
       portraitProfileBadgeColor: accent
       portraitProfileBadgeTextColor: whitePurple
       scrollbarDefaultColor: accent
@@ -111,10 +101,7 @@ themes:
       textfieldBorderColor: purple
       textfieldErrorColor: hotPink
       textfieldHintColor: font
-      textfieldSelectionColor: accent
-      toolbarIconColor: settings  # darkPurple
+      toolbarIconColor: background  # darkPurple
       topbarColor: header  # softPurple
-      menuBackgroundColor: accent;
-      snackbarBackgroundColor: accent
-      snackbarTextColor: whitePurple
-      chatImageColor: purple
+      chatImage: CwtchLight.png
+      chatImageColor: 0xf1dff0

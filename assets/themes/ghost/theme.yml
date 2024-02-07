@@ -1,23 +1,24 @@
 ---
 colors:
-  darkDarkBlue: 0x000051
-  darkLightBlue: 0x1A237E
-  white: 0xFFFFFF
-  darkBlue: 0xAAB6FE
-  lighterDarkBlue: 0xC3CCFE
-  lightBlue: 0xE8EAF6
+  darkDarkBlue: 0x0E1628
+  darkLightBlue: 0x19243E
+  white: 0xE6E9F4
+  darkBlue: 0x131B2E
+  lighterDarkBlue: 0x19243E
+  lightBlue: 0xC0C8E5
 
 themes:
   name: ghost
   dark:
     colors:
-      background: 0x0D0D1F
-      header: 0x0D0D1F
-      userBubble: darkLightBlue
-      peerBubble: darkDarkBlue
-      font: white
-      settings: 0xDFFFD
-      accent: darkLightBlue  # Color(0xFFD20070)
+      background: 0x131B2E
+      header: 0x0E1628
+      userBubble: 0x25355A
+      peerBubble: 0x19243E
+      font: 0xE6E9F4
+      settings: 0xE6E9F4
+      accent: 0xD20070
+      reaction: 0x96A5D4
     theme:
       backgroundHilightElementColor: darkDarkBlue
       backgroundMainColor: background
@@ -29,29 +30,38 @@ themes:
       messageFromMeTextColor: font
       messageFromOtherBackgroundColor: peerBubble
       messageFromOtherTextColor: font
+      portraitOfflineBorderColor: 0x96A5D4
+      portraitOnlineBorderColor: font
+      portraitBackgroundColor: background
       scrollbarDefaultColor: darkLightBlue
-      sendHintTextColor: darkBlue
+      sendHintTextColor: userBubble
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
-      textfieldHintColor: mainTextColor
+      textfieldHintColor: font
       toolbarIconColor: settings
       topbarColor: header
+      chatReactionIconColor: reaction
+      chatImage: GhostDark.png
+      chatImageColor: userBubble
+      snackbarBackgroundColor: accent
+      snackbarTextColor: 0xE6E9F4
   light:
     colors:
-      background: 0xFDFDFF
-      header: darkBlue
-      userBubble: darkBlue
-      peerBubble: lightBlue
-      font: 0x0D0D1F
-      settings: 0x0D0D1F
-      accent: darkBlue
+      background: 0xE6E9F4
+      header: 0x96A5D4
+      userBubble: 0x96A5D4
+      peerBubble: 0xC0C8E5
+      font: 0x131B2E
+      settings: 0x131B2E
+      accent: 0xD20070
+      reaction: 0x96A5D4
     theme:
       backgroundHilightElementColor: peerBubble
       backgroundMainColor: background
       backgroundPaneColor: background
       defaultButtonColor: accent
       defaultButtonActiveColor: lighterDarkBlue
-      defaultButtonDisabledColor: peerBubble
+      defaultButtonDisabledColor: userBubble
       dropShadowColor: darkBlue
       mainTextColor: settings
       messageFromMeBackgroundColor: userBubble
@@ -59,10 +69,18 @@ themes:
       messageFromOtherBackgroundColor: peerBubble
       messageFromOtherTextColor: font
       portraitContactBadgeColor: accent
+      portraitOfflineBorderColor: header
+      portraitOnlineBorderColor: font
+      portraitBackgroundColor: background
       scrollbarDefaultColor: accent
-      sendHintTextColor: lightBlue
+      sendHintTextColor: peerBubble
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
       textfieldHintColor: font
-      toolbarIconColor: settings
+      toolbarIconColor: 0xffffff
       topbarColor: header
+      chatReactionIconColor: reaction
+      chatImage: GhostLight.png
+      chatImageColor: peerBubble
+      snackbarBackgroundColor: accent
+      snackbarTextColor: background

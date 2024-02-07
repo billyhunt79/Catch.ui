@@ -6,13 +6,14 @@ themes:
   name: mermaid
   dark:
     colors:
-      background: 0x102426
-      header: 0x102426
-      userBubble: 0x00838F
-      peerBubble: 0x00363A
-      font: 0xFFFFFF
-      settings: 0xF7FCFD
+      background: 0x15282A
+      header: 0x15282A
+      userBubble: 0x1d5754
+      peerBubble: 0x253D3F
+      font: 0xEDFAFC
+      settings: 0xEDFAFC
       accent: 0x8E64A5
+      reaction: 0x8E64A5
     theme:
       backgroundHilightElementColor: peerBubble
       backgroundMainColor: background  # darkGreyPurple
@@ -24,20 +25,37 @@ themes:
       messageFromMeTextColor: font  # whiteishPurple
       messageFromOtherBackgroundColor: peerBubble  # deepPurple
       messageFromOtherTextColor: font  # whiteishPurple
+      portraitOfflineBorderColor: userBubble
+      portraitOnlineBorderColor: font
+      portraitContactBadgeColor: accent
+      portraitContactBadgeTextColor: 0xffffff
+      portraitProfileBadgeColor: accent
+      portraitProfileBadgeTextColor: 0xffffff
+      portraitBackgroundColor: background
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      sendHintTextColor: userBubble
+      chatReactionIconColor: reaction
+      chatImage: MermaidDark.png
+      chatImageColor: peerBubble
+      snackbarBackgroundColor: accent
+      snackbarTextColor: 0xEDFAFC
+      messageSelectionColor: accent
+      textfieldSelectionColor: accent
+      menuBackgroundColor: accent
   light:
     colors:
-      background: 0xF7FCFD
-      header: 0x56C8D8
-      userBubble: 0x56C8D8
-      peerBubble: 0xB2EBF2
-      font: 0x102426
-      settings: 0x102426
+      background: 0xEDFAFC
+      header: 0x71C1BF
+      userBubble: 0x71C1BF
+      peerBubble: 0xD2EFF3
+      font: 0x15282A
+      settings: 0x15282A
       accent: 0x8E64A5
+      reaction: 0x71C1BF
     theme:
       backgroundHilightElementColor: peerBubble
       backgroundMainColor: background  # whitePurple
@@ -50,9 +68,24 @@ themes:
       messageFromOtherBackgroundColor: peerBubble  # purple
       messageFromOtherTextColor: font  # darkPurple
       portraitContactBadgeColor: accent
+      portraitContactBadgeTextColor: 0xffffff
+      portraitProfileBadgeColor: accent
+      portraitProfileBadgeTextColor: 0xffffff
+      portraitOfflineBorderColor: userBubble
+      portraitOnlineBorderColor: font
+      portraitBackgroundColor: background
       scrollbarDefaultColor: accent
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
       textfieldHintColor: font
-      toolbarIconColor: settings  # darkPurple
+      toolbarIconColor: 0xffffff
       topbarColor: header  # softPurple
+      sendHintTextColor: userBubble
+      chatReactionIconColor: reaction
+      chatImage: MermaidLight.png
+      chatImageColor: peerBubble
+      snackbarBackgroundColor: accent
+      snackbarTextColor: background
+      messageSelectionColor: 0xb1e3ea
+      textfieldSelectionColor: 0xb1e3ea
+      menuBackgroundColor: 0xb1e3ea

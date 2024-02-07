@@ -4,13 +4,14 @@ themes:
   name: witch
   dark:
     colors:
-      background: 0x0E1E0E
+      background: 0x111b11
       header: 0x0E1E0E
-      userBubble: 0x1B5E20
-      peerBubble: 0x003300
-      font: 0xFFFFFF
-      settings: 0xFDFFFD
-      accent: 0xD20070
+      userBubble: 0x3B5132
+      peerBubble: 0x152716
+      font: 0xF1F3EC
+      settings: 0xE3ECD3
+      accent: 0x8E64A5
+      reaction: 0x97AF6E
     theme:
       backgroundHilightElementColor: peerBubble
       backgroundMainColor: background  # darkGreyPurple
@@ -21,21 +22,37 @@ themes:
       messageFromMeTextColor: font  # whiteishPurple
       messageFromOtherBackgroundColor: peerBubble  # deepPurple
       messageFromOtherTextColor: font  # whiteishPurple
+      portraitContactBadgeColor: accent
+      portraitContactBadgeTextColor: 0xF1F3EC
+      portraitProfileBadgeColor: accent
+      portraitProfileBadgeTextColor: 0xF1F3EC
+      portraitOfflineBorderColor: 0x355934
+      portraitOnlineBorderColor: font
+      portraitBackgroundColor: peerBubble
       scrollbarDefaultColor: accent
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      chatReactionIconColor: reaction
+      chatImage: WitchDark.png
+      chatImageColor: 0x1E321D
+      snackbarBackgroundColor: accent
+      snackbarTextColor: 0xF1F3EC
+      messageSelectionColor: accent
+      textfieldSelectionColor: accent
+      menuBackgroundColor: accent
   light:
     colors:
-      background: 0xFDFFFD
-      header: 0x80E27E
-      userBubble: 0x80E27E
-      peerBubble: 0xE8F5E9
-      font: 0x0E1E0E
+      background: 0xF1F3EC
+      header: 0x97af6e
+      userBubble: 0x97AF6E
+      peerBubble: 0xE3ECD3
+      font: 0x111b11
       settings: 0x0E1E0E
-      accent: 0xD20070
+      accent: 0x8E64A5
+      reaction: 0x97AF6E
     theme:
       backgroundHilightElementColor: peerBubble
       backgroundMainColor: background  # whitePurple
@@ -47,9 +64,23 @@ themes:
       messageFromOtherBackgroundColor: peerBubble  # purple
       messageFromOtherTextColor: font  # darkPurple
       portraitContactBadgeColor: accent
+      portraitContactBadgeTextColor: 0xF1F3EC
+      portraitProfileBadgeColor: accent
+      portraitProfileBadgeTextColor: 0xF1F3EC
+      portraitOfflineBorderColor: userBubble
+      portraitOnlineBorderColor: font
+      portraitBackgroundColor: background
       scrollbarDefaultColor: accent
-      textfieldBackgroundColor: peerBubble
+      textfieldBackgroundColor: background
       textfieldBorderColor: userBubble
       textfieldHintColor: font
       toolbarIconColor: settings  # darkPurple
       topbarColor: header  # softPurple
+      chatReactionIconColor: reaction
+      chatImage: WitchLight.png
+      chatImageColor: 0xD0DDBA
+      snackbarBackgroundColor: accent
+      snackbarTextColor: background
+      messageSelectionColor: accent
+      textfieldSelectionColor: accent
+      menuBackgroundColor: accent

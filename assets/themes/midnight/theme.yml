@@ -5,14 +5,15 @@ themes:
   dark:
     colors:
       accentGray: 0xE0E0E0
-      background: 0x1B1B1B
+      background: 0x111111
       backgroundAlt: 0x494949
-      header: 0x1B1B1B
-      userBubble: 0x373737
-      peerBubble: 0x494949
-      font: 0xFFFFFF
-      settings: 0xFFFDFF
+      header: 0x111111
+      userBubble: 0x2D2D2D
+      peerBubble: 0x1B1B1B
+      font: 0xF0F1F1
+      settings: 0xF0F1F1
       accent: 0xD20070
+      reaction: 0xD20070
     theme:
       backgroundHilightElementColor: backgroundAlt
       backgroundMainColor: background  # darkGreyPurple
@@ -28,17 +29,27 @@ themes:
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
       textfieldHintColor: mainTextColor
+      portraitOfflineBorderColor: 0x676767
+      portraitOnlineBorderColor: font
+      portraitBackgroundColor: background
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      sendHintTextColor: userBubble
+      chatReactionIconColor: reaction
+      chatImage: MidnightDark.png
+      chatImageColor: userBubble
+      snackbarBackgroundColor: accent
+      snackbarTextColor: 0xF0F1F1 
   light:
     colors:
-      background: 0xFBFBFB  # Color( 0xFFFDFF)
+      background: 0xF0F1F1  # Color( 0xFFFDFF)
       header: 0xE0E0E0
-      userBubble: 0xE0E0E0
-      peerBubble: 0xBABDBE
-      font: 0x1B1B1B
-      settings: 0x1B1B1B
+      userBubble: 0xBABDBE
+      peerBubble: 0xE0E0E0
+      font: 0x111111
+      settings: 0x111111
       accent: 0xD20070
+      reaction: 0xD20070
     theme:
       backgroundHilightElementColor: peerBubble
       backgroundMainColor: background  # whitePurple
@@ -50,10 +61,17 @@ themes:
       messageFromOtherBackgroundColor: peerBubble  # purple
       messageFromOtherTextColor: font  # darkPurple
       portraitContactBadgeColor: accent
-      portraitOfflineBorderColor: peerBubble
+      portraitOfflineBorderColor: userBubble
       portraitOnlineBorderColor: font
+      portraitBackgroundColor: background
       scrollbarDefaultColor: accent
       textfieldBackgroundColor: userBubble
       textfieldHintColor: font
-      toolbarIconColor: settings  # darkPurple
+      toolbarIconColor: 0xffffff
       topbarColor: header  # softPurple
+      sendHintTextColor: userBubble
+      chatReactionIconColor: reaction
+      chatImage: MidnightLight.png
+      chatImageColor: peerBubble
+      snackbarBackgroundColor: accent
+      snackbarTextColor: background

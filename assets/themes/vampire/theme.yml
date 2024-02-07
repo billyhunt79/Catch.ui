@@ -4,13 +4,14 @@ themes:
   name: vampire
   dark:
     colors:
-      background: 0x281831
-      header: 0x281831
-      userBubble: 0x9A1218
-      peerBubble: 0x422850
-      font: 0xFFFFFF
-      settings: 0xFDFFFD
-      accent: 0x8E64A5
+      background: 0x27141B
+      header: 0x27141B
+      userBubble: 0x422850
+      peerBubble: 0x502033
+      font: 0xFBF4F7
+      settings: 0xFBF4F7
+      accent: 0x502033
+      reaction: 0xC86B89
     theme:
       backgroundMainColor: background  # darkGreyPurple
       backgroundPaneColor: header  # darkGreyPurple
@@ -20,33 +21,65 @@ themes:
       messageFromMeTextColor: font  # whiteishPurple
       messageFromOtherBackgroundColor: peerBubble  # deepPurple
       messageFromOtherTextColor: font  # whiteishPurple
+      portraitContactBadgeColor: 0x863655
+      portraitContactBadgeTextColor: 0xFBF4F7
+      portraitProfileBadgeColor: 0x863655
+      portraitProfileBadgeTextColor: 0xFBF4F7
+      portraitBackgroundColor: peerBubble
+      portraitOfflineBorderColor: 0x863655
+      portraitOnlineBorderColor: font
       scrollbarDefaultColor: accent
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      sendHintTextColor: peerBubble
+      chatReactionIconColor: reaction
+      chatImage: VampireDark.png
+      chatImageColor: peerBubble
+      snackbarBackgroundColor: accent
+      snackbarTextColor: 0xFBF4F7
+      messageSelectionColor: 0x863655
+      textfieldSelectionColor: 0x863655
+      menuBackgroundColor: 0x863655
   light:
     colors:
-      background: 0xFFFDFD
-      header: 0xD8C7E1
-      userBubble: 0xD8C7E1
-      peerBubble: 0xFFEBEE
-      font: 0x281831
-      settings: 0x281831
-      accent: 0x8E64A5
+      background: 0xFBF4F7
+      header: 0xC86B89
+      userBubble: 0xDA94A9
+      peerBubble: 0xF7EAF0
+      font: 0x27141B
+      settings: 0xFBF4F7
+      accent: 0x502033
+      reaction: 0xDA94A9
     theme:
       backgroundMainColor: background  # whitePurple
       backgroundPaneColor: background  # whitePurple
       defaultButtonColor: accent  # hotPink
       dropShadowColor: userBubble
-      mainTextColor: settings
+      mainTextColor: font
       messageFromMeBackgroundColor: userBubble  # brightPurple
       messageFromMeTextColor: font  # mainTextColor
       messageFromOtherBackgroundColor: peerBubble  # purple
       messageFromOtherTextColor: font  # darkPurple
       portraitContactBadgeColor: accent
+      portraitContactBadgeTextColor: 0xFBF4F7
+      portraitProfileBadgeColor: accent
+      portraitProfileBadgeTextColor: 0xFBF4F7
+      portraitOfflineBorderColor: 0x775F84
+      portraitOnlineBorderColor: font
+      portraitBackgroundColor: background
       scrollbarDefaultColor: accent
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
       textfieldHintColor: font
       toolbarIconColor: settings  # darkPurple
       topbarColor: header  # softPurple
+      sendHintTextColor: userBubble
+      chatReactionIconColor: reaction
+      chatImage: VampireLight.png
+      chatImageColor: 0xE9BFCD
+      snackbarBackgroundColor: accent
+      snackbarTextColor: background
+      messageSelectionColor: header
+      textfieldSelectionColor: header
+      menuBackgroundColor: header
