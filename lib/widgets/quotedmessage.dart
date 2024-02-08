@@ -48,7 +48,7 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
     var showClickableLinks = Provider.of<Settings>(context).isExperimentEnabled(ClickableLinksExperiment);
     var formatMessages = Provider.of<Settings>(context).isExperimentEnabled(FormattingExperiment);
     Size size = MediaQuery.of(context).size;
-    BoxConstraints constraints = BoxConstraints(maxWidth: size.width, minWidth: size.width);
+    BoxConstraints constraints = BoxConstraints.loose(size);
     var wdgQuote = FutureBuilder(
       future: widget.quotedMessage,
       builder: (context, snapshot) {
