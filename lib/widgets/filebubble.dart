@@ -150,7 +150,10 @@ class FileBubbleState extends State<FileBubble> {
       var wdgSender = Visibility(
           visible: widget.interactive,
           child: Container(
-              height: 14 * Provider.of<Settings>(context).fontScaling, clipBehavior: Clip.hardEdge, decoration: BoxDecoration(), child: compileSenderWidget(context, fromMe, senderDisplayStr)));
+              height: 14 * Provider.of<Settings>(context).fontScaling,
+              clipBehavior: Clip.hardEdge,
+              decoration: BoxDecoration(),
+              child: compileSenderWidget(context, constraints, fromMe, senderDisplayStr)));
       var isPreview = false;
       var wdgMessage = !showFileSharing
           ? Text(AppLocalizations.of(context)!.messageEnableFileSharing, style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle))

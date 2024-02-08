@@ -29,6 +29,7 @@ class _MessageBubbleDecoration extends State<MessageBubbleDecoration> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(prettyDate,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                     fontSize: 9.0 * Provider.of<Settings>(context).fontScaling,
                     fontWeight: FontWeight.w200,

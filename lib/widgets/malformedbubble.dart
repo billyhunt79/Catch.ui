@@ -46,7 +46,12 @@ class MalformedBubbleState extends State<MalformedBubble> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
-                              children: [Text(AppLocalizations.of(context)!.malformedMessage)],
+                              children: [
+                                Text(
+                                  AppLocalizations.of(context)!.malformedMessage,
+                                  overflow: TextOverflow.ellipsis,
+                                )
+                              ],
                             ))
                       ])))));
     });

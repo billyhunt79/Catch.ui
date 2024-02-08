@@ -45,12 +45,10 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
       }
     }
 
-    var wdgSender = compileSenderWidget(context, fromMe, senderDisplayStr);
-
     var showClickableLinks = Provider.of<Settings>(context).isExperimentEnabled(ClickableLinksExperiment);
     var formatMessages = Provider.of<Settings>(context).isExperimentEnabled(FormattingExperiment);
-    var wdgMessage = compileMessageContentWidget(context, fromMe, widget.body, _focus, formatMessages, showClickableLinks);
-
+    Size size = MediaQuery.of(context).size;
+    BoxConstraints constraints = BoxConstraints(maxWidth: size.width, minWidth: size.width);
     var wdgQuote = FutureBuilder(
       future: widget.quotedMessage,
       builder: (context, snapshot) {
@@ -123,43 +121,39 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
 
     var error = Provider.of<MessageMetadata>(context).error;
 
-    return LayoutBuilder(builder: (context, constraints) {
-      return RepaintBoundary(
-          child: Container(
-              child: Container(
-                  decoration: BoxDecoration(
-                    color: error ? malformedColor : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
-                    border: Border.all(
-                        color: error
-                            ? malformedColor
-                            : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
-                        width: 1),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(borderRadiousEh),
-                      topRight: Radius.circular(borderRadiousEh),
-                      bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
-                      bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
-                    ),
-                  ),
-                  child: Padding(
-                      padding: EdgeInsets.all(9.0),
-                      child: Theme(
-                          data: Theme.of(context).copyWith(
-                            textSelectionTheme: TextSelectionThemeData(
-                                cursorColor: Provider.of<Settings>(context).theme.messageSelectionColor,
-                                selectionColor: Provider.of<Settings>(context).theme.messageSelectionColor,
-                                selectionHandleColor: Provider.of<Settings>(context).theme.messageSelectionColor),
+    var wdgMessage = compileMessageContentWidget(context, constraints, fromMe, widget.body, _focus, formatMessages, showClickableLinks);
+    var wdgSender = compileSenderWidget(context, constraints, fromMe, senderDisplayStr);
+    return Container(
+        decoration: BoxDecoration(
+          color: error ? malformedColor : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
+          border: Border.all(
+              color: error ? malformedColor : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
+              width: 1),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(borderRadiousEh),
+            topRight: Radius.circular(borderRadiousEh),
+            bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
+            bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
+          ),
+        ),
+        child: Padding(
+            padding: EdgeInsets.all(9.0),
+            child: Theme(
+                data: Theme.of(context).copyWith(
+                  textSelectionTheme: TextSelectionThemeData(
+                      cursorColor: Provider.of<Settings>(context).theme.messageSelectionColor,
+                      selectionColor: Provider.of<Settings>(context).theme.messageSelectionColor,
+                      selectionHandleColor: Provider.of<Settings>(context).theme.messageSelectionColor),
 
-                            // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
-                            textButtonTheme: TextButtonThemeData(
-                              style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.menuBackgroundColor)),
-                            ),
-                          ),
-                          child: Column(
-                              crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-                              mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: fromMe ? [wdgQuote, wdgMessage, wdgDecorations] : [wdgSender, wdgQuote, wdgMessage, wdgDecorations]))))));
-    });
+                  // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
+                  textButtonTheme: TextButtonThemeData(
+                    style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.menuBackgroundColor)),
+                  ),
+                ),
+                child: Column(
+                    crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                    mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: fromMe ? [wdgQuote, wdgMessage, wdgDecorations] : [wdgSender, wdgQuote, wdgMessage, wdgDecorations]))));
   }
 }
