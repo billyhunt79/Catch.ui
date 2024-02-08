@@ -39,7 +39,7 @@ themes:
       topbarColor: header  # darkGreyPurple
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
-      chatImage: MermaidDark.png
+      chatImage: Mermaid.png
       chatImageColor: peerBubble
       snackbarBackgroundColor: accent
       snackbarTextColor: 0xEDFAFC
@@ -82,7 +82,7 @@ themes:
       topbarColor: header  # softPurple
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
-      chatImage: MermaidLight.png
+      chatImage: Mermaid.png
       chatImageColor: peerBubble
       snackbarBackgroundColor: accent
       snackbarTextColor: background

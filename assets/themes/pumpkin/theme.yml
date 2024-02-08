@@ -33,7 +33,7 @@ themes:
       topbarColor: header  # darkGreyPurple
       sendHintTextColor: peerBubble
       chatReactionIconColor: reaction
-      chatImage: PumpkinDark.png
+      chatImage: Pumpkin.png
       chatImageColor: 0x573569
       snackbarBackgroundColor: accent
       snackbarTextColor: 0xFFFAF2
@@ -75,7 +75,7 @@ themes:
       topbarColor: header  # softPurple
       sendHintTextColor: 0xffd494
       chatReactionIconColor: reaction
-      chatImage: PumpkinLight.png
+      chatImage: Pumpkin.png
       chatImageColor: 0xFFDCA8
       snackbarBackgroundColor: accent
       snackbarTextColor: background

@@ -32,7 +32,7 @@ themes:
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
       defaultButtonTextColor: background
-      chatImage: Neon2Dark.png
+      chatImage: Neon2.png
       chatImageColor: 0x573569
       snackbarBackgroundColor: accent
       snackbarTextColor: background
@@ -74,7 +74,7 @@ themes:
       toolbarIconColor: background  # darkPurple
       topbarColor: header  # softPurple
       chatReactionIconColor: accent
-      chatImage: Neon2Light.png
+      chatImage: Neon2.png
       chatImageColor: 0xd9ffa8
       snackbarBackgroundColor: accent
       snackbarTextColor: background

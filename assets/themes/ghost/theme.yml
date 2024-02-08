@@ -41,7 +41,7 @@ themes:
       toolbarIconColor: settings
       topbarColor: header
       chatReactionIconColor: reaction
-      chatImage: GhostDark.png
+      chatImage: Ghost.png
       chatImageColor: userBubble
       snackbarBackgroundColor: accent
       snackbarTextColor: 0xE6E9F4
@@ -80,7 +80,7 @@ themes:
       toolbarIconColor: 0xffffff
       topbarColor: header
       chatReactionIconColor: reaction
-      chatImage: GhostLight.png
+      chatImage: Ghost.png
       chatImageColor: peerBubble
       snackbarBackgroundColor: accent
       snackbarTextColor: background

@@ -36,7 +36,7 @@ themes:
       topbarColor: header  # darkGreyPurple
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
-      chatImage: MidnightDark.png
+      chatImage: Midnight.png
       chatImageColor: userBubble
       snackbarBackgroundColor: accent
       snackbarTextColor: 0xF0F1F1 
@@ -71,7 +71,7 @@ themes:
       topbarColor: header  # softPurple
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
-      chatImage: MidnightLight.png
+      chatImage: Midnight.png
       chatImageColor: peerBubble
       snackbarBackgroundColor: accent
       snackbarTextColor: background

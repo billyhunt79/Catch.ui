@@ -36,7 +36,7 @@ themes:
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
       chatReactionIconColor: reaction
-      chatImage: WitchDark.png
+      chatImage: Witch.png
       chatImageColor: 0x1E321D
       snackbarBackgroundColor: accent
       snackbarTextColor: 0xF1F3EC
@@ -77,7 +77,7 @@ themes:
       toolbarIconColor: settings  # darkPurple
       topbarColor: header  # softPurple
       chatReactionIconColor: reaction
-      chatImage: WitchLight.png
+      chatImage: Witch.png
       chatImageColor: 0xD0DDBA
       snackbarBackgroundColor: accent
       snackbarTextColor: background
