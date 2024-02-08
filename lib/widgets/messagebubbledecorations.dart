@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -23,35 +24,33 @@ class _MessageBubbleDecoration extends State<MessageBubbleDecoration> {
   Widget build(BuildContext context) {
     var prettyDate = prettyDateString(context, widget.messageDate.toLocal());
 
-    return Center(
-        widthFactor: 1.0,
+    return FittedBox(
         child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(prettyDate,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    fontSize: 9.0 * Provider.of<Settings>(context).fontScaling,
-                    fontWeight: FontWeight.w200,
-                    fontFamily: "Inter",
-                    color: widget.fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor : Provider.of<Settings>(context).theme.messageFromOtherTextColor),
-                textAlign: widget.fromMe ? TextAlign.right : TextAlign.left),
-            !widget.fromMe
-                ? SizedBox(width: 1, height: 1)
-                : Padding(
-                    padding: EdgeInsets.all(1.0),
-                    child: widget.ackd == true
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(prettyDate,
+            overflow: TextOverflow.ellipsis,
+            textWidthBasis: TextWidthBasis.longestLine,
+            style: TextStyle(
+                fontSize: 9.0 * Provider.of<Settings>(context).fontScaling,
+                fontWeight: FontWeight.w200,
+                fontFamily: "Inter",
+                color: widget.fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor : Provider.of<Settings>(context).theme.messageFromOtherTextColor),
+            textAlign: widget.fromMe ? TextAlign.right : TextAlign.left),
+        !widget.fromMe
+            ? SizedBox(width: 1, height: 1)
+            : Padding(
+                padding: EdgeInsets.all(1.0),
+                child: widget.ackd == true
+                    ? Tooltip(
+                        message: AppLocalizations.of(context)!.acknowledgedLabel, child: Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16))
+                    : (widget.errored == true
                         ? Tooltip(
-                            message: AppLocalizations.of(context)!.acknowledgedLabel,
-                            child: Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16))
-                        : (widget.errored == true
-                            ? Tooltip(
-                                message: AppLocalizations.of(context)!.couldNotSendMsgError,
-                                child: Icon(Icons.error_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16))
-                            : Tooltip(
-                                message: AppLocalizations.of(context)!.pendingLabel,
-                                child: Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16))))
-          ],
-        ));
+                            message: AppLocalizations.of(context)!.couldNotSendMsgError, child: Icon(Icons.error_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16))
+                        : Tooltip(
+                            message: AppLocalizations.of(context)!.pendingLabel,
+                            child: Icon(Icons.hourglass_bottom_outlined, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16))))
+      ],
+    ));
   }
 }
