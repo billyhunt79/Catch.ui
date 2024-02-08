@@ -60,7 +60,7 @@ themes:
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
-      chatImage: CwtchDark.png
+      chatImage: Cwtch.png
       chatImageColor: peerBubble
   light:
     colors:
@@ -103,5 +103,5 @@ themes:
       textfieldHintColor: font
       toolbarIconColor: background  # darkPurple
       topbarColor: header  # softPurple
-      chatImage: CwtchLight.png
+      chatImage: Cwtch.png
       chatImageColor: 0xf1dff0

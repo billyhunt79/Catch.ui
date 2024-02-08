@@ -34,7 +34,7 @@ themes:
       topbarColor: header  # darkGreyPurple
       sendHintTextColor: peerBubble
       chatReactionIconColor: reaction
-      chatImage: VampireDark.png
+      chatImage: Vampire.png
       chatImageColor: peerBubble
       snackbarBackgroundColor: accent
       snackbarTextColor: 0xFBF4F7
@@ -76,7 +76,7 @@ themes:
       topbarColor: header  # softPurple
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
-      chatImage: VampireLight.png
+      chatImage: Vampire.png
       chatImageColor: 0xE9BFCD
       snackbarBackgroundColor: accent
       snackbarTextColor: background
