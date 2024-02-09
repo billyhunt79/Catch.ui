@@ -65,8 +65,11 @@ class FileMessage extends Message {
             return MalformedBubble();
           }
           return Container(
-              alignment: Alignment.center,
-              height: 100,
+              padding: EdgeInsets.all(1.0),
+              decoration: BoxDecoration(),
+              clipBehavior: Clip.antiAliasWithSaveLayer,
+              width: 100,
+              height: 50,
               child: FileBubble(
                 nameSuggestion,
                 rootHash,
