@@ -119,59 +119,65 @@ class _ContactRowState extends State<ContactRow> {
                               child: this.cachedMessage == null ? CircularProgressIndicator() : this.cachedMessage!.getPreviewWidget(context),
                             )),
                         Container(
-                          padding: EdgeInsets.all(0),
-                          height: Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
-                          child: contact.isInvitation == true
-                              ? Wrap(alignment: WrapAlignment.start, direction: Axis.vertical, children: <Widget>[
-                                  Padding(
-                                      padding: EdgeInsets.all(2),
-                                      child: TextButton.icon(
-                                        label: Text(
-                                          AppLocalizations.of(context)!.tooltipAcceptContactRequest,
-                                          style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
-                                        ),
-                                        icon: Icon(
-                                          Icons.favorite,
-                                          size: 16,
-                                          color: Provider.of<Settings>(context).theme.mainTextColor,
-                                        ),
-                                        onPressed: _btnApprove,
-                                      )),
-                                  Padding(
-                                      padding: EdgeInsets.all(2),
-                                      child: TextButton.icon(
-                                        label: Text(
-                                          AppLocalizations.of(context)!.tooltipRejectContactRequest,
-                                          style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
-                                        ),
-                                        style: ButtonStyle(
-                                            backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
-                                            foregroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.mainTextColor)),
-                                        icon: Icon(Icons.delete, size: 16, color: Provider.of<Settings>(context).theme.mainTextColor),
-                                        onPressed: _btnReject,
-                                      ))
-                                ])
-                              : (contact.isBlocked
-                                  ? IconButton(
-                                      padding: EdgeInsets.zero,
-                                      splashRadius: Material.defaultSplashRadius / 2,
-                                      iconSize: 16,
-                                      icon: Icon(Icons.block, color: Provider.of<Settings>(context).theme.mainTextColor),
-                                      onPressed: () {},
-                                    )
-                                  : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageSentTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())))),
-                        ),
+                            padding: EdgeInsets.all(0),
+                            height: Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
+                            child: contact.isInvitation == true
+                                ? Wrap(alignment: WrapAlignment.start, direction: Axis.vertical, children: <Widget>[
+                                    Padding(
+                                        padding: EdgeInsets.all(2),
+                                        child: TextButton.icon(
+                                          label: Text(
+                                            AppLocalizations.of(context)!.tooltipAcceptContactRequest,
+                                            style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
+                                          ),
+                                          icon: Icon(
+                                            Icons.favorite,
+                                            size: 16,
+                                            color: Provider.of<Settings>(context).theme.mainTextColor,
+                                          ),
+                                          onPressed: _btnApprove,
+                                        )),
+                                    Padding(
+                                        padding: EdgeInsets.all(2),
+                                        child: TextButton.icon(
+                                          label: Text(
+                                            AppLocalizations.of(context)!.tooltipRejectContactRequest,
+                                            style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
+                                          ),
+                                          style: ButtonStyle(
+                                              backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
+                                              foregroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.mainTextColor)),
+                                          icon: Icon(Icons.delete, size: 16, color: Provider.of<Settings>(context).theme.mainTextColor),
+                                          onPressed: _btnReject,
+                                        ))
+                                  ])
+                                : (contact.isBlocked
+                                    ? IconButton(
+                                        padding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 0.0),
+                                        splashRadius: Material.defaultSplashRadius / 2,
+                                        iconSize: 16,
+                                        icon: Icon(Icons.block, color: Provider.of<Settings>(context).theme.mainTextColor),
+                                        onPressed: null,
+                                      )
+                                    : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageSentTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())),
+                                        style: Provider.of<Settings>(context).scaleFonts(TextStyle(
+                                          fontSize: 12.0,
+                                          fontFamily: "Inter",
+                                        ))))),
                         Visibility(
                             visible: !Provider.of<Settings>(context).streamerMode,
-                            child: Text(
-                              contact.onion,
-                              overflow: TextOverflow.ellipsis,
-                              style: Provider.of<Settings>(context).scaleFonts(TextStyle(
-                                  fontSize: 13.0,
-                                  fontFamily: "RobotoMono",
-                                  color: ((contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor) as Color)
-                                      .withOpacity(0.8))),
-                            )),
+                            child: Container(
+                                padding: EdgeInsets.all(0),
+                                height: Provider.of<Settings>(context).fontScaling * 13.0 + 5.0,
+                                child: Text(
+                                  contact.onion,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: Provider.of<Settings>(context).scaleFonts(TextStyle(
+                                      fontSize: 13.0,
+                                      fontFamily: "RobotoMono",
+                                      color: ((contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor) as Color)
+                                          .withOpacity(0.8))),
+                                ))),
                       ],
                     ))),
             Visibility(

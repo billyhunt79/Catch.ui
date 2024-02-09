@@ -48,7 +48,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
     return Scaffold(
       appBar: AppBar(
         title: Container(
-            height: 24,
+            height: Provider.of<Settings>(context).fontScaling * 24.0,
             clipBehavior: Clip.hardEdge,
             decoration: BoxDecoration(),
             child: Text(Provider.of<ContactInfoState>(context).nickname + " " + AppLocalizations.of(context)!.conversationSettings)),
