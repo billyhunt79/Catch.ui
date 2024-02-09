@@ -35,8 +35,6 @@ abstract class Message {
   Widget getWidget(BuildContext context, Key key, int index);
 
   Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints});
-
-  //double requestedWidth(BuildContext context, BoxConstraints constraints);
 }
 
 Message compileOverlay(MessageInfo messageInfo) {
