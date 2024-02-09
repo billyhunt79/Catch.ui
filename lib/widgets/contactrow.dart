@@ -65,7 +65,7 @@ class _ContactRowState extends State<ContactRow> {
       splashFactory: InkSplash.splashFactory,
       child: Ink(
           color: selected ? Provider.of<Settings>(context).theme.backgroundHilightElementColor : Colors.transparent,
-          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.center, children: [
             Padding(
                 padding: const EdgeInsets.all(6.0), //border size
                 child: ProfileImage(
@@ -79,7 +79,7 @@ class _ContactRowState extends State<ContactRow> {
                 )),
             Expanded(
                 child: Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: EdgeInsets.all(6.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -87,7 +87,7 @@ class _ContactRowState extends State<ContactRow> {
                       children: [
                         Container(
                             clipBehavior: Clip.hardEdge,
-                            height: Provider.of<Settings>(context).fontScaling * 14.0 + 10.0,
+                            height: Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
                             decoration: BoxDecoration(),
                             child: Text(
                               contact.augmentedNickname(context).trim() + (contact.messageDraft.isEmpty() ? "" : "*"),
@@ -120,7 +120,7 @@ class _ContactRowState extends State<ContactRow> {
                             )),
                         Container(
                           padding: EdgeInsets.all(0),
-                          height: Provider.of<Settings>(context).fontScaling * 14.0 + 10.0,
+                          height: Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
                           child: contact.isInvitation == true
                               ? Wrap(alignment: WrapAlignment.start, direction: Axis.vertical, children: <Widget>[
                                   Padding(

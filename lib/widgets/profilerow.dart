@@ -43,11 +43,14 @@ class _ProfileRowState extends State<ProfileRow> {
                       border: profile.isOnline ? Provider.of<Settings>(context).theme.portraitOnlineBorderColor : Provider.of<Settings>(context).theme.portraitOfflineBorderColor)),
               Expanded(
                   child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
                       height: 18.0 * Provider.of<Settings>(context).fontScaling + 10.0,
                       clipBehavior: Clip.hardEdge,
                       decoration: BoxDecoration(),
+                      padding: EdgeInsets.all(5.0),
                       child: Text(
                         profile.nickname,
                         semanticsLabel: profile.nickname,
