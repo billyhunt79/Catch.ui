@@ -166,9 +166,11 @@ class _ContactRowState extends State<ContactRow> {
                             child: Text(
                               contact.onion,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
+                              style: Provider.of<Settings>(context).scaleFonts(TextStyle(
+                                  fontSize: 13.0,
+                                  fontFamily: "RobotoMono",
                                   color: ((contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor) as Color)
-                                      .withOpacity(0.8)),
+                                      .withOpacity(0.8))),
                             )),
                       ],
                     ))),

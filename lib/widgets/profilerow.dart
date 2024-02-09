@@ -45,7 +45,7 @@ class _ProfileRowState extends State<ProfileRow> {
                   child: Column(
                 children: [
                   Container(
-                      height: 24,
+                      height: 18.0 * Provider.of<Settings>(context).fontScaling + 10.0,
                       clipBehavior: Clip.hardEdge,
                       decoration: BoxDecoration(),
                       child: Text(
@@ -61,6 +61,10 @@ class _ProfileRowState extends State<ProfileRow> {
                           child: Text(
                         profile.onion,
                         softWrap: true,
+                        style: TextStyle(
+                            fontFamily: "RobotoMono",
+                            fontSize: 14.0 * Provider.of<Settings>(context).fontScaling,
+                            color: ((Provider.of<Settings>(context).theme.mainTextColor) as Color).withOpacity(0.8)),
                         overflow: TextOverflow.ellipsis,
                       )))
                 ],
