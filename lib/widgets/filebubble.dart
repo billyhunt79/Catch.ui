@@ -52,20 +52,21 @@ class FileBubbleState extends State<FileBubble> {
   }
 
   Widget getPreview(context) {
-    return Image.file(
-      myFile!,
-      // limit the amount of space the image can decode too, we keep this high-ish to allow quality previews...
-      cacheWidth: 1024,
-      cacheHeight: 1024,
-      filterQuality: FilterQuality.medium,
-      fit: BoxFit.scaleDown,
-      alignment: Alignment.center,
-      height: min(MediaQuery.of(context).size.height * 0.30, 150),
-      isAntiAlias: false,
-      errorBuilder: (context, error, stackTrace) {
-        return MalformedBubble();
-      },
-    );
+    return Container(
+        constraints: BoxConstraints(maxHeight: min(MediaQuery.of(context).size.height, 150)),
+        child: Image.file(
+          myFile!,
+          // limit the amount of space the image can decode too, we keep this high-ish to allow quality previews...
+          cacheWidth: 1024,
+          cacheHeight: 1024,
+          filterQuality: FilterQuality.medium,
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.center,
+          isAntiAlias: false,
+          errorBuilder: (context, error, stackTrace) {
+            return MalformedBubble();
+          },
+        ));
   }
 
   @override
@@ -392,7 +393,7 @@ class FileBubbleState extends State<FileBubble> {
                         title: Text(meta),
                         trailing: IconButton(
                             icon: Icon(Icons.close),
-                            color: Provider.of<Settings>(bcontext, listen: false).theme.toolbarIconColor,
+                            color: Provider.of<Settings>(bcontext, listen: false).theme.mainTextColor,
                             iconSize: 32,
                             onPressed: () {
                               Navigator.pop(bcontext, true);

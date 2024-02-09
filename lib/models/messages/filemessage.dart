@@ -68,8 +68,8 @@ class FileMessage extends Message {
               padding: EdgeInsets.all(1.0),
               decoration: BoxDecoration(),
               clipBehavior: Clip.antiAliasWithSaveLayer,
-              width: 100,
-              height: 50,
+              constraints: BoxConstraints(minHeight: 50, maxHeight: 50, minWidth: 50, maxWidth: 300),
+              alignment: Alignment.centerLeft,
               child: FileBubble(
                 nameSuggestion,
                 rootHash,
