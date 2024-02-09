@@ -82,14 +82,15 @@ class _ContactRowState extends State<ContactRow> {
                     padding: EdgeInsets.all(10.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
-                            height: 24,
                             clipBehavior: Clip.hardEdge,
+                            height: Provider.of<Settings>(context).fontScaling * 14.0 + 10.0,
                             decoration: BoxDecoration(),
                             child: Text(
-                              contact.augmentedNickname(context) + (contact.messageDraft.isEmpty() ? "" : "*"),
-
+                              contact.augmentedNickname(context).trim() + (contact.messageDraft.isEmpty() ? "" : "*"),
                               style: TextStyle(
                                   fontSize: Provider.of<Settings>(context).fontScaling * 14.0,
                                   fontFamily: "Inter",
@@ -101,13 +102,11 @@ class _ContactRowState extends State<ContactRow> {
                               overflow: TextOverflow.clip,
                               maxLines: 1,
                             )),
-                        syncStatus ?? Container(),
-                        Visibility(
-                          visible: !Provider.of<Settings>(context).streamerMode,
-                          child: Text(contact.onion,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(color: contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor)),
-                        ),
+                        syncStatus ??
+                            SizedBox(
+                              width: 0,
+                              height: 0,
+                            ),
                         // we need to ignore the child widget in this context, otherwise gesture events will flow down...
                         IgnorePointer(
                             ignoring: true,
@@ -121,6 +120,7 @@ class _ContactRowState extends State<ContactRow> {
                             )),
                         Container(
                           padding: EdgeInsets.all(0),
+                          height: Provider.of<Settings>(context).fontScaling * 14.0 + 10.0,
                           child: contact.isInvitation == true
                               ? Wrap(alignment: WrapAlignment.start, direction: Axis.vertical, children: <Widget>[
                                   Padding(
@@ -161,6 +161,15 @@ class _ContactRowState extends State<ContactRow> {
                                     )
                                   : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageSentTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())))),
                         ),
+                        Visibility(
+                            visible: !Provider.of<Settings>(context).streamerMode,
+                            child: Text(
+                              contact.onion,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                  color: ((contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor) as Color)
+                                      .withOpacity(0.8)),
+                            )),
                       ],
                     ))),
             Visibility(
