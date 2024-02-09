@@ -228,6 +228,7 @@ class FileBubbleState extends State<FileBubble> {
     }
 
     return Container(
+        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.3),
         decoration: BoxDecoration(
           color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor,
           border: Border.all(color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor, width: 1),
