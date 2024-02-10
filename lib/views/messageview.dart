@@ -10,21 +10,16 @@ import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/chatmessage.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/message.dart';
-import 'package:cwtch/models/message_draft.dart';
 import 'package:cwtch/models/messagecache.dart';
-import 'package:cwtch/models/messages/invitemessage.dart';
 import 'package:cwtch/models/messages/quotedmessage.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/third_party/linkify/flutter_linkify.dart';
-import 'package:cwtch/widgets/invitationbubble.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:cwtch/widgets/messageloadingbubble.dart';
 import 'package:cwtch/widgets/profileimage.dart';
 import 'package:cwtch/controllers/filesharing.dart' as filesharing;
 import 'package:cwtch/widgets/staticmessagebubble.dart';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/views/peersettingsview.dart';
 import 'package:cwtch/widgets/DropdownContacts.dart';
@@ -493,6 +488,7 @@ class _MessageViewState extends State<MessageView> {
               backgroundColor: Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
           textAlign: TextAlign.left,
           textWidthBasis: TextWidthBasis.longestLine,
+          constraints: BoxConstraints.expand(),
         ));
 
     var showMessageFormattingPreview = Provider.of<Settings>(context).isExperimentEnabled(FormattingExperiment);
@@ -600,22 +596,6 @@ class _MessageViewState extends State<MessageView> {
             Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
           });
         });
-
-    // var subscript = IconButton(
-    //     icon: Icon(Icons.subscript),
-    //     tooltip: AppLocalizations.of(context)!.tooltipSubscript,
-    //     onPressed: () {
-    //       setState(() {
-    //         var ctrlrCompose = Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose;
-    //         var selected = ctrlrCompose.selection.textInside(ctrlrCompose.text);
-    //         var selection = ctrlrCompose.selection;
-    //         var start = ctrlrCompose.selection.start;
-    //         var end = ctrlrCompose.selection.end;
-    //         ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "_" + selected + "_");
-    //         ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 1, extentOffset: selection.start + 1);
-    //         Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
-    //       });
-    //     });
 
     var strikethrough = IconButton(
         icon: Icon(Icons.format_strikethrough),

@@ -5,7 +5,7 @@ import '../settings.dart';
 import '../themes/opaque.dart';
 import '../third_party/linkify/flutter_linkify.dart';
 
-Widget compileSenderWidget(BuildContext context, bool fromMe, String senderDisplayStr) {
+Widget compileSenderWidget(BuildContext context, BoxConstraints? constraints, bool fromMe, String senderDisplayStr) {
   return Container(
       height: 14 * Provider.of<Settings>(context).fontScaling,
       clipBehavior: Clip.hardEdge,
@@ -21,7 +21,7 @@ Widget compileSenderWidget(BuildContext context, bool fromMe, String senderDispl
           )));
 }
 
-Widget compileMessageContentWidget(BuildContext context, bool fromMe, String content, FocusNode focus, bool formatMessages, bool showClickableLinks) {
+Widget compileMessageContentWidget(BuildContext context, BoxConstraints constraints, fromMe, String content, FocusNode focus, bool formatMessages, bool showClickableLinks) {
   return SelectableLinkify(
     text: content + '\u202F',
     // TODO: onOpen breaks the "selectable" functionality. Maybe something to do with gesture handler?
@@ -32,7 +32,6 @@ Widget compileMessageContentWidget(BuildContext context, bool fromMe, String con
             modalOpenLink(context, link);
           }
         : null,
-    //key: Key(myKey),
     focusNode: focus,
     style: Provider.of<Settings>(context)
         .scaleFonts(defaultMessageTextStyle.copyWith(color: fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor : Provider.of<Settings>(context).theme.messageFromOtherTextColor)),
@@ -43,6 +42,7 @@ Widget compileMessageContentWidget(BuildContext context, bool fromMe, String con
         color: fromMe ? Provider.of<Settings>(context).theme.messageFromOtherTextColor : Provider.of<Settings>(context).theme.messageFromMeTextColor,
         backgroundColor: fromMe ? Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor : Provider.of<Settings>(context).theme.messageFromMeBackgroundColor)),
     textAlign: TextAlign.left,
+    constraints: constraints,
     textWidthBasis: TextWidthBasis.longestLine,
   );
 }

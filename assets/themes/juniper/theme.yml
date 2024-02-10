@@ -46,3 +46,8 @@ themes:
       portraitProfileBadgeTextColor: mainTextColor
       dropShadowColor: accentAlt
       chatReactionIconColor: accentAlt
+      chatImage: JuniperDark.png
+      chatImageColor: userBubble
+      messageSelectionColor: accent
+      textfieldSelectionColor: accent
+      menuBackgroundColor: accent

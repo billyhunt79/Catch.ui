@@ -30,7 +30,7 @@ class QuotedMessage extends Message {
   QuotedMessage(this.metadata, this.content);
 
   @override
-  Widget getPreviewWidget(BuildContext context) {
+  Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
         value: this.metadata,
         builder: (bcontext, child) {
@@ -40,7 +40,7 @@ class QuotedMessage extends Message {
             );
             var content = message["body"];
             var formatMessages = Provider.of<Settings>(bcontext).isExperimentEnabled(FormattingExperiment);
-            return compileMessageContentWidget(context, false, content, FocusNode(), formatMessages, false);
+            return compileMessageContentWidget(context, constraints ?? BoxConstraints.loose(MediaQuery.sizeOf(context)), false, content, FocusNode(), formatMessages, false);
           } catch (e) {
             return MalformedBubble();
           }

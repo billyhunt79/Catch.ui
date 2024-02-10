@@ -49,7 +49,11 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: Container(height: 24, clipBehavior: Clip.hardEdge, decoration: BoxDecoration(), child: Text(handle + " " + AppLocalizations.of(context)!.conversationSettings)),
+        title: Container(
+            height: Provider.of<Settings>(context).fontScaling * 24.0,
+            clipBehavior: Clip.hardEdge,
+            decoration: BoxDecoration(),
+            child: Text(handle + " " + AppLocalizations.of(context)!.conversationSettings)),
       ),
       body: _buildSettingsList(),
     );

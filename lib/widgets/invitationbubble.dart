@@ -56,47 +56,46 @@ class InvitationBubbleState extends State<InvitationBubble> {
         senderDisplayStr = Provider.of<MessageMetadata>(context).senderHandle;
       }
     }
-
-    var wdgSender = compileSenderWidget(context, fromMe, senderDisplayStr);
-    // If we receive an invite for ourselves, treat it as a bug. The UI no longer allows this so it could have only come from
-    // some kind of malfeasance.
-    var selfInvite = widget.inviteNick == Provider.of<ProfileInfoState>(context).onion;
-    if (selfInvite) {
-      return MalformedBubble();
-    }
-
-    var wdgMessage = isGroup && !showGroupInvite
-        ? Text(AppLocalizations.of(context)!.groupInviteSettingsWarning, style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle))
-        : fromMe
-            ? senderInviteChrome(
-                AppLocalizations.of(context)!.sendAnInvitation, isGroup ? Provider.of<ProfileInfoState>(context).contactList.findContact(widget.inviteTarget)!.nickname : widget.inviteTarget)
-            : (inviteChrome(isGroup ? AppLocalizations.of(context)!.inviteToGroup : AppLocalizations.of(context)!.contactSuggestion, widget.inviteNick, widget.inviteTarget));
-
-    Widget wdgDecorations;
-    if (isGroup && !showGroupInvite) {
-      wdgDecorations = Text('\u202F');
-    } else if (fromMe) {
-      wdgDecorations = MessageBubbleDecoration(ackd: Provider.of<MessageMetadata>(context).ackd, errored: Provider.of<MessageMetadata>(context).error, fromMe: fromMe, messageDate: messageDate);
-    } else if (isAccepted) {
-      wdgDecorations = Text(AppLocalizations.of(context)!.accepted + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
-    } else if (this.rejected) {
-      wdgDecorations = Text(AppLocalizations.of(context)!.rejected + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
-    } else {
-      wdgDecorations = Center(
-          widthFactor: 1,
-          child: Wrap(children: [
-            Padding(
-                padding: EdgeInsets.all(5),
-                child: ElevatedButton(
-                    child: Text(AppLocalizations.of(context)!.rejectGroupBtn + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)), onPressed: _btnReject)),
-            Padding(
-                padding: EdgeInsets.all(5),
-                child: ElevatedButton(
-                    child: Text(AppLocalizations.of(context)!.acceptGroupBtn + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)), onPressed: _btnAccept)),
-          ]));
-    }
-
     return LayoutBuilder(builder: (context, constraints) {
+      var wdgSender = compileSenderWidget(context, constraints, fromMe, senderDisplayStr);
+      // If we receive an invite for ourselves, treat it as a bug. The UI no longer allows this so it could have only come from
+      // some kind of malfeasance.
+      var selfInvite = widget.inviteNick == Provider.of<ProfileInfoState>(context).onion;
+      if (selfInvite) {
+        return MalformedBubble();
+      }
+
+      var wdgMessage = isGroup && !showGroupInvite
+          ? Text(AppLocalizations.of(context)!.groupInviteSettingsWarning, style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle))
+          : fromMe
+              ? senderInviteChrome(
+                  AppLocalizations.of(context)!.sendAnInvitation, isGroup ? Provider.of<ProfileInfoState>(context).contactList.findContact(widget.inviteTarget)!.nickname : widget.inviteTarget)
+              : (inviteChrome(isGroup ? AppLocalizations.of(context)!.inviteToGroup : AppLocalizations.of(context)!.contactSuggestion, widget.inviteNick, widget.inviteTarget));
+
+      Widget wdgDecorations;
+      if (isGroup && !showGroupInvite) {
+        wdgDecorations = Text('\u202F');
+      } else if (fromMe) {
+        wdgDecorations = MessageBubbleDecoration(ackd: Provider.of<MessageMetadata>(context).ackd, errored: Provider.of<MessageMetadata>(context).error, fromMe: fromMe, messageDate: messageDate);
+      } else if (isAccepted) {
+        wdgDecorations = Text(AppLocalizations.of(context)!.accepted + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
+      } else if (this.rejected) {
+        wdgDecorations = Text(AppLocalizations.of(context)!.rejected + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
+      } else {
+        wdgDecorations = Center(
+            widthFactor: 1,
+            child: Wrap(children: [
+              Padding(
+                  padding: EdgeInsets.all(5),
+                  child: ElevatedButton(
+                      child: Text(AppLocalizations.of(context)!.rejectGroupBtn + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)), onPressed: _btnReject)),
+              Padding(
+                  padding: EdgeInsets.all(5),
+                  child: ElevatedButton(
+                      child: Text(AppLocalizations.of(context)!.acceptGroupBtn + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)), onPressed: _btnAccept)),
+            ]));
+      }
+
       //print(constraints.toString()+", "+constraints.maxWidth.toString());
       return Center(
           widthFactor: 1.0,

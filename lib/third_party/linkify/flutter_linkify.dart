@@ -38,124 +38,6 @@ export 'linkify.dart' show LinkifyElement, LinkifyOptions, LinkableElement, Text
 typedef LinkCallback = void Function(LinkableElement link);
 
 /// Turns URLs into links
-class Linkify extends StatelessWidget {
-  /// Text to be linkified
-  final String text;
-
-  /// Linkifiers to be used for linkify
-  final List<Linkifier> linkifiers;
-
-  /// Callback for tapping a link
-  final LinkCallback? onOpen;
-
-  /// linkify's options.
-  final LinkifyOptions options;
-
-  // TextSpan
-
-  /// Style for non-link text
-  final TextStyle? style;
-
-  /// Style of link text
-  final TextStyle? linkStyle;
-
-  // Text.rich
-
-  /// How the text should be aligned horizontally.
-  final TextAlign textAlign;
-
-  /// Text direction of the text
-  final TextDirection? textDirection;
-
-  /// The maximum number of lines for the text to span, wrapping if necessary
-  final int? maxLines;
-
-  /// How visual overflow should be handled.
-  final TextOverflow overflow;
-
-  /// The number of font pixels for each logical pixel
-  final double textScaleFactor;
-
-  /// Whether the text should break at soft line breaks.
-  final bool softWrap;
-
-  /// The strut style used for the vertical layout
-  final StrutStyle? strutStyle;
-
-  /// Used to select a font when the same Unicode character can
-  /// be rendered differently, depending on the locale
-  final Locale? locale;
-
-  /// Defines how to measure the width of the rendered text.
-  final TextWidthBasis textWidthBasis;
-
-  /// Defines how the paragraph will apply TextStyle.height to the ascent of the first line and descent of the last line.
-  final TextHeightBehavior? textHeightBehavior;
-
-  const Linkify({
-    Key? key,
-    required this.text,
-    this.linkifiers = defaultLinkifiers,
-    this.onOpen,
-    this.options = const LinkifyOptions(),
-    // TextSpan
-    this.style,
-    this.linkStyle,
-    // RichText
-    this.textAlign = TextAlign.start,
-    this.textDirection,
-    this.maxLines,
-    this.overflow = TextOverflow.clip,
-    this.textScaleFactor = 1.0,
-    this.softWrap = true,
-    this.strutStyle,
-    this.locale,
-    this.textWidthBasis = TextWidthBasis.parent,
-    this.textHeightBehavior,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    final elements = linkify(
-      text,
-      options: options,
-      linkifiers: linkifiers,
-    );
-
-    return SelectionArea(
-        child: RichText(
-      selectionRegistrar: SelectionContainer.maybeOf(context),
-      text: buildTextSpan(
-        elements,
-        style: Theme.of(context).textTheme.bodyText2?.merge(style),
-        onOpen: onOpen,
-        useMouseRegion: true,
-        context: context,
-        linkStyle: Theme.of(context)
-            .textTheme
-            .bodyText2
-            ?.merge(style)
-            .copyWith(
-              color: Colors.blueAccent,
-              decoration: TextDecoration.underline,
-            )
-            .merge(linkStyle),
-      ),
-      textAlign: textAlign,
-      textDirection: textDirection,
-      maxLines: maxLines,
-      overflow: overflow,
-      textScaleFactor: textScaleFactor,
-      softWrap: softWrap,
-      strutStyle: strutStyle,
-      locale: locale,
-      textWidthBasis: textWidthBasis,
-      textHeightBehavior: textHeightBehavior,
-    ));
-  }
-}
-
-/// Turns URLs into links
 class SelectableLinkify extends StatelessWidget {
   /// Text to be linkified
   final String text;
@@ -175,13 +57,13 @@ class SelectableLinkify extends StatelessWidget {
   // TextSpan
 
   /// Style for code text
-  final TextStyle? codeStyle;
+  final TextStyle codeStyle;
 
   /// Style for non-link text
-  final TextStyle? style;
+  final TextStyle style;
 
   /// Style of link text
-  final TextStyle? linkStyle;
+  final TextStyle linkStyle;
 
   // Text.rich
 
@@ -213,9 +95,6 @@ class SelectableLinkify extends StatelessWidget {
 
   /// Whether this text field should focus itself if nothing else is already focused.
   final bool autofocus;
-
-  /// Configuration of toolbar options
-  final ToolbarOptions? toolbarOptions;
 
   /// How thick the cursor will be
   final double cursorWidth;
@@ -250,6 +129,8 @@ class SelectableLinkify extends StatelessWidget {
   /// Called when the user changes the selection of text (including the cursor location).
   final SelectionChangedCallback? onSelectionChanged;
 
+  final BoxConstraints constraints;
+
   const SelectableLinkify({
     Key? key,
     required this.text,
@@ -257,11 +138,11 @@ class SelectableLinkify extends StatelessWidget {
     this.onOpen,
     this.options = const LinkifyOptions(),
     // TextSpan
-    this.style,
-    this.linkStyle,
+    required this.style,
+    required this.linkStyle,
     // RichText
     this.textAlign,
-    this.codeStyle,
+    required this.codeStyle,
     this.textDirection,
     this.minLines,
     this.maxLines,
@@ -271,7 +152,6 @@ class SelectableLinkify extends StatelessWidget {
     this.strutStyle,
     this.showCursor = false,
     this.autofocus = false,
-    this.toolbarOptions,
     this.cursorWidth = 2.0,
     this.cursorRadius,
     this.cursorColor,
@@ -284,6 +164,7 @@ class SelectableLinkify extends StatelessWidget {
     this.cursorHeight,
     this.selectionControls,
     this.onSelectionChanged,
+    required this.constraints,
   }) : super(key: key);
 
   @override
@@ -295,25 +176,17 @@ class SelectableLinkify extends StatelessWidget {
     );
 
     return Container(
-        clipBehavior: Clip.hardEdge,
-        decoration: BoxDecoration(),
+        constraints: constraints,
         child: SelectableText.rich(
-          buildTextSpan(
-            elements,
-            style: Theme.of(context).textTheme.bodyText2?.merge(style),
-            codeStyle: Theme.of(context).textTheme.bodyText2?.merge(codeStyle),
-            onOpen: onOpen,
-            context: context,
-            linkStyle: Theme.of(context)
-                .textTheme
-                .bodyText2
-                ?.merge(style)
-                .copyWith(
-                  color: Colors.blueAccent,
-                  decoration: TextDecoration.underline,
-                )
-                .merge(linkStyle),
-          ),
+          buildTextSpan(elements,
+              style: style,
+              codeStyle: codeStyle,
+              onOpen: onOpen,
+              context: context,
+              linkStyle: linkStyle.copyWith(
+                decoration: TextDecoration.underline,
+              ),
+              constraints: constraints),
           textAlign: textAlign,
           textDirection: textDirection,
           minLines: minLines,
@@ -323,7 +196,6 @@ class SelectableLinkify extends StatelessWidget {
           showCursor: showCursor,
           textScaleFactor: textScaleFactor,
           autofocus: autofocus,
-          toolbarOptions: toolbarOptions,
           cursorWidth: cursorWidth,
           cursorRadius: cursorRadius,
           cursorColor: cursorColor,
@@ -366,8 +238,24 @@ TextSpan buildTextSpan(
   LinkCallback? onOpen,
   required BuildContext context,
   bool useMouseRegion = false,
+  required BoxConstraints constraints,
 }) {
+  // Ok, so the problem here is that Flutter really wants to optimize this function
+  // out of the rebuild process. This is fine when the screen gets smaller because
+  // Flutter forces TextSpan to rebuild with the new constraints automatically.
+  // HOWEVER, when the screen gets larger, Flutter seems to think that it doesn't
+  // need to bother rebuilding this TextSpan because it already fits in the provided constraints.
+  // To force a rebuild here we append a constraint-determined space character to the end of the
+  // text element.
+  // (I tried a few other things, including the docs-sanctioned MediaQuery.sizeOf(context) - which promises a rebuild
+  // but Flutter is pretty good at optimizing "useless" checks out)
+  String inlineText = "\u0020";
+  if (constraints.maxWidth % 2 == 0) {
+    inlineText = "\u00A0";
+  }
+  elements.add(TextElement(inlineText));
   return TextSpan(
+    style: style,
     children: elements.map<InlineSpan>(
       (element) {
         if (element is LinkableElement) {

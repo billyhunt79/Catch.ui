@@ -42,13 +42,10 @@ class StaticMessageBubbleState extends State<StaticMessageBubble> {
       senderDisplayStr = widget.profile.nickname;
     }
 
-    var wdgSender = compileSenderWidget(context, fromMe, senderDisplayStr);
-
-    var wdgDecorations = MessageBubbleDecoration(ackd: widget.metadata.ackd, errored: widget.metadata.error, fromMe: fromMe, messageDate: messageDate);
-
-    var error = widget.metadata.error;
-
     return LayoutBuilder(builder: (context, constraints) {
+      var wdgSender = compileSenderWidget(context, constraints, fromMe, senderDisplayStr);
+      var wdgDecorations = MessageBubbleDecoration(ackd: widget.metadata.ackd, errored: widget.metadata.error, fromMe: fromMe, messageDate: messageDate);
+      var error = widget.metadata.error;
       //print(constraints.toString()+", "+constraints.maxWidth.toString());
       return RepaintBoundary(
           child: Container(

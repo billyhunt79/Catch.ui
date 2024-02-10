@@ -18,7 +18,7 @@ class MalformedMessage extends Message {
   }
 
   @override
-  Widget getPreviewWidget(BuildContext context) {
+  Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
         value: this.metadata,
         builder: (bcontext, child) {

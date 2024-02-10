@@ -1,11 +1,8 @@
-import 'package:cwtch/controllers/open_link_modal.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/message.dart';
 import 'package:cwtch/models/profile.dart';
-import 'package:cwtch/third_party/linkify/flutter_linkify.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:cwtch/widgets/messageloadingbubble.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -45,12 +42,11 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
       }
     }
 
-    var wdgSender = compileSenderWidget(context, fromMe, senderDisplayStr);
-
     var showClickableLinks = Provider.of<Settings>(context).isExperimentEnabled(ClickableLinksExperiment);
     var formatMessages = Provider.of<Settings>(context).isExperimentEnabled(FormattingExperiment);
-    var wdgMessage = compileMessageContentWidget(context, fromMe, widget.body, _focus, formatMessages, showClickableLinks);
-
+    Size size = MediaQuery.of(context).size;
+    BoxConstraints constraints = BoxConstraints.loose(size);
+    Widget wdgMessage = compileMessageContentWidget(context, constraints, fromMe, widget.body, _focus, formatMessages, showClickableLinks);
     var wdgQuote = FutureBuilder(
       future: widget.quotedMessage,
       builder: (context, snapshot) {
@@ -82,33 +78,35 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
             );
             // Swap the background color for quoted tweets..
             return MouseRegion(
-                cursor: SystemMouseCursors.click,
-                child: GestureDetector(
-                    onTap: () {
-                      var messageInfo = Provider.of<ContactInfoState>(context, listen: false).messageCache.getByContentHash(qMessage.getMetadata().contenthash);
-                      if (messageInfo != null) {
-                        var index = Provider.of<ContactInfoState>(context, listen: false).messageCache.findIndex(messageInfo.metadata.messageID);
-                        if (index != null) {
-                          Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: index, duration: Duration(milliseconds: 100));
-                        }
-                      }
-                    },
-                    child: Container(
-                        margin: EdgeInsets.all(5),
-                        padding: EdgeInsets.all(5),
-                        clipBehavior: Clip.antiAlias,
-                        decoration: BoxDecoration(
-                          color: fromMe ? Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor : Provider.of<Settings>(context).theme.messageFromMeBackgroundColor,
-                        ),
-                        height: 75,
-                        child: Column(children: [
-                          Align(alignment: Alignment.centerLeft, child: wdgReplyingTo),
-                          Flexible(
-                              child: Row(mainAxisSize: MainAxisSize.max, mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
-                            Padding(padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(Icons.reply, size: 32, color: qTextColor)),
-                            Flexible(child: qMessage.getPreviewWidget(context)),
-                          ]))
-                        ]))));
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: () {
+                  var messageInfo = Provider.of<ContactInfoState>(context, listen: false).messageCache.getByContentHash(qMessage.getMetadata().contenthash);
+                  if (messageInfo != null) {
+                    var index = Provider.of<ContactInfoState>(context, listen: false).messageCache.findIndex(messageInfo.metadata.messageID);
+                    if (index != null) {
+                      Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: index, duration: Duration(milliseconds: 100));
+                    }
+                  }
+                },
+                child: Container(
+                    margin: EdgeInsets.all(5),
+                    padding: EdgeInsets.all(5),
+                    clipBehavior: Clip.antiAliasWithSaveLayer,
+                    decoration: BoxDecoration(
+                      color: fromMe ? Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor : Provider.of<Settings>(context).theme.messageFromMeBackgroundColor,
+                    ),
+                    height: 75,
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                      Align(alignment: Alignment.centerLeft, child: wdgReplyingTo),
+                      Flexible(
+                          child: Row(mainAxisSize: MainAxisSize.max, mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
+                        Padding(padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(Icons.reply, size: 32, color: qTextColor)),
+                        Flexible(child: IntrinsicWidth(child: qMessage.getPreviewWidget(context))),
+                      ]))
+                    ])),
+              ),
+            );
           } catch (e) {
             return MalformedBubble();
           }
@@ -122,44 +120,40 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
     var wdgDecorations = MessageBubbleDecoration(ackd: Provider.of<MessageMetadata>(context).ackd, errored: Provider.of<MessageMetadata>(context).error, fromMe: fromMe, messageDate: messageDate);
 
     var error = Provider.of<MessageMetadata>(context).error;
+    var wdgSender = compileSenderWidget(context, constraints, fromMe, senderDisplayStr);
+    return Container(
+        decoration: BoxDecoration(
+          color: error ? malformedColor : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
+          border: Border.all(
+              color: error ? malformedColor : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
+              width: 1),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(borderRadiousEh),
+            topRight: Radius.circular(borderRadiousEh),
+            bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
+            bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
+          ),
+        ),
+        child: Padding(
+            padding: EdgeInsets.all(9.0),
+            child: Theme(
+                data: Theme.of(context).copyWith(
+                  textSelectionTheme: TextSelectionThemeData(
+                      cursorColor: Provider.of<Settings>(context).theme.messageSelectionColor,
+                      selectionColor: Provider.of<Settings>(context).theme.messageSelectionColor,
+                      selectionHandleColor: Provider.of<Settings>(context).theme.messageSelectionColor),
 
-    return LayoutBuilder(builder: (context, constraints) {
-      return RepaintBoundary(
-          child: Container(
-              child: Container(
-                  decoration: BoxDecoration(
-                    color: error ? malformedColor : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
-                    border: Border.all(
-                        color: error
-                            ? malformedColor
-                            : (fromMe ? Provider.of<Settings>(context).theme.messageFromMeBackgroundColor : Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
-                        width: 1),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(borderRadiousEh),
-                      topRight: Radius.circular(borderRadiousEh),
-                      bottomLeft: fromMe ? Radius.circular(borderRadiousEh) : Radius.zero,
-                      bottomRight: fromMe ? Radius.zero : Radius.circular(borderRadiousEh),
-                    ),
+                  // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
+                  textButtonTheme: TextButtonThemeData(
+                    style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.menuBackgroundColor)),
                   ),
-                  child: Padding(
-                      padding: EdgeInsets.all(9.0),
-                      child: Theme(
-                          data: Theme.of(context).copyWith(
-                            textSelectionTheme: TextSelectionThemeData(
-                                cursorColor: Provider.of<Settings>(context).theme.messageSelectionColor,
-                                selectionColor: Provider.of<Settings>(context).theme.messageSelectionColor,
-                                selectionHandleColor: Provider.of<Settings>(context).theme.messageSelectionColor),
-
-                            // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
-                            textButtonTheme: TextButtonThemeData(
-                              style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.menuBackgroundColor)),
-                            ),
-                          ),
-                          child: Column(
-                              crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-                              mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: fromMe ? [wdgQuote, wdgMessage, wdgDecorations] : [wdgSender, wdgQuote, wdgMessage, wdgDecorations]))))));
-    });
+                ),
+                child: IntrinsicWidth(
+                    child: Column(
+                        crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                        mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        verticalDirection: VerticalDirection.up,
+                        children: fromMe ? [wdgDecorations, wdgMessage, wdgQuote] : [wdgDecorations, wdgMessage, wdgQuote, wdgSender])))));
   }
 }

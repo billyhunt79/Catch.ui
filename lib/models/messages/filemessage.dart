@@ -49,24 +49,27 @@ class FileMessage extends Message {
   }
 
   @override
-  Widget getPreviewWidget(BuildContext context) {
+  Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
         value: this.metadata,
         builder: (bcontext, child) {
           dynamic shareObj = jsonDecode(this.content);
           if (shareObj == null) {
-            return MessageRow(MalformedBubble(), 0);
+            return MalformedBubble();
           }
           String nameSuggestion = shareObj['f'] as String;
           String rootHash = shareObj['h'] as String;
           String nonce = shareObj['n'] as String;
           int fileSize = shareObj['s'] as int;
           if (!validHash(rootHash, nonce)) {
-            return MessageRow(MalformedBubble(), 0);
+            return MalformedBubble();
           }
           return Container(
-              alignment: Alignment.center,
-              height: 100,
+              padding: EdgeInsets.all(1.0),
+              decoration: BoxDecoration(),
+              clipBehavior: Clip.antiAliasWithSaveLayer,
+              constraints: BoxConstraints(minHeight: 50, maxHeight: 50, minWidth: 50, maxWidth: 300),
+              alignment: Alignment.centerLeft,
               child: FileBubble(
                 nameSuggestion,
                 rootHash,
