@@ -1,6 +1,6 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2024-02-02T08:42:10+01:00",
+    "@@last_modified": "2024-02-08T10:33:11+01:00",
     "settingsImportThemeButton": "Import Theme",
     "settingsImportThemeDescription": "Select theme directory to import for use in Cwtch",
     "settingsImportThemeTitle": "Import Theme",

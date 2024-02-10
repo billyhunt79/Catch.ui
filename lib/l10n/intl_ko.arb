@@ -1,6 +1,10 @@
 {
     "@@locale": "ko",
-    "@@last_modified": "2024-02-02T08:42:10+01:00",
+    "@@last_modified": "2024-02-08T10:33:11+01:00",
+    "sendAnInvitation": "초대를 보냈습니다: ",
+    "sendInvite": "연락처 또는 그룹 초대 보내기",
+    "pasteAddressToAddContact": "Paste a cwtch address, invitation or key bundle here to add a new conversation",
+    "invalidImportString": "잘못된 가져오기 문자열",
     "settingsImportThemeButton": "Import Theme",
     "settingsImportThemeDescription": "Select theme directory to import for use in Cwtch",
     "settingsImportThemeTitle": "Import Theme",
@@ -404,8 +408,6 @@
     "nickChangeSuccess": "Profile nickname changed successfully",
     "addServerFirst": "You need to add a server before you can create a group",
     "deleteProfileSuccess": "Successfully deleted profile",
-    "sendInvite": "Send a contact or group invite",
-    "sendAnInvitation": "You sent an invitation for: ",
     "contactSuggestion": "This is a contact suggestion for: ",
     "chatHistoryDefault": "This conversation will be deleted when Cwtch is closed! Message history can be enabled per-conversation via the Settings menu in the upper right.",
     "reallyLeaveThisGroupPrompt": "Are you sure you want to leave this conversation? All messages and attributes will be deleted.",
@@ -413,7 +415,5 @@
     "descriptionBlockUnknownConnections": "If turned on, this option will automatically close connections from Cwtch users that have not been added to your contact list.",
     "descriptionExperimentsGroups": "The group experiment allows Cwtch to connect with untrusted server infrastructure to facilitate communication with more than one contact.",
     "descriptionExperiments": "Cwtch experiments are optional, opt-in features that add additional functionality to Cwtch that may have different privacy considerations than traditional 1:1 metadata resistant chat e.g. group chat, bot integration etc.",
-    "tooltipUnlockProfiles": "Unlock encrypted profiles by entering their password.",
-    "invalidImportString": "Invalid import string",
-    "pasteAddressToAddContact": "Paste a cwtch address, invitation or key bundle here to add a new conversation"
+    "tooltipUnlockProfiles": "Unlock encrypted profiles by entering their password."
 }
