@@ -54,6 +54,10 @@ dependencies:
   dbus: ^0.7.8
   connectivity_plus:
     path: lib/third_party/connectivity_plus/connectivity_plus
+  camera_linux:
+      path: lib/third_party/camera_linux
+  miniaudio:
+    path: lib/third_party/miniaudio
   # misc plugins
   qr_flutter: ^4.0.0
 

@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:ffi';
 
+import 'package:cwtch/config.dart';
 import 'package:cwtch/main.dart';
 import 'package:cwtch/models/message_draft.dart';
 import 'package:cwtch/models/profile.dart';
@@ -7,6 +9,7 @@ import 'package:cwtch/models/redaction.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/views/contactsview.dart';
 import 'package:cwtch/widgets/messagerow.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -133,6 +136,14 @@ class ContactInfoState extends ChangeNotifier {
   MessageDraft get messageDraft => this._messageDraft;
 
   DateTime get lastRetryTime => this._lastRetryTime;
+
+  Uint8List _vid = Uint8List(0);
+  Uint8List get vid => _vid;
+  set vid(data) {
+    this._vid = data;
+    notifyListeners();
+  }
+
   set lastRetryTime(DateTime lastRetryTime) {
     this._lastRetryTime = lastRetryTime;
     notifyListeners();

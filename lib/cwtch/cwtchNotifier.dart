@@ -4,11 +4,13 @@ import 'package:cwtch/main.dart';
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/message.dart';
+import 'package:cwtch/models/messages/VidMessage.dart';
 import 'package:cwtch/models/profilelist.dart';
 import 'package:cwtch/models/profileservers.dart';
 import 'package:cwtch/models/remoteserver.dart';
 import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/notification_manager.dart';
+import 'package:cwtch/views/vidchatview.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
@@ -187,6 +189,24 @@ class CwtchNotifier {
         break;
       case "NewMessageFromPeer":
         var identifier = int.parse(data["ConversationID"]);
+        dynamic message = jsonDecode(data["Data"]);
+        var overlay = int.parse(message['o'].toString());
+
+        if (overlay == VideoOverlay) {
+          try {
+            VidMessage vmsg = VidMessage.fromJson(message);
+            EnvironmentConfig.debugLog("send latency = ${DateTime.now().toUtc().difference(vmsg.s ?? DateTime.now()).inMilliseconds}");
+            EnvironmentConfig.debugLog("tor latency = ${DateTime.now().toUtc().difference(vmsg.t ?? DateTime.now()).inMilliseconds}");
+            EnvironmentConfig.debugLog("recv latency = ${DateTime.now().toUtc().difference(vmsg.r ?? DateTime.now()).inMilliseconds}");
+
+            profileCN.getProfile(data["ProfileOnion"])!.contactList.getContact(identifier)!.vid = vmsg.d;
+          } catch (e) {
+            EnvironmentConfig.debugLog("error decoding video stream: $e: ${message['d']}");
+          }
+
+          break;
+        }
+
         var messageID = int.parse(data["Index"]);
         var timestamp = DateTime.tryParse(data['TimestampReceived'])!;
         var senderHandle = data['RemotePeer'];

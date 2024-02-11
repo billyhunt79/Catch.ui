@@ -20,7 +20,7 @@ const QuotedMessageOverlay = 10;
 const SuggestContactOverlay = 100;
 const InviteGroupOverlay = 101;
 const FileShareOverlay = 200;
-
+const VideoOverlay = 0xF07;
 // Defines the length of the tor v3 onion address. Code using this constant will
 // need to updated when we allow multiple different identifiers. At which time
 // it will likely be prudent to define a proper Contact wrapper.

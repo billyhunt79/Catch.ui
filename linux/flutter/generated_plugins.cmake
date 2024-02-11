@@ -3,12 +3,14 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  miniaudio
   screen_retriever
   url_launcher_linux
   window_manager
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
+  camera_linux
 )
 
 set(PLUGIN_BUNDLED_LIBRARIES)
