@@ -94,10 +94,7 @@ class FileBubbleState extends State<FileBubble> {
 
     var isImagePreview = false;
     if (path != null) {
-      var lpath = path.toLowerCase();
-      if (lpath.endsWith(".jpg") || lpath.endsWith(".jpeg") || lpath.endsWith(".png") || lpath.endsWith(".gif") || lpath.endsWith(".webp") || lpath.endsWith(".bmp")) {
-        isImagePreview = true;
-      }
+      isImagePreview = Provider.of<Settings>(context).isImage(path);
     }
 
     if (downloadComplete && path != null) {
