@@ -26,10 +26,7 @@ class LocalIndexMessage {
 
   late int? messageId;
 
-  LocalIndexMessage(int? messageId, {cacheOnly = false, isLoading = false}) {
-    this.messageId = messageId;
-    this.cacheOnly = cacheOnly;
-    this.isLoading = isLoading;
+  LocalIndexMessage(this.messageId, {this.cacheOnly = false, this.isLoading = false}) {
     loader = Completer<void>();
     loaded = loader.future;
     if (!isLoading) {
@@ -46,7 +43,7 @@ class LocalIndexMessage {
   }
 
   void failLoad() {
-    this.messageId = null;
+    messageId = null;
     if (!loader.isCompleted) {
       isLoading = false;
       loader.complete(true);
@@ -92,17 +89,17 @@ class MessageCache extends ChangeNotifier {
     cache = {};
     cacheByIndex = List.empty(growable: true);
     cacheByHash = {};
-    this._storageMessageCount = storageMessageCount;
+    _storageMessageCount = storageMessageCount;
   }
 
   int get storageMessageCount => _storageMessageCount;
   set storageMessageCount(int newval) {
-    this._storageMessageCount = newval;
+    _storageMessageCount = newval;
   }
 
   // On android reconnect, if backend supplied message count > UI message count, add the difference to the front of the index
   void addFrontIndexGap(int count) {
-    this._indexUnsynced = count;
+    _indexUnsynced = count;
   }
 
   int get indexUnsynced => _indexUnsynced;
@@ -127,10 +124,10 @@ class MessageCache extends ChangeNotifier {
   MessageInfo? getByContentHash(String contenthash) => cache[cacheByHash[contenthash]];
 
   void addNew(String profileOnion, int conversation, int messageID, DateTime timestamp, String senderHandle, String senderImage, bool isAuto, String data, String contenthash) {
-    this.cache[messageID] = MessageInfo(MessageMetadata(profileOnion, conversation, messageID, timestamp, senderHandle, senderImage, "", {}, false, false, isAuto, contenthash), data);
-    this.cacheByIndex.insert(0, LocalIndexMessage(messageID));
-    if (contenthash != null && contenthash != "") {
-      this.cacheByHash[contenthash] = messageID;
+    cache[messageID] = MessageInfo(MessageMetadata(profileOnion, conversation, messageID, timestamp, senderHandle, senderImage, "", {}, false, false, isAuto, contenthash), data);
+    cacheByIndex.insert(0, LocalIndexMessage(messageID));
+    if (contenthash != "") {
+      cacheByHash[contenthash] = messageID;
     }
   }
 
@@ -139,35 +136,35 @@ class MessageCache extends ChangeNotifier {
   // this prevents successive ui message build requests from triggering multiple GetMesssage requests to the backend, as the first one locks a block of messages and the rest wait on that
   void lockIndexes(int start, int end) {
     for (var i = start; i < end; i++) {
-      this.cacheByIndex.insert(i, LocalIndexMessage(null, isLoading: true));
+      cacheByIndex.insert(i, LocalIndexMessage(null, isLoading: true));
       // if there are unsynced messages on the index cache it means there are messages at the front, and by the logic in message/ByIndex/get() we will be loading those
       // there for we can decrement the count as this will be one of them
-      if (this._indexUnsynced > 0) {
-        this._indexUnsynced--;
+      if (_indexUnsynced > 0) {
+        _indexUnsynced--;
       }
     }
   }
 
   void malformIndexes(int start, int end) {
     for (var i = start; i < end; i++) {
-      this.cacheByIndex[i].failLoad();
+      cacheByIndex[i].failLoad();
     }
   }
 
   void addIndexed(MessageInfo messageInfo, int index) {
-    this.cache[messageInfo.metadata.messageID] = messageInfo;
-    if (index < this.cacheByIndex.length) {
-      this.cacheByIndex[index].finishLoad(messageInfo.metadata.messageID);
+    cache[messageInfo.metadata.messageID] = messageInfo;
+    if (index < cacheByIndex.length) {
+      cacheByIndex[index].finishLoad(messageInfo.metadata.messageID);
     } else {
-      this.cacheByIndex.insert(index, LocalIndexMessage(messageInfo.metadata.messageID));
+      cacheByIndex.insert(index, LocalIndexMessage(messageInfo.metadata.messageID));
     }
-    this.cacheByHash[messageInfo.metadata.contenthash] = messageInfo.metadata.messageID;
+    cacheByHash[messageInfo.metadata.contenthash] = messageInfo.metadata.messageID;
   }
 
   void addUnindexed(MessageInfo messageInfo) {
-    this.cache[messageInfo.metadata.messageID] = messageInfo;
+    cache[messageInfo.metadata.messageID] = messageInfo;
     if (messageInfo.metadata.contenthash != "") {
-      this.cacheByHash[messageInfo.metadata.contenthash] = messageInfo.metadata.messageID;
+      cacheByHash[messageInfo.metadata.contenthash] = messageInfo.metadata.messageID;
     }
   }
 

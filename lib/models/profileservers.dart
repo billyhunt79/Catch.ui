@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'contact.dart';
 
 class ProfileServerListState extends ChangeNotifier {
-  List<RemoteServerInfoState> _servers = [];
+  final List<RemoteServerInfoState> _servers = [];
 
   void replace(Iterable<RemoteServerInfoState> newServers) {
     _servers.clear();

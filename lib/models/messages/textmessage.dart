@@ -1,17 +1,11 @@
-import 'dart:math';
-
 import 'package:cwtch/models/message.dart';
-import 'package:cwtch/models/messages/malformedmessage.dart';
-import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:cwtch/widgets/messagebubble.dart';
-import 'package:cwtch/widgets/messageloadingbubble.dart';
 import 'package:cwtch/widgets/messagerow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 import '../../settings.dart';
-import '../../third_party/linkify/flutter_linkify.dart';
 import '../../widgets/messageBubbleWidgetHelpers.dart';
 
 class TextMessage extends Message {
@@ -23,26 +17,25 @@ class TextMessage extends Message {
   @override
   Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
           var formatMessages = Provider.of<Settings>(bcontext).isExperimentEnabled(FormattingExperiment);
           return compileMessageContentWidget(context, constraints ?? BoxConstraints.loose(MediaQuery.sizeOf(context)), false, content, FocusNode(), formatMessages, false);
-          ;
         });
   }
 
   @override
   MessageMetadata getMetadata() {
-    return this.metadata;
+    return metadata;
   }
 
   @override
   Widget getWidget(BuildContext context, Key key, int index) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
           return MessageRow(
-            MessageBubble(this.content),
+            MessageBubble(content),
             index,
             key: key,
           );

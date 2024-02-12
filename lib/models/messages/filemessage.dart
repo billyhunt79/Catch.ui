@@ -20,30 +20,30 @@ class FileMessage extends Message {
   @override
   Widget getWidget(BuildContext context, Key key, int index) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
           try {
-            dynamic shareObj = jsonDecode(this.content);
+            dynamic shareObj = jsonDecode(content);
             if (shareObj == null) {
-              return MessageRow(MalformedBubble(), index);
+              return MessageRow(const MalformedBubble(), index);
             }
             String nameSuggestion = shareObj['f'] as String;
             String rootHash = shareObj['h'] as String;
             String nonce = shareObj['n'] as String;
             int fileSize = shareObj['s'] as int;
-            String fileKey = rootHash + "." + nonce;
+            String fileKey = "$rootHash.$nonce";
 
             if (!Provider.of<ProfileInfoState>(context, listen: false).downloadKnown(fileKey)) {
               Provider.of<FlwtchState>(context, listen: false).cwtch.CheckDownloadStatus(Provider.of<ProfileInfoState>(context, listen: false).onion, fileKey);
             }
 
             if (!validHash(rootHash, nonce)) {
-              return MessageRow(MalformedBubble(), index);
+              return MessageRow(const MalformedBubble(), index);
             }
 
             return MessageRow(FileBubble(nameSuggestion, rootHash, nonce, fileSize, isAuto: metadata.isAuto), index, key: key);
           } catch (e) {
-            return MessageRow(MalformedBubble(), index);
+            return MessageRow(const MalformedBubble(), index);
           }
         });
   }
@@ -51,24 +51,24 @@ class FileMessage extends Message {
   @override
   Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
-          dynamic shareObj = jsonDecode(this.content);
+          dynamic shareObj = jsonDecode(content);
           if (shareObj == null) {
-            return MalformedBubble();
+            return const MalformedBubble();
           }
           String nameSuggestion = shareObj['f'] as String;
           String rootHash = shareObj['h'] as String;
           String nonce = shareObj['n'] as String;
           int fileSize = shareObj['s'] as int;
           if (!validHash(rootHash, nonce)) {
-            return MalformedBubble();
+            return const MalformedBubble();
           }
           return Container(
-              padding: EdgeInsets.all(1.0),
-              decoration: BoxDecoration(),
+              padding: const EdgeInsets.all(1.0),
+              decoration: const BoxDecoration(),
               clipBehavior: Clip.antiAliasWithSaveLayer,
-              constraints: BoxConstraints(minHeight: 50, maxHeight: 50, minWidth: 50, maxWidth: 300),
+              constraints: const BoxConstraints(minHeight: 50, maxHeight: 50, minWidth: 50, maxWidth: 300),
               alignment: Alignment.centerLeft,
               child: FileBubble(
                 nameSuggestion,
@@ -84,7 +84,7 @@ class FileMessage extends Message {
 
   @override
   MessageMetadata getMetadata() {
-    return this.metadata;
+    return metadata;
   }
 
   bool validHash(String hash, String nonce) {

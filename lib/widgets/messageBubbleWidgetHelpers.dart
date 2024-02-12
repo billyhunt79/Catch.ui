@@ -9,7 +9,7 @@ Widget compileSenderWidget(BuildContext context, BoxConstraints? constraints, bo
   return Container(
       height: 14 * Provider.of<Settings>(context).fontScaling,
       clipBehavior: Clip.hardEdge,
-      decoration: BoxDecoration(),
+      decoration: const BoxDecoration(),
       child: SelectableText(senderDisplayStr,
           maxLines: 1,
           style: TextStyle(
@@ -23,10 +23,10 @@ Widget compileSenderWidget(BuildContext context, BoxConstraints? constraints, bo
 
 Widget compileMessageContentWidget(BuildContext context, BoxConstraints constraints, fromMe, String content, FocusNode focus, bool formatMessages, bool showClickableLinks) {
   return SelectableLinkify(
-    text: content + '\u202F',
+    text: '$content\u202F',
     // TODO: onOpen breaks the "selectable" functionality. Maybe something to do with gesture handler?
     options: LinkifyOptions(messageFormatting: formatMessages, parseLinks: showClickableLinks, looseUrl: true, defaultToHttps: true),
-    linkifiers: [UrlLinkifier()],
+    linkifiers: const [UrlLinkifier()],
     onOpen: showClickableLinks
         ? (link) {
             modalOpenLink(context, link);

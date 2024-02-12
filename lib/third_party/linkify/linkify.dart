@@ -38,27 +38,27 @@ abstract class LinkifyElement {
 }
 
 class BoldElement extends LinkifyElement {
-  BoldElement(String text) : super(text);
+  BoldElement(super.text);
 }
 
 class ItalicElement extends LinkifyElement {
-  ItalicElement(String text) : super(text);
+  ItalicElement(super.text);
 }
 
 class SuperElement extends LinkifyElement {
-  SuperElement(String text) : super(text);
+  SuperElement(super.text);
 }
 
 class SubElement extends LinkifyElement {
-  SubElement(String text) : super(text);
+  SubElement(super.text);
 }
 
 class StrikeElement extends LinkifyElement {
-  StrikeElement(String text) : super(text);
+  StrikeElement(super.text);
 }
 
 class CodeElement extends LinkifyElement {
-  CodeElement(String text) : super(text);
+  CodeElement(super.text);
 }
 
 class LinkableElement extends LinkifyElement {
@@ -75,7 +75,7 @@ class LinkableElement extends LinkifyElement {
 
 /// Represents an element containing text
 class TextElement extends LinkifyElement {
-  TextElement(String text) : super(text);
+  TextElement(super.text);
 
   @override
   String toString() {
@@ -136,9 +136,9 @@ List<LinkifyElement> linkify(
     return list;
   }
 
-  linkifiers.forEach((linkifier) {
+  for (var linkifier in linkifiers) {
     list = linkifier.parse(list, options);
-  });
+  }
 
   return list;
 }

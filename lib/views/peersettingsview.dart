@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'dart:ui';
 import 'package:cwtch/config.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/appstate.dart';
@@ -19,6 +17,8 @@ import '../themes/opaque.dart';
 
 /// Peer Settings View Provides  way to Configure .
 class PeerSettingsView extends StatefulWidget {
+  const PeerSettingsView({super.key});
+
   @override
   _PeerSettingsViewState createState() => _PeerSettingsViewState();
 }
@@ -52,8 +52,8 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
         title: Container(
             height: Provider.of<Settings>(context).fontScaling * 24.0,
             clipBehavior: Clip.hardEdge,
-            decoration: BoxDecoration(),
-            child: Text(handle + " " + AppLocalizations.of(context)!.conversationSettings)),
+            decoration: const BoxDecoration(),
+            child: Text("$handle ${AppLocalizations.of(context)!.conversationSettings}")),
       ),
       body: _buildSettingsList(),
     );
@@ -77,11 +77,11 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                   textAlign: TextAlign.left,
                   text: TextSpan(
                       text: country,
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 10, fontFamily: "RobotoMono"),
-                      children: [TextSpan(text: " ($ip)", style: TextStyle(fontSize: 8, fontWeight: FontWeight.normal))]));
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10, fontFamily: "RobotoMono"),
+                      children: [TextSpan(text: " ($ip)", style: const TextStyle(fontSize: 8, fontWeight: FontWeight.normal))]));
             }).toList(growable: true);
 
-            paths.add(RichText(text: TextSpan(text: AppLocalizations.of(context)!.labelTorNetwork, style: TextStyle(fontWeight: FontWeight.normal, fontSize: 8, fontFamily: "monospace"))));
+            paths.add(RichText(text: TextSpan(text: AppLocalizations.of(context)!.labelTorNetwork, style: const TextStyle(fontWeight: FontWeight.normal, fontSize: 8, fontFamily: "monospace"))));
 
             path = Column(
               children: paths,
@@ -107,8 +107,8 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                       minHeight: viewportConstraints.maxHeight,
                     ),
                     child: Container(
-                        margin: EdgeInsets.all(10),
-                        padding: EdgeInsets.all(2),
+                        margin: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(2),
                         child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
                           Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
                             ProfileImage(
@@ -125,21 +125,21 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                 width: MediaQuery.of(context).size.width / 2,
                                 child: Column(children: [
                                   Padding(
-                                    padding: EdgeInsets.all(1),
+                                    padding: const EdgeInsets.all(1),
                                     child: SelectableText(
                                       Provider.of<ContactInfoState>(context, listen: false).attributes[0] ?? "",
                                       textAlign: TextAlign.center,
                                     ),
                                   ),
                                   Padding(
-                                    padding: EdgeInsets.all(1),
+                                    padding: const EdgeInsets.all(1),
                                     child: SelectableText(
                                       Provider.of<ContactInfoState>(context, listen: false).attributes[1] ?? "",
                                       textAlign: TextAlign.center,
                                     ),
                                   ),
                                   Padding(
-                                    padding: EdgeInsets.all(1),
+                                    padding: const EdgeInsets.all(1),
                                     child: SelectableText(
                                       Provider.of<ContactInfoState>(context, listen: false).attributes[2] ?? "",
                                       textAlign: TextAlign.center,
@@ -150,7 +150,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
 
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                             CwtchLabel(label: AppLocalizations.of(context)!.displayNameLabel),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchButtonTextField(
@@ -164,7 +164,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                 final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.nickChangeSuccess));
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar);
                               },
-                              icon: Icon(Icons.save),
+                              icon: const Icon(Icons.save),
                               tooltip: AppLocalizations.of(context)!.saveBtn,
                             )
                           ]),
@@ -173,26 +173,26 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                           Visibility(
                               visible: settings.streamerMode == false,
                               child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 CwtchLabel(label: AppLocalizations.of(context)!.addressLabel),
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 CwtchButtonTextField(
                                   controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).onion),
                                   onPressed: _copyOnion,
-                                  icon: Icon(CwtchIcons.address_copy),
+                                  icon: const Icon(CwtchIcons.address_copy),
                                   tooltip: AppLocalizations.of(context)!.copyBtn,
                                 )
                               ])),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchLabel(label: AppLocalizations.of(context)!.conversationSettings),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             ListTile(
@@ -202,7 +202,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                               subtitle: Text(AppLocalizations.of(context)!.descriptionACNCircuitInfo),
                               trailing: path,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             SwitchListTile(
@@ -290,7 +290,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                 )),
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
@@ -303,16 +303,16 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                       // locally update cache...
                                       Provider.of<ContactInfoState>(context, listen: false).isArchived = true;
                                       Provider.of<FlwtchState>(context, listen: false).cwtch.ArchiveConversation(profileOnion, handle);
-                                      Future.delayed(Duration(milliseconds: 500), () {
+                                      Future.delayed(const Duration(milliseconds: 500), () {
                                         Provider.of<AppState>(context, listen: false).selectedConversation = null;
                                         Navigator.of(context).popUntil((route) => route.settings.name == "conversations"); // dismiss dialog
                                       });
                                     },
-                                    icon: Icon(Icons.archive),
+                                    icon: const Icon(Icons.archive),
                                     label: Text(AppLocalizations.of(context)!.archiveConversation),
                                   ))
                             ]),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
@@ -325,7 +325,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                                     style: ButtonStyle(
                                         backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
                                         foregroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.mainTextColor)),
-                                    icon: Icon(CwtchIcons.leave_group),
+                                    icon: const Icon(CwtchIcons.leave_group),
                                     label: Text(
                                       AppLocalizations.of(context)!.leaveConversation,
                                       style: settings.scaleFonts(defaultTextButtonStyle.copyWith(decoration: TextDecoration.underline)),
@@ -345,7 +345,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
   }
 
   void _copyOnion() {
-    Clipboard.setData(new ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
+    Clipboard.setData(ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
     final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
@@ -353,14 +353,14 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
   showAlertDialog(BuildContext context) {
     // set up the buttons
     Widget cancelButton = ElevatedButton(
-      child: Text(AppLocalizations.of(context)!.cancel),
-      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      style: ButtonStyle(padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
       onPressed: () {
         Navigator.of(context).pop(); // dismiss dialog
       },
+      child: Text(AppLocalizations.of(context)!.cancel),
     );
     Widget continueButton = ElevatedButton(
-      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      style: ButtonStyle(padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
       child: Text(AppLocalizations.of(context)!.yesLeave),
       onPressed: () {
         var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
@@ -368,7 +368,7 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
         // locally update cache...
         Provider.of<ProfileInfoState>(context, listen: false).contactList.removeContact(identifier);
         Provider.of<FlwtchState>(context, listen: false).cwtch.DeleteContact(profileOnion, identifier);
-        Future.delayed(Duration(milliseconds: 500), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           Provider.of<AppState>(context, listen: false).selectedConversation = null;
           Navigator.of(context).popUntil((route) => route.settings.name == "conversations"); // dismiss dialog
         });

@@ -1,31 +1,20 @@
-import 'dart:convert';
-import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/profile.dart';
-import 'package:cwtch/models/profileservers.dart';
 import 'package:cwtch/models/remoteserver.dart';
-import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/widgets/buttontextfield.dart';
-import 'package:cwtch/widgets/contactrow.dart';
 import 'package:cwtch/widgets/cwtchlabel.dart';
-import 'package:cwtch/widgets/passwordfield.dart';
-import 'package:cwtch/widgets/textfield.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/settings.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../errorHandler.dart';
 import '../main.dart';
-import '../config.dart';
-import '../models/appstate.dart';
 import '../themes/opaque.dart';
 
 /// Pane to add or edit a server
 class RemoteServerView extends StatefulWidget {
-  const RemoteServerView();
+  const RemoteServerView({super.key});
 
   @override
   _RemoteServerViewState createState() => _RemoteServerViewState();
@@ -57,25 +46,25 @@ class _RemoteServerViewState extends State<RemoteServerView> {
       return Scaffold(
           appBar: AppBar(title: Text(ctrlrDesc.text.isNotEmpty ? ctrlrDesc.text : serverInfoState.onion)),
           body: Container(
-              margin: EdgeInsets.fromLTRB(30, 0, 30, 10),
-              padding: EdgeInsets.fromLTRB(20, 0, 20, 10),
+              margin: const EdgeInsets.fromLTRB(30, 0, 30, 10),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
               child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 CwtchLabel(label: AppLocalizations.of(context)!.serverAddress),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 SelectableText(serverInfoState.onion),
 
                 // Description
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 CwtchLabel(label: AppLocalizations.of(context)!.serverDescriptionLabel),
                 Text(AppLocalizations.of(context)!.serverDescriptionDescription),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 CwtchButtonTextField(
@@ -83,14 +72,14 @@ class _RemoteServerViewState extends State<RemoteServerView> {
                   readonly: false,
                   tooltip: AppLocalizations.of(context)!.saveBtn,
                   labelText: AppLocalizations.of(context)!.fieldDescriptionLabel,
-                  icon: Icon(Icons.save),
+                  icon: const Icon(Icons.save),
                   onPressed: () {
                     Provider.of<FlwtchState>(context, listen: false).cwtch.SetConversationAttribute(profile.onion, serverInfoState.identifier, "server.description", ctrlrDesc.text);
                     serverInfoState.updateDescription(ctrlrDesc.text);
                   },
                 ),
 
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
@@ -102,7 +91,7 @@ class _RemoteServerViewState extends State<RemoteServerView> {
                             : () {
                                 showAlertDialog(context);
                               },
-                        icon: Icon(CwtchIcons.leave_group),
+                        icon: const Icon(CwtchIcons.leave_group),
                         label: Text(
                           AppLocalizations.of(context)!.deleteBtn,
                           style: settings.scaleFonts(defaultTextButtonStyle),
@@ -110,7 +99,7 @@ class _RemoteServerViewState extends State<RemoteServerView> {
                       ))
                 ]),
                 Padding(
-                  padding: EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(8),
                   child: Text(AppLocalizations.of(context)!.groupsOnThisServerLabel),
                 ),
                 Expanded(child: _buildGroupsList(serverInfoState)),
@@ -136,7 +125,7 @@ class _RemoteServerViewState extends State<RemoteServerView> {
     var size = MediaQuery.of(context).size;
 
     int cols = ((size.width - 50) / 500).ceil();
-    final double itemHeight = 60; // magic arbitary
+    const double itemHeight = 60; // magic arbitary
     final double itemWidth = (size.width - 50 /* magic padding guess */) / cols;
 
     return GridView.count(crossAxisCount: cols, childAspectRatio: (itemWidth / itemHeight), children: divided);
@@ -174,7 +163,7 @@ showAlertDialog(BuildContext context) {
     },
   );
   Widget continueButton = ElevatedButton(
-    style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+    style: ButtonStyle(padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
     child: Text(AppLocalizations.of(context)!.deleteServerConfirmBtn),
     onPressed: () {
       var profileOnion = Provider.of<ProfileInfoState>(context, listen: false).onion;

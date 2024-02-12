@@ -14,28 +14,27 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../main.dart';
 import '../models/message.dart';
 import '../settings.dart';
-import 'package:intl/intl.dart';
 
 class ContactRow extends StatefulWidget {
   int? messageIndex;
 
-  ContactRow({this.messageIndex});
+  ContactRow({super.key, this.messageIndex});
   @override
   _ContactRowState createState() => _ContactRowState();
 }
 
 class _ContactRowState extends State<ContactRow> {
   bool isHover = false;
-  Message? cachedMessage = null;
+  Message? cachedMessage;
 
   @override
   Widget build(BuildContext context) {
     var contact = Provider.of<ContactInfoState>(context);
 
-    if (widget.messageIndex != null && this.cachedMessage == null) {
+    if (widget.messageIndex != null && cachedMessage == null) {
       messageHandler(context, Provider.of<ProfileInfoState>(context, listen: false).onion, contact.identifier, ByIndex(widget.messageIndex!)).then((value) {
         setState(() {
-          this.cachedMessage = value;
+          cachedMessage = value;
         });
       });
     }
@@ -79,7 +78,7 @@ class _ContactRowState extends State<ContactRow> {
                 )),
             Expanded(
                 child: Padding(
-                    padding: EdgeInsets.all(6.0),
+                    padding: const EdgeInsets.all(6.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -88,7 +87,7 @@ class _ContactRowState extends State<ContactRow> {
                         Container(
                             clipBehavior: Clip.hardEdge,
                             height: Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
-                            decoration: BoxDecoration(),
+                            decoration: const BoxDecoration(),
                             child: Text(
                               contact.augmentedNickname(context).trim() + (contact.messageDraft.isEmpty() ? "" : "*"),
                               style: TextStyle(
@@ -103,7 +102,7 @@ class _ContactRowState extends State<ContactRow> {
                               maxLines: 1,
                             )),
                         syncStatus ??
-                            SizedBox(
+                            const SizedBox(
                               width: 0,
                               height: 0,
                             ),
@@ -111,20 +110,20 @@ class _ContactRowState extends State<ContactRow> {
                         IgnorePointer(
                             ignoring: true,
                             child: Visibility(
-                              visible: this.cachedMessage != null,
+                              visible: cachedMessage != null,
                               maintainSize: false,
                               maintainInteractivity: false,
                               maintainSemantics: false,
                               maintainState: false,
-                              child: this.cachedMessage == null ? CircularProgressIndicator() : this.cachedMessage!.getPreviewWidget(context),
+                              child: cachedMessage == null ? const CircularProgressIndicator() : cachedMessage!.getPreviewWidget(context),
                             )),
                         Container(
-                            padding: EdgeInsets.all(0),
+                            padding: const EdgeInsets.all(0),
                             height: contact.isInvitation ? Provider.of<Settings>(context).fontScaling * 14.0 + 35.0 : Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
                             child: contact.isInvitation == true
                                 ? Wrap(alignment: WrapAlignment.start, direction: Axis.vertical, children: <Widget>[
                                     Padding(
-                                        padding: EdgeInsets.all(2),
+                                        padding: const EdgeInsets.all(2),
                                         child: TextButton.icon(
                                           label: Text(
                                             AppLocalizations.of(context)!.tooltipAcceptContactRequest,
@@ -138,7 +137,7 @@ class _ContactRowState extends State<ContactRow> {
                                           onPressed: _btnApprove,
                                         )),
                                     Padding(
-                                        padding: EdgeInsets.all(2),
+                                        padding: const EdgeInsets.all(2),
                                         child: TextButton.icon(
                                           label: Text(
                                             AppLocalizations.of(context)!.tooltipRejectContactRequest,
@@ -153,21 +152,21 @@ class _ContactRowState extends State<ContactRow> {
                                   ])
                                 : (contact.isBlocked
                                     ? IconButton(
-                                        padding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 0.0),
+                                        padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 0.0),
                                         splashRadius: Material.defaultSplashRadius / 2,
                                         iconSize: 16,
                                         icon: Icon(Icons.block, color: Provider.of<Settings>(context).theme.mainTextColor),
                                         onPressed: null,
                                       )
-                                    : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageSentTime : (this.cachedMessage?.getMetadata().timestamp ?? DateTime.now())),
-                                        style: Provider.of<Settings>(context).scaleFonts(TextStyle(
+                                    : Text(prettyDateString(context, widget.messageIndex == null ? contact.lastMessageSentTime : (cachedMessage?.getMetadata().timestamp ?? DateTime.now())),
+                                        style: Provider.of<Settings>(context).scaleFonts(const TextStyle(
                                           fontSize: 12.0,
                                           fontFamily: "Inter",
                                         ))))),
                         Visibility(
                             visible: !Provider.of<Settings>(context).streamerMode,
                             child: Container(
-                                padding: EdgeInsets.all(0),
+                                padding: const EdgeInsets.all(0),
                                 height: Provider.of<Settings>(context).fontScaling * 13.0 + 5.0,
                                 child: Text(
                                   contact.onion,

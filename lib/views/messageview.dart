@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
-import 'dart:ui';
 import 'package:crypto/crypto.dart';
 import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
@@ -37,6 +36,8 @@ import 'filesharingview.dart';
 import 'groupsettingsview.dart';
 
 class MessageView extends StatefulWidget {
+  const MessageView({super.key});
+
   @override
   _MessageViewState createState() => _MessageViewState();
 }
@@ -52,14 +53,14 @@ class _MessageViewState extends State<MessageView> {
   @override
   void initState() {
     scrollListener.itemPositions.addListener(() {
-      if (scrollListener.itemPositions.value.length != 0 &&
+      if (scrollListener.itemPositions.value.isNotEmpty &&
           Provider.of<AppState>(context, listen: false).unreadMessagesBelow == true &&
           scrollListener.itemPositions.value.any((element) => element.index == 0)) {
         Provider.of<AppState>(context, listen: false).initialScrollIndex = 0;
         Provider.of<AppState>(context, listen: false).unreadMessagesBelow = false;
       }
 
-      if (scrollListener.itemPositions.value.length != 0 && !scrollListener.itemPositions.value.any((element) => element.index == 0)) {
+      if (scrollListener.itemPositions.value.isNotEmpty && !scrollListener.itemPositions.value.any((element) => element.index == 0)) {
         showDown = true;
       } else {
         showDown = false;
@@ -100,13 +101,13 @@ class _MessageViewState extends State<MessageView> {
 
     if (showFileSharing) {
       appBarButtons.add(IconButton(
-          splashRadius: Material.defaultSplashRadius / 2, icon: Icon(CwtchIcons.manage_files), tooltip: AppLocalizations.of(context)!.manageSharedFiles, onPressed: _pushFileSharingSettings));
+          splashRadius: Material.defaultSplashRadius / 2, icon: const Icon(CwtchIcons.manage_files), tooltip: AppLocalizations.of(context)!.manageSharedFiles, onPressed: _pushFileSharingSettings));
     }
 
     if (Provider.of<ContactInfoState>(context, listen: false).isOnline()) {
       appBarButtons.add(IconButton(
           splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(CwtchIcons.disconnect_from_contact),
+          icon: const Icon(CwtchIcons.disconnect_from_contact),
           tooltip: AppLocalizations.of(context)!.contactDisconnect,
           onPressed: () {
             if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
@@ -119,7 +120,7 @@ class _MessageViewState extends State<MessageView> {
                   .DisconnectFromPeer(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).onion);
             }
             // reset the disconnect button to allow for immediate connection...
-            Provider.of<ContactInfoState>(context, listen: false).lastRetryTime = DateTime.now().subtract(Duration(minutes: 2));
+            Provider.of<ContactInfoState>(context, listen: false).lastRetryTime = DateTime.now().subtract(const Duration(minutes: 2));
             Provider.of<ContactInfoState>(context, listen: false).contactEvents.add(ContactEvent("Disconnect from Peer"));
           }));
     }
@@ -130,7 +131,7 @@ class _MessageViewState extends State<MessageView> {
     if (Provider.of<FlwtchState>(context, listen: false).cwtch.IsBlodeuweddSupported() && Provider.of<Settings>(context).isExperimentEnabled(BlodeuweddExperiment)) {
       appBarButtons.add(IconButton(
           splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(Icons.summarize),
+          icon: const Icon(Icons.summarize),
           tooltip: AppLocalizations.of(context)!.blodeuweddSummarize,
           onPressed: () async {
             Provider.of<ContactInfoState>(context, listen: false).summary = "";
@@ -155,7 +156,7 @@ class _MessageViewState extends State<MessageView> {
                   }, () {
                     final snackBar = SnackBar(
                       content: Text(AppLocalizations.of(context)!.msgFileTooBig),
-                      duration: Duration(seconds: 4),
+                      duration: const Duration(seconds: 4),
                     );
                     ScaffoldMessenger.of(context).showSnackBar(snackBar);
                   }, () {});
@@ -165,7 +166,7 @@ class _MessageViewState extends State<MessageView> {
 
       appBarButtons.add(IconButton(
           splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(CwtchIcons.send_invite, size: 24),
+          icon: const Icon(CwtchIcons.send_invite, size: 24),
           tooltip: AppLocalizations.of(context)!.sendInvite,
           onPressed: () {
             _modalSendInvitation(context);
@@ -173,7 +174,7 @@ class _MessageViewState extends State<MessageView> {
     }
     appBarButtons.add(IconButton(
         splashRadius: Material.defaultSplashRadius / 2,
-        icon: Provider.of<ContactInfoState>(context, listen: false).isGroup == true ? Icon(CwtchIcons.group_settings_24px) : Icon(CwtchIcons.peer_settings_24px),
+        icon: Provider.of<ContactInfoState>(context, listen: false).isGroup == true ? const Icon(CwtchIcons.group_settings_24px) : const Icon(CwtchIcons.peer_settings_24px),
         tooltip: AppLocalizations.of(context)!.conversationSettings,
         onPressed: _pushContactSettings));
 
@@ -185,12 +186,12 @@ class _MessageViewState extends State<MessageView> {
           floatingActionButton: showDown
               ? FloatingActionButton(
                   // heroTags need to be unique per screen (important when we pop up and down)...
-                  heroTag: "popDown" + Provider.of<ContactInfoState>(context, listen: false).onion,
+                  heroTag: "popDown${Provider.of<ContactInfoState>(context, listen: false).onion}",
                   child: Icon(Icons.arrow_downward, color: Provider.of<Settings>(context).current().defaultButtonTextColor),
                   onPressed: () {
                     Provider.of<AppState>(context, listen: false).initialScrollIndex = 0;
                     Provider.of<AppState>(context, listen: false).unreadMessagesBelow = false;
-                    Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: 0, duration: Duration(milliseconds: 600));
+                    Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: 0, duration: const Duration(milliseconds: 600));
                   })
               : null,
           appBar: AppBar(
@@ -239,14 +240,14 @@ class _MessageViewState extends State<MessageView> {
                                   size: 14.0,
                                 )))
                       : null),
-              SizedBox(
+              const SizedBox(
                 width: 10,
               ),
               Expanded(
                   child: Container(
                       height: 42,
                       clipBehavior: Clip.hardEdge,
-                      decoration: BoxDecoration(),
+                      decoration: const BoxDecoration(),
                       child: Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
@@ -259,7 +260,7 @@ class _MessageViewState extends State<MessageView> {
             actions: appBarButtons,
           ),
           body: Padding(
-              padding: EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 182.0),
+              padding: const EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 182.0),
               child: MessageList(
                 scrollListener,
               )),
@@ -287,11 +288,11 @@ class _MessageViewState extends State<MessageView> {
         pageBuilder: (builderContext, a1, a2) {
           return MultiProvider(
             providers: [ChangeNotifierProvider.value(value: profileInfoState), ChangeNotifierProvider.value(value: contactInfoState)],
-            child: FileSharingView(),
+            child: const FileSharingView(),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
@@ -306,11 +307,11 @@ class _MessageViewState extends State<MessageView> {
           pageBuilder: (builderContext, a1, a2) {
             return MultiProvider(
               providers: [ChangeNotifierProvider.value(value: profileInfoState), ChangeNotifierProvider.value(value: contactInfoState)],
-              child: GroupSettingsView(),
+              child: const GroupSettingsView(),
             );
           },
           transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-          transitionDuration: Duration(milliseconds: 200),
+          transitionDuration: const Duration(milliseconds: 200),
         ),
       );
     } else {
@@ -319,11 +320,11 @@ class _MessageViewState extends State<MessageView> {
           pageBuilder: (builderContext, a1, a2) {
             return MultiProvider(
               providers: [ChangeNotifierProvider.value(value: profileInfoState), ChangeNotifierProvider.value(value: contactInfoState)],
-              child: PeerSettingsView(),
+              child: const PeerSettingsView(),
             );
           },
           transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-          transitionDuration: Duration(milliseconds: 200),
+          transitionDuration: const Duration(milliseconds: 200),
         ),
       );
     }
@@ -345,7 +346,7 @@ class _MessageViewState extends State<MessageView> {
 
     var attachedInvite = Provider.of<ContactInfoState>(context, listen: false).messageDraft.getInviteHandle();
     if (attachedInvite != null) {
-      this._sendInvitation(attachedInvite);
+      _sendInvitation(attachedInvite);
     }
 
     // Trim message
@@ -368,18 +369,18 @@ class _MessageViewState extends State<MessageView> {
             var digest1 = sha256.convert(bytes1);
             var contentHash = base64Encode(digest1.bytes);
             var quotedMessage = jsonEncode(QuotedMessageStructure(contentHash, messageWithoutNewLine));
-            ChatMessage cm = new ChatMessage(o: QuotedMessageOverlay, d: quotedMessage);
+            ChatMessage cm = ChatMessage(o: QuotedMessageOverlay, d: quotedMessage);
             Provider.of<FlwtchState>(context, listen: false)
                 .cwtch
                 .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).identifier, jsonEncode(cm))
                 .then(_sendMessageHandler);
           } catch (e) {
-            EnvironmentConfig.debugLog("Exception: reply to message could not be found: " + e.toString());
+            EnvironmentConfig.debugLog("Exception: reply to message could not be found: $e");
           }
           Provider.of<ContactInfoState>(context, listen: false).messageDraft.clearQuotedReference();
         });
       } else {
-        ChatMessage cm = new ChatMessage(o: TextMessageOverlay, d: messageWithoutNewLine);
+        ChatMessage cm = ChatMessage(o: TextMessageOverlay, d: messageWithoutNewLine);
         Provider.of<FlwtchState>(context, listen: false)
             .cwtch
             .SendMessage(Provider.of<ContactInfoState>(context, listen: false).profileOnion, Provider.of<ContactInfoState>(context, listen: false).identifier, jsonEncode(cm))
@@ -442,14 +443,14 @@ class _MessageViewState extends State<MessageView> {
 
     return Wrap(children: [
       SelectableText(
-        chrome + '\u202F',
+        '$chrome\u202F',
         style: settings.scaleFonts(defaultMessageTextStyle.copyWith(color: Provider.of<Settings>(context).theme.messageFromMeTextColor)),
         textAlign: TextAlign.left,
         maxLines: 2,
         textWidthBasis: TextWidthBasis.longestLine,
       ),
       SelectableText(
-        targetName + '\u202F',
+        '$targetName\u202F',
         style: settings.scaleFonts(defaultMessageTextStyle.copyWith(color: Provider.of<Settings>(context).theme.messageFromMeTextColor)),
         textAlign: TextAlign.left,
         maxLines: 2,
@@ -462,11 +463,11 @@ class _MessageViewState extends State<MessageView> {
     var showClickableLinks = Provider.of<Settings>(context).isExperimentEnabled(ClickableLinksExperiment);
 
     var wdgMessage = Padding(
-        padding: EdgeInsets.all(8),
+        padding: const EdgeInsets.all(8),
         child: SelectableLinkify(
-          text: Provider.of<ContactInfoState>(context).messageDraft.messageText + '\n',
+          text: '${Provider.of<ContactInfoState>(context).messageDraft.messageText}\n',
           options: LinkifyOptions(messageFormatting: true, parseLinks: showClickableLinks, looseUrl: true, defaultToHttps: true),
-          linkifiers: [UrlLinkifier()],
+          linkifiers: const [UrlLinkifier()],
           onOpen: showClickableLinks ? null : null,
           style: TextStyle(
             color: Provider.of<Settings>(context).theme.messageFromMeTextColor,
@@ -488,14 +489,14 @@ class _MessageViewState extends State<MessageView> {
               backgroundColor: Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
           textAlign: TextAlign.left,
           textWidthBasis: TextWidthBasis.longestLine,
-          constraints: BoxConstraints.expand(),
+          constraints: const BoxConstraints.expand(),
         ));
 
     var showMessageFormattingPreview = Provider.of<Settings>(context).isExperimentEnabled(FormattingExperiment);
     var preview = showMessageFormattingPreview
         ? IconButton(
             tooltip: AppLocalizations.of(context)!.tooltipBackToMessageEditing,
-            icon: Icon(Icons.text_fields),
+            icon: const Icon(Icons.text_fields),
             onPressed: () {
               setState(() {
                 showPreview = false;
@@ -505,8 +506,8 @@ class _MessageViewState extends State<MessageView> {
 
     var composeBox = Container(
       color: Provider.of<Settings>(context).theme.backgroundMainColor,
-      padding: EdgeInsets.all(2),
-      margin: EdgeInsets.all(2),
+      padding: const EdgeInsets.all(2),
+      margin: const EdgeInsets.all(2),
 
       // 164 minimum height + 16px for every line of text so the entire message is displayed when previewed.
       height: 164 + ((Provider.of<ContactInfoState>(context).messageDraft.messageText.split("\n").length - 1) * 16),
@@ -534,7 +535,7 @@ class _MessageViewState extends State<MessageView> {
     var numberOfBytesMoreThanChar = (expectedLength - charLength);
 
     var bold = IconButton(
-        icon: Icon(Icons.format_bold),
+        icon: const Icon(Icons.format_bold),
         tooltip: AppLocalizations.of(context)!.tooltipBoldText,
         onPressed: () {
           setState(() {
@@ -543,14 +544,14 @@ class _MessageViewState extends State<MessageView> {
             var selection = ctrlrCompose.selection;
             var start = ctrlrCompose.selection.start;
             var end = ctrlrCompose.selection.end;
-            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "**" + selected + "**");
+            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "**$selected**");
             ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 2, extentOffset: selection.start + 2);
             Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
           });
         });
 
     var italic = IconButton(
-        icon: Icon(Icons.format_italic),
+        icon: const Icon(Icons.format_italic),
         tooltip: AppLocalizations.of(context)!.tooltipItalicize,
         onPressed: () {
           setState(() {
@@ -559,14 +560,14 @@ class _MessageViewState extends State<MessageView> {
             var selection = ctrlrCompose.selection;
             var start = ctrlrCompose.selection.start;
             var end = ctrlrCompose.selection.end;
-            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "*" + selected + "*");
+            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "*$selected*");
             ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 1, extentOffset: selection.start + 1);
             Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
           });
         });
 
     var code = IconButton(
-        icon: Icon(Icons.code),
+        icon: const Icon(Icons.code),
         tooltip: AppLocalizations.of(context)!.tooltipCode,
         onPressed: () {
           setState(() {
@@ -575,14 +576,14 @@ class _MessageViewState extends State<MessageView> {
             var selection = ctrlrCompose.selection;
             var start = ctrlrCompose.selection.start;
             var end = ctrlrCompose.selection.end;
-            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "`" + selected + "`");
+            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "`$selected`");
             ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 1, extentOffset: selection.start + 1);
             Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
           });
         });
 
     var superscript = IconButton(
-        icon: Icon(Icons.superscript),
+        icon: const Icon(Icons.superscript),
         tooltip: AppLocalizations.of(context)!.tooltipSuperscript,
         onPressed: () {
           setState(() {
@@ -591,14 +592,14 @@ class _MessageViewState extends State<MessageView> {
             var selection = ctrlrCompose.selection;
             var start = ctrlrCompose.selection.start;
             var end = ctrlrCompose.selection.end;
-            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "^" + selected + "^");
+            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "^$selected^");
             ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 1, extentOffset: selection.start + 1);
             Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
           });
         });
 
     var strikethrough = IconButton(
-        icon: Icon(Icons.format_strikethrough),
+        icon: const Icon(Icons.format_strikethrough),
         tooltip: AppLocalizations.of(context)!.tooltipStrikethrough,
         onPressed: () {
           setState(() {
@@ -607,14 +608,14 @@ class _MessageViewState extends State<MessageView> {
             var selection = ctrlrCompose.selection;
             var start = ctrlrCompose.selection.start;
             var end = ctrlrCompose.selection.end;
-            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "~~" + selected + "~~");
+            ctrlrCompose.text = ctrlrCompose.text.replaceRange(start, end, "~~$selected~~");
             ctrlrCompose.selection = selection.copyWith(baseOffset: selection.start + 2, extentOffset: selection.start + 2);
             Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose = ctrlrCompose;
           });
         });
 
     var preview = IconButton(
-        icon: Icon(Icons.text_format),
+        icon: const Icon(Icons.text_format),
         tooltip: AppLocalizations.of(context)!.tooltipPreviewFormatting,
         onPressed: () {
           setState(() {
@@ -623,7 +624,7 @@ class _MessageViewState extends State<MessageView> {
         });
 
     var vline = Padding(
-        padding: EdgeInsets.symmetric(vertical: 1, horizontal: 2),
+        padding: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
         child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.messageFromMeTextColor)));
 
     var formattingToolbar = Container(
@@ -636,9 +637,9 @@ class _MessageViewState extends State<MessageView> {
             focusNode: FocusNode(),
             onKey: handleKeyPress,
             child: Padding(
-              padding: EdgeInsets.all(8),
+              padding: const EdgeInsets.all(8),
               child: TextFormField(
-                  key: Key('txtCompose'),
+                  key: const Key('txtCompose'),
                   controller: Provider.of<ContactInfoState>(context).messageDraft.ctrlCompose,
                   focusNode: focusNode,
                   autofocus: !Platform.isAndroid,
@@ -673,8 +674,9 @@ class _MessageViewState extends State<MessageView> {
                       focusedBorder: InputBorder.none,
                       enabled: true,
                       suffixIcon: ElevatedButton(
-                        key: Key("btnSend"),
-                        style: ElevatedButton.styleFrom(padding: EdgeInsets.all(0.0), shape: new RoundedRectangleBorder(borderRadius: new BorderRadius.circular(45.0))),
+                        key: const Key("btnSend"),
+                        style: ElevatedButton.styleFrom(padding: const EdgeInsets.all(0.0), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(45.0))),
+                        onPressed: cannotSend || (isGroup && Provider.of<ContactInfoState>(context, listen: false).antispamTickets == 0) ? null : _sendMessage,
                         child: Tooltip(
                             message: cannotSend
                                 ? (isGroup ? AppLocalizations.of(context)!.serverNotSynced : AppLocalizations.of(context)!.peerOfflineMessage)
@@ -682,21 +684,20 @@ class _MessageViewState extends State<MessageView> {
                                     ? AppLocalizations.of(context)!.acquiringTicketsFromServer
                                     : AppLocalizations.of(context)!.sendMessage,
                             child: Icon(CwtchIcons.send_24px, size: 24, color: Provider.of<Settings>(context).theme.defaultButtonTextColor)),
-                        onPressed: cannotSend || (isGroup && Provider.of<ContactInfoState>(context, listen: false).antispamTickets == 0) ? null : _sendMessage,
                       ))),
             )));
 
-    var textEditChildren;
+    List<Container> textEditChildren;
     if (showToolbar) {
       textEditChildren = [formattingToolbar, textField];
     } else {
       textEditChildren = [textField];
     }
 
-    var composeBox =
-        Container(color: Provider.of<Settings>(context).theme.backgroundMainColor, padding: EdgeInsets.all(2), margin: EdgeInsets.all(2), height: 164, child: Column(children: textEditChildren));
+    var composeBox = Container(
+        color: Provider.of<Settings>(context).theme.backgroundMainColor, padding: const EdgeInsets.all(2), margin: const EdgeInsets.all(2), height: 164, child: Column(children: textEditChildren));
 
-    var children;
+    List<Widget> children;
     Widget invite = Container();
     if (Provider.of<ContactInfoState>(context).messageDraft.getInviteHandle() != null) {
       invite = FutureBuilder(
@@ -706,31 +707,31 @@ class _MessageViewState extends State<MessageView> {
               var contactInvite = snapshot.data! as int;
               var contact = Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(contactInvite);
               return Container(
-                  margin: EdgeInsets.all(5),
-                  padding: EdgeInsets.all(5),
+                  margin: const EdgeInsets.all(5),
+                  padding: const EdgeInsets.all(5),
                   color: Provider.of<Settings>(context).theme.messageFromMeBackgroundColor,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Stack(children: [
                       Container(
-                          margin: EdgeInsets.all(5),
-                          padding: EdgeInsets.all(5),
+                          margin: const EdgeInsets.all(5),
+                          padding: const EdgeInsets.all(5),
                           clipBehavior: Clip.antiAlias,
                           decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.messageFromMeBackgroundColor),
                           height: 75,
                           child: Row(mainAxisSize: MainAxisSize.max, mainAxisAlignment: MainAxisAlignment.start, children: [
-                            Padding(padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(CwtchIcons.send_invite, size: 32)),
+                            const Padding(padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(CwtchIcons.send_invite, size: 32)),
                             Flexible(
                                 child: DefaultTextStyle(
                               textWidthBasis: TextWidthBasis.parent,
-                              child: senderInviteChrome("", contact!.nickname),
                               style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle),
                               overflow: TextOverflow.fade,
+                              child: senderInviteChrome("", contact!.nickname),
                             ))
                           ])),
                       Align(
                           alignment: Alignment.topRight,
                           child: IconButton(
-                            icon: Icon(Icons.highlight_remove),
+                            icon: const Icon(Icons.highlight_remove),
                             splashRadius: Material.defaultSplashRadius / 2,
                             tooltip: AppLocalizations.of(context)!.tooltipRemoveThisQuotedMessage,
                             onPressed: () {
@@ -756,16 +757,16 @@ class _MessageViewState extends State<MessageView> {
                 ? Provider.of<Settings>(context).theme.messageFromOtherTextColor
                 : Provider.of<Settings>(context).theme.messageFromMeTextColor;
             return Container(
-                margin: EdgeInsets.all(5),
-                padding: EdgeInsets.all(5),
+                margin: const EdgeInsets.all(5),
+                padding: const EdgeInsets.all(5),
                 color: message.getMetadata().senderHandle != Provider.of<AppState>(context).selectedProfile
                     ? Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor
                     : Provider.of<Settings>(context).theme.messageFromMeBackgroundColor,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Stack(children: [
                     Container(
-                        margin: EdgeInsets.all(5),
-                        padding: EdgeInsets.all(5),
+                        margin: const EdgeInsets.all(5),
+                        padding: const EdgeInsets.all(5),
                         clipBehavior: Clip.antiAlias,
                         decoration: BoxDecoration(
                           color: message.getMetadata().senderHandle != Provider.of<AppState>(context).selectedProfile
@@ -774,19 +775,19 @@ class _MessageViewState extends State<MessageView> {
                         ),
                         height: 75,
                         child: Row(mainAxisSize: MainAxisSize.max, mainAxisAlignment: MainAxisAlignment.start, children: [
-                          Padding(padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(Icons.reply, size: 32, color: qTextColor)),
+                          Padding(padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(Icons.reply, size: 32, color: qTextColor)),
                           Flexible(
                               child: DefaultTextStyle(
                             textWidthBasis: TextWidthBasis.parent,
-                            child: message.getPreviewWidget(context),
                             style: TextStyle(color: qTextColor),
                             overflow: TextOverflow.fade,
+                            child: message.getPreviewWidget(context),
                           ))
                         ])),
                     Align(
                         alignment: Alignment.topRight,
                         child: IconButton(
-                          icon: Icon(Icons.highlight_remove),
+                          icon: const Icon(Icons.highlight_remove),
                           splashRadius: Material.defaultSplashRadius / 2,
                           tooltip: AppLocalizations.of(context)!.tooltipRemoveThisQuotedMessage,
                           onPressed: () {
@@ -797,7 +798,7 @@ class _MessageViewState extends State<MessageView> {
                   ]),
                 ]));
           } else {
-            return MessageLoadingBubble();
+            return const MessageLoadingBubble();
           }
         },
       );
@@ -832,18 +833,18 @@ class _MessageViewState extends State<MessageView> {
     showModalBottomSheet<void>(
         context: ctx,
         builder: (BuildContext bcontext) {
-          return Container(
+          return SizedBox(
               height: 200, // bespoke value courtesy of the [TextField] docs
               child: Center(
                 child: Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
                         Text(AppLocalizations.of(bcontext)!.invitationLabel),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         ChangeNotifierProvider.value(
@@ -852,17 +853,17 @@ class _MessageViewState extends State<MessageView> {
                               return contact.onion != Provider.of<ContactInfoState>(ctx).onion;
                             }, onChanged: (newVal) {
                               setState(() {
-                                this.selectedContact = Provider.of<ProfileInfoState>(ctx, listen: false).contactList.findContact(newVal)!.identifier;
+                                selectedContact = Provider.of<ProfileInfoState>(ctx, listen: false).contactList.findContact(newVal)!.identifier;
                               });
                             })),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         ElevatedButton(
                           child: Text(AppLocalizations.of(bcontext)!.inviteBtn, semanticsLabel: AppLocalizations.of(bcontext)!.inviteBtn),
                           onPressed: () {
-                            if (this.selectedContact != -1) {
-                              Provider.of<ContactInfoState>(context, listen: false).messageDraft.attachInvite(this.selectedContact);
+                            if (selectedContact != -1) {
+                              Provider.of<ContactInfoState>(context, listen: false).messageDraft.attachInvite(selectedContact);
                             }
                             Navigator.pop(bcontext);
                             setState(() {});
@@ -881,21 +882,19 @@ class _MessageViewState extends State<MessageView> {
           var showPreview = false;
           if (Provider.of<Settings>(context, listen: false).shouldPreview(path)) {
             showPreview = true;
-            if (imagePreview == null) {
-              imagePreview = new File(path);
-            }
+            imagePreview ??= File(path);
           }
-          return Container(
+          return SizedBox(
               height: 300, // bespoke value courtesy of the [TextField] docs
               child: Center(
                 child: Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Text(AppLocalizations.of(context)!.msgConfirmSend + " $path?"),
-                        SizedBox(
+                        Text("${AppLocalizations.of(context)!.msgConfirmSend} $path?"),
+                        const SizedBox(
                           height: 20,
                         ),
                         Visibility(
@@ -910,13 +909,13 @@ class _MessageViewState extends State<MessageView> {
                                     height: 150,
                                     isAntiAlias: false,
                                     errorBuilder: (context, error, stackTrace) {
-                                      return MalformedBubble();
+                                      return const MalformedBubble();
                                     },
                                   )
                                 : Container()),
                         Visibility(
                             visible: showPreview,
-                            child: SizedBox(
+                            child: const SizedBox(
                               height: 10,
                             )),
                         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -926,7 +925,7 @@ class _MessageViewState extends State<MessageView> {
                               Navigator.pop(bcontext);
                             },
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 20,
                           ),
                           ElevatedButton(
@@ -951,7 +950,7 @@ void _summarizeConversation(BuildContext context, ProfileInfoState profile, Sett
       ) {
         return StatefulBuilder(builder: (BuildContext scontext, StateSetter setState /*You can rename this!*/) {
           if (scontext.mounted) {
-            new Timer.periodic(Duration(seconds: 1), (Timer t) {
+            Timer.periodic(const Duration(seconds: 1), (Timer t) {
               if (scontext.mounted) {
                 setState(() {});
               }
@@ -966,13 +965,13 @@ void _summarizeConversation(BuildContext context, ProfileInfoState profile, Sett
                 Provider.of<ContactInfoState>(context).summary == ""
                     ? Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
                         CircularProgressIndicator(color: settings.theme.defaultButtonActiveColor),
-                        Padding(padding: EdgeInsets.all(5.0), child: Text(AppLocalizations.of(context)!.blodeuweddProcessing))
+                        Padding(padding: const EdgeInsets.all(5.0), child: Text(AppLocalizations.of(context)!.blodeuweddProcessing))
                       ])
                     : Flexible(child: Text(Provider.of<ContactInfoState>(context).summary))
               ]));
 
           var image = Padding(
-              padding: EdgeInsets.all(4.0),
+              padding: const EdgeInsets.all(4.0),
               child: ProfileImage(
                 imagePath: "assets/blodeuwedd.png",
                 diameter: 48.0,
@@ -981,14 +980,14 @@ void _summarizeConversation(BuildContext context, ProfileInfoState profile, Sett
                 badgeColor: Colors.red,
               ));
 
-          return Container(
+          return SizedBox(
               height: 300, // bespoke value courtesy of the [TextField] docs
               child: Container(
                   alignment: Alignment.center,
                   child: Padding(
-                      padding: EdgeInsets.all(10.0),
+                      padding: const EdgeInsets.all(10.0),
                       child: Padding(
-                          padding: EdgeInsets.all(10.0),
+                          padding: const EdgeInsets.all(10.0),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [image, Flexible(child: bubble)],

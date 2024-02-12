@@ -148,7 +148,7 @@ class UrlLinkifier extends Linkifier {
   List<LinkifyElement> parse(elements, options) {
     var list = <LinkifyElement>[];
 
-    elements.forEach((element) {
+    for (var element in elements) {
       if (element is TextElement) {
         if (options.parseLinks == false && options.messageFormatting == false) {
           list.add(element);
@@ -188,7 +188,7 @@ class UrlLinkifier extends Linkifier {
               // If protocol has not been specified then append a protocol
               // to the start of the URL so that it can be opened...
               if (!url.startsWith("https://") && !url.startsWith("http://")) {
-                url = "https://" + url;
+                url = "https://$url";
               }
 
               list.add(UrlElement(url, originalUrl));
@@ -211,7 +211,7 @@ class UrlLinkifier extends Linkifier {
           EnvironmentConfig.debugLog("'unreachable' code path in formatting has been triggered. this is very likely a bug - please report $options");
         }
       }
-    });
+    }
 
     return list;
   }

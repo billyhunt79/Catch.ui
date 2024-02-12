@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -10,7 +8,7 @@ String redactedNick(BuildContext context, String handle, String nick) {
   var settings = Provider.of<Settings>(context, listen: false);
   if (settings.streamerMode) {
     if (handle == nick) {
-      return handle.substring(0, 7) + "...";
+      return "${handle.substring(0, 7)}...";
     }
   }
   return nick;

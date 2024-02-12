@@ -11,6 +11,8 @@ import '../errorHandler.dart';
 import '../settings.dart';
 
 class ServerRow extends StatefulWidget {
+  const ServerRow({super.key});
+
   @override
   _ServerRowState createState() => _ServerRowState();
 }
@@ -21,7 +23,7 @@ class _ServerRowState extends State<ServerRow> {
     var server = Provider.of<ServerInfoState>(context);
     return Card(
         clipBehavior: Clip.antiAlias,
-        margin: EdgeInsets.all(0.0),
+        margin: const EdgeInsets.all(0.0),
         child: InkWell(
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Padding(
@@ -69,7 +71,7 @@ class _ServerRowState extends State<ServerRow> {
                 tooltip: AppLocalizations.of(context)!.copyServerKeys,
                 icon: Icon(CwtchIcons.address_copy, color: Provider.of<Settings>(context).current().mainTextColor),
                 onPressed: () {
-                  Clipboard.setData(new ClipboardData(text: server.serverBundle));
+                  Clipboard.setData(ClipboardData(text: server.serverBundle));
                   final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboardNotification));
                   ScaffoldMessenger.of(context).showSnackBar(snackBar);
                 },
@@ -94,11 +96,11 @@ class _ServerRowState extends State<ServerRow> {
   void _pushEditServer(ServerInfoState server) {
     Provider.of<ErrorHandler>(context, listen: false).reset();
     Navigator.of(context).push(MaterialPageRoute<void>(
-      settings: RouteSettings(name: "serveraddedit"),
+      settings: const RouteSettings(name: "serveraddedit"),
       builder: (BuildContext context) {
         return MultiProvider(
           providers: [ChangeNotifierProvider.value(value: server)],
-          child: AddEditServerView(),
+          child: const AddEditServerView(),
         );
       },
     ));

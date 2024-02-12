@@ -1,4 +1,3 @@
-import 'package:cwtch/config.dart';
 import 'package:flutter/cupertino.dart';
 
 import 'contact.dart';
@@ -11,17 +10,17 @@ class RemoteServerInfoState extends ChangeNotifier {
   List<ContactInfoState> _groups = [];
 
   double syncProgress = 0;
-  DateTime lastPreSyncMessagTime = new DateTime(2020);
+  DateTime lastPreSyncMessagTime = DateTime(2020);
 
   RemoteServerInfoState(this.onion, this.identifier, this.description, this._status, {lastPreSyncMessageTime, mostRecentMessageTime}) {
     if (_status == "Authenticated" || _status == "Synced") {
-      this.lastPreSyncMessagTime = lastPreSyncMessageTime;
+      lastPreSyncMessagTime = lastPreSyncMessageTime;
       updateSyncProgressFor(mostRecentMessageTime);
     }
   }
 
   void updateDescription(String newDescription) {
-    this.description = newDescription;
+    description = newDescription;
     notifyListeners();
   }
 
@@ -39,11 +38,11 @@ class RemoteServerInfoState extends ChangeNotifier {
     _status = newStatus;
     if (status == "Authenticated") {
       // syncing, set lastPreSyncMessageTime
-      _groups.forEach((g) {
+      for (var g in _groups) {
         if (g.lastMessageReceivedTime.isAfter(lastPreSyncMessagTime)) {
           lastPreSyncMessagTime = g.lastMessageReceivedTime;
         }
-      });
+      }
     }
     notifyListeners();
   }
@@ -57,7 +56,7 @@ class RemoteServerInfoState extends ChangeNotifier {
       // ! is Negative cus all the duration's we're calculating incidently are negative
       // this message is from before we think we should be syncing with the server
       // Can be because of a new server or a full resync, either way, use this (oldest message) as our lastPreSyncMessageTime
-      this.lastPreSyncMessagTime = point;
+      lastPreSyncMessagTime = point;
       pointFromStart = lastPreSyncMessagTime.toUtc().difference(point.toUtc());
     }
     syncProgress = pointFromStart.inSeconds / range.inSeconds;

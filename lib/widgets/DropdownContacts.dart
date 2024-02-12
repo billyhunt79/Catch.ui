@@ -15,7 +15,8 @@ bool noFilter(ContactInfoState peer) {
 // Displays nicknames to UI but uses handles as values
 // Pass an onChanged handler to access value
 class DropdownContacts extends StatefulWidget {
-  DropdownContacts({
+  const DropdownContacts({
+    super.key,
     required this.onChanged,
     this.filter = noFilter,
   });
@@ -33,7 +34,7 @@ class _DropdownContactsState extends State<DropdownContacts> {
   Widget build(BuildContext context) {
     return DropdownButton(
         isExpanded: true, // magic property
-        value: this.selected,
+        value: selected,
         items: Provider.of<ProfileInfoState>(context, listen: false).contactList.contacts.where(widget.filter).map<DropdownMenuItem<String>>((ContactInfoState contact) {
           return DropdownMenuItem<String>(
               value: contact.onion,
@@ -44,7 +45,7 @@ class _DropdownContactsState extends State<DropdownContacts> {
         }).toList(),
         onChanged: (String? newVal) {
           setState(() {
-            this.selected = newVal;
+            selected = newVal;
           });
           widget.onChanged(newVal);
         });

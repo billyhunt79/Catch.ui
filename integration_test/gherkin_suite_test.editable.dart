@@ -1,13 +1,11 @@
 //import 'package:flutter_gherkin/flutter_gherkin_integration_test.dart'; // notice new import name
 import 'package:flutter_gherkin/flutter_gherkin.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:gherkin/gherkin.dart';
 
 import 'dart:io';
 
 // The application under test.
 import 'package:cwtch/main.dart' as app;
-import 'package:glob/glob.dart';
 
 import 'gherkin_suite_test.dart';
 import 'hooks/env.dart';

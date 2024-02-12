@@ -22,8 +22,8 @@ Future startCwtch() async {
  */
 
 class CwtchGomobile implements Cwtch {
-  static const appInfoPlatform = const MethodChannel('test.flutter.dev/applicationInfo');
-  static const cwtchPlatform = const MethodChannel('cwtch');
+  static const appInfoPlatform = MethodChannel('test.flutter.dev/applicationInfo');
+  static const cwtchPlatform = MethodChannel('cwtch');
 
   final appbusEventChannelName = 'test.flutter.dev/eventBus';
 
@@ -54,30 +54,33 @@ class CwtchGomobile implements Cwtch {
   CwtchGomobile(CwtchNotifier _cwtchNotifier) {
     print("gomobile.dart: CwtchGomobile()");
     cwtchNotifier = _cwtchNotifier;
-    cwtchNotifier.setMessageSeenCallback((String profile, int conversation, DateTime time) => {this.SetConversationAttribute(profile, conversation, LastMessageSeenTimeKey, time.toIso8601String())});
+    cwtchNotifier.setMessageSeenCallback((String profile, int conversation, DateTime time) => {SetConversationAttribute(profile, conversation, LastMessageSeenTimeKey, time.toIso8601String())});
     androidHomeDirectory = getApplicationDocumentsDirectory();
     androidLibraryDir = appInfoPlatform.invokeMethod('getNativeLibDir');
 
     // Method channel to receive libcwtch-go events via Kotlin and dispatch them to _handleAppbusEvent (sends to cwtchNotifier)
     final appbusEventChannel = MethodChannel(appbusEventChannelName);
-    appbusEventChannel.setMethodCallHandler(this._handleAppbusEvent);
+    appbusEventChannel.setMethodCallHandler(_handleAppbusEvent);
   }
 
+  @override
   String getAssetsDir() {
     // TODO
     return "";
   }
 
   // Requires Start() to have been run to initialize
+  @override
   Future<String> getCwtchDir() async {
     return _cwtchDir;
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<void> Start() async {
     print("gomobile.dart: Start()...");
     androidHomeDirectoryStr = (await androidHomeDirectory).path;
-    _cwtchDir = path.join(await androidHomeDirectoryStr, ".cwtch");
+    _cwtchDir = path.join(androidHomeDirectoryStr, ".cwtch");
     if (EnvironmentConfig.BUILD_VER == dev_version) {
       _cwtchDir = path.join(_cwtchDir, "dev");
     }
@@ -100,41 +103,49 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void CreateProfile(String nick, String pass, bool autostart) {
     cwtchPlatform.invokeMethod("CreateProfile", {"nick": nick, "pass": pass, "autostart": autostart});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void ActivatePeerEngine(String profile) {
     cwtchPlatform.invokeMethod("ActivatePeerEngine", {"profile": profile});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void DeactivatePeerEngine(String profile) {
     cwtchPlatform.invokeMethod("DeactivatePeerEngine", {"profile": profile});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void LoadProfiles(String pass) {
     cwtchPlatform.invokeMethod("LoadProfiles", {"pass": pass});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void DeleteProfile(String onion, String pass) {
     cwtchPlatform.invokeMethod("DeleteProfile", {"ProfileOnion": onion, "pass": pass});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<dynamic> GetMessage(String profile, int conversation, int index) {
     return cwtchPlatform.invokeMethod("GetMessage", {"ProfileOnion": profile, "conversation": conversation, "index": index});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<dynamic> GetMessageByID(String profile, int conversation, int id) {
     return cwtchPlatform.invokeMethod("GetMessageByID", {"ProfileOnion": profile, "conversation": conversation, "id": id});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<dynamic> GetMessages(String profile, int conversation, int index, int count) {
     return cwtchPlatform.invokeMethod("GetMessages", {"ProfileOnion": profile, "conversation": conversation, "index": index, "count": count});
   }
@@ -197,12 +208,14 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void CreateDownloadableFile(String profileOnion, int conversation, String filenameSuggestion, String filekey, String manifestpath) {
     cwtchPlatform
         .invokeMethod("CreateDownloadableFile", {"ProfileOnion": profileOnion, "conversation": conversation, "manifestpath": manifestpath, "filename": filenameSuggestion, "filekey": filekey});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void ExportPreviewedFile(String sourceFile, String suggestion) {
     cwtchPlatform.invokeMethod("ExportPreviewedFile", {
       "Path": sourceFile,
@@ -335,7 +348,7 @@ class CwtchGomobile implements Cwtch {
 
   @override
   String? defaultDownloadPath() {
-    return this.androidHomeDirectoryStr;
+    return androidHomeDirectoryStr;
   }
 
   @override

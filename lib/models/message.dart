@@ -76,6 +76,7 @@ class ByIndex implements CacheHandler {
     return msg;
   }
 
+  @override
   Future<MessageInfo?> get(Cwtch cwtch, String profileOnion, int conversationIdentifier, MessageCache cache) async {
     // if in cache, get. But if the cache has unsynced or not in cache, we'll have to do a fetch
     if (index < cache.cacheByIndex.length) {
@@ -132,7 +133,7 @@ class ByIndex implements CacheHandler {
         cache.addIndexed(messageInfo, start + i);
       }
     } catch (e, stacktrace) {
-      EnvironmentConfig.debugLog("Error: Getting indexed messages $start to ${start + amount} failed parsing: " + e.toString() + " " + stacktrace.toString());
+      EnvironmentConfig.debugLog("Error: Getting indexed messages $start to ${start + amount} failed parsing: $e $stacktrace");
     } finally {
       if (i != amount) {
         cache.malformIndexes(start + i, start + amount);
@@ -165,6 +166,7 @@ class ById implements CacheHandler {
     return Future.value(messageInfo);
   }
 
+  @override
   Future<MessageInfo?> get(Cwtch cwtch, String profileOnion, int conversationIdentifier, MessageCache cache) async {
     var messageInfo = await lookup(cache);
     if (messageInfo != null) {
@@ -193,6 +195,7 @@ class ByContentHash implements CacheHandler {
     return Future.value(messageInfo);
   }
 
+  @override
   Future<MessageInfo?> get(Cwtch cwtch, String profileOnion, int conversationIdentifier, MessageCache cache) async {
     var messageInfo = await lookup(cache);
     if (messageInfo != null) {
@@ -274,7 +277,7 @@ MessageInfo? messageJsonToInfo(String profileOnion, int conversationIdentifier, 
 
     return messageWrapperToInfo(profileOnion, conversationIdentifier, messageWrapper);
   } catch (e, stacktrace) {
-    EnvironmentConfig.debugLog("message handler exception on parse message and cache: " + e.toString() + " " + stacktrace.toString());
+    EnvironmentConfig.debugLog("message handler exception on parse message and cache: $e $stacktrace");
     return null;
   }
 }
@@ -291,7 +294,7 @@ MessageInfo messageWrapperToInfo(String profileOnion, int conversationIdentifier
   var signature = messageWrapper['Signature'];
   var contenthash = messageWrapper['ContentHash'];
   var metadata = MessageMetadata(profileOnion, conversationIdentifier, messageID, timestamp, senderHandle, senderImage, signature, attributes, ackd, error, false, contenthash);
-  var messageInfo = new MessageInfo(metadata, messageWrapper['Message']);
+  var messageInfo = MessageInfo(metadata, messageWrapper['Message']);
 
   return messageInfo;
 }
@@ -313,9 +316,9 @@ class MessageMetadata extends ChangeNotifier {
   final String? signature;
   final String contenthash;
 
-  dynamic get attributes => this._attributes;
+  dynamic get attributes => _attributes;
 
-  bool get ackd => this._ackd;
+  bool get ackd => _ackd;
 
   String translation = "";
   void updateTranslationEvent(String translation) {
@@ -324,14 +327,14 @@ class MessageMetadata extends ChangeNotifier {
   }
 
   set ackd(bool newVal) {
-    this._ackd = newVal;
+    _ackd = newVal;
     notifyListeners();
   }
 
-  bool get error => this._error;
+  bool get error => _error;
 
   set error(bool newVal) {
-    this._error = newVal;
+    _error = newVal;
     notifyListeners();
   }
 

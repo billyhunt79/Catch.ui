@@ -16,7 +16,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:cwtch/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
-import '../config.dart';
 import '../main.dart';
 import '../torstatus.dart';
 import 'addeditprofileview.dart';
@@ -24,7 +23,7 @@ import 'globalsettingsview.dart';
 import 'serversview.dart';
 
 class ProfileMgrView extends StatefulWidget {
-  ProfileMgrView();
+  const ProfileMgrView({super.key});
 
   @override
   _ProfileMgrViewState createState() => _ProfileMgrViewState();
@@ -50,7 +49,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
             return Provider.of<AppState>(context, listen: false).cwtchIsClosing;
           },
           child: Scaffold(
-            key: Key("ProfileManagerView"),
+            key: const Key("ProfileManagerView"),
             backgroundColor: settings.theme.backgroundMainColor,
             appBar: AppBar(
               title: Row(children: [
@@ -59,7 +58,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                   size: 36,
                   color: settings.theme.mainTextColor,
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 10,
                 ),
                 Expanded(
@@ -83,11 +82,11 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   }
 
   List<Widget> getActions() {
-    List<Widget> actions = new List<Widget>.empty(growable: true);
+    List<Widget> actions = List<Widget>.empty(growable: true);
 
     // Tor Status
     actions.add(IconButton(
-      icon: TorIcon(),
+      icon: const TorIcon(),
       onPressed: _pushTorStatus,
       splashRadius: Material.defaultSplashRadius / 2,
       tooltip: Provider.of<TorStatus>(context).progress == 100
@@ -97,7 +96,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
     // Unlock Profiles
     actions.add(IconButton(
-      icon: Icon(CwtchIcons.lock_open_24px),
+      icon: const Icon(CwtchIcons.lock_open_24px),
       splashRadius: Material.defaultSplashRadius / 2,
       color: Provider.of<ProfileListState>(context).profiles.isEmpty ? Provider.of<Settings>(context).theme.defaultButtonColor : Provider.of<Settings>(context).theme.mainTextColor,
       tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
@@ -109,26 +108,26 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         Provider.of<Settings>(context).isExperimentEnabled(ServerManagementExperiment) &&
         !Platform.isAndroid &&
         !Platform.isIOS) {
-      actions.add(
-          IconButton(icon: Icon(CwtchIcons.dns_black_24dp), splashRadius: Material.defaultSplashRadius / 2, tooltip: AppLocalizations.of(context)!.serversManagerTitleShort, onPressed: _pushServers));
+      actions.add(IconButton(
+          icon: const Icon(CwtchIcons.dns_black_24dp), splashRadius: Material.defaultSplashRadius / 2, tooltip: AppLocalizations.of(context)!.serversManagerTitleShort, onPressed: _pushServers));
     }
 
     // Global Settings
     actions.add(IconButton(
-        key: Key("OpenSettingsView"),
-        icon: Icon(Icons.settings),
+        key: const Key("OpenSettingsView"),
+        icon: const Icon(Icons.settings),
         tooltip: AppLocalizations.of(context)!.tooltipOpenSettings,
         splashRadius: Material.defaultSplashRadius / 2,
         onPressed: _pushGlobalSettings));
 
     // shutdown cwtch
-    actions.add(IconButton(icon: Icon(Icons.close), tooltip: AppLocalizations.of(context)!.shutdownCwtchTooltip, splashRadius: Material.defaultSplashRadius / 2, onPressed: _modalShutdown));
+    actions.add(IconButton(icon: const Icon(Icons.close), tooltip: AppLocalizations.of(context)!.shutdownCwtchTooltip, splashRadius: Material.defaultSplashRadius / 2, onPressed: _modalShutdown));
 
     return actions;
   }
 
   void _modalShutdown() {
-    Provider.of<FlwtchState>(context, listen: false).modalShutdown(MethodCall(""));
+    Provider.of<FlwtchState>(context, listen: false).modalShutdown(const MethodCall(""));
   }
 
   void _pushGlobalSettings() {
@@ -137,11 +136,11 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
         pageBuilder: (bcontext, a1, a2) {
           return Provider(
             create: (_) => Provider.of<FlwtchState>(bcontext, listen: false),
-            child: GlobalSettingsView(),
+            child: const GlobalSettingsView(),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
@@ -149,15 +148,15 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   void _pushServers() {
     Navigator.of(context).push(
       PageRouteBuilder(
-        settings: RouteSettings(name: "servers"),
+        settings: const RouteSettings(name: "servers"),
         pageBuilder: (bcontext, a1, a2) {
           return MultiProvider(
             providers: [ChangeNotifierProvider.value(value: globalServersList), Provider.value(value: Provider.of<FlwtchState>(context))],
-            child: ServersView(),
+            child: const ServersView(),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
@@ -165,20 +164,20 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
   void _pushTorStatus() {
     Navigator.of(context).push(
       PageRouteBuilder(
-        settings: RouteSettings(name: "torconfig"),
+        settings: const RouteSettings(name: "torconfig"),
         pageBuilder: (bcontext, a1, a2) {
           return MultiProvider(
             providers: [Provider.value(value: Provider.of<FlwtchState>(context))],
-            child: TorStatusView(),
+            child: const TorStatusView(),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
 
-  void _pushAddProfile(bcontext, {onion: ""}) {
+  void _pushAddProfile(bcontext, {onion = ""}) {
     Navigator.popUntil(bcontext, (route) => route.isFirst);
 
     Navigator.of(context).push(
@@ -190,11 +189,11 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                 create: (_) => ProfileInfoState(onion: onion),
               ),
             ],
-            builder: (context, widget) => AddEditProfileView(key: Key('addprofile')),
+            builder: (context, widget) => const AddEditProfileView(key: Key('addprofile')),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
@@ -207,37 +206,37 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
           return Padding(
               padding: MediaQuery.of(context).viewInsets,
               child: RepaintBoundary(
-                  child: Container(
+                  child: SizedBox(
                 height: Platform.isAndroid ? 250 : 200, // bespoke value courtesy of the [TextField] docs
                 child: Center(
                     child: Padding(
-                        padding: EdgeInsets.all(10.0),
+                        padding: const EdgeInsets.all(10.0),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Expanded(
                                 child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
-                                minimumSize: Size(399, 20),
-                                maximumSize: Size(400, 20),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
+                                minimumSize: const Size(399, 20),
+                                maximumSize: const Size(400, 20),
+                                shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                               ),
                               child: Text(
-                                key: Key("addNewProfileActual"),
+                                key: const Key("addNewProfileActual"),
                                 AppLocalizations.of(context)!.addProfileTitle,
                                 semanticsLabel: AppLocalizations.of(context)!.addProfileTitle,
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                                style: const TextStyle(fontWeight: FontWeight.bold),
                               ),
                               onPressed: () {
                                 _pushAddProfile(context);
                               },
                             )),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Expanded(
@@ -245,12 +244,12 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                                     message: AppLocalizations.of(context)!.importProfileTooltip,
                                     child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
-                                        minimumSize: Size(399, 20),
-                                        maximumSize: Size(400, 20),
+                                        minimumSize: const Size(399, 20),
+                                        backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
+                                        maximumSize: const Size(400, 20),
                                         shape: RoundedRectangleBorder(
                                             side: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor, width: 2.0),
-                                            borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
-                                        primary: Provider.of<Settings>(context).theme.backgroundMainColor,
+                                            borderRadius: const BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                       ),
                                       child: Text(AppLocalizations.of(context)!.importProfile,
                                           semanticsLabel: AppLocalizations.of(context)!.importProfile,
@@ -273,7 +272,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                                         }, () {}, () {});
                                       },
                                     ))),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                           ],
@@ -290,31 +289,33 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
           return Padding(
               padding: MediaQuery.of(context).viewInsets,
               child: RepaintBoundary(
-                  child: Container(
+                  child: SizedBox(
                 height: Platform.isAndroid ? 250 : 200, // bespoke value courtesy of the [TextField] docs
                 child: Center(
                     child: Padding(
-                        padding: EdgeInsets.all(10.0),
+                        padding: const EdgeInsets.all(10.0),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
                             Text(AppLocalizations.of(context)!.enterProfilePassword),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchPasswordField(
-                              key: Key("unlockPasswordProfileElement"),
+                              key: const Key("unlockPasswordProfileElement"),
                               autofocus: true,
                               controller: ctrlrPassword,
                               action: unlock,
-                              validator: (value) {},
+                              validator: (value) {
+                                return null;
+                              },
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                              Spacer(),
+                              const Spacer(),
                               Expanded(
                                   child: ElevatedButton(
                                 child: Text(AppLocalizations.of(context)!.unlock, semanticsLabel: AppLocalizations.of(context)!.unlock),
@@ -322,7 +323,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                                   unlock(ctrlrPassword.value.text);
                                 },
                               )),
-                              Spacer()
+                              const Spacer()
                             ]),
                           ],
                         ))),
@@ -343,7 +344,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
           (ProfileInfoState profile) {
             return ChangeNotifierProvider<ProfileInfoState>.value(
               value: profile,
-              builder: (context, child) => ProfileRow(),
+              builder: (context, child) => const ProfileRow(),
             );
           },
         );
@@ -353,7 +354,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
             value: ProfileInfoState(onion: ""),
             builder: (context, child) {
               return Container(
-                  margin: EdgeInsets.only(top: 20),
+                  margin: const EdgeInsets.only(top: 20),
                   width: MediaQuery.of(context).size.width,
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                     Tooltip(
@@ -363,7 +364,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                           style: TextButton.styleFrom(
                             minimumSize: Size(MediaQuery.of(context).size.width * 0.79, 80),
                             maximumSize: Size(MediaQuery.of(context).size.width * 0.8, 80),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
+                            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                           ),
                           label: Text(
                             AppLocalizations.of(context)!.unlock,
@@ -389,7 +390,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
             Text(AppLocalizations.of(context)!.unlockProfileTip, textAlign: TextAlign.center),
             Container(
                 width: MediaQuery.of(context).size.width,
-                margin: EdgeInsets.only(top: 20),
+                margin: const EdgeInsets.only(top: 20),
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                   Tooltip(
                       message: AppLocalizations.of(context)!.addProfileTitle,
@@ -398,12 +399,12 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                         style: TextButton.styleFrom(
                           minimumSize: Size(MediaQuery.of(context).size.width * 0.79, 80),
                           maximumSize: Size(MediaQuery.of(context).size.width * 0.8, 80),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
+                          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                         ),
                         label: Text(
                           AppLocalizations.of(context)!.addProfileTitle,
                           semanticsLabel: AppLocalizations.of(context)!.addProfileTitle,
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         onPressed: () {
                           _modalAddImportProfiles();

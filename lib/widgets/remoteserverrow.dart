@@ -1,22 +1,17 @@
 import 'package:cwtch/main.dart';
 import 'package:cwtch/models/profile.dart';
-import 'package:cwtch/models/profileservers.dart';
 import 'package:cwtch/models/remoteserver.dart';
-import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/themes/opaque.dart';
-import 'package:cwtch/views/addeditservers.dart';
 import 'package:cwtch/views/remoteserverview.dart';
-import 'package:cwtch/widgets/profileimage.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../cwtch_icons_icons.dart';
-import '../errorHandler.dart';
 import '../settings.dart';
 
 class RemoteServerRow extends StatefulWidget {
+  const RemoteServerRow({super.key});
+
   @override
   _RemoteServerRowState createState() => _RemoteServerRowState();
 }
@@ -30,7 +25,7 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
     return Consumer<ProfileInfoState>(builder: (context, profile, child) {
       return Card(
           clipBehavior: Clip.antiAlias,
-          margin: EdgeInsets.all(0.0),
+          margin: const EdgeInsets.all(0.0),
           child: InkWell(
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Padding(
@@ -80,15 +75,15 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
               onTap: () {
                 Navigator.of(context).push(
                   PageRouteBuilder(
-                    settings: RouteSettings(name: "remoteserverview"),
+                    settings: const RouteSettings(name: "remoteserverview"),
                     pageBuilder: (bcontext, a1, a2) {
                       return MultiProvider(
                         providers: [ChangeNotifierProvider.value(value: profile), ChangeNotifierProvider.value(value: server), Provider.value(value: Provider.of<FlwtchState>(context))],
-                        child: RemoteServerView(),
+                        child: const RemoteServerView(),
                       );
                     },
                     transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-                    transitionDuration: Duration(milliseconds: 200),
+                    transitionDuration: const Duration(milliseconds: 200),
                   ),
                 );
               }));

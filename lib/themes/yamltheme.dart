@@ -1,13 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui';
 
-import 'package:cwtch/config.dart';
 import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:glob/list_local_fs.dart';
 import 'package:provider/provider.dart';
 import 'package:yaml/yaml.dart';
 import 'package:path/path.dart' as path;
@@ -18,7 +15,7 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadBuiltinThemes() async {
   final manifestJson = await rootBundle.loadString('AssetManifest.json');
   final themesList = json.decode(manifestJson).keys.where((String key) => key.startsWith('assets/themes'));
 
-  Map<String, Map<String, OpaqueThemeType>> themes = Map();
+  Map<String, Map<String, OpaqueThemeType>> themes = {};
 
   for (String themefile in themesList) {
     if (themefile.substring(themefile.length - 4) != ".yml") {
@@ -41,7 +38,7 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadBuiltinThemes() async {
 }
 
 Future<Map<String, Map<String, OpaqueThemeType>>> loadCustomThemes(String themesDirPath) async {
-  Map<String, Map<String, OpaqueThemeType>> themes = Map();
+  Map<String, Map<String, OpaqueThemeType>> themes = {};
 
   Directory themesDir = Directory(themesDirPath);
   if (!themesDir.existsSync()) {
@@ -97,7 +94,7 @@ Future<Map<String, OpaqueThemeType>?> loadFileYamlTheme(String themefile, String
 }
 
 Future<Map<String, OpaqueThemeType>?> loadYamlTheme(YamlMap yml, [String? assetsDir]) async {
-  Map<String, OpaqueThemeType> subthemes = Map();
+  Map<String, OpaqueThemeType> subthemes = {};
   if ((yml["themes"] as YamlMap).containsKey(mode_dark)) {
     subthemes[mode_dark] = YmlTheme(yml, yml["themes"]["name"], mode_dark, assetsDir);
   }
@@ -109,16 +106,14 @@ Future<Map<String, OpaqueThemeType>?> loadYamlTheme(YamlMap yml, [String? assets
 
 class YmlTheme extends OpaqueThemeType {
   late YamlMap yml;
+  @override
   late String mode;
+  @override
   late String theme;
   late String? assetsDir;
   late OpaqueThemeType fallbackTheme;
 
-  YmlTheme(YamlMap yml, theme, mode, assetsDir) {
-    this.yml = yml;
-    this.theme = theme;
-    this.mode = mode;
-    this.assetsDir = assetsDir;
+  YmlTheme(this.yml, this.theme, this.mode, this.assetsDir) {
     if (mode == mode_dark) {
       fallbackTheme = CwtchDark();
     } else {
@@ -128,16 +123,16 @@ class YmlTheme extends OpaqueThemeType {
 
   Color? getColor(String name) {
     var val = yml["themes"][mode]["theme"][name];
-    if (!(val is int)) {
+    if ((val is! int)) {
       val = yml["themes"][mode]["theme"][val] ?? val;
     }
-    if (!(val is int)) {
+    if ((val is! int)) {
       val = yml["themes"][mode]?["colors"][val] ?? val;
     }
-    if (!(val is int)) {
+    if ((val is! int)) {
       val = yml["colors"]?[val];
     }
-    if (!(val is int)) {
+    if ((val is! int)) {
       return null;
     }
 
@@ -160,51 +155,93 @@ class YmlTheme extends OpaqueThemeType {
     return null;
   }
 
+  @override
   get backgroundMainColor => getColor("backgroundMainColor") ?? fallbackTheme.backgroundMainColor;
+  @override
   get backgroundPaneColor => getColor("backgroundPaneColor") ?? fallbackTheme.backgroundPaneColor;
+  @override
   get topbarColor => getColor("topbarColor") ?? fallbackTheme.topbarColor;
+  @override
   get mainTextColor => getColor("mainTextColor") ?? fallbackTheme.mainTextColor;
+  @override
   get hilightElementColor => getColor("hilightElementColor") ?? fallbackTheme.hilightElementColor;
+  @override
   get backgroundHilightElementColor => getColor("backgroundHilightElementColor") ?? fallbackTheme.backgroundHilightElementColor;
+  @override
   get sendHintTextColor => getColor("sendHintTextColor") ?? fallbackTheme.sendHintTextColor;
+  @override
   get defaultButtonColor => getColor("defaultButtonColor") ?? fallbackTheme.defaultButtonColor;
+  @override
   get defaultButtonActiveColor => /*mode == mode_light ? darken(defaultButtonColor) :*/ lighten(getColor("defaultButtonColor") ?? fallbackTheme.defaultButtonColor);
+  @override
   get defaultButtonTextColor => getColor("defaultButtonTextColor") ?? fallbackTheme.defaultButtonTextColor;
+  @override
   get defaultButtonDisabledColor => getColor("defaultButtonDisabledColor") ?? fallbackTheme.defaultButtonDisabledColor;
+  @override
   get textfieldBackgroundColor => getColor("textfieldBackgroundColor") ?? fallbackTheme.textfieldBackgroundColor;
+  @override
   get textfieldBorderColor => getColor("textfieldBorderColor") ?? fallbackTheme.textfieldBorderColor;
+  @override
   get textfieldHintColor => getColor("textfieldHintColor") ?? fallbackTheme.textfieldHintColor;
+  @override
   get textfieldErrorColor => getColor("textfieldErrorColor") ?? fallbackTheme.textfieldErrorColor;
+  @override
   get textfieldSelectionColor => getColor("textfieldSelectionColor") ?? fallbackTheme.textfieldSelectionColor;
+  @override
   get scrollbarDefaultColor => getColor("scrollbarDefaultColor") ?? fallbackTheme.scrollbarDefaultColor;
+  @override
   get portraitBackgroundColor => getColor("portraitBackgroundColor") ?? fallbackTheme.portraitBackgroundColor;
+  @override
   get portraitOnlineBorderColor => getColor("portraitOnlineBorderColor") ?? fallbackTheme.portraitOnlineBorderColor;
+  @override
   get portraitOfflineBorderColor => getColor("portraitOfflineBorderColor") ?? fallbackTheme.portraitOfflineBorderColor;
+  @override
   get portraitBlockedBorderColor => getColor("portraitBlockedBorderColor") ?? fallbackTheme.portraitBlockedBorderColor;
+  @override
   get portraitBlockedTextColor => getColor("portraitBlockedTextColor") ?? fallbackTheme.portraitBlockedTextColor;
+  @override
   get portraitContactBadgeColor => getColor("portraitContactBadgeColor") ?? fallbackTheme.portraitContactBadgeColor;
+  @override
   get portraitContactBadgeTextColor => getColor("portraitContactBadgeTextColor") ?? fallbackTheme.portraitContactBadgeTextColor;
+  @override
   get portraitProfileBadgeColor => getColor("portraitProfileBadgeColor") ?? fallbackTheme.portraitProfileBadgeColor;
+  @override
   get portraitProfileBadgeTextColor => getColor("portraitProfileBadgeTextColor") ?? fallbackTheme.portraitProfileBadgeTextColor;
+  @override
   get portraitOnlineAwayColor => getColor("portraitOnlineAwayColor") ?? fallbackTheme.portraitOnlineAwayColor;
+  @override
   get portraitOnlineBusyColor => getColor("portraitOnlineBusyColor") ?? fallbackTheme.portraitOnlineBusyColor;
+  @override
   get dropShadowColor => getColor("dropShadowColor") ?? fallbackTheme.dropShadowColor;
+  @override
   get toolbarIconColor => getColor("toolbarIconColor") ?? fallbackTheme.toolbarIconColor;
+  @override
   get chatReactionIconColor => getColor("chatReactionIconColor") ?? fallbackTheme.chatReactionIconColor;
+  @override
   get messageFromMeBackgroundColor => getColor("messageFromMeBackgroundColor") ?? fallbackTheme.messageFromMeBackgroundColor;
+  @override
   get messageFromMeTextColor => getColor("messageFromMeTextColor") ?? fallbackTheme.messageFromMeTextColor;
+  @override
   get messageFromOtherBackgroundColor => getColor("messageFromOtherBackgroundColor") ?? fallbackTheme.messageFromOtherBackgroundColor;
+  @override
   get messageFromOtherTextColor => getColor("messageFromOtherTextColor") ?? fallbackTheme.messageFromOtherTextColor;
+  @override
   get messageSelectionColor => getColor("messageSelectionColor") ?? fallbackTheme.messageSelectionColor;
+  @override
   get menuBackgroundColor => getColor("menuBackgroundColor") ?? fallbackTheme.menuBackgroundColor;
+  @override
   get snackbarBackgroundColor => getColor("snackbarBackgroundColor") ?? fallbackTheme.snackbarBackgroundColor;
+  @override
   get snackbarTextColor => getColor("snackbarTextColor") ?? fallbackTheme.snackbarTextColor;
 
   // Images
 
+  @override
   get chatImageColor => getColor("chatImageColor") ?? fallbackTheme.chatImageColor;
+  @override
   get chatImage => getImage("chatImage") ?? fallbackTheme.chatImage;
 
+  @override
   ImageProvider loadImage(String key, {BuildContext? context}) {
     File f = File(key);
     if (f.existsSync()) {

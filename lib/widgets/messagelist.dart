@@ -5,7 +5,6 @@ import 'package:cwtch/models/messagecache.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/widgets/messageloadingbubble.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -14,7 +13,7 @@ import '../settings.dart';
 
 class MessageList extends StatefulWidget {
   ItemPositionsListener scrollListener;
-  MessageList(this.scrollListener);
+  MessageList(this.scrollListener, {super.key});
 
   @override
   _MessageListState createState() => _MessageListState();
@@ -46,17 +45,17 @@ class _MessageListState extends State<MessageList> {
     // OR if users have never clicked the button AND they appear offline, then they can click the button
     // NOTE: all these listeners are false...this is not ideal, but if they were true we would end up rebuilding the message view every tick (which would kill performance)
     // any significant changes in state e.g. peer offline or button clicks will trigger a rebuild anyway
-    bool canReconnect = DateTime.now().difference(Provider.of<ContactInfoState>(context, listen: false).lastRetryTime).abs() > Duration(seconds: 30) ||
+    bool canReconnect = DateTime.now().difference(Provider.of<ContactInfoState>(context, listen: false).lastRetryTime).abs() > const Duration(seconds: 30) ||
         (Provider.of<ProfileInfoState>(context, listen: false).appearOffline &&
             (Provider.of<ContactInfoState>(context, listen: false).lastRetryTime == Provider.of<ContactInfoState>(context, listen: false).loaded));
 
     var reconnectButton = Padding(
-        padding: EdgeInsets.all(2),
+        padding: const EdgeInsets.all(2),
         child: canReconnect
             ? Tooltip(
                 message: AppLocalizations.of(context)!.retryConnectionTooltip,
                 child: ElevatedButton(
-                  style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+                  style: ButtonStyle(padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
                   child: Text(AppLocalizations.of(context)!.retryConnection),
                   onPressed: () {
                     if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
@@ -84,7 +83,7 @@ class _MessageListState extends State<MessageList> {
               Visibility(
                   visible: showMessageWarning,
                   child: Container(
-                      padding: EdgeInsets.all(5.0),
+                      padding: const EdgeInsets.all(5.0),
                       color: Provider.of<Settings>(context).theme.defaultButtonActiveColor,
                       child: DefaultTextStyle(
                         style: TextStyle(color: Provider.of<Settings>(context).theme.defaultButtonTextColor),
@@ -104,7 +103,7 @@ class _MessageListState extends State<MessageList> {
                                     ? Text(AppLocalizations.of(context)!.chatHistoryDefault, textAlign: TextAlign.center)
                                     :
                                     // We are not allowed to put null here, so put an empty text widget
-                                    Text("")),
+                                    const Text("")),
                       ))),
               Expanded(
                   child: Container(
@@ -120,7 +119,7 @@ class _MessageListState extends State<MessageList> {
                               : DecorationImage(
                                   fit: BoxFit.scaleDown,
                                   alignment: Alignment.center,
-                                  image: AssetImage("assets/core/negative_heart_512px.png"),
+                                  image: const AssetImage("assets/core/negative_heart_512px.png"),
                                   colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.hilightElementColor.withOpacity(0.15), BlendMode.srcIn))),
                       // Don't load messages for syncing server...
                       child: loadMessages
@@ -146,7 +145,7 @@ class _MessageListState extends State<MessageList> {
                                       var key = Provider.of<ContactInfoState>(itemBuilderContext, listen: false).getMessageKey(contactHandle, messageIndex);
                                       return message.getWidget(fbcontext, key, messageIndex);
                                     } else {
-                                      return MessageLoadingBubble();
+                                      return const MessageLoadingBubble();
                                     }
                                   },
                                 );

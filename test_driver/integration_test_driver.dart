@@ -54,7 +54,7 @@ Future<void> writeGherkinReports(
     final version = reports.length == 1 ? "" : "_v${i + 1}";
 
     //The filename of the report
-    final fileName =
+    const fileName =
     //    "${currentTime.day}-${currentTime.month}-${currentTime.year}T${currentTime.hour}_${currentTime.minute}$version.json";
     "integration_response_data.json";
 

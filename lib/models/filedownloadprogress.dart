@@ -7,7 +7,7 @@ class FileDownloadProgress {
 
   // we keep track of both an explicit interrupt flag (for when a request fails or is explicitly cancelled)
   set interrupted(isInterrupted) {
-    this._interrupted = isInterrupted;
+    _interrupted = isInterrupted;
   }
 
   // but we have a fuzzy get which depends on lastUpdate, if the file isn't complete, but the last update was more
@@ -33,12 +33,12 @@ class FileDownloadProgress {
 
 String prettyBytes(int bytes) {
   if (bytes > 1000000000) {
-    return (1.0 * bytes / 1000000000).toStringAsFixed(1) + " GB";
+    return "${(1.0 * bytes / 1000000000).toStringAsFixed(1)} GB";
   } else if (bytes > 1000000) {
-    return (1.0 * bytes / 1000000).toStringAsFixed(1) + " MB";
+    return "${(1.0 * bytes / 1000000).toStringAsFixed(1)} MB";
   } else if (bytes > 1000) {
-    return (1.0 * bytes / 1000).toStringAsFixed(1) + " kB";
+    return "${(1.0 * bytes / 1000).toStringAsFixed(1)} kB";
   } else {
-    return bytes.toString() + " B";
+    return "$bytes B";
   }
 }

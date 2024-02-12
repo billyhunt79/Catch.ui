@@ -15,13 +15,13 @@ import 'package:provider/provider.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-var settingsEnglishDark = Settings(Locale("en", ''), CwtchDark());
-var settingsEnglishLight = Settings(Locale("en", ''), CwtchLight());
+var settingsEnglishDark = Settings(const Locale("en", ''), CwtchDark());
+var settingsEnglishLight = Settings(const Locale("en", ''), CwtchLight());
 ChangeNotifierProvider<Settings> getSettingsEnglishDark() => ChangeNotifierProvider.value(value: settingsEnglishDark);
 
 void main() {
   testWidgets('CwtchLabel widget test', (WidgetTester tester) async {
-    final String testingStr = "A wonderful label";
+    const String testingStr = "A wonderful label";
 
     // await tester.pumpWidget(MultiProvider(
     //     providers:[getSettingsEnglishDark()],
@@ -36,7 +36,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           title: 'Test',
           theme: mkThemeData(Provider.of<Settings>(context)),
-          home: CwtchLabel(label: testingStr),
+          home: const CwtchLabel(label: testingStr),
         );}
     ));
 

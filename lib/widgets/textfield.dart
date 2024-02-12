@@ -1,5 +1,4 @@
 import 'package:cwtch/themes/opaque.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -10,8 +9,17 @@ doNothing(String x) {}
 // Provides a styled Text Field for use in Form Widgets.
 // Callers must provide a text controller, label helper text and a validator.
 class CwtchTextField extends StatefulWidget {
-  CwtchTextField(
-      {required this.controller, this.hintText = "", this.validator, this.autofocus = false, this.onChanged = doNothing, this.number = false, this.multiLine = false, this.key, this.testKey});
+  const CwtchTextField(
+      {super.key,
+      required this.controller,
+      this.hintText = "",
+      this.validator,
+      this.autofocus = false,
+      this.onChanged = doNothing,
+      this.number = false,
+      this.multiLine = false,
+      this.ikey,
+      this.testKey});
   final TextEditingController controller;
   final String hintText;
   final FormFieldValidator? validator;
@@ -19,7 +27,8 @@ class CwtchTextField extends StatefulWidget {
   final bool autofocus;
   final bool multiLine;
   final bool number;
-  final Key? key;
+  @override
+  final Key? ikey;
   final Key? testKey;
 
   @override
@@ -46,7 +55,7 @@ class _CwtchTextFieldState extends State<CwtchTextField> {
     return Consumer<Settings>(builder: (context, theme, child) {
       return Container(
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(),
+          decoration: const BoxDecoration(),
           // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
           child: Theme(
               data: Theme.of(context).copyWith(
@@ -84,7 +93,7 @@ class _CwtchTextFieldState extends State<CwtchTextField> {
                     errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldErrorColor, width: 1.0)),
                     errorStyle: TextStyle(color: theme.current().textfieldErrorColor, fontWeight: FontWeight.bold, overflow: TextOverflow.visible),
                     fillColor: theme.current().textfieldBackgroundColor,
-                    contentPadding: EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
+                    contentPadding: const EdgeInsets.fromLTRB(10.0, 5.0, 10.0, 5.0),
                     enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0))),
               )));
     });

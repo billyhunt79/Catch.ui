@@ -8,16 +8,14 @@ import 'package:glob/list_local_fs.dart';
 import 'config.dart';
 import 'licenses.dart';
 import 'main.dart';
-import 'themes/opaque.dart';
 
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import "package:flutter_driver/driver_extension.dart";
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glob/glob.dart';
 
-var globalSettings = Settings(Locale("en", ''), CwtchDark());
+var globalSettings = Settings(const Locale("en", ''), CwtchDark());
 var globalErrorHandler = ErrorHandler();
 
 Future<void> main() async {

@@ -25,7 +25,7 @@ class MessageRow extends StatefulWidget {
   final Widget child;
   final int index;
 
-  MessageRow(this.child, this.index, {Key? key}) : super(key: key);
+  const MessageRow(this.child, this.index, {super.key});
 
   @override
   MessageRowState createState() => MessageRowState();
@@ -51,9 +51,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
 
   @override
   void dispose() {
-    if (_controller != null) {
-      _controller.dispose();
-    }
+    _controller.dispose();
     super.dispose();
   }
 
@@ -79,7 +77,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
     }
 
     Widget wdgReply = Platform.isAndroid
-        ? SizedBox.shrink()
+        ? const SizedBox.shrink()
         : Visibility(
             visible: EnvironmentConfig.TEST_MODE || Provider.of<ContactInfoState>(context).hoveredIndex == Provider.of<MessageMetadata>(context).messageID,
             maintainSize: true,
@@ -104,7 +102,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
     var cache = Provider.of<ContactInfoState>(context).messageCache;
 
     Widget wdgSeeReplies = Platform.isAndroid
-        ? SizedBox.shrink()
+        ? const SizedBox.shrink()
         : Visibility(
             visible: EnvironmentConfig.TEST_MODE || Provider.of<ContactInfoState>(context).hoveredIndex == Provider.of<MessageMetadata>(context).messageID,
             maintainSize: true,
@@ -124,7 +122,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
     var message = Provider.of<MessageMetadata>(context, listen: false);
 
     Widget wdgTranslateMessage = Platform.isAndroid
-        ? SizedBox.shrink()
+        ? const SizedBox.shrink()
         : Visibility(
             visible: Provider.of<FlwtchState>(context, listen: false).cwtch.IsBlodeuweddSupported() &&
                 Provider.of<Settings>(context).isExperimentEnabled(BlodeuweddExperiment) &&
@@ -156,22 +154,22 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
       ];
     } else if (isBlocked && !showBlockedMessage) {
       Color blockedMessageBackground = Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor;
-      Widget wdgPortrait = Padding(padding: EdgeInsets.all(4.0), child: Icon(CwtchIcons.account_blocked));
+      Widget wdgPortrait = const Padding(padding: EdgeInsets.all(4.0), child: Icon(CwtchIcons.account_blocked));
       widgetRow = <Widget>[
         wdgPortrait,
         Container(
-            padding: EdgeInsets.all(2.0),
+            padding: const EdgeInsets.all(2.0),
             decoration: BoxDecoration(
                 color: blockedMessageBackground,
                 border: Border.all(color: blockedMessageBackground, width: 2),
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(15.0),
                   topRight: Radius.circular(15.0),
                   bottomLeft: Radius.circular(15.0),
                   bottomRight: Radius.circular(15.0),
                 )),
             child: Padding(
-                padding: EdgeInsets.all(9.0),
+                padding: const EdgeInsets.all(9.0),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
                   SelectableText(
                     AppLocalizations.of(context)!.blockedMessageMessage,
@@ -183,18 +181,18 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
                     textWidthBasis: TextWidthBasis.longestLine,
                   ),
                   Padding(
-                      padding: EdgeInsets.all(1.0),
+                      padding: const EdgeInsets.all(1.0),
                       child: TextButton(
                           style: ButtonStyle(
                             backgroundColor: MaterialStateProperty.all(blockedMessageBackground),
                           ),
                           child: Text(
-                            AppLocalizations.of(context)!.showMessageButton + '\u202F',
-                            style: TextStyle(decoration: TextDecoration.underline),
+                            '${AppLocalizations.of(context)!.showMessageButton}\u202F',
+                            style: const TextStyle(decoration: TextDecoration.underline),
                           ),
                           onPressed: () {
                             setState(() {
-                              this.showBlockedMessage = true;
+                              showBlockedMessage = true;
                             });
                           })),
                 ]))),
@@ -217,7 +215,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
                   ? _btnGoto
                   : _btnAdd,
           child: Padding(
-              padding: EdgeInsets.all(4.0),
+              padding: const EdgeInsets.all(4.0),
               child: ProfileImage(
                 diameter: 48.0,
                 // default to the contact image...otherwise use a derived sender image...
@@ -278,7 +276,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
               }
             },
             child: Padding(
-                padding: EdgeInsets.all(2),
+                padding: const EdgeInsets.all(2),
                 child: Align(
                     widthFactor: 1,
                     alignment: _dragAlignment,
@@ -291,7 +289,7 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
     if (Provider.of<ContactInfoState>(context).newMarkerMsgIndex == widget.index) {
       return Column(
           crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-          children: [Align(alignment: Alignment.center, child: Padding(padding: EdgeInsets.all(5.0), child: _bubbleNew())), mr]);
+          children: [Align(alignment: Alignment.center, child: Padding(padding: const EdgeInsets.all(5.0), child: _bubbleNew())), mr]);
     } else {
       return mr;
     }
@@ -302,14 +300,14 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
         decoration: BoxDecoration(
           color: Provider.of<Settings>(context).theme.messageFromMeBackgroundColor,
           border: Border.all(color: Provider.of<Settings>(context).theme.messageFromMeBackgroundColor, width: 1),
-          borderRadius: BorderRadius.only(
+          borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(8),
             topRight: Radius.circular(8),
             bottomLeft: Radius.circular(8),
             bottomRight: Radius.circular(8),
           ),
         ),
-        child: Padding(padding: EdgeInsets.all(9.0), child: Text(AppLocalizations.of(context)!.newMessagesLabel, style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle))));
+        child: Padding(padding: const EdgeInsets.all(9.0), child: Text(AppLocalizations.of(context)!.newMessagesLabel, style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle))));
   }
 
   void _runAnimation(Offset pixelsPerSecond, Size size) {
@@ -361,20 +359,20 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
   showAddContactConfirmAlertDialog(BuildContext context, String profileOnion, String senderOnion) {
     // set up the buttons
     Widget cancelButton = ElevatedButton(
-      child: Text(AppLocalizations.of(context)!.cancel),
-      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      style: ButtonStyle(padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
       onPressed: () {
         Navigator.of(context).pop(); // dismiss dialog
       },
+      child: Text(AppLocalizations.of(context)!.cancel),
     );
     Widget continueButton = ElevatedButton(
-      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      style: ButtonStyle(padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
       child: Text(AppLocalizations.of(context)!.addContact),
       onPressed: () {
         Provider.of<FlwtchState>(context, listen: false).cwtch.ImportBundle(profileOnion, senderOnion);
         final snackBar = SnackBar(
           content: Text(AppLocalizations.of(context)!.successfullAddedContact),
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 2),
         );
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
         Navigator.of(context).pop(); // dismiss dialog
@@ -431,7 +429,7 @@ void modalShowReplies(
                   }
 
                   var image = Padding(
-                      padding: EdgeInsets.all(4.0),
+                      padding: const EdgeInsets.all(4.0),
                       child: ProfileImage(
                         imagePath: imagePath,
                         diameter: 48.0,
@@ -441,7 +439,7 @@ void modalShowReplies(
                       ));
 
                   return Padding(
-                      padding: EdgeInsets.all(10.0),
+                      padding: const EdgeInsets.all(10.0),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [image, Flexible(child: bubble)],
@@ -453,21 +451,21 @@ void modalShowReplies(
                 var original =
                     StaticMessageBubble(profile, settings, cache.cache[messageID]!.metadata, Row(children: [Flexible(child: compileOverlay(cache.cache[messageID]!).getPreviewWidget(context))]));
 
-                withHeader.insert(0, Padding(padding: EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0), child: Center(child: original)));
+                withHeader.insert(0, Padding(padding: const EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0), child: Center(child: original)));
 
                 withHeader.insert(
                     1,
                     Padding(
-                        padding: EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0),
+                        padding: const EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0),
                         child: Divider(
                           color: settings.theme.mainTextColor,
                         )));
 
                 if (replies.isNotEmpty) {
-                  withHeader.insert(2, Padding(padding: EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0), child: Text(replyHeader, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))));
+                  withHeader.insert(2, Padding(padding: const EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0), child: Text(replyHeader, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold))));
                 } else {
-                  withHeader.insert(
-                      2, Padding(padding: EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0), child: Center(child: Text(noRepliesText, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)))));
+                  withHeader.insert(2,
+                      Padding(padding: const EdgeInsets.fromLTRB(10.0, 10.0, 2.0, 15.0), child: Center(child: Text(noRepliesText, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)))));
                 }
 
                 return Scrollbar(
@@ -480,7 +478,7 @@ void modalShowReplies(
                               minHeight: viewportConstraints.maxHeight,
                             ),
                             child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: 0.0, horizontal: 20.0),
+                                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 20.0),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: withHeader,
@@ -497,7 +495,7 @@ void modalShowTranslation(BuildContext context, ProfileInfoState profile, Settin
       ) {
         return StatefulBuilder(builder: (BuildContext scontext, StateSetter setState /*You can rename this!*/) {
           if (scontext.mounted) {
-            new Timer.periodic(Duration(seconds: 1), (Timer t) {
+            Timer.periodic(const Duration(seconds: 1), (Timer t) {
               if (scontext.mounted) {
                 setState(() {});
               }
@@ -512,13 +510,13 @@ void modalShowTranslation(BuildContext context, ProfileInfoState profile, Settin
                 Provider.of<MessageMetadata>(context).translation == ""
                     ? Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
                         CircularProgressIndicator(color: settings.theme.defaultButtonActiveColor),
-                        Padding(padding: EdgeInsets.all(5.0), child: Text(AppLocalizations.of(context)!.blodeuweddProcessing))
+                        Padding(padding: const EdgeInsets.all(5.0), child: Text(AppLocalizations.of(context)!.blodeuweddProcessing))
                       ])
                     : Flexible(child: SelectableText(Provider.of<MessageMetadata>(context).translation))
               ]));
 
           var image = Padding(
-              padding: EdgeInsets.all(4.0),
+              padding: const EdgeInsets.all(4.0),
               child: ProfileImage(
                 imagePath: "assets/blodeuwedd.png",
                 diameter: 48.0,
@@ -527,14 +525,14 @@ void modalShowTranslation(BuildContext context, ProfileInfoState profile, Settin
                 badgeColor: Colors.red,
               ));
 
-          return Container(
+          return SizedBox(
               height: 300, // bespoke value courtesy of the [TextField] docs
               child: Container(
                   alignment: Alignment.center,
                   child: Padding(
-                      padding: EdgeInsets.all(10.0),
+                      padding: const EdgeInsets.all(10.0),
                       child: Padding(
-                          padding: EdgeInsets.all(10.0),
+                          padding: const EdgeInsets.all(10.0),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [image, Flexible(child: bubble)],
@@ -599,5 +597,5 @@ String RandomProfileImage(String onion) {
     "050-unicorn"
   ];
   var encoding = base32.decode(onion.toUpperCase());
-  return "assets/profiles/" + choices[encoding[33] % choices.length] + ".png";
+  return "assets/profiles/${choices[encoding[33] % choices.length]}.png";
 }

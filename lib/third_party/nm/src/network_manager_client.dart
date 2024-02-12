@@ -252,7 +252,7 @@ class _NetworkManagerObject extends DBusRemoteObject {
     return (value as DBusArray).children.map((value) => convertData(value)).toList();
   }
 
-  _NetworkManagerObject(DBusClient client, DBusObjectPath path, Map<String, Map<String, DBusValue>> interfacesAndProperties) : super(client, name: 'org.freedesktop.NetworkManager', path: path) {
+  _NetworkManagerObject(super.client, DBusObjectPath path, Map<String, Map<String, DBusValue>> interfacesAndProperties) : super(name: 'org.freedesktop.NetworkManager', path: path) {
     updateInterfaces(interfacesAndProperties);
   }
 }
@@ -284,7 +284,7 @@ class NetworkManagerClient {
   }
 
   /// Stream of property names as their values change.
-  Stream<List<String>> get propertiesChanged => _manager?.interfaces[_managerInterfaceName]?.propertiesChangedStreamController.stream ?? Stream<List<String>>.empty();
+  Stream<List<String>> get propertiesChanged => _manager?.interfaces[_managerInterfaceName]?.propertiesChangedStreamController.stream ?? const Stream<List<String>>.empty();
 
   /// Connects to the NetworkManager D-Bus objects.
   /// Must be called before accessing methods and properties.

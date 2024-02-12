@@ -6,7 +6,7 @@ import 'profileservers.dart';
 
 class ContactListState extends ChangeNotifier {
   ProfileServerListState? servers;
-  List<ContactInfoState> _contacts = [];
+  final List<ContactInfoState> _contacts = [];
   String _filter = "";
   int get num => _contacts.length;
   int get numFiltered => isFiltered ? filteredList().length : num;
@@ -29,11 +29,11 @@ class ContactListState extends ChangeNotifier {
   void addAll(Iterable<ContactInfoState> newContacts) {
     _contacts.addAll(newContacts);
     servers?.clearGroups();
-    _contacts.forEach((contact) {
+    for (var contact in _contacts) {
       if (contact.isGroup) {
         servers?.addGroup(contact);
       }
-    });
+    }
     resort();
     notifyListeners();
   }
@@ -54,7 +54,7 @@ class ContactListState extends ChangeNotifier {
       if (otherGroups != null && otherGroups.isNotEmpty) {
         EnvironmentConfig.debugLog("sharing antispam tickets to new group. FIXME: in Cwtch 1.14");
         var antispamTickets = otherGroups[0].antispamTickets;
-        _contacts.last!.antispamTickets = antispamTickets;
+        _contacts.last.antispamTickets = antispamTickets;
       }
       servers?.addGroup(newContact);
     }

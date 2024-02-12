@@ -1,11 +1,6 @@
-import 'dart:io';
-
-import 'package:cwtch/controllers/open_link_modal.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/message.dart';
 import 'package:cwtch/models/redaction.dart';
-import 'package:cwtch/themes/opaque.dart';
-import 'package:cwtch/third_party/linkify/flutter_linkify.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:flutter/material.dart';
@@ -18,14 +13,14 @@ import 'messagebubbledecorations.dart';
 class MessageBubble extends StatefulWidget {
   final String content;
 
-  MessageBubble(this.content);
+  const MessageBubble(this.content, {super.key});
 
   @override
   MessageBubbleState createState() => MessageBubbleState();
 }
 
 class MessageBubbleState extends State<MessageBubble> {
-  FocusNode _focus = FocusNode();
+  final FocusNode _focus = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +62,7 @@ class MessageBubbleState extends State<MessageBubble> {
           ),
         ),
         child: Padding(
-            padding: EdgeInsets.all(9.0),
+            padding: const EdgeInsets.all(9.0),
             child: Theme(
                 data: Theme.of(context).copyWith(
                   textSelectionTheme: TextSelectionThemeData(

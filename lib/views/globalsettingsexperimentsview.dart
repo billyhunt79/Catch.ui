@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../config.dart';
 import '../cwtch_icons_icons.dart';
 import '../main.dart';
 import '../models/servers.dart';
@@ -14,6 +13,8 @@ import '../widgets/folderpicker.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsExperimentsView extends StatefulWidget {
+  const GlobalSettingsExperimentsView({super.key});
+
   @override
   _GlobalSettingsExperimentsViewState createState() => _GlobalSettingsExperimentsViewState();
 }
@@ -21,17 +22,18 @@ class GlobalSettingsExperimentsView extends StatefulWidget {
 class _GlobalSettingsExperimentsViewState extends State<GlobalSettingsExperimentsView> {
   ScrollController settingsListScrollController = ScrollController();
 
+  @override
   Widget build(BuildContext context) {
     return Consumer<Settings>(builder: (ccontext, settings, child) {
       return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
         return Scrollbar(
-            key: Key("ExperimentsSettingsView"),
+            key: const Key("ExperimentsSettingsView"),
             trackVisibility: true,
             controller: settingsListScrollController,
             child: SingleChildScrollView(
                 clipBehavior: Clip.antiAlias,
                 controller: settingsListScrollController,
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                 child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight: viewportConstraints.maxHeight,
@@ -81,7 +83,7 @@ class _GlobalSettingsExperimentsViewState extends State<GlobalSettingsExperiment
                                     title: Text(AppLocalizations.of(context)!.settingServers),
                                     subtitle: Provider.of<FlwtchState>(context, listen: false).cwtch.IsServersCompiled()
                                         ? Text(AppLocalizations.of(context)!.settingServersDescription)
-                                        : Text("This version of Cwtch has been compiled without support for the server hosting experiment."),
+                                        : const Text("This version of Cwtch has been compiled without support for the server hosting experiment."),
                                     value: Provider.of<FlwtchState>(context, listen: false).cwtch.IsServersCompiled() && settings.isExperimentEnabled(ServerManagementExperiment),
                                     onChanged: Provider.of<FlwtchState>(context, listen: false).cwtch.IsServersCompiled()
                                         ? (bool value) {
@@ -98,7 +100,7 @@ class _GlobalSettingsExperimentsViewState extends State<GlobalSettingsExperiment
                                     activeTrackColor: settings.theme.defaultButtonColor,
                                     inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
                                     inactiveThumbColor: settings.theme.defaultButtonDisabledColor,
-                                    secondary: Icon(CwtchIcons.dns_24px),
+                                    secondary: const Icon(CwtchIcons.dns_24px),
                                   )),
                               SwitchListTile(
                                 title: Text(AppLocalizations.of(context)!.settingFileSharing),
@@ -148,7 +150,7 @@ class _GlobalSettingsExperimentsViewState extends State<GlobalSettingsExperiment
                                   Visibility(
                                     visible: settings.isExperimentEnabled(ImagePreviewsExperiment) && !Platform.isAndroid,
                                     child: CwtchFolderPicker(
-                                      testKey: Key("DownloadFolderPicker"),
+                                      testKey: const Key("DownloadFolderPicker"),
                                       label: AppLocalizations.of(context)!.settingDownloadFolder,
                                       initialValue: settings.downloadPath,
                                       textStyle: settings.scaleFonts(defaultDropDownMenuItemTextStyle),
@@ -188,7 +190,7 @@ class _GlobalSettingsExperimentsViewState extends State<GlobalSettingsExperiment
                               Visibility(
                                 visible: Provider.of<FlwtchState>(context, listen: false).cwtch.IsBlodeuweddSupported() && settings.isExperimentEnabled(BlodeuweddExperiment),
                                 child: CwtchFolderPicker(
-                                  testKey: Key("DownloadFolderPicker"),
+                                  testKey: const Key("DownloadFolderPicker"),
                                   label: AppLocalizations.of(context)!.settingDownloadFolder,
                                   initialValue: settings.blodeuweddPath,
                                   description: AppLocalizations.of(context)!.blodeuweddPath,

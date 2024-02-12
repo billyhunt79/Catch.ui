@@ -15,18 +15,18 @@ import 'package:provider/provider.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-var settingsEnglishDark = Settings(Locale("en", ''), CwtchDark());
-var settingsEnglishLight = Settings(Locale("en", ''), CwtchLight());
+var settingsEnglishDark = Settings(const Locale("en", ''), CwtchDark());
+var settingsEnglishLight = Settings(const Locale("en", ''), CwtchLight());
 ChangeNotifierProvider<Settings> getSettingsEnglishDark() => ChangeNotifierProvider.value(value: settingsEnglishDark);
 
 String file(String slug) {
-  return "profileimage_" + slug + ".png";
+  return "profileimage_$slug.png";
 }
 
 void main() {
 
   testWidgets('ProfileImage widget test', (WidgetTester tester) async {
-    tester.binding.window.physicalSizeTestValue = Size(200, 200);
+    tester.binding.window.physicalSizeTestValue = const Size(200, 200);
     // await tester.pumpWidget(MultiProvider(
     //     providers:[getSettingsEnglishDark()],
     //     child: Directionality(textDirection: TextDirection.ltr, child: CwtchLabel(label: testingStr))

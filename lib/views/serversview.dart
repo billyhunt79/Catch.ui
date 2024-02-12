@@ -3,8 +3,6 @@ import 'package:cwtch/views/addeditservers.dart';
 import 'package:cwtch/widgets/passwordfield.dart';
 import 'package:cwtch/widgets/serverrow.dart';
 import 'package:flutter/material.dart';
-import 'package:cwtch/torstatus.dart';
-import 'package:cwtch/widgets/tor_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -14,6 +12,8 @@ import '../settings.dart';
 
 ///
 class ServersView extends StatefulWidget {
+  const ServersView({super.key});
+
   @override
   _ServersView createState() => _ServersView();
 }
@@ -50,7 +50,7 @@ class _ServersView extends State<ServersView> {
               (ServerInfoState server) {
                 return ChangeNotifierProvider<ServerInfoState>.value(
                   value: server,
-                  builder: (context, child) => RepaintBoundary(child: ServerRow()),
+                  builder: (context, child) => const RepaintBoundary(child: ServerRow()),
                 );
               },
             );
@@ -74,11 +74,11 @@ class _ServersView extends State<ServersView> {
   }
 
   List<Widget> getActions() {
-    List<Widget> actions = new List<Widget>.empty(growable: true);
+    List<Widget> actions = List<Widget>.empty(growable: true);
 
     // Unlock Profiles
     actions.add(IconButton(
-      icon: Icon(CwtchIcons.lock_open_24px),
+      icon: const Icon(CwtchIcons.lock_open_24px),
       color: Provider.of<ServerListState>(context).servers.isEmpty ? Provider.of<Settings>(context).theme.defaultButtonColor : Provider.of<Settings>(context).theme.mainTextColor,
       tooltip: AppLocalizations.of(context)!.tooltipUnlockProfiles,
       onPressed: _modalUnlockServers,
@@ -95,30 +95,32 @@ class _ServersView extends State<ServersView> {
           return Padding(
               padding: MediaQuery.of(context).viewInsets,
               child: RepaintBoundary(
-                  child: Container(
+                  child: SizedBox(
                 height: 200, // bespoke value courtesy of the [TextField] docs
                 child: Center(
                     child: Padding(
-                        padding: EdgeInsets.all(10.0),
+                        padding: const EdgeInsets.all(10.0),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
                             Text(AppLocalizations.of(context)!.enterServerPassword),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchPasswordField(
                               autofocus: true,
                               controller: ctrlrPassword,
                               action: unlock,
-                              validator: (value) {},
+                              validator: (value) {
+                                return null;
+                              },
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                              Spacer(),
+                              const Spacer(),
                               Expanded(
                                   child: ElevatedButton(
                                 child: Text(AppLocalizations.of(context)!.unlock, semanticsLabel: AppLocalizations.of(context)!.unlock),
@@ -126,7 +128,7 @@ class _ServersView extends State<ServersView> {
                                   unlock(ctrlrPassword.value.text);
                                 },
                               )),
-                              Spacer()
+                              const Spacer()
                             ]),
                           ],
                         ))),
@@ -150,11 +152,11 @@ class _ServersView extends State<ServersView> {
                 create: (_) => ServerInfoState(onion: "", serverBundle: "", description: "", autoStart: true, running: false, isEncrypted: true),
               )
             ],
-            child: AddEditServerView(),
+            child: const AddEditServerView(),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }

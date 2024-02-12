@@ -24,11 +24,8 @@
 //     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 //     SOFTWARE.
 
-import 'dart:ui';
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 
 import 'linkify.dart';
 
@@ -132,7 +129,7 @@ class SelectableLinkify extends StatelessWidget {
   final BoxConstraints constraints;
 
   const SelectableLinkify({
-    Key? key,
+    super.key,
     required this.text,
     this.linkifiers = defaultLinkifiers,
     this.onOpen,
@@ -165,7 +162,7 @@ class SelectableLinkify extends StatelessWidget {
     this.selectionControls,
     this.onSelectionChanged,
     required this.constraints,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -304,7 +301,7 @@ TextSpan buildTextSpan(
               semanticsLabel: element.text);
         } else if (element is CodeElement) {
           return TextSpan(
-              text: element.text.replaceAll("\`", ""),
+              text: element.text.replaceAll("`", ""),
               // monospace fonts at the same size as regular text makes them appear
               // slightly larger, so we compensate by making them slightly smaller...
               style: codeStyle?.copyWith(fontFamily: "RobotoMono", fontSize: codeStyle.fontSize! - 1.5),

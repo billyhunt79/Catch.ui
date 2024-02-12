@@ -12,6 +12,8 @@ import '../main.dart';
 import '../settings.dart';
 
 class ProfileServersView extends StatefulWidget {
+  const ProfileServersView({super.key});
+
   @override
   _ProfileServersView createState() => _ProfileServersView();
 }
@@ -25,7 +27,7 @@ class _ProfileServersView extends State<ProfileServersView> {
   @override
   Widget build(BuildContext context) {
     var knownServers = Provider.of<ProfileInfoState>(context).serverList.servers.map<String>((RemoteServerInfoState remoteServer) {
-      return remoteServer.onion + ".onion";
+      return "${remoteServer.onion}.onion";
     }).toSet();
     var importServerList = Provider.of<ServerListState>(context).servers.where((server) => !knownServers.contains(server.onion)).map<DropdownMenuItem<String>>((ServerInfoState serverInfo) {
       return DropdownMenuItem<String>(
@@ -50,7 +52,7 @@ class _ProfileServersView extends State<ProfileServersView> {
               (RemoteServerInfoState server) {
                 return ChangeNotifierProvider<RemoteServerInfoState>.value(
                   value: server,
-                  builder: (context, child) => RemoteServerRow(),
+                  builder: (context, child) => const RemoteServerRow(),
                 );
               },
             );
@@ -84,8 +86,8 @@ class _ProfileServersView extends State<ProfileServersView> {
                       clipBehavior: Clip.antiAlias,
                       controller: controller,
                       child: Container(
-                          margin: EdgeInsets.fromLTRB(5, 0, 5, 10),
-                          padding: EdgeInsets.fromLTRB(5, 0, 5, 10),
+                          margin: const EdgeInsets.fromLTRB(5, 0, 5, 10),
+                          padding: const EdgeInsets.fromLTRB(5, 0, 5, 10),
                           child: Column(children: [if (importServerList.length > 1) importCard, Column(children: divided)]))));
             });
 

@@ -1,9 +1,7 @@
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contactlist.dart';
 import 'package:cwtch/models/profile.dart';
-import 'package:cwtch/models/profilelist.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:cwtch/views/addeditprofileview.dart';
 import 'package:cwtch/views/contactsview.dart';
 import 'package:cwtch/views/doublecolview.dart';
@@ -11,11 +9,12 @@ import 'package:cwtch/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../errorHandler.dart';
 import '../main.dart';
 import '../settings.dart';
 
 class ProfileRow extends StatefulWidget {
+  const ProfileRow({super.key});
+
   @override
   _ProfileRowState createState() => _ProfileRowState();
 }
@@ -26,7 +25,7 @@ class _ProfileRowState extends State<ProfileRow> {
     var profile = Provider.of<ProfileInfoState>(context);
     return Card(
         clipBehavior: Clip.antiAlias,
-        margin: EdgeInsets.all(0.0),
+        margin: const EdgeInsets.all(0.0),
         child: InkWell(
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -49,8 +48,8 @@ class _ProfileRowState extends State<ProfileRow> {
                   Container(
                       height: 18.0 * Provider.of<Settings>(context).fontScaling + 10.0,
                       clipBehavior: Clip.hardEdge,
-                      decoration: BoxDecoration(),
-                      padding: EdgeInsets.all(5.0),
+                      decoration: const BoxDecoration(),
+                      padding: const EdgeInsets.all(5.0),
                       child: Text(
                         profile.nickname,
                         semanticsLabel: profile.nickname,
@@ -75,7 +74,7 @@ class _ProfileRowState extends State<ProfileRow> {
               IconButton(
                 enableFeedback: true,
                 splashRadius: Material.defaultSplashRadius / 2,
-                tooltip: AppLocalizations.of(context)!.editProfile + " " + profile.nickname,
+                tooltip: "${AppLocalizations.of(context)!.editProfile} ${profile.nickname}",
                 icon: Icon(Icons.create, color: Provider.of<Settings>(context).current().mainTextColor),
                 onPressed: () {
                   _pushEditProfile(onion: profile.onion, displayName: profile.nickname, profileImage: profile.imagePath, encrypted: profile.isEncrypted);
@@ -98,7 +97,7 @@ class _ProfileRowState extends State<ProfileRow> {
   void _pushContactList(ProfileInfoState profile, bool isLandscape) {
     Navigator.of(context).push(
       PageRouteBuilder(
-        settings: RouteSettings(name: "conversations"),
+        settings: const RouteSettings(name: "conversations"),
         pageBuilder: (c, a1, a2) {
           return OrientationBuilder(builder: (orientationBuilderContext, orientation) {
             return MultiProvider(
@@ -106,17 +105,17 @@ class _ProfileRowState extends State<ProfileRow> {
                 builder: (innercontext, widget) {
                   var appState = Provider.of<AppState>(context);
                   var settings = Provider.of<Settings>(context);
-                  return settings.uiColumns(appState.isLandscape(innercontext)).length > 1 ? DoubleColumnView() : ContactsView();
+                  return settings.uiColumns(appState.isLandscape(innercontext)).length > 1 ? const DoubleColumnView() : const ContactsView();
                 });
           });
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
 
-  void _pushEditProfile({onion: "", displayName: "", profileImage: "", encrypted: true}) {
+  void _pushEditProfile({onion = "", displayName = "", profileImage = "", encrypted = true}) {
     Navigator.of(context).push(
       PageRouteBuilder(
         pageBuilder: (bcontext, a1, a2) {
@@ -127,11 +126,11 @@ class _ProfileRowState extends State<ProfileRow> {
                 value: profile,
               ),
             ],
-            builder: (context, widget) => AddEditProfileView(),
+            builder: (context, widget) => const AddEditProfileView(),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }

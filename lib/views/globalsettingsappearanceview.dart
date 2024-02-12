@@ -14,10 +14,11 @@ import '../settings.dart';
 import '../themes/cwtch.dart';
 import '../themes/opaque.dart';
 import '../themes/yamltheme.dart';
-import '../widgets/folderpicker.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsAppearanceView extends StatefulWidget {
+  const GlobalSettingsAppearanceView({super.key});
+
   @override
   _GlobalSettingsAppearanceViewState createState() => _GlobalSettingsAppearanceViewState();
 }
@@ -25,17 +26,18 @@ class GlobalSettingsAppearanceView extends StatefulWidget {
 class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceView> {
   ScrollController settingsListScrollController = ScrollController();
 
+  @override
   Widget build(BuildContext context) {
     return Consumer<Settings>(builder: (ccontext, settings, child) {
       return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
         return Scrollbar(
-            key: Key("AppearanceSettingsView"),
+            key: const Key("AppearanceSettingsView"),
             trackVisibility: true,
             controller: settingsListScrollController,
             child: SingleChildScrollView(
                 clipBehavior: Clip.antiAlias,
                 controller: settingsListScrollController,
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                 child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight: viewportConstraints.maxHeight,
@@ -44,10 +46,10 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                       ListTile(
                           title: Text(AppLocalizations.of(context)!.settingLanguage),
                           leading: Icon(CwtchIcons.change_language, color: settings.current().mainTextColor),
-                          trailing: Container(
+                          trailing: SizedBox(
                               width: MediaQuery.of(context).size.width / 4,
                               child: DropdownButton(
-                                  key: Key("languagelist"),
+                                  key: const Key("languagelist"),
                                   isExpanded: true,
                                   value: Provider.of<Settings>(context).locale.toString(),
                                   onChanged: (String? newValue) {
@@ -61,7 +63,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                     return DropdownMenuItem<String>(
                                       value: value.toString(),
                                       child: Text(
-                                        key: Key("dropdownLanguage" + value.languageCode),
+                                        key: Key("dropdownLanguage${value.languageCode}"),
                                         getLanguageFull(context, value.languageCode, value.countryCode),
                                         style: settings.scaleFonts(defaultDropDownMenuItemTextStyle),
                                         overflow: TextOverflow.ellipsis,
@@ -87,10 +89,10 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                       ),
                       ListTile(
                         title: Text(AppLocalizations.of(context)!.themeColorLabel),
-                        trailing: Container(
+                        trailing: SizedBox(
                             width: MediaQuery.of(context).size.width / 4,
                             child: DropdownButton<String>(
-                                key: Key("DropdownTheme"),
+                                key: const Key("DropdownTheme"),
                                 isExpanded: true,
                                 value: Provider.of<Settings>(context).theme.theme,
                                 onChanged: (String? newValue) {
@@ -117,7 +119,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                               //AppLocalizations.of(
                               //context)!
                               //.fileSharingSettingsDownloadFolderDescription,
-                              trailing: Container(
+                              trailing: SizedBox(
                                   width: MediaQuery.of(context).size.width / 4,
                                   child: ElevatedButton.icon(
                                     label: Text(AppLocalizations.of(context)!.settingsImportThemeButton),
@@ -137,7 +139,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                             }
                                           },
                                     //onChanged: widget.onSave,
-                                    icon: Icon(Icons.folder),
+                                    icon: const Icon(Icons.folder),
                                     //tooltip: widget.tooltip,
                                   )))),
                       SwitchListTile(
@@ -155,7 +157,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                       ListTile(
                           title: Text(AppLocalizations.of(context)!.settingUIColumnPortrait),
                           leading: Icon(Icons.table_chart, color: settings.current().mainTextColor),
-                          trailing: Container(
+                          trailing: SizedBox(
                               width: MediaQuery.of(context).size.width / 4,
                               child: DropdownButton(
                                   isExpanded: true,
@@ -177,9 +179,9 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                             softWrap: true,
                           ),
                           leading: Icon(Icons.stay_primary_landscape, color: settings.current().mainTextColor),
-                          trailing: Container(
+                          trailing: SizedBox(
                               width: MediaQuery.of(context).size.width / 4,
-                              child: Container(
+                              child: SizedBox(
                                   width: MediaQuery.of(context).size.width / 4,
                                   child: DropdownButton(
                                       isExpanded: true,
@@ -197,7 +199,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                       ListTile(
                         title: Text(AppLocalizations.of(context)!.defaultScalingText),
                         subtitle: Text(AppLocalizations.of(context)!.fontScalingDescription),
-                        trailing: Container(
+                        trailing: SizedBox(
                             width: MediaQuery.of(context).size.width / 4,
                             child: Slider(
                                 onChanged: (double value) {
@@ -409,20 +411,20 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
           return Padding(
               padding: MediaQuery.of(context).viewInsets,
               child: RepaintBoundary(
-                  child: Container(
+                  child: SizedBox(
                       height: Platform.isAndroid ? 250 : 200, // bespoke value courtesy of the [TextField] docs
                       child: Center(
                           child: Padding(
-                              padding: EdgeInsets.all(10.0),
+                              padding: const EdgeInsets.all(10.0),
                               child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: <Widget>[
                                 Text(AppLocalizations.of(context)!.settingThemeOverwriteQuestion.replaceAll("\$themeName", themeName)),
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    Spacer(),
+                                    const Spacer(),
                                     Expanded(
                                         child: ElevatedButton(
                                       child: Text(AppLocalizations.of(context)!.settingThemeOverwriteConfirm, semanticsLabel: AppLocalizations.of(context)!.settingThemeOverwriteConfirm),
@@ -432,7 +434,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                         Navigator.pop(context);
                                       },
                                     )),
-                                    SizedBox(
+                                    const SizedBox(
                                       width: 20,
                                     ),
                                     Expanded(
@@ -442,7 +444,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                         Navigator.pop(context);
                                       },
                                     )),
-                                    Spacer(),
+                                    const Spacer(),
                                   ],
                                 )
                               ]))))));

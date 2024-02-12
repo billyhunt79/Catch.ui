@@ -1,6 +1,5 @@
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/third_party/linkify/linkify.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -13,11 +12,11 @@ void modalOpenLink(BuildContext ctx, LinkableElement link) {
   showModalBottomSheet<void>(
       context: ctx,
       builder: (BuildContext bcontext) {
-        return Container(
+        return SizedBox(
             height: 200,
             child: Center(
               child: Padding(
-                  padding: EdgeInsets.all(30.0),
+                  padding: const EdgeInsets.all(30.0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     mainAxisSize: MainAxisSize.min,
@@ -28,12 +27,12 @@ void modalOpenLink(BuildContext ctx, LinkableElement link) {
                       ),
                       Flex(direction: Axis.horizontal, mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
                         Container(
-                          margin: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                          margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
                           child: ElevatedButton(
                             child: Text(AppLocalizations.of(bcontext)!.clickableLinksCopy,
                                 style: Provider.of<Settings>(bcontext).scaleFonts(defaultTextButtonStyle), semanticsLabel: AppLocalizations.of(bcontext)!.clickableLinksCopy),
                             onPressed: () {
-                              Clipboard.setData(new ClipboardData(text: link.url));
+                              Clipboard.setData(ClipboardData(text: link.url));
 
                               final snackBar = SnackBar(
                                 content: Text(
@@ -48,7 +47,7 @@ void modalOpenLink(BuildContext ctx, LinkableElement link) {
                           ),
                         ),
                         Container(
-                          margin: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                          margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
                           child: ElevatedButton(
                             child: Text(AppLocalizations.of(bcontext)!.clickableLinkOpen,
                                 style: Provider.of<Settings>(bcontext).scaleFonts(defaultTextButtonStyle), semanticsLabel: AppLocalizations.of(bcontext)!.clickableLinkOpen),

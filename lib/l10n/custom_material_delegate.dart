@@ -490,7 +490,7 @@ class MaterialLocalizationLu extends MaterialLocalizations {
 
   @override
   String aboutListTileTitle(String applicationName) {
-    return aboutListTileTitleRaw.replaceFirst("$applicationName", applicationName);
+    return aboutListTileTitleRaw.replaceFirst(applicationName, applicationName);
   }
 
   @override

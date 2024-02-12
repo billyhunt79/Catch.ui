@@ -3,13 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cwtch/main.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:win_toast/win_toast.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_local_notifications_linux/flutter_local_notifications_linux.dart';
-import 'package:flutter_local_notifications_linux/src/model/hint.dart';
-import 'package:flutter_local_notifications_linux/src/model/icon.dart';
 
 import 'package:path/path.dart' as path;
 
@@ -33,8 +28,7 @@ class WindowsNotificationManager implements NotificationsManager {
   bool initialized = false;
   late Future<void> Function(String, int) notificationSelectConvo;
 
-  WindowsNotificationManager(Future<void> Function(String, int) notificationSelectConvo) {
-    this.notificationSelectConvo = notificationSelectConvo;
+  WindowsNotificationManager(this.notificationSelectConvo) {
     scheduleMicrotask(() async {
       initialized = await WinToast.instance().initialize(appName: 'cwtch', productName: 'Cwtch', companyName: 'Open Privacy Research Society');
       /*
@@ -61,6 +55,7 @@ class WindowsNotificationManager implements NotificationsManager {
     });
   }
 
+  @override
   Future<void> notify(String message, String profile, int conversationId) async {
     if (initialized && !globalAppState.focus) {
       if (!active) {
@@ -137,7 +132,7 @@ class NixNotificationManager implements NotificationsManager {
   Future<String> detectLinuxAssetsPath() async {
     var devStat = FileStat.stat("assets");
     var localStat = FileStat.stat("data/flutter_assets");
-    var homeStat = FileStat.stat((Platform.environment["HOME"] ?? "") + "/.local/share/cwtch/data/flutter_assets");
+    var homeStat = FileStat.stat("${Platform.environment["HOME"] ?? ""}/.local/share/cwtch/data/flutter_assets");
     var rootStat = FileStat.stat("/usr/share/cwtch/data/flutter_assets");
 
     if ((await devStat).type == FileSystemEntityType.directory) {
@@ -145,15 +140,14 @@ class NixNotificationManager implements NotificationsManager {
     } else if ((await localStat).type == FileSystemEntityType.directory) {
       return path.join(Directory.current.path, "data/flutter_assets/");
     } else if ((await homeStat).type == FileSystemEntityType.directory) {
-      return (Platform.environment["HOME"] ?? "") + "/.local/share/cwtch/data/flutter_assets/";
+      return "${Platform.environment["HOME"] ?? ""}/.local/share/cwtch/data/flutter_assets/";
     } else if ((await rootStat).type == FileSystemEntityType.directory) {
       return "/usr/share/cwtch/data/flutter_assets/";
     }
     return "";
   }
 
-  NixNotificationManager(Future<void> Function(String, int) notificationSelectConvo) {
-    this.notificationSelectConvo = notificationSelectConvo;
+  NixNotificationManager(this.notificationSelectConvo) {
     flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
     scheduleMicrotask(() async {
@@ -168,7 +162,7 @@ class NixNotificationManager implements NotificationsManager {
       final LinuxInitializationSettings initializationSettingsLinux = LinuxInitializationSettings(defaultActionName: 'Open notification', defaultIcon: linuxIcon, defaultSuppressSound: true);
 
       final InitializationSettings initializationSettings =
-          InitializationSettings(android: null, iOS: null, macOS: DarwinInitializationSettings(defaultPresentSound: false), linux: initializationSettingsLinux);
+          InitializationSettings(android: null, iOS: null, macOS: const DarwinInitializationSettings(defaultPresentSound: false), linux: initializationSettingsLinux);
 
       flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<MacOSFlutterLocalNotificationsPlugin>()?.requestPermissions(
             alert: true,
@@ -182,6 +176,7 @@ class NixNotificationManager implements NotificationsManager {
     });
   }
 
+  @override
   Future<void> notify(String message, String profile, int conversationId) async {
     if (!globalAppState.focus) {
       // Warning: Only use title field on Linux, body field will render links as clickable

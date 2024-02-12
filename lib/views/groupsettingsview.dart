@@ -16,6 +16,8 @@ import '../main.dart';
 
 /// Group Settings View Provides way to Configure group settings
 class GroupSettingsView extends StatefulWidget {
+  const GroupSettingsView({super.key});
+
   @override
   _GroupSettingsViewState createState() => _GroupSettingsViewState();
 }
@@ -50,8 +52,8 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
         title: Container(
             height: Provider.of<Settings>(context).fontScaling * 24.0,
             clipBehavior: Clip.hardEdge,
-            decoration: BoxDecoration(),
-            child: Text(Provider.of<ContactInfoState>(context).nickname + " " + AppLocalizations.of(context)!.conversationSettings)),
+            decoration: const BoxDecoration(),
+            child: Text("${Provider.of<ContactInfoState>(context).nickname} ${AppLocalizations.of(context)!.conversationSettings}")),
       ),
       body: _buildSettingsList(),
     );
@@ -71,16 +73,16 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                       minHeight: viewportConstraints.maxHeight,
                     ),
                     child: Container(
-                        margin: EdgeInsets.all(10),
-                        padding: EdgeInsets.all(2),
+                        margin: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(2),
                         child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                           // Nickname Save Button
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchLabel(label: AppLocalizations.of(context)!.displayNameLabel),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchButtonTextField(
@@ -92,34 +94,36 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                 Provider.of<ContactInfoState>(context, listen: false).nickname = ctrlrNick.text;
                                 Provider.of<FlwtchState>(context, listen: false).cwtch.SetConversationAttribute(profileOnion, handle, "profile.name", ctrlrNick.text);
                                 // todo translations
-                                final snackBar = SnackBar(content: Text("Group Nickname changed successfully"));
+                                const snackBar = SnackBar(content: Text("Group Nickname changed successfully"));
                                 ScaffoldMessenger.of(context).showSnackBar(snackBar);
                               },
-                              icon: Icon(Icons.save),
+                              icon: const Icon(Icons.save),
                               tooltip: AppLocalizations.of(context)!.saveBtn,
                             )
                           ]),
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchLabel(label: AppLocalizations.of(context)!.server),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchTextField(
                               controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).server),
-                              validator: (value) {},
+                              validator: (value) {
+                                return null;
+                              },
                               hintText: '',
                             )
                           ]),
 
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             CwtchLabel(label: AppLocalizations.of(context)!.conversationSettings),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             ListTile(
@@ -145,7 +149,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                           ]),
 
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Tooltip(
@@ -157,15 +161,15 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                     // locally update cache...
                                     Provider.of<ContactInfoState>(context, listen: false).isArchived = true;
                                     Provider.of<FlwtchState>(context, listen: false).cwtch.ArchiveConversation(profileOnion, handle);
-                                    Future.delayed(Duration(milliseconds: 500), () {
+                                    Future.delayed(const Duration(milliseconds: 500), () {
                                       Provider.of<AppState>(context, listen: false).selectedConversation = null;
                                       Navigator.of(context).popUntil((route) => route.settings.name == "conversations"); // dismiss dialog
                                     });
                                   },
-                                  icon: Icon(CwtchIcons.leave_chat),
+                                  icon: const Icon(CwtchIcons.leave_chat),
                                   label: Text(AppLocalizations.of(context)!.archiveConversation),
                                 )),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
@@ -178,7 +182,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                                     style: ButtonStyle(
                                         backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
                                         foregroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.mainTextColor)),
-                                    icon: Icon(CwtchIcons.leave_group),
+                                    icon: const Icon(CwtchIcons.leave_group),
                                     label: Text(
                                       AppLocalizations.of(context)!.leaveConversation,
                                       style: settings.scaleFonts(defaultTextButtonStyle.copyWith(decoration: TextDecoration.underline)),
@@ -192,7 +196,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
   }
 
   void _copyOnion() {
-    Clipboard.setData(new ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
+    Clipboard.setData(ClipboardData(text: Provider.of<ContactInfoState>(context, listen: false).onion));
     final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
@@ -206,7 +210,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
       },
     );
     Widget continueButton = ElevatedButton(
-      style: ButtonStyle(padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+      style: ButtonStyle(padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
       child: Text(AppLocalizations.of(context)!.yesLeave),
       onPressed: () {
         var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
@@ -215,7 +219,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
         Provider.of<ContactInfoState>(context, listen: false).isArchived = true;
         Provider.of<ProfileInfoState>(context, listen: false).contactList.removeContact(identifier);
         Provider.of<FlwtchState>(context, listen: false).cwtch.DeleteContact(profileOnion, identifier);
-        Future.delayed(Duration(milliseconds: 500), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           Provider.of<AppState>(context, listen: false).selectedConversation = null;
           Navigator.of(context).popUntil((route) => route.settings.name == "conversations"); // dismiss dialog
         });

@@ -10,10 +10,11 @@ import '../config.dart';
 import '../cwtch_icons_icons.dart';
 import '../main.dart';
 import '../settings.dart';
-import '../themes/opaque.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsAboutView extends StatefulWidget {
+  const GlobalSettingsAboutView({super.key});
+
   @override
   _GlobalSettingsAboutViewState createState() => _GlobalSettingsAboutViewState();
 }
@@ -21,18 +22,19 @@ class GlobalSettingsAboutView extends StatefulWidget {
 class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
   ScrollController settingsListScrollController = ScrollController();
 
+  @override
   Widget build(BuildContext context) {
     return Consumer<Settings>(builder: (ccontext, settings, child) {
       return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
         var appIcon = Icon(Icons.info, color: settings.current().mainTextColor);
         return Scrollbar(
-            key: Key("AboutSettingsView"),
+            key: const Key("AboutSettingsView"),
             trackVisibility: true,
             controller: settingsListScrollController,
             child: SingleChildScrollView(
                 clipBehavior: Clip.antiAlias,
                 controller: settingsListScrollController,
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                 child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight: viewportConstraints.maxHeight,
@@ -40,7 +42,7 @@ class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
                     child: Column(children: [
                       AboutListTile(
                           icon: appIcon,
-                          applicationIcon: Padding(padding: EdgeInsets.all(5), child: Icon(CwtchIcons.cwtch_knott)),
+                          applicationIcon: const Padding(padding: EdgeInsets.all(5), child: Icon(CwtchIcons.cwtch_knott)),
                           applicationName: "Cwtch UI",
                           applicationLegalese: '\u{a9} 2021-2023 Open Privacy Research Society',
                           aboutBoxChildren: <Widget>[
@@ -52,8 +54,8 @@ class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
                           ]),
                       SwitchListTile(
                         // TODO: Translate, Remove, OR Hide Prior to Release
-                        title: Text("Show Performance Overlay"),
-                        subtitle: Text("Display an overlay graph of render time."),
+                        title: const Text("Show Performance Overlay"),
+                        subtitle: const Text("Display an overlay graph of render time."),
                         value: settings.profileMode,
                         onChanged: (bool value) {
                           setState(() {
@@ -71,8 +73,8 @@ class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
                       Visibility(
                           visible: EnvironmentConfig.BUILD_VER == dev_version && !Platform.isAndroid,
                           child: SwitchListTile(
-                            title: Text("Show Semantic Debugger"),
-                            subtitle: Text("Show Accessibility Debugging View"),
+                            title: const Text("Show Semantic Debugger"),
+                            subtitle: const Text("Show Accessibility Debugging View"),
                             value: settings.useSemanticDebugger,
                             onChanged: (bool value) {
                               if (value) {
@@ -93,10 +95,7 @@ class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
                           builder: (context, snapshot) {
                             if (snapshot.hasData) {
                               return Column(
-                                children: [
-                                  Text("libCwtch Debug Info: " + snapshot.data.toString()),
-                                  Text("Message Cache Size (Mb): " + (Provider.of<FlwtchState>(context).profs.cacheMemUsage() / (1024 * 1024)).toString())
-                                ],
+                                children: [Text("libCwtch Debug Info: ${snapshot.data}"), Text("Message Cache Size (Mb): ${Provider.of<FlwtchState>(context).profs.cacheMemUsage() / (1024 * 1024)}")],
                               );
                             } else {
                               return Container();
@@ -124,13 +123,13 @@ class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
     var sortedKeys = platformChannelInfo.keys.toList();
     sortedKeys.sort();
     var widgets = List<Widget>.empty(growable: true);
-    sortedKeys.forEach((element) {
+    for (var element in sortedKeys) {
       widgets.add(ListTile(
         leading: Icon(Icons.android, color: settings.current().mainTextColor),
         title: Text(element),
         subtitle: Text(platformChannelInfo[element]!),
       ));
-    });
+    }
     return Column(
       children: widgets,
     );
@@ -142,6 +141,6 @@ class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
     if (pinfo == null) {
       return "";
     }
-    return pinfo.version + "." + pinfo.buildNumber;
+    return "${pinfo.version}.${pinfo.buildNumber}";
   }
 }

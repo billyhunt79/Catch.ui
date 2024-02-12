@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:cwtch/config.dart';
 import 'package:flutter/widgets.dart';
@@ -19,7 +18,7 @@ class AppState extends ChangeNotifier {
   bool _disableFilePicker = false;
   bool _focus = true;
 
-  StreamController<bool> _profilesUnreadNotifyControler = StreamController<bool>();
+  final StreamController<bool> _profilesUnreadNotifyControler = StreamController<bool>();
   late Stream<bool> profilesUnreadNotify;
 
   AppState() {
@@ -33,50 +32,50 @@ class AppState extends ChangeNotifier {
 
   void SetAppError(String error) {
     appError = error;
-    EnvironmentConfig.debugLog("App Error: ${appError}");
+    EnvironmentConfig.debugLog("App Error: $appError");
     notifyListeners();
   }
 
   void SetModalState(ModalState newState) {
     modalState = newState;
-    EnvironmentConfig.debugLog("Modal State: ${newState}");
+    EnvironmentConfig.debugLog("Modal State: $newState");
     notifyListeners();
   }
 
   String? get selectedProfile => _selectedProfile;
   set selectedProfile(String? newVal) {
-    this._selectedConversation = null;
-    this._selectedProfile = newVal;
+    _selectedConversation = null;
+    _selectedProfile = newVal;
     notifyListeners();
   }
 
   int? get selectedConversation => _selectedConversation;
   set selectedConversation(int? newVal) {
-    this._selectedConversation = newVal;
+    _selectedConversation = newVal;
     notifyListeners();
   }
 
   int? get selectedSearchMessage => _selectedSearchMessage;
   set selectedSearchMessage(int? newVal) {
-    this._selectedSearchMessage = newVal;
+    _selectedSearchMessage = newVal;
     notifyListeners();
   }
 
   bool get disableFilePicker => _disableFilePicker;
   set disableFilePicker(bool newVal) {
-    this._disableFilePicker = newVal;
+    _disableFilePicker = newVal;
     notifyListeners();
   }
 
   bool get unreadMessagesBelow => _unreadMessagesBelow;
   set unreadMessagesBelow(bool newVal) {
-    this._unreadMessagesBelow = newVal;
+    _unreadMessagesBelow = newVal;
     notifyListeners();
   }
 
   int get initialScrollIndex => _initialScrollIndex;
   set initialScrollIndex(int newVal) {
-    this._initialScrollIndex = newVal;
+    _initialScrollIndex = newVal;
     notifyListeners();
   }
 

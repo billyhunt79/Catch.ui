@@ -1,6 +1,3 @@
-import 'dart:io';
-import 'package:flutter/cupertino.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/redaction.dart';
@@ -9,7 +6,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 // Provides message decorations (acks/errors/dates etc.) for generic message bubble overlays (chats, invites etc.)
 class MessageBubbleDecoration extends StatefulWidget {
-  MessageBubbleDecoration({required this.ackd, required this.errored, required this.messageDate, required this.fromMe});
+  const MessageBubbleDecoration({super.key, required this.ackd, required this.errored, required this.messageDate, required this.fromMe});
   final DateTime messageDate;
   final bool fromMe;
   final bool ackd;
@@ -38,9 +35,9 @@ class _MessageBubbleDecoration extends State<MessageBubbleDecoration> {
                 color: widget.fromMe ? Provider.of<Settings>(context).theme.messageFromMeTextColor : Provider.of<Settings>(context).theme.messageFromOtherTextColor),
             textAlign: widget.fromMe ? TextAlign.right : TextAlign.left),
         !widget.fromMe
-            ? SizedBox(width: 1, height: 1)
+            ? const SizedBox(width: 1, height: 1)
             : Padding(
-                padding: EdgeInsets.all(1.0),
+                padding: const EdgeInsets.all(1.0),
                 child: widget.ackd == true
                     ? Tooltip(
                         message: AppLocalizations.of(context)!.acknowledgedLabel, child: Icon(Icons.check_circle_outline, color: Provider.of<Settings>(context).theme.messageFromMeTextColor, size: 16))

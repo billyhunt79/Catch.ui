@@ -7,7 +7,7 @@ import '../torstatus.dart';
 
 /// A reusable Tor Icon Widget that displays the current status of the underlying Tor connections
 class TorIcon extends StatefulWidget {
-  TorIcon();
+  const TorIcon({super.key});
 
   @override
   State<StatefulWidget> createState() => _TorIconState();

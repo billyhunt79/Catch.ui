@@ -25,7 +25,7 @@ StepDefinitionGeneric TorVersionPresent() {
     (context) async {
       String versionString = "";
       final file = File('fetch-tor.sh');
-      Stream<String> lines = file.openRead().transform(utf8.decoder).transform(LineSplitter());
+      Stream<String> lines = file.openRead().transform(utf8.decoder).transform(const LineSplitter());
       try {
         await for (var line in lines) {
           if (line.startsWith("wget https://git.openprivacy.ca/openprivacy/buildfiles/raw/branch/master/tor/tor-")) {

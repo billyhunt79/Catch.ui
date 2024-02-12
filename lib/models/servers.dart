@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ServerListState extends ChangeNotifier {
-  List<ServerInfoState> _servers = [];
+  final List<ServerInfoState> _servers = [];
 
   void replace(Iterable<ServerInfoState> newServers) {
     _servers.clear();

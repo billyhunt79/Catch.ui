@@ -19,28 +19,28 @@ class InviteMessage extends Message {
   @override
   Widget getWidget(BuildContext context, Key key, int index) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
           String inviteTarget;
           String inviteNick;
-          String invite = this.content;
+          String invite = content;
 
-          if (this.content.length == TorV3ContactHandleLength) {
-            inviteTarget = this.content;
+          if (content.length == TorV3ContactHandleLength) {
+            inviteTarget = content;
             var targetContact = Provider.of<ProfileInfoState>(context).contactList.findContact(inviteTarget);
-            inviteNick = targetContact == null ? this.content : targetContact.nickname;
+            inviteNick = targetContact == null ? content : targetContact.nickname;
           } else {
-            var parts = this.content.toString().split("||");
+            var parts = content.toString().split("||");
             if (parts.length == 2) {
               try {
                 var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
                 inviteTarget = jsonObj['GroupID'];
                 inviteNick = jsonObj['GroupName'];
               } catch (e) {
-                return MessageRow(MalformedBubble(), index);
+                return MessageRow(const MalformedBubble(), index);
               }
             } else {
-              return MessageRow(MalformedBubble(), index);
+              return MessageRow(const MalformedBubble(), index);
             }
           }
           return MessageRow(InvitationBubble(overlay, inviteTarget, inviteNick, invite), index, key: key);
@@ -50,27 +50,27 @@ class InviteMessage extends Message {
   @override
   Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
           String inviteTarget;
           String inviteNick;
-          String invite = this.content;
-          if (this.content.length == TorV3ContactHandleLength) {
-            inviteTarget = this.content;
+          String invite = content;
+          if (content.length == TorV3ContactHandleLength) {
+            inviteTarget = content;
             var targetContact = Provider.of<ProfileInfoState>(context).contactList.findContact(inviteTarget);
-            inviteNick = targetContact == null ? this.content : targetContact.nickname;
+            inviteNick = targetContact == null ? content : targetContact.nickname;
           } else {
-            var parts = this.content.toString().split("||");
+            var parts = content.toString().split("||");
             if (parts.length == 2) {
               try {
                 var jsonObj = jsonDecode(utf8.fuse(base64).decode(parts[1].substring(5)));
                 inviteTarget = jsonObj['GroupID'];
                 inviteNick = jsonObj['GroupName'];
               } catch (e) {
-                return MalformedBubble();
+                return const MalformedBubble();
               }
             } else {
-              return MalformedBubble();
+              return const MalformedBubble();
             }
           }
           return InvitationBubble(overlay, inviteTarget, inviteNick, invite);
@@ -79,6 +79,6 @@ class InviteMessage extends Message {
 
   @override
   MessageMetadata getMetadata() {
-    return this.metadata;
+    return metadata;
   }
 }

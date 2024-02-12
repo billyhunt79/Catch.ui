@@ -5,20 +5,21 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../config.dart';
 import '../cwtch_icons_icons.dart';
 import '../settings.dart';
 import '../themes/opaque.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsBehaviourView extends StatefulWidget {
+  const GlobalSettingsBehaviourView({super.key});
+
   @override
   _GlobalSettingsBehaviourViewState createState() => _GlobalSettingsBehaviourViewState();
 }
 
 class _GlobalSettingsBehaviourViewState extends State<GlobalSettingsBehaviourView> {
-  static const androidSettingsChannel = const MethodChannel('androidSettings');
-  static const androidSettingsChangeChannel = const MethodChannel('androidSettingsChanged');
+  static const androidSettingsChannel = MethodChannel('androidSettings');
+  static const androidSettingsChangeChannel = MethodChannel('androidSettingsChanged');
 
   ScrollController settingsListScrollController = ScrollController();
   bool powerExempt = false;
@@ -60,17 +61,18 @@ class _GlobalSettingsBehaviourViewState extends State<GlobalSettingsBehaviourVie
 
   //* End Android Only Requests
 
+  @override
   Widget build(BuildContext context) {
     return Consumer<Settings>(builder: (ccontext, settings, child) {
       return LayoutBuilder(builder: (BuildContext context, BoxConstraints viewportConstraints) {
         return Scrollbar(
-            key: Key("BehaviourSettingsView"),
+            key: const Key("BehaviourSettingsView"),
             trackVisibility: true,
             controller: settingsListScrollController,
             child: SingleChildScrollView(
                 clipBehavior: Clip.antiAlias,
                 controller: settingsListScrollController,
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                 child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight: viewportConstraints.maxHeight,
@@ -98,7 +100,7 @@ class _GlobalSettingsBehaviourViewState extends State<GlobalSettingsBehaviourVie
                       ListTile(
                         title: Text(AppLocalizations.of(context)!.notificationPolicySettingLabel),
                         subtitle: Text(AppLocalizations.of(context)!.notificationPolicySettingDescription),
-                        trailing: Container(
+                        trailing: SizedBox(
                             width: MediaQuery.of(context).size.width / 4,
                             child: DropdownButton(
                                 isExpanded: true,
@@ -118,7 +120,7 @@ class _GlobalSettingsBehaviourViewState extends State<GlobalSettingsBehaviourVie
                       ListTile(
                         title: Text(AppLocalizations.of(context)!.notificationContentSettingLabel),
                         subtitle: Text(AppLocalizations.of(context)!.notificationContentSettingDescription),
-                        trailing: Container(
+                        trailing: SizedBox(
                             width: MediaQuery.of(context).size.width / 4,
                             child: DropdownButton(
                                 isExpanded: true,

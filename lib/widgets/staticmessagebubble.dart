@@ -3,7 +3,6 @@ import 'package:cwtch/models/message.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../models/redaction.dart';
 import '../settings.dart';
@@ -16,7 +15,7 @@ class StaticMessageBubble extends StatefulWidget {
   final MessageMetadata metadata;
   final Widget child;
 
-  StaticMessageBubble(this.profile, this.settings, this.metadata, this.child);
+  const StaticMessageBubble(this.profile, this.settings, this.metadata, this.child, {super.key});
 
   @override
   StaticMessageBubbleState createState() => StaticMessageBubbleState();
@@ -61,7 +60,7 @@ class StaticMessageBubbleState extends State<StaticMessageBubble> {
                     ),
                   ),
                   child: Padding(
-                      padding: EdgeInsets.all(9.0),
+                      padding: const EdgeInsets.all(9.0),
                       child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,

@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/message.dart';
@@ -10,7 +7,6 @@ import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../models/redaction.dart';
@@ -26,7 +22,7 @@ class InvitationBubble extends StatefulWidget {
   final String inviteNick;
   final String invite;
 
-  InvitationBubble(this.overlay, this.inviteTarget, this.inviteNick, this.invite);
+  const InvitationBubble(this.overlay, this.inviteTarget, this.inviteNick, this.invite, {super.key});
 
   @override
   InvitationBubbleState createState() => InvitationBubbleState();
@@ -62,7 +58,7 @@ class InvitationBubbleState extends State<InvitationBubble> {
       // some kind of malfeasance.
       var selfInvite = widget.inviteNick == Provider.of<ProfileInfoState>(context).onion;
       if (selfInvite) {
-        return MalformedBubble();
+        return const MalformedBubble();
       }
 
       var wdgMessage = isGroup && !showGroupInvite
@@ -74,25 +70,25 @@ class InvitationBubbleState extends State<InvitationBubble> {
 
       Widget wdgDecorations;
       if (isGroup && !showGroupInvite) {
-        wdgDecorations = Text('\u202F');
+        wdgDecorations = const Text('\u202F');
       } else if (fromMe) {
         wdgDecorations = MessageBubbleDecoration(ackd: Provider.of<MessageMetadata>(context).ackd, errored: Provider.of<MessageMetadata>(context).error, fromMe: fromMe, messageDate: messageDate);
       } else if (isAccepted) {
-        wdgDecorations = Text(AppLocalizations.of(context)!.accepted + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
-      } else if (this.rejected) {
-        wdgDecorations = Text(AppLocalizations.of(context)!.rejected + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
+        wdgDecorations = Text('${AppLocalizations.of(context)!.accepted}\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
+      } else if (rejected) {
+        wdgDecorations = Text('${AppLocalizations.of(context)!.rejected}\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
       } else {
         wdgDecorations = Center(
             widthFactor: 1,
             child: Wrap(children: [
               Padding(
-                  padding: EdgeInsets.all(5),
+                  padding: const EdgeInsets.all(5),
                   child: ElevatedButton(
-                      child: Text(AppLocalizations.of(context)!.rejectGroupBtn + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)), onPressed: _btnReject)),
+                      onPressed: _btnReject, child: Text('${AppLocalizations.of(context)!.rejectGroupBtn}\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)))),
               Padding(
-                  padding: EdgeInsets.all(5),
+                  padding: const EdgeInsets.all(5),
                   child: ElevatedButton(
-                      child: Text(AppLocalizations.of(context)!.acceptGroupBtn + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)), onPressed: _btnAccept)),
+                      onPressed: _btnAccept, child: Text('${AppLocalizations.of(context)!.acceptGroupBtn}\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)))),
             ]));
       }
 
@@ -126,11 +122,11 @@ class InvitationBubbleState extends State<InvitationBubble> {
                   child: Center(
                       widthFactor: 1.0,
                       child: Padding(
-                          padding: EdgeInsets.all(9.0),
+                          padding: const EdgeInsets.all(9.0),
                           child: Wrap(runAlignment: WrapAlignment.spaceEvenly, alignment: WrapAlignment.spaceEvenly, runSpacing: 1.0, crossAxisAlignment: WrapCrossAlignment.center, children: [
                             Center(
                                 widthFactor: 1,
-                                child: Padding(padding: EdgeInsets.all(10.0), child: Icon(isGroup && !showGroupInvite ? CwtchIcons.enable_experiments : CwtchIcons.send_invite, size: 32))),
+                                child: Padding(padding: const EdgeInsets.all(10.0), child: Icon(isGroup && !showGroupInvite ? CwtchIcons.enable_experiments : CwtchIcons.send_invite, size: 32))),
                             Center(
                               widthFactor: 1.0,
                               child: Column(
@@ -167,14 +163,14 @@ class InvitationBubbleState extends State<InvitationBubble> {
 
     return Wrap(children: [
       SelectableText(
-        chrome + '\u202F',
+        '$chrome\u202F',
         style: settings.scaleFonts(defaultMessageTextStyle.copyWith(color: Provider.of<Settings>(context).theme.messageFromMeTextColor)),
         textAlign: TextAlign.left,
         maxLines: 2,
         textWidthBasis: TextWidthBasis.longestLine,
       ),
       SelectableText(
-        targetName + '\u202F',
+        '$targetName\u202F',
         style: settings.scaleFonts(defaultMessageTextStyle.copyWith(color: Provider.of<Settings>(context).theme.messageFromMeTextColor)),
         textAlign: TextAlign.left,
         maxLines: 2,
@@ -189,14 +185,14 @@ class InvitationBubbleState extends State<InvitationBubble> {
 
     return Wrap(children: [
       SelectableText(
-        chrome + '\u202F',
+        '$chrome\u202F',
         style: settings.scaleFonts(defaultMessageTextStyle.copyWith(color: Provider.of<Settings>(context).theme.messageFromOtherTextColor)),
         textAlign: TextAlign.left,
         textWidthBasis: TextWidthBasis.longestLine,
         maxLines: 2,
       ),
       SelectableText(
-        targetName + '\u202F',
+        '$targetName\u202F',
         style: settings.scaleFonts(defaultMessageTextStyle.copyWith(color: Provider.of<Settings>(context).theme.messageFromOtherTextColor)),
         textAlign: TextAlign.left,
         maxLines: 2,

@@ -11,7 +11,6 @@ import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:cwtch/widgets/messageBubbleWidgetHelpers.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
@@ -33,13 +32,13 @@ class FileBubble extends StatefulWidget {
   final bool isAuto;
   final bool isPreview;
 
-  FileBubble(this.nameSuggestion, this.rootHash, this.nonce, this.fileSize, {this.isAuto = false, this.interactive = true, this.isPreview = false});
+  const FileBubble(this.nameSuggestion, this.rootHash, this.nonce, this.fileSize, {super.key, this.isAuto = false, this.interactive = true, this.isPreview = false});
 
   @override
   FileBubbleState createState() => FileBubbleState();
 
   String fileKey() {
-    return this.rootHash + "." + this.nonce;
+    return "$rootHash.$nonce";
   }
 }
 
@@ -64,7 +63,7 @@ class FileBubbleState extends State<FileBubble> {
           alignment: Alignment.center,
           isAntiAlias: false,
           errorBuilder: (context, error, stackTrace) {
-            return MalformedBubble();
+            return const MalformedBubble();
           },
         ));
   }
@@ -101,7 +100,7 @@ class FileBubbleState extends State<FileBubble> {
       if (isImagePreview) {
         if (myFile == null || myFile?.path != path) {
           setState(() {
-            myFile = new File(path!);
+            myFile = File(path!);
             // reset
             if (myFile?.existsSync() == false) {
               myFile = null;
@@ -157,18 +156,21 @@ class FileBubbleState extends State<FileBubble> {
     var wdgSender = Visibility(
         visible: widget.interactive,
         child: Container(
-            height: 14 * Provider.of<Settings>(context).fontScaling, clipBehavior: Clip.hardEdge, decoration: BoxDecoration(), child: compileSenderWidget(context, null, fromMe, senderDisplayStr)));
+            height: 14 * Provider.of<Settings>(context).fontScaling,
+            clipBehavior: Clip.hardEdge,
+            decoration: const BoxDecoration(),
+            child: compileSenderWidget(context, null, fromMe, senderDisplayStr)));
     var isPreview = false;
     var wdgMessage = !showFileSharing
         ? Text(AppLocalizations.of(context)!.messageEnableFileSharing, style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle))
         : fromMe
             ? senderFileChrome(AppLocalizations.of(context)!.messageFileSent, widget.nameSuggestion, widget.rootHash)
-            : (fileChrome(AppLocalizations.of(context)!.messageFileOffered + ":", widget.nameSuggestion, widget.rootHash, widget.fileSize,
+            : (fileChrome("${AppLocalizations.of(context)!.messageFileOffered}:", widget.nameSuggestion, widget.rootHash, widget.fileSize,
                 Provider.of<ProfileInfoState>(context).downloadSpeed(widget.fileKey())));
     Widget wdgDecorations;
 
     if (!showFileSharing) {
-      wdgDecorations = Text('\u202F');
+      wdgDecorations = const Text('\u202F');
     } else if ((fromMe || downloadComplete) && path != null) {
       // in this case, whatever marked download.complete would have also set the path
       if (myFile != null && Provider.of<Settings>(context).shouldPreview(path)) {
@@ -178,21 +180,21 @@ class FileBubbleState extends State<FileBubble> {
             child: MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: GestureDetector(
-                  child: Padding(padding: EdgeInsets.all(1.0), child: getPreview(context)),
+                  child: Padding(padding: const EdgeInsets.all(1.0), child: getPreview(context)),
                   onTap: () {
                     pop(context, myFile!, widget.nameSuggestion);
                   },
                 )));
       } else if (fromMe) {
-        wdgDecorations = Text('\u202F');
+        wdgDecorations = const Text('\u202F');
       } else {
         wdgDecorations = Visibility(
-            visible: widget.interactive, child: SelectableText(AppLocalizations.of(context)!.fileSavedTo + ': ' + path + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)));
+            visible: widget.interactive, child: SelectableText('${AppLocalizations.of(context)!.fileSavedTo}: $path\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)));
       }
     } else if (downloadActive) {
       if (!downloadGotManifest) {
         wdgDecorations = Visibility(
-            visible: widget.interactive, child: SelectableText(AppLocalizations.of(context)!.retrievingManifestMessage + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)));
+            visible: widget.interactive, child: SelectableText('${AppLocalizations.of(context)!.retrievingManifestMessage}\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)));
       } else {
         wdgDecorations = Visibility(
             visible: widget.interactive,
@@ -205,14 +207,14 @@ class FileBubbleState extends State<FileBubble> {
       // in this case, the download was done in a previous application launch,
       // so we probably have to request an info lookup
       if (!downloadInterrupted) {
-        wdgDecorations = Text(AppLocalizations.of(context)!.fileCheckingStatus + '...' + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
+        wdgDecorations = Text('${AppLocalizations.of(context)!.fileCheckingStatus}...\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle));
         // We should have already requested this...
       } else {
         var path = Provider.of<ProfileInfoState>(context).downloadFinalPath(widget.fileKey()) ?? "";
         wdgDecorations = Visibility(
             visible: widget.interactive,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(AppLocalizations.of(context)!.fileInterrupted + ': ' + path + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)),
+              Text('${AppLocalizations.of(context)!.fileInterrupted}: $path\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)),
               ElevatedButton(onPressed: _btnResume, child: Text(AppLocalizations.of(context)!.verfiyResumeButton, style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)))
             ]));
       }
@@ -227,9 +229,9 @@ class FileBubbleState extends State<FileBubble> {
               widthFactor: 1,
               child: Wrap(children: [
                 Padding(
-                    padding: EdgeInsets.all(5),
+                    padding: const EdgeInsets.all(5),
                     child: ElevatedButton(
-                        child: Text(AppLocalizations.of(context)!.downloadFileButton + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)), onPressed: _btnAccept)),
+                        onPressed: _btnAccept, child: Text('${AppLocalizations.of(context)!.downloadFileButton}\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle)))),
               ])));
     } else {
       wdgDecorations = Container();
@@ -260,7 +262,7 @@ class FileBubbleState extends State<FileBubble> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsets.all(9.0),
+              padding: const EdgeInsets.all(9.0),
               child: Column(
                   crossAxisAlignment: fromMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                   mainAxisAlignment: fromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
@@ -292,7 +294,7 @@ class FileBubbleState extends State<FileBubble> {
       Provider.of<FlwtchState>(context, listen: false).cwtch.SetMessageAttribute(profileOnion, conversation, 0, idx, "file-downloaded", "true");
       ContactInfoState? contact = Provider.of<ProfileInfoState>(context, listen: false).contactList.findContact(Provider.of<MessageMetadata>(context, listen: false).senderHandle);
       if (contact != null) {
-        var manifestPath = Provider.of<Settings>(context, listen: false).downloadPath + "/" + widget.fileKey() + ".manifest";
+        var manifestPath = "${Provider.of<Settings>(context, listen: false).downloadPath}/${widget.fileKey()}.manifest";
 
         Provider.of<FlwtchState>(context, listen: false).cwtch.CreateDownloadableFile(profileOnion, contact.identifier, widget.nameSuggestion, widget.fileKey(), manifestPath);
       }
@@ -304,8 +306,8 @@ class FileBubbleState extends State<FileBubble> {
         );
         if (selectedFileName != null) {
           file = File(selectedFileName);
-          EnvironmentConfig.debugLog("saving to " + file.path);
-          var manifestPath = file.path + ".manifest";
+          EnvironmentConfig.debugLog("saving to ${file.path}");
+          var manifestPath = "${file.path}.manifest";
           Provider.of<ProfileInfoState>(context, listen: false).downloadInit(widget.fileKey(), (widget.fileSize / 4096).ceil());
           Provider.of<FlwtchState>(context, listen: false).cwtch.SetMessageAttribute(profileOnion, conversation, 0, idx, "file-downloaded", "true");
           ContactInfoState? contact = Provider.of<ProfileInfoState>(context, listen: false).contactList.findContact(Provider.of<MessageMetadata>(context, listen: false).senderHandle);
@@ -331,9 +333,9 @@ class FileBubbleState extends State<FileBubble> {
     var settings = Provider.of<Settings>(context);
     return ListTile(
         visualDensity: VisualDensity.compact,
-        contentPadding: EdgeInsets.all(1.0),
+        contentPadding: const EdgeInsets.all(1.0),
         title: SelectableText(
-          fileName + '\u202F',
+          '$fileName\u202F',
           style:
               settings.scaleFonts(defaultMessageTextStyle.copyWith(overflow: TextOverflow.ellipsis, fontWeight: FontWeight.bold, color: Provider.of<Settings>(context).theme.messageFromMeTextColor)),
           textAlign: TextAlign.left,
@@ -341,7 +343,7 @@ class FileBubbleState extends State<FileBubble> {
           maxLines: 2,
         ),
         subtitle: SelectableText(
-          prettyBytes(widget.fileSize) + '\u202F' + '\n' + 'sha512: ' + rootHash + '\u202F',
+          '${prettyBytes(widget.fileSize)}\u202F\nsha512: $rootHash\u202F',
           style: settings.scaleFonts(defaultSmallTextStyle.copyWith(fontFamily: "RobotoMono", color: Provider.of<Settings>(context).theme.messageFromMeTextColor)),
           textAlign: TextAlign.left,
           maxLines: 4,
@@ -355,9 +357,9 @@ class FileBubbleState extends State<FileBubble> {
     var settings = Provider.of<Settings>(context);
     return ListTile(
       visualDensity: VisualDensity.compact,
-      contentPadding: EdgeInsets.all(1.0),
+      contentPadding: const EdgeInsets.all(1.0),
       title: SelectableText(
-        fileName + '\u202F',
+        '$fileName\u202F',
         style:
             settings.scaleFonts(defaultMessageTextStyle.copyWith(overflow: TextOverflow.ellipsis, fontWeight: FontWeight.bold, color: Provider.of<Settings>(context).theme.messageFromOtherTextColor)),
         textAlign: TextAlign.left,
@@ -365,7 +367,7 @@ class FileBubbleState extends State<FileBubble> {
         maxLines: 2,
       ),
       subtitle: SelectableText(
-        prettyBytes(widget.fileSize) + '\u202F' + '\n' + 'sha512: ' + rootHash + '\u202F',
+        '${prettyBytes(widget.fileSize)}\u202F\nsha512: $rootHash\u202F',
         style: settings.scaleFonts(defaultSmallTextStyle.copyWith(fontFamily: "RobotoMono", color: Provider.of<Settings>(context).theme.messageFromOtherTextColor)),
         textAlign: TextAlign.left,
         maxLines: 4,
@@ -376,7 +378,7 @@ class FileBubbleState extends State<FileBubble> {
       trailing: speed == "0 B/s"
           ? null
           : SelectableText(
-              speed + '\u202F',
+              '$speed\u202F',
               style: settings.scaleFonts(defaultSmallTextStyle.copyWith(color: Provider.of<Settings>(context).theme.messageFromOtherTextColor)),
               textAlign: TextAlign.left,
               maxLines: 1,
@@ -393,20 +395,20 @@ class FileBubbleState extends State<FileBubble> {
             child: SingleChildScrollView(
                 controller: ScrollController(),
                 child: Container(
-                  padding: EdgeInsets.all(10),
+                  padding: const EdgeInsets.all(10),
                   child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
                     ListTile(
-                        leading: Icon(CwtchIcons.attached_file_3),
+                        leading: const Icon(CwtchIcons.attached_file_3),
                         title: Text(meta),
                         trailing: IconButton(
-                            icon: Icon(Icons.close),
+                            icon: const Icon(Icons.close),
                             color: Provider.of<Settings>(bcontext, listen: false).theme.mainTextColor,
                             iconSize: 32,
                             onPressed: () {
                               Navigator.pop(bcontext, true);
                             })),
                     Padding(
-                        padding: EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(10),
                         child: Image.file(
                           myFile,
                           cacheWidth: (MediaQuery.of(bcontext).size.width * 0.6).floor(),
@@ -419,9 +421,9 @@ class FileBubbleState extends State<FileBubble> {
                         visible: Platform.isAndroid,
                         maintainSize: false,
                         child: Padding(
-                            padding: EdgeInsets.all(10),
+                            padding: const EdgeInsets.all(10),
                             child: ElevatedButton.icon(
-                                icon: Icon(Icons.arrow_downward),
+                                icon: const Icon(Icons.arrow_downward),
                                 onPressed: androidExport,
                                 label: Text(
                                   AppLocalizations.of(bcontext)!.saveBtn,

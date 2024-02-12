@@ -12,6 +12,8 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import '../cwtch_icons_icons.dart';
 
 class FileSharingView extends StatefulWidget {
+  const FileSharingView({super.key});
+
   @override
   _FileSharingViewState createState() => _FileSharingViewState();
 }
@@ -28,7 +30,7 @@ class _FileSharingViewState extends State<FileSharingView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(handle + " » " + AppLocalizations.of(context)!.manageSharedFiles),
+        title: Text("$handle » ${AppLocalizations.of(context)!.manageSharedFiles}"),
       ),
       body: FutureBuilder(
         future: Provider.of<FlwtchState>(context, listen: false).cwtch.GetSharedFiles(profileHandle, Provider.of<ContactInfoState>(context).identifier),
@@ -44,7 +46,7 @@ class _FileSharingViewState extends State<FileSharingView> {
               itemCount: sharedFiles.length,
               shrinkWrap: true,
               reverse: true,
-              physics: BouncingScrollPhysics(),
+              physics: const BouncingScrollPhysics(),
               semanticChildCount: sharedFiles.length,
               itemBuilder: (context, index) {
                 String filekey = sharedFiles[index]["FileKey"];
@@ -69,7 +71,7 @@ class _FileSharingViewState extends State<FileSharingView> {
                     });
               },
               separatorBuilder: (BuildContext context, int index) {
-                return Divider(height: 1);
+                return const Divider(height: 1);
               },
             );
             return fileList;

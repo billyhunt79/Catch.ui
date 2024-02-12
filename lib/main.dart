@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:isolate';
 import 'package:cwtch/config.dart';
 import 'package:cwtch/notification_manager.dart';
 import 'package:cwtch/themes/cwtch.dart';
@@ -33,9 +32,7 @@ import 'themes/opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-import 'package:intl/intl.dart' as intl;
-
-var globalSettings = Settings(Locale("en", ''), CwtchDark());
+var globalSettings = Settings(const Locale("en", ''), CwtchDark());
 var globalErrorHandler = ErrorHandler();
 var globalTorStatus = TorStatus();
 var globalAppState = AppState();
@@ -54,6 +51,8 @@ Future<void> main() async {
 class Flwtch extends StatefulWidget {
   final Key flwtch = GlobalKey();
 
+  Flwtch({super.key});
+
   @override
   FlwtchState createState() => FlwtchState();
 }
@@ -63,9 +62,9 @@ enum ConnectivityState { assumed_online, confirmed_offline, confirmed_online }
 class FlwtchState extends State<Flwtch> with WindowListener {
   late Cwtch cwtch;
   late ProfileListState profs;
-  final MethodChannel notificationClickChannel = MethodChannel('im.cwtch.flwtch/notificationClickHandler');
-  final MethodChannel shutdownMethodChannel = MethodChannel('im.cwtch.flwtch/shutdownClickHandler');
-  final MethodChannel shutdownLinuxMethodChannel = MethodChannel('im.cwtch.linux.shutdown');
+  final MethodChannel notificationClickChannel = const MethodChannel('im.cwtch.flwtch/notificationClickHandler');
+  final MethodChannel shutdownMethodChannel = const MethodChannel('im.cwtch.flwtch/shutdownClickHandler');
+  final MethodChannel shutdownLinuxMethodChannel = const MethodChannel('im.cwtch.linux.shutdown');
   late StreamSubscription? connectivityStream;
   ConnectivityState connectivityState = ConnectivityState.assumed_online;
 
@@ -80,7 +79,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
   @override
   initState() {
     print("initState() started, setting up handlers");
-    globalSettings = Settings(Locale("en", ''), CwtchDark());
+    globalSettings = Settings(const Locale("en", ''), CwtchDark());
     globalErrorHandler = ErrorHandler();
     globalTorStatus = TorStatus();
     globalAppState = AppState();
@@ -96,15 +95,13 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     shutdownLinuxMethodChannel.setMethodCallHandler(shutdownDirect);
     print("initState: creating cwtchnotifier, ffi");
     if (Platform.isAndroid) {
-      var cwtchNotifier = new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState, globalServersList, this);
+      var cwtchNotifier = CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, NullNotificationsManager(), globalAppState, globalServersList, this);
       cwtch = CwtchGomobile(cwtchNotifier);
     } else if (Platform.isLinux) {
-      var cwtchNotifier =
-          new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, newDesktopNotificationsManager(_notificationSelectConvo), globalAppState, globalServersList, this);
+      var cwtchNotifier = CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, newDesktopNotificationsManager(_notificationSelectConvo), globalAppState, globalServersList, this);
       cwtch = CwtchFfi(cwtchNotifier);
     } else {
-      var cwtchNotifier =
-          new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, newDesktopNotificationsManager(_notificationSelectConvo), globalAppState, globalServersList, this);
+      var cwtchNotifier = CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, newDesktopNotificationsManager(_notificationSelectConvo), globalAppState, globalServersList, this);
       cwtch = CwtchFfi(cwtchNotifier);
     }
     print("initState: invoking cwtch.Start()");
@@ -128,7 +125,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
   // gracefully fails and NOPs, as it's not a required functionality
   startConnectivityListener() async {
     try {
-      connectivityStream = await Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
+      connectivityStream = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
         // Got a new connectivity status!
         if (result == ConnectivityResult.none) {
           connectivityState = ConnectivityState.confirmed_offline;
@@ -174,11 +171,11 @@ class FlwtchState extends State<Flwtch> with WindowListener {
       builder: (context, widget) {
         // in test mode...rebuild everything every second...if cwtch isn't loaded...
         if (EnvironmentConfig.TEST_MODE && cwtch.IsLoaded() == false) {
-          Timer t = new Timer.periodic(Duration(seconds: 1), (Timer t) => setState(() {}));
+          Timer t = Timer.periodic(const Duration(seconds: 1), (Timer t) => setState(() {}));
         }
         return Consumer2<Settings, AppState>(
           builder: (context, settings, appState, child) => MaterialApp(
-            key: Key('app'),
+            key: const Key('app'),
             navigatorKey: navKey,
             locale: settings.locale,
             showPerformanceOverlay: settings.profileMode,
@@ -193,7 +190,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
             title: 'Cwtch',
             showSemanticsDebugger: settings.useSemanticDebugger,
             theme: mkThemeData(settings),
-            home: (!appState.cwtchInit || appState.modalState != ModalState.none) || !cwtch.IsLoaded() ? SplashView() : ProfileMgrView(),
+            home: (!appState.cwtchInit || appState.modalState != ModalState.none) || !cwtch.IsLoaded() ? const SplashView() : const ProfileMgrView(),
           ),
         );
       },
@@ -256,7 +253,6 @@ class FlwtchState extends State<Flwtch> with WindowListener {
         exit(0);
       }
     }
-    ;
   }
 
   // Invoked via notificationClickChannel by MyBroadcastReceiver in MainActivity.kt
@@ -286,7 +282,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
 
     Navigator.of(navKey.currentContext!).push(
       PageRouteBuilder(
-        settings: RouteSettings(name: "conversations"),
+        settings: const RouteSettings(name: "conversations"),
         pageBuilder: (c, a1, a2) {
           return OrientationBuilder(builder: (orientationBuilderContext, orientation) {
             return MultiProvider(
@@ -294,12 +290,12 @@ class FlwtchState extends State<Flwtch> with WindowListener {
                 builder: (innercontext, widget) {
                   var appState = Provider.of<AppState>(navKey.currentContext!);
                   var settings = Provider.of<Settings>(navKey.currentContext!);
-                  return settings.uiColumns(appState.isLandscape(innercontext)).length > 1 ? DoubleColumnView() : MessageView();
+                  return settings.uiColumns(appState.isLandscape(innercontext)).length > 1 ? const DoubleColumnView() : const MessageView();
                 });
           });
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
     // On Gnome follows up a clicked notification with a "Cwtch is ready" notification that takes you to the app. AFAICT just because Gnome is bad
@@ -320,6 +316,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     globalAppState.focus = false;
   }
 
+  @override
   void onWindowClose() {}
 
   @override

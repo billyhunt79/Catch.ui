@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import '../settings.dart';
 import 'buttontextfield.dart';
 import 'package:path/path.dart' as path;
-import 'cwtchlabel.dart';
 
 class CwtchFolderPicker extends StatefulWidget {
   final String label;
@@ -17,8 +16,7 @@ class CwtchFolderPicker extends StatefulWidget {
   final Key? testKey;
   final TextStyle? textStyle;
   final IconData icon;
-  const CwtchFolderPicker({Key? key, this.testKey, this.textStyle, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = "", this.icon = Icons.file_download})
-      : super(key: key);
+  const CwtchFolderPicker({super.key, this.testKey, this.textStyle, this.label = "", this.tooltip = "", this.initialValue = "", this.onSave, this.description = "", this.icon = Icons.file_download});
 
   @override
   _CwtchFolderPickerState createState() => _CwtchFolderPickerState();
@@ -39,7 +37,7 @@ class _CwtchFolderPickerState extends State<CwtchFolderPicker> {
         leading: Icon(widget.icon, color: Provider.of<Settings>(context).theme.messageFromMeTextColor),
         title: Text(widget.label),
         subtitle: Text(widget.description),
-        trailing: Container(
+        trailing: SizedBox(
             width: MediaQuery.of(context).size.width / 4,
             child: CwtchButtonTextField(
               testKey: widget.testKey,
@@ -66,7 +64,7 @@ class _CwtchFolderPickerState extends State<CwtchFolderPicker> {
                       }
                     },
               onChanged: widget.onSave,
-              icon: Icon(Icons.folder),
+              icon: const Icon(Icons.folder),
               tooltip: widget.tooltip,
             )));
   }

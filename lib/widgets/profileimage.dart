@@ -9,8 +9,9 @@ import 'package:provider/provider.dart';
 import '../settings.dart';
 
 class ProfileImage extends StatefulWidget {
-  ProfileImage(
-      {required this.imagePath,
+  const ProfileImage(
+      {super.key,
+      required this.imagePath,
       required this.diameter,
       required this.border,
       this.badgeCount = 0,
@@ -20,7 +21,7 @@ class ProfileImage extends StatefulWidget {
       this.tooltip = "",
       this.disabled = false,
       this.badgeEdit = false,
-      this.badgeIcon = null});
+      this.badgeIcon});
   final double diameter;
   final String imagePath;
   final Color border;
@@ -40,7 +41,7 @@ class ProfileImage extends StatefulWidget {
 class _ProfileImageState extends State<ProfileImage> {
   @override
   Widget build(BuildContext context) {
-    var file = new File(widget.imagePath);
+    var file = File(widget.imagePath);
     var image = Image.file(
       file,
       cacheWidth: (4 * widget.diameter.floor()),
@@ -105,13 +106,13 @@ class _ProfileImageState extends State<ProfileImage> {
                       Icons.edit,
                       color: widget.badgeTextColor,
                     )
-                  : (widget.badgeIcon != null ? widget.badgeIcon : Text(widget.badgeCount > 99 ? "99+" : widget.badgeCount.toString(), style: TextStyle(color: widget.badgeTextColor, fontSize: 8.0))),
+                  : (widget.badgeIcon ?? Text(widget.badgeCount > 99 ? "99+" : widget.badgeCount.toString(), style: TextStyle(color: widget.badgeTextColor, fontSize: 8.0))),
             ),
           )),
       // disabled center icon
       Visibility(
           visible: widget.disabled,
-          child: Container(
+          child: SizedBox(
               width: widget.diameter,
               height: widget.diameter,
               child: Center(

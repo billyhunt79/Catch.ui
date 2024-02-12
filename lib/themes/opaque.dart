@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:ui';
 import 'dart:core';
 
 import 'package:cwtch/themes/cwtch.dart';
@@ -14,14 +13,14 @@ const custom_themes_subdir = "themes";
 const mode_light = "light";
 const mode_dark = "dark";
 
-final TextStyle defaultSmallTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.normal, fontSize: 10);
+const TextStyle defaultSmallTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.normal, fontSize: 10);
 final TextStyle defaultMessageTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w400, fontSize: 13, fontFamilyFallback: [Platform.isWindows ? 'Segoe UI Emoji' : "Noto Color Emoji"]);
-final TextStyle defaultFormLabelTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 20);
-final TextStyle defaultTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w500, fontSize: 12);
+const TextStyle defaultFormLabelTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 20);
+const TextStyle defaultTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w500, fontSize: 12);
 final TextStyle defaultTextButtonStyle = defaultTextStyle.copyWith(fontWeight: FontWeight.bold);
-final TextStyle defaultDropDownMenuItemTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 16);
+const TextStyle defaultDropDownMenuItemTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 16);
 
-Map<String, Map<String, OpaqueThemeType>> themes = Map();
+Map<String, Map<String, OpaqueThemeType>> themes = {};
 
 LoadThemes(String cwtchDir) async {
   themes = await loadBuiltinThemes();
@@ -68,7 +67,7 @@ Color darken(Color color, [double amount = 0.15]) {
 }
 
 abstract class OpaqueThemeType {
-  static final Color red = Color(0xFFFF0000);
+  static const Color red = Color(0xFFFF0000);
 
   get theme => "dummy";
   get mode => mode_light;
@@ -111,8 +110,8 @@ abstract class OpaqueThemeType {
   get portraitProfileBadgeColor => red;
   get portraitProfileBadgeTextColor => red;
 
-  get portraitOnlineAwayColor => Color(0xFFFFF59D);
-  get portraitOnlineBusyColor => Color(0xFFEF9A9A);
+  get portraitOnlineAwayColor => const Color(0xFFFFF59D);
+  get portraitOnlineBusyColor => const Color(0xFFEF9A9A);
 
   // dropshaddpow
   // todo: probably should not be reply icon color in messagerow
@@ -137,7 +136,7 @@ abstract class OpaqueThemeType {
   get chatImage => null;
 
   ImageProvider loadImage(String key, {BuildContext? context}) {
-    return AssetImage("");
+    return const AssetImage("");
   }
 
   // Sizes
@@ -172,13 +171,11 @@ ThemeData mkThemeData(Settings opaque) {
   return ThemeData(
       hoverColor: opaque.current().backgroundHilightElementColor.withOpacity(0.5),
       visualDensity: VisualDensity.adaptivePlatformDensity,
-      primarySwatch: getMaterialColor(opaque.current().topbarColor),
       primaryIconTheme: IconThemeData(
         color: opaque.current().mainTextColor,
       ),
       primaryColor: opaque.current().mainTextColor,
       canvasColor: opaque.current().backgroundMainColor,
-      backgroundColor: opaque.current().backgroundMainColor,
       highlightColor: opaque.current().hilightElementColor,
       iconTheme: IconThemeData(
         color: opaque.current().toolbarIconColor,
@@ -207,7 +204,7 @@ ThemeData mkThemeData(Settings opaque) {
             backgroundColor: MaterialStateProperty.all(opaque.current().defaultButtonColor),
             foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor),
             overlayColor: MaterialStateProperty.all(opaque.current().defaultButtonActiveColor),
-            padding: MaterialStateProperty.all(EdgeInsets.all(20))),
+            padding: MaterialStateProperty.all(const EdgeInsets.all(20))),
       ),
       hintColor: opaque.current().textfieldHintColor,
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -221,7 +218,7 @@ ThemeData mkThemeData(Settings opaque) {
                   : null),
           enableFeedback: true,
           textStyle: MaterialStateProperty.all(opaque.scaleFonts(defaultTextButtonStyle)),
-          padding: MaterialStateProperty.all(EdgeInsets.all(20)),
+          padding: MaterialStateProperty.all(const EdgeInsets.all(20)),
           shape: MaterialStateProperty.all(RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(6.0),
           )),

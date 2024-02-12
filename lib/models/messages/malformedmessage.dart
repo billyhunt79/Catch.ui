@@ -11,23 +11,23 @@ class MalformedMessage extends Message {
   @override
   Widget getWidget(BuildContext context, Key key, int index) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (context, child) {
-          return MessageRow(MalformedBubble(), index, key: key);
+          return MessageRow(const MalformedBubble(), index, key: key);
         });
   }
 
   @override
   Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
-          return MalformedBubble();
+          return const MalformedBubble();
         });
   }
 
   @override
   MessageMetadata getMetadata() {
-    return this.metadata;
+    return metadata;
   }
 }

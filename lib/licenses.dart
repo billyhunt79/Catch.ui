@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 Stream<LicenseEntry> licenses() async* {
   /// Open Privacy Code
-  yield LicenseEntryWithLineBreaks(["cwtch", "tapir", "connectivity", "log"], '''MIT License
+  yield const LicenseEntryWithLineBreaks(["cwtch", "tapir", "connectivity", "log"], '''MIT License
   
    Copyright (c) 2018-2023 Open Privacy Research Society
   
@@ -13,7 +13,7 @@ Stream<LicenseEntry> licenses() async* {
   THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.''');
 
   /// Ristretto Code
-  yield LicenseEntryWithLineBreaks(["ristretto255"], '''Copyright (c) 2009 The Go Authors. All rights reserved.
+  yield const LicenseEntryWithLineBreaks(["ristretto255"], '''Copyright (c) 2009 The Go Authors. All rights reserved.
 Copyright (c) 2017 George Tankersley. All rights reserved.
 Copyright (c) 2019 Henry de Valence. All rights reserved.
 
@@ -44,7 +44,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''');
 
   /// Package pretty provides pretty-printing for Go values. (via Cwtch)
-  yield LicenseEntryWithLineBreaks(["pretty"], '''Copyright 2012 Keith Rarick
+  yield const LicenseEntryWithLineBreaks(["pretty"], '''Copyright 2012 Keith Rarick
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -64,7 +64,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.''');
 
-  yield LicenseEntryWithLineBreaks(["pidusage"], '''MIT License
+  yield const LicenseEntryWithLineBreaks(["pidusage"], '''MIT License
 
 Copyright (c) 2017 David 大伟
 
@@ -87,7 +87,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''');
 
   /// Go Standard Lib
-  yield LicenseEntryWithLineBreaks(["crypto, net"], '''Copyright (c) 2009 The Go Authors. All rights reserved.
+  yield const LicenseEntryWithLineBreaks(["crypto, net"], '''Copyright (c) 2009 The Go Authors. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -115,9 +115,9 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''');
 
-  yield LicenseEntryWithLineBreaks(["flaticons"], "Icons made by Freepik (https://www.freepik.com) from Flaticon (www.flaticon.com)");
+  yield const LicenseEntryWithLineBreaks(["flaticons"], "Icons made by Freepik (https://www.freepik.com) from Flaticon (www.flaticon.com)");
 
-  yield LicenseEntryWithLineBreaks(["flutter_linkify", "linkify"], '''MIT License
+  yield const LicenseEntryWithLineBreaks(["flutter_linkify", "linkify"], '''MIT License
 
 Copyright (c) 2019/2020 Charles-William Crete
 
@@ -139,7 +139,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''');
 
-  yield LicenseEntryWithLineBreaks(["connectivity_plus", "connectivity_plus_platform_interface"], '''
+  yield const LicenseEntryWithLineBreaks(["connectivity_plus", "connectivity_plus_platform_interface"], '''
   Copyright 2017 The Chromium Authors. All rights reserved.
 
   Redistribution and use in source and binary forms, with or without
@@ -168,14 +168,14 @@ SOFTWARE.''');
   (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''');
 
-  yield LicenseEntryWithLineBreaks(["connectivity_plus"], '''
+  yield const LicenseEntryWithLineBreaks(["connectivity_plus"], '''
   * Copyright (c) 2013-2020, The PurpleI2P Project
   *
   * This file is part of Purple i2pd project and licensed under BSD3
   *
   * See full license text in LICENSE file at top of project tree''');
 
-  yield LicenseEntryWithLineBreaks(["nm"], '''Mozilla Public License Version 2.0
+  yield const LicenseEntryWithLineBreaks(["nm"], '''Mozilla Public License Version 2.0
 ==================================
 
 1. Definitions
@@ -549,7 +549,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   This Source Code Form is "Incompatible With Secondary Licenses", as
   defined by the Mozilla Public License, v. 2.0.''');
 
-  yield LicenseEntryWithLineBreaks(["Inter Fonts"], '''
+  yield const LicenseEntryWithLineBreaks(["Inter Fonts"], '''
   Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -645,7 +645,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
   ''');
-  yield LicenseEntryWithLineBreaks(["Noto Color Emoji Fonts"], '''
+  yield const LicenseEntryWithLineBreaks(["Noto Color Emoji Fonts"], '''
   Copyright 2021 Google Inc. All Rights Reserved.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -741,7 +741,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
   ''');
-  yield LicenseEntryWithLineBreaks(["Roboto fonts"], '''
+  yield const LicenseEntryWithLineBreaks(["Roboto fonts"], '''
   
                                  Apache License
                            Version 2.0, January 2004

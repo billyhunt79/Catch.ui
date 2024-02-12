@@ -15,13 +15,13 @@ import 'package:provider/provider.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-var settingsEnglishDark = Settings(Locale("en", ''), CwtchDark());
-var settingsEnglishLight = Settings(Locale("en", ''), CwtchLight());
+var settingsEnglishDark = Settings(const Locale("en", ''), CwtchDark());
+var settingsEnglishLight = Settings(const Locale("en", ''), CwtchLight());
 ChangeNotifierProvider<Settings> getSettingsEnglishDark() => ChangeNotifierProvider.value(value: settingsEnglishDark);
 
 void main() {
   testWidgets('CwtchButtonTextField widget test', (WidgetTester tester) async {
-    final String testingStr = "A wonderful label";
+    const String testingStr = "A wonderful label";
     final TextEditingController ctrlr1 = TextEditingController(text: testingStr);
 
     // await tester.pumpWidget(MultiProvider(
@@ -38,7 +38,7 @@ void main() {
           title: 'Test',
           theme: mkThemeData(Provider.of<Settings>(context)),
           home: Card(child: CwtchButtonTextField(
-              icon: Icon(Icons.bug_report_outlined),
+              icon: const Icon(Icons.bug_report_outlined),
               tooltip: testingStr,
               controller: ctrlr1, onPressed: () {  },
           )),

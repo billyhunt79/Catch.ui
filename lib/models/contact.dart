@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:cwtch/main.dart';
 import 'package:cwtch/models/message_draft.dart';
 import 'package:cwtch/models/profile.dart';
@@ -13,7 +11,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
-import 'message.dart';
 import 'messagecache.dart';
 
 enum ConversationNotificationPolicy {
@@ -57,7 +54,7 @@ class ContactInfoState extends ChangeNotifier {
   late Map<String, GlobalKey<MessageRowState>> keys;
   int _newMarkerMsgIndex = -1;
   late MessageCache messageCache;
-  ItemScrollController messageScrollController = new ItemScrollController();
+  ItemScrollController messageScrollController = ItemScrollController();
 
   // todo: a nicer way to model contacts, groups and other "entities"
   late bool _isGroup;
@@ -98,55 +95,55 @@ class ContactInfoState extends ChangeNotifier {
     notificationPolicy = "ConversationNotificationPolicy.Default",
     pinned = false,
   }) {
-    this._nickname = nickname;
-    this._localNickname = localNickname;
-    this._isGroup = isGroup;
-    this._accepted = accepted;
-    this._blocked = blocked;
-    this._status = status;
-    this._imagePath = imagePath;
-    this._defaultImagePath = defaultImagePath;
-    this._totalMessages = numMessages;
-    this._unreadMessages = numUnread;
-    this._savePeerHistory = savePeerHistory;
-    this._lastMessageReceivedTime = lastMessageTime == null ? DateTime.fromMillisecondsSinceEpoch(0) : lastMessageTime;
-    this._lastMessageSentTime = _lastMessageReceivedTime;
-    this._server = server;
-    this._archived = archived;
-    this._notificationPolicy = notificationPolicyFromString(notificationPolicy);
-    this.messageCache = new MessageCache(_totalMessages);
-    this._pinned = pinned;
-    keys = Map<String, GlobalKey<MessageRowState>>();
+    _nickname = nickname;
+    _localNickname = localNickname;
+    _isGroup = isGroup;
+    _accepted = accepted;
+    _blocked = blocked;
+    _status = status;
+    _imagePath = imagePath;
+    _defaultImagePath = defaultImagePath;
+    _totalMessages = numMessages;
+    _unreadMessages = numUnread;
+    _savePeerHistory = savePeerHistory;
+    _lastMessageReceivedTime = lastMessageTime ?? DateTime.fromMillisecondsSinceEpoch(0);
+    _lastMessageSentTime = _lastMessageReceivedTime;
+    _server = server;
+    _archived = archived;
+    _notificationPolicy = notificationPolicyFromString(notificationPolicy);
+    messageCache = MessageCache(_totalMessages);
+    _pinned = pinned;
+    keys = <String, GlobalKey<MessageRowState>>{};
   }
 
   String get nickname {
-    if (this._localNickname != "") {
-      return this._localNickname;
+    if (_localNickname != "") {
+      return _localNickname;
     }
-    return this._nickname;
+    return _nickname;
   }
 
-  String get savePeerHistory => this._savePeerHistory;
+  String get savePeerHistory => _savePeerHistory;
 
-  String? get acnCircuit => this._acnCircuit;
+  String? get acnCircuit => _acnCircuit;
 
-  MessageDraft get messageDraft => this._messageDraft;
+  MessageDraft get messageDraft => _messageDraft;
 
-  DateTime get lastRetryTime => this._lastRetryTime;
+  DateTime get lastRetryTime => _lastRetryTime;
   set lastRetryTime(DateTime lastRetryTime) {
-    this._lastRetryTime = lastRetryTime;
+    _lastRetryTime = lastRetryTime;
     notifyListeners();
   }
 
   set antispamTickets(int antispamTickets) {
-    this._antispamTickets = antispamTickets;
+    _antispamTickets = antispamTickets;
     notifyListeners();
   }
 
-  int get antispamTickets => this._antispamTickets;
+  int get antispamTickets => _antispamTickets;
 
   set acnCircuit(String? acnCircuit) {
-    this._acnCircuit = acnCircuit;
+    _acnCircuit = acnCircuit;
     notifyListeners();
   }
 
@@ -154,58 +151,58 @@ class ContactInfoState extends ChangeNotifier {
   // be moved to the very bottom of the active conversations list until
   // new messages appear
   set isArchived(bool archived) {
-    this._archived = archived;
+    _archived = archived;
     notifyListeners();
   }
 
-  bool get isArchived => this._archived;
+  bool get isArchived => _archived;
 
   set savePeerHistory(String newVal) {
-    this._savePeerHistory = newVal;
+    _savePeerHistory = newVal;
     notifyListeners();
   }
 
   set nickname(String newVal) {
-    this._nickname = newVal;
+    _nickname = newVal;
     notifyListeners();
   }
 
   set localNickname(String newVal) {
-    this._localNickname = newVal;
+    _localNickname = newVal;
     notifyListeners();
   }
 
-  bool get isGroup => this._isGroup;
+  bool get isGroup => _isGroup;
 
   set isGroup(bool newVal) {
-    this._isGroup = newVal;
+    _isGroup = newVal;
     notifyListeners();
   }
 
-  bool get isBlocked => this._blocked;
+  bool get isBlocked => _blocked;
 
-  bool get isInvitation => !this._blocked && !this._accepted;
+  bool get isInvitation => !_blocked && !_accepted;
 
   set accepted(bool newVal) {
-    this._accepted = newVal;
+    _accepted = newVal;
     notifyListeners();
   }
 
   set blocked(bool newVal) {
-    this._blocked = newVal;
+    _blocked = newVal;
     notifyListeners();
   }
 
-  String get status => this._status;
+  String get status => _status;
 
   set status(String newVal) {
-    this._status = newVal;
-    this.contactEvents.add(ContactEvent("Update Peer Status Received: $newVal"));
+    _status = newVal;
+    contactEvents.add(ContactEvent("Update Peer Status Received: $newVal"));
     notifyListeners();
   }
 
   set messageDraft(MessageDraft newVal) {
-    this._messageDraft = newVal;
+    _messageDraft = newVal;
     notifyListeners();
   }
 
@@ -214,89 +211,89 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   void selected() {
-    this._newMarkerMsgIndex = this._unreadMessages - 1;
-    this._unreadMessages = 0;
+    _newMarkerMsgIndex = _unreadMessages - 1;
+    _unreadMessages = 0;
   }
 
   void unselected() {
-    this._newMarkerMsgIndex = -1;
+    _newMarkerMsgIndex = -1;
   }
 
-  int get unreadMessages => this._unreadMessages;
+  int get unreadMessages => _unreadMessages;
 
   set unreadMessages(int newVal) {
-    this._unreadMessages = newVal;
+    _unreadMessages = newVal;
     notifyListeners();
   }
 
   int get newMarkerMsgIndex {
-    return this._newMarkerMsgIndex;
+    return _newMarkerMsgIndex;
   }
 
-  int get totalMessages => this._totalMessages;
+  int get totalMessages => _totalMessages;
 
   set totalMessages(int newVal) {
-    this._totalMessages = newVal;
-    this.messageCache.storageMessageCount = newVal;
+    _totalMessages = newVal;
+    messageCache.storageMessageCount = newVal;
     notifyListeners();
   }
 
   String get imagePath {
     // don't show custom images for blocked contacts..
-    if (!this.isBlocked) {
-      return this._imagePath;
+    if (!isBlocked) {
+      return _imagePath;
     }
-    return this.defaultImagePath;
+    return defaultImagePath;
   }
 
   set imagePath(String newVal) {
-    this._imagePath = newVal;
+    _imagePath = newVal;
     notifyListeners();
   }
 
-  String get defaultImagePath => this._defaultImagePath;
+  String get defaultImagePath => _defaultImagePath;
 
   set defaultImagePath(String newVal) {
-    this._defaultImagePath = newVal;
+    _defaultImagePath = newVal;
     notifyListeners();
   }
 
   // This is last message received time (local) and to be used for sorting only
   // for instance, group sync, we want to pop to the top, so we set to time.Now() for new messages
   // but it should not be used for display
-  DateTime get lastMessageReceivedTime => this._lastMessageReceivedTime;
+  DateTime get lastMessageReceivedTime => _lastMessageReceivedTime;
 
   set lastMessageReceivedTime(DateTime newVal) {
-    this._lastMessageReceivedTime = newVal;
+    _lastMessageReceivedTime = newVal;
     notifyListeners();
   }
 
   // This is last message sent time and is based on message reports of sent times
   // this can be used to display in the contact list a last time a message was received
-  DateTime get lastMessageSentTime => this._lastMessageSentTime;
+  DateTime get lastMessageSentTime => _lastMessageSentTime;
   set lastMessageSentTime(DateTime newVal) {
-    this._lastMessageSentTime = newVal;
+    _lastMessageSentTime = newVal;
     notifyListeners();
   }
 
   // we only allow callers to fetch the server
-  String? get server => this._server;
+  String? get server => _server;
 
   bool isOnline() {
-    if (this.isGroup == true) {
+    if (isGroup == true) {
       // We now have an out of sync warning so we will mark these as online...
-      return this.status == "Authenticated" || this.status == "Synced";
+      return status == "Authenticated" || status == "Synced";
     } else {
-      return this.status == "Authenticated";
+      return status == "Authenticated";
     }
   }
 
   bool canSend() {
-    if (this.isGroup == true) {
+    if (isGroup == true) {
       // We now have an out of sync warning so we will mark these as online...
-      return this.status == "Synced" && this.antispamTickets > 0;
+      return status == "Synced" && antispamTickets > 0;
     } else {
-      return this.isOnline();
+      return isOnline();
     }
   }
 
@@ -308,7 +305,7 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   GlobalKey<MessageRowState> getMessageKey(int conversation, int message) {
-    String index = "c: " + conversation.toString() + " m:" + message.toString();
+    String index = "c: $conversation m:$message";
     if (keys[index] == null) {
       keys[index] = GlobalKey<MessageRowState>();
     }
@@ -317,7 +314,7 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   GlobalKey<MessageRowState>? getMessageKeyOrFail(int conversation, int message) {
-    String index = "c: " + conversation.toString() + " m:" + message.toString();
+    String index = "c: $conversation m:$message";
 
     if (keys[index] == null) {
       return null;
@@ -338,10 +335,10 @@ class ContactInfoState extends ChangeNotifier {
       _newMarkerMsgIndex++;
     }
 
-    this._lastMessageReceivedTime = timestamp;
-    this._lastMessageSentTime = timestamp;
-    this.messageCache.addNew(profileOnion, identifier, messageID, timestamp, senderHandle, senderImage, isAuto, data, contenthash);
-    this.totalMessages += 1;
+    _lastMessageReceivedTime = timestamp;
+    _lastMessageSentTime = timestamp;
+    messageCache.addNew(profileOnion, identifier, messageID, timestamp, senderHandle, senderImage, isAuto, data, contenthash);
+    totalMessages += 1;
 
     // We only ever see messages from authenticated peers.
     // If the contact is marked as offline then override this - can happen when the contact is removed from the front
@@ -353,12 +350,12 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   void ackCache(int messageID) {
-    this.messageCache.ackCache(messageID);
+    messageCache.ackCache(messageID);
     notifyListeners();
   }
 
   void errCache(int messageID) {
-    this.messageCache.errCache(messageID);
+    messageCache.errCache(messageID);
     notifyListeners();
   }
 
@@ -408,14 +405,14 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   void updateTranslationEvent(int messageID, String translation) {
-    this.messageCache.updateTranslationEvent(messageID, translation);
+    messageCache.updateTranslationEvent(messageID, translation);
     notifyListeners();
   }
 
   // Contact Attributes. Can be set in Profile Edit View...
   List<String?> attributes = [null, null, null];
   void setAttribute(int i, String? value) {
-    this.attributes[i] = value;
+    attributes[i] = value;
     notifyListeners();
   }
 
@@ -438,11 +435,11 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   Color getBorderColor(OpaqueThemeType theme) {
-    if (this.isBlocked) {
+    if (isBlocked) {
       return theme.portraitBlockedBorderColor;
     }
-    if (this.isOnline()) {
-      switch (this.availabilityStatus) {
+    if (isOnline()) {
+      switch (availabilityStatus) {
         case ProfileStatusMenu.available:
           return theme.portraitOnlineBorderColor;
         case ProfileStatusMenu.away:
@@ -458,26 +455,26 @@ class ContactInfoState extends ChangeNotifier {
   }
 
   String augmentedNickname(BuildContext context) {
-    var nick = redactedNick(context, this.onion, this.nickname);
-    return nick + (this.availabilityStatus == ProfileStatusMenu.available ? "" : " (" + this.statusString(context) + ")");
+    var nick = redactedNick(context, onion, nickname);
+    return nick + (availabilityStatus == ProfileStatusMenu.available ? "" : " (${statusString(context)})");
   }
 
   // Never use this for message lookup - can be a non-indexed value
   // e.g. -1
   int get hoveredIndex => _hoveredIndex;
   set hoveredIndex(int newVal) {
-    this._hoveredIndex = newVal;
+    _hoveredIndex = newVal;
     notifyListeners();
   }
 
   int get pendingScroll => _pendingScroll;
   set pendingScroll(int newVal) {
-    this._pendingScroll = newVal;
+    _pendingScroll = newVal;
     notifyListeners();
   }
 
   String statusString(BuildContext context) {
-    switch (this.availabilityStatus) {
+    switch (availabilityStatus) {
       case ProfileStatusMenu.available:
         return AppLocalizations.of(context)!.availabilityStatusAvailable;
       case ProfileStatusMenu.away:
@@ -494,6 +491,6 @@ class ContactEvent {
   String summary;
   late DateTime timestamp;
   ContactEvent(this.summary) {
-    this.timestamp = DateTime.now();
+    timestamp = DateTime.now();
   }
 }

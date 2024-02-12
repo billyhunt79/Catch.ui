@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:cwtch/config.dart';
 import 'package:cwtch/models/message.dart';
 import 'package:cwtch/models/messages/malformedmessage.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
@@ -11,7 +10,6 @@ import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 import '../../settings.dart';
-import '../../third_party/linkify/flutter_linkify.dart';
 
 class QuotedMessageStructure {
   final String quotedHash;
@@ -32,7 +30,7 @@ class QuotedMessage extends Message {
   @override
   Widget getPreviewWidget(BuildContext context, {BoxConstraints? constraints}) {
     return ChangeNotifierProvider.value(
-        value: this.metadata,
+        value: metadata,
         builder: (bcontext, child) {
           try {
             dynamic message = jsonDecode(
@@ -42,33 +40,33 @@ class QuotedMessage extends Message {
             var formatMessages = Provider.of<Settings>(bcontext).isExperimentEnabled(FormattingExperiment);
             return compileMessageContentWidget(context, constraints ?? BoxConstraints.loose(MediaQuery.sizeOf(context)), false, content, FocusNode(), formatMessages, false);
           } catch (e) {
-            return MalformedBubble();
+            return const MalformedBubble();
           }
         });
   }
 
   @override
   MessageMetadata getMetadata() {
-    return this.metadata;
+    return metadata;
   }
 
   @override
   Widget getWidget(BuildContext context, Key key, int index) {
     try {
-      dynamic message = jsonDecode(this.content);
+      dynamic message = jsonDecode(content);
 
       if (message["body"] == null || message["quotedHash"] == null) {
-        return MalformedMessage(this.metadata).getWidget(context, key, index);
+        return MalformedMessage(metadata).getWidget(context, key, index);
       }
 
       return ChangeNotifierProvider.value(
-          value: this.metadata,
+          value: metadata,
           builder: (bcontext, child) {
             return MessageRow(QuotedMessageBubble(message["body"], messageHandler(bcontext, metadata.profileOnion, metadata.conversationIdentifier, ByContentHash(message["quotedHash"]))), index,
                 key: key);
           });
     } catch (e) {
-      return MalformedMessage(this.metadata).getWidget(context, key, index);
+      return MalformedMessage(metadata).getWidget(context, key, index);
     }
   }
 }

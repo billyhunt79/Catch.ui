@@ -15,14 +15,14 @@ class QuotedMessageBubble extends StatefulWidget {
   final Future<Message> quotedMessage;
   final String body;
 
-  QuotedMessageBubble(this.body, this.quotedMessage);
+  const QuotedMessageBubble(this.body, this.quotedMessage, {super.key});
 
   @override
   QuotedMessageBubbleState createState() => QuotedMessageBubbleState();
 }
 
 class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
-  FocusNode _focus = FocusNode();
+  final FocusNode _focus = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -84,14 +84,12 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
                   var messageInfo = Provider.of<ContactInfoState>(context, listen: false).messageCache.getByContentHash(qMessage.getMetadata().contenthash);
                   if (messageInfo != null) {
                     var index = Provider.of<ContactInfoState>(context, listen: false).messageCache.findIndex(messageInfo.metadata.messageID);
-                    if (index != null) {
-                      Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: index, duration: Duration(milliseconds: 100));
-                    }
+                    Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: index, duration: const Duration(milliseconds: 100));
                   }
                 },
                 child: Container(
-                    margin: EdgeInsets.all(5),
-                    padding: EdgeInsets.all(5),
+                    margin: const EdgeInsets.all(5),
+                    padding: const EdgeInsets.all(5),
                     clipBehavior: Clip.antiAliasWithSaveLayer,
                     decoration: BoxDecoration(
                       color: fromMe ? Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor : Provider.of<Settings>(context).theme.messageFromMeBackgroundColor,
@@ -101,18 +99,18 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
                       Align(alignment: Alignment.centerLeft, child: wdgReplyingTo),
                       Flexible(
                           child: Row(mainAxisSize: MainAxisSize.max, mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
-                        Padding(padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(Icons.reply, size: 32, color: qTextColor)),
+                        Padding(padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10.0), child: Icon(Icons.reply, size: 32, color: qTextColor)),
                         Flexible(child: IntrinsicWidth(child: qMessage.getPreviewWidget(context))),
                       ]))
                     ])),
               ),
             );
           } catch (e) {
-            return MalformedBubble();
+            return const MalformedBubble();
           }
         } else {
           // This should be almost instantly resolved, any failure likely means an issue in decoding...
-          return MessageLoadingBubble();
+          return const MessageLoadingBubble();
         }
       },
     );
@@ -135,7 +133,7 @@ class QuotedMessageBubbleState extends State<QuotedMessageBubble> {
           ),
         ),
         child: Padding(
-            padding: EdgeInsets.all(9.0),
+            padding: const EdgeInsets.all(9.0),
             child: Theme(
                 data: Theme.of(context).copyWith(
                   textSelectionTheme: TextSelectionThemeData(

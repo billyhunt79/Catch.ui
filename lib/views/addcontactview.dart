@@ -1,12 +1,9 @@
-import 'dart:convert';
-
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/remoteserver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cwtch/errorHandler.dart';
-import 'package:cwtch/models/profileservers.dart';
 import 'package:cwtch/settings.dart';
 import 'package:cwtch/widgets/buttontextfield.dart';
 import 'package:cwtch/widgets/cwtchlabel.dart';
@@ -23,7 +20,7 @@ import '../main.dart';
 class AddContactView extends StatefulWidget {
   final newGroup;
 
-  const AddContactView({Key? key, this.newGroup}) : super(key: key);
+  const AddContactView({super.key, this.newGroup});
 
   @override
   _AddContactViewState createState() => _AddContactViewState();
@@ -80,7 +77,7 @@ class _AddContactViewState extends State<AddContactView> {
   }
 
   void _copyOnion() {
-    Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
+    Clipboard.setData(ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
     final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
@@ -90,7 +87,7 @@ class _AddContactViewState extends State<AddContactView> {
     return TabBar(
       tabs: [
         Tab(
-          icon: Icon(CwtchIcons.add_peer),
+          icon: const Icon(CwtchIcons.add_peer),
           text: AppLocalizations.of(context)!.addPeer,
         ),
       ],
@@ -102,11 +99,11 @@ class _AddContactViewState extends State<AddContactView> {
     return TabBar(
       tabs: [
         Tab(
-          icon: Icon(CwtchIcons.add_peer),
+          icon: const Icon(CwtchIcons.add_peer),
           text: AppLocalizations.of(context)!.tooltipAddContact,
         ),
         //Tab(icon: Icon(Icons.backup), text: AppLocalizations.of(context)!.titleManageServers),
-        Tab(icon: Icon(CwtchIcons.add_group), text: AppLocalizations.of(context)!.createGroup),
+        Tab(icon: const Icon(CwtchIcons.add_group), text: AppLocalizations.of(context)!.createGroup),
       ],
     );
   }
@@ -121,35 +118,35 @@ class _AddContactViewState extends State<AddContactView> {
             clipBehavior: Clip.antiAlias,
             controller: controller,
             child: Container(
-                margin: EdgeInsets.all(30),
-                padding: EdgeInsets.all(20),
+                margin: const EdgeInsets.all(30),
+                padding: const EdgeInsets.all(20),
                 child: Form(
                     autovalidateMode: AutovalidateMode.always,
                     key: _formKey,
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       CwtchLabel(label: AppLocalizations.of(context)!.profileOnionLabel),
-                      SizedBox(
+                      const SizedBox(
                         height: 20,
                       ),
                       CwtchButtonTextField(
                         controller: ctrlrOnion,
                         onPressed: _copyOnion,
                         readonly: true,
-                        icon: Icon(
+                        icon: const Icon(
                           CwtchIcons.address_copy,
                           size: 32,
                         ),
                         tooltip: AppLocalizations.of(context)!.copyBtn,
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 20,
                       ),
                       CwtchLabel(label: AppLocalizations.of(context)!.pasteAddressToAddContact),
-                      SizedBox(
+                      const SizedBox(
                         height: 20,
                       ),
                       CwtchTextField(
-                        key: Key("txtAddP2P"),
+                        key: const Key("txtAddP2P"),
                         controller: ctrlrContact,
                         validator: (value) {
                           if (value == "") {
@@ -196,8 +193,8 @@ class _AddContactViewState extends State<AddContactView> {
             clipBehavior: Clip.antiAlias,
             controller: controller,
             child: Container(
-                margin: EdgeInsets.all(30),
-                padding: EdgeInsets.all(20),
+                margin: const EdgeInsets.all(30),
+                padding: const EdgeInsets.all(20),
                 child: Form(
                     autovalidateMode: AutovalidateMode.always,
                     key: _createGroupFormKey,
@@ -206,7 +203,7 @@ class _AddContactViewState extends State<AddContactView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CwtchLabel(label: AppLocalizations.of(context)!.server),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         DropdownButton(
@@ -226,20 +223,22 @@ class _AddContactViewState extends State<AddContactView> {
                                 ),
                               );
                             }).toList()),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         CwtchLabel(label: AppLocalizations.of(bcontext)!.groupNameLabel),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         CwtchTextField(
                           controller: ctrlrGroupName,
                           hintText: AppLocalizations.of(bcontext)!.groupNameLabel,
                           onChanged: (newValue) {},
-                          validator: (value) {},
+                          validator: (value) {
+                            return null;
+                          },
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 20,
                         ),
                         ElevatedButton(
@@ -247,7 +246,7 @@ class _AddContactViewState extends State<AddContactView> {
                             var profileOnion = Provider.of<ProfileInfoState>(bcontext, listen: false).onion;
                             Provider.of<FlwtchState>(bcontext, listen: false).cwtch.CreateGroup(profileOnion, server, ctrlrGroupName.text);
                             Future.delayed(const Duration(milliseconds: 500), () {
-                              final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.successfullAddedContact + " " + ctrlrGroupName.text));
+                              final snackBar = SnackBar(content: Text("${AppLocalizations.of(context)!.successfullAddedContact} ${ctrlrGroupName.text}"));
                               ScaffoldMessenger.of(bcontext).showSnackBar(snackBar);
                               Navigator.pop(bcontext);
                             });

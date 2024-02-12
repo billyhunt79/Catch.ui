@@ -19,7 +19,6 @@ import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import '../config.dart';
 import '../main.dart';
-import '../models/message.dart';
 import '../models/redaction.dart';
 import '../settings.dart';
 import '../themes/opaque.dart';
@@ -35,7 +34,7 @@ enum ShareMenu { copyCode, qrcode }
 enum ProfileStatusMenu { available, away, busy, appearOnline, appearOffline, allowUnknownContacts, blockUnknownContacts, enableProfile, disableProfile, editProfile }
 
 class ContactsView extends StatefulWidget {
-  const ContactsView({Key? key}) : super(key: key);
+  const ContactsView({super.key});
 
   @override
   _ContactsViewState createState() => _ContactsViewState();
@@ -43,18 +42,18 @@ class ContactsView extends StatefulWidget {
 
 // selectConversation can be called from anywhere to set the active conversation
 void selectConversation(BuildContext context, int handle, int? messageIndex) {
-  int? index = null;
+  int? index;
 
   if (messageIndex != null) {
     // this message is loaded
     Provider.of<AppState>(context, listen: false).selectedSearchMessage = messageIndex;
-    Provider.of<AppState>(context, listen: false).initialScrollIndex = messageIndex!;
+    Provider.of<AppState>(context, listen: false).initialScrollIndex = messageIndex;
     EnvironmentConfig.debugLog("Looked up index $messageIndex");
   }
 
   if (handle == Provider.of<AppState>(context, listen: false).selectedConversation) {
     if (messageIndex != null) {
-      Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: messageIndex, duration: Duration(milliseconds: 100));
+      Provider.of<ContactInfoState>(context, listen: false).messageScrollController.scrollTo(index: messageIndex, duration: const Duration(milliseconds: 100));
     }
     return;
   }
@@ -89,7 +88,7 @@ void _pushMessageView(BuildContext context, int handle) {
 
   Navigator.of(context).push(
     PageRouteBuilder(
-      settings: RouteSettings(name: "messages"),
+      settings: const RouteSettings(name: "messages"),
       pageBuilder: (builderContext, a1, a2) {
         var profile = Provider.of<FlwtchState>(builderContext).profs.getProfile(profileOnion)!;
         return MultiProvider(
@@ -97,11 +96,11 @@ void _pushMessageView(BuildContext context, int handle) {
             ChangeNotifierProvider.value(value: profile),
             ChangeNotifierProvider.value(value: profile.contactList.getContact(handle)!),
           ],
-          builder: (context, child) => MessageView(),
+          builder: (context, child) => const MessageView(),
         );
       },
       transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-      transitionDuration: Duration(milliseconds: 200),
+      transitionDuration: const Duration(milliseconds: 200),
     ),
   );
 }
@@ -114,7 +113,7 @@ class _ContactsViewState extends State<ContactsView> {
   @override
   void initState() {
     super.initState();
-    ctrlrFilter = new TextEditingController(text: Provider.of<ContactListState>(context, listen: false).filter);
+    ctrlrFilter = TextEditingController(text: Provider.of<ContactListState>(context, listen: false).filter);
   }
 
   @override
@@ -132,7 +131,7 @@ class _ContactsViewState extends State<ContactsView> {
                 Align(
                     alignment: Alignment.center,
                     child: IconButton(
-                      icon: Icon(Icons.arrow_back),
+                      icon: const Icon(Icons.arrow_back),
                       tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                       onPressed: () {
                         Provider.of<ProfileInfoState>(context, listen: false).recountUnread();
@@ -198,11 +197,11 @@ class _ContactsViewState extends State<ContactsView> {
                                 providers: [
                                   ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context, listen: false)),
                                 ],
-                                builder: (context, widget) => AddEditProfileView(key: Key('addprofile')),
+                                builder: (context, widget) => const AddEditProfileView(key: Key('addprofile')),
                               );
                             },
                             transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-                            transitionDuration: Duration(milliseconds: 200),
+                            transitionDuration: const Duration(milliseconds: 200),
                           ),
                         );
                         break;
@@ -238,12 +237,12 @@ class _ContactsViewState extends State<ContactsView> {
                       value: ProfileStatusMenu.available,
                       enabled: enabled,
                       child: Row(children: [
-                        Icon(
+                        const Icon(
                           CwtchIcons.account_circle_24px,
                           color: Colors.white,
                         ),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.availabilityStatusAvailable!,
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusAvailable,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -251,12 +250,12 @@ class _ContactsViewState extends State<ContactsView> {
                       value: ProfileStatusMenu.away,
                       enabled: enabled,
                       child: Row(children: [
-                        Icon(
+                        const Icon(
                           CwtchIcons.account_circle_24px,
                           color: Colors.yellowAccent,
                         ),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.availabilityStatusAway!,
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusAway,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -264,23 +263,23 @@ class _ContactsViewState extends State<ContactsView> {
                       value: ProfileStatusMenu.busy,
                       enabled: enabled,
                       child: Row(children: [
-                        Icon(
+                        const Icon(
                           CwtchIcons.account_circle_24px,
                           color: Colors.redAccent,
                         ),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.availabilityStatusBusy!,
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusBusy,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
-                    PopupMenuDivider(),
+                    const PopupMenuDivider(),
                     PopupMenuItem<ProfileStatusMenu>(
                       value: ProfileStatusMenu.appearOffline,
                       enabled: enabled && !appearOffline,
                       child: Row(children: [
-                        Icon(CwtchIcons.disconnect_from_contact),
+                        const Icon(CwtchIcons.disconnect_from_contact),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.profileAppearOffline!,
+                            child: Text(AppLocalizations.of(context)!.profileAppearOffline,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -288,13 +287,13 @@ class _ContactsViewState extends State<ContactsView> {
                       value: ProfileStatusMenu.appearOnline,
                       enabled: enabled && appearOffline,
                       child: Row(children: [
-                        Icon(CwtchIcons.disconnect_from_contact),
+                        const Icon(CwtchIcons.disconnect_from_contact),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.profileAppearOnline!,
+                            child: Text(AppLocalizations.of(context)!.profileAppearOnline,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
-                    PopupMenuDivider(),
+                    const PopupMenuDivider(),
                     PopupMenuItem<ProfileStatusMenu>(
                       value: !settings.blockUnknownConnections ? ProfileStatusMenu.blockUnknownContacts : ProfileStatusMenu.allowUnknownContacts,
                       child: Row(children: [
@@ -303,17 +302,17 @@ class _ContactsViewState extends State<ContactsView> {
                           color: settings.theme.mainTextColor,
                         ),
                         Expanded(
-                            child: Text((settings.blockUnknownConnections ? AppLocalizations.of(context)!.profileAllowUnknownContacts! : AppLocalizations.of(context)!.profileBlockUnknownContacts!),
+                            child: Text((settings.blockUnknownConnections ? AppLocalizations.of(context)!.profileAllowUnknownContacts : AppLocalizations.of(context)!.profileBlockUnknownContacts),
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
-                    PopupMenuDivider(),
+                    const PopupMenuDivider(),
                     PopupMenuItem<ProfileStatusMenu>(
                       value: enabled ? ProfileStatusMenu.disableProfile : ProfileStatusMenu.enableProfile,
                       child: Row(children: [
                         Icon(CwtchIcons.favorite_24dp, color: settings.theme.mainTextColor),
                         Expanded(
-                            child: Text((enabled ? AppLocalizations.of(context)!.profileDisableProfile! : AppLocalizations.of(context)!.profileEnableProfile!),
+                            child: Text((enabled ? AppLocalizations.of(context)!.profileDisableProfile : AppLocalizations.of(context)!.profileEnableProfile),
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -326,13 +325,12 @@ class _ContactsViewState extends State<ContactsView> {
                           color: settings.theme.mainTextColor,
                         ),
                         Expanded(
-                            child:
-                                Text(AppLocalizations.of(context)!.editProfile!, textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                            child: Text(AppLocalizations.of(context)!.editProfile, textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 10,
                 ),
                 Expanded(
@@ -363,26 +361,26 @@ class _ContactsViewState extends State<ContactsView> {
   List<Widget> getActions(context) {
     var actions = List<Widget>.empty(growable: true);
     if (Provider.of<Settings>(context).blockUnknownConnections) {
-      actions.add(Tooltip(message: AppLocalizations.of(context)!.blockUnknownConnectionsEnabledDescription, child: Icon(CwtchIcons.block_unknown)));
+      actions.add(Tooltip(message: AppLocalizations.of(context)!.blockUnknownConnectionsEnabledDescription, child: const Icon(CwtchIcons.block_unknown)));
     }
 
     if (Provider.of<Settings>(context, listen: false).isExperimentEnabled(QRCodeExperiment)) {
       actions.add(PopupMenuButton<ShareMenu>(
-        icon: Icon(CwtchIcons.address_copy),
+        icon: const Icon(CwtchIcons.address_copy),
         tooltip: AppLocalizations.of(context)!.shareProfileMenuTooltop,
         splashRadius: Material.defaultSplashRadius / 2,
         onSelected: (ShareMenu item) {
           switch (item) {
             case ShareMenu.copyCode:
               {
-                Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
+                Clipboard.setData(ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
                 final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboardNotification));
                 scaffoldKey.currentState?.showSnackBar(snackBar);
               }
               break;
             case ShareMenu.qrcode:
               {
-                _showQRCode("cwtch:" + Provider.of<ProfileInfoState>(context, listen: false).onion);
+                _showQRCode("cwtch:${Provider.of<ProfileInfoState>(context, listen: false).onion}");
               }
               break;
           }
@@ -400,11 +398,11 @@ class _ContactsViewState extends State<ContactsView> {
       ));
     } else {
       actions.add(IconButton(
-          icon: Icon(CwtchIcons.address_copy),
+          icon: const Icon(CwtchIcons.address_copy),
           tooltip: AppLocalizations.of(context)!.copyAddress,
           splashRadius: Material.defaultSplashRadius / 2,
           onPressed: () {
-            Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
+            Clipboard.setData(ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
             final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboardNotification));
             scaffoldKey.currentState?.showSnackBar(snackBar);
           }));
@@ -413,7 +411,7 @@ class _ContactsViewState extends State<ContactsView> {
     // Manage known Servers
     if (Provider.of<Settings>(context, listen: false).isExperimentEnabled(TapirGroupsExperiment) || Provider.of<Settings>(context, listen: false).isExperimentEnabled(ServerManagementExperiment)) {
       actions.add(IconButton(
-          icon: Icon(CwtchIcons.dns_24px),
+          icon: const Icon(CwtchIcons.dns_24px),
           tooltip: AppLocalizations.of(context)!.manageKnownServersButton,
           splashRadius: Material.defaultSplashRadius / 2,
           onPressed: () {
@@ -447,7 +445,7 @@ class _ContactsViewState extends State<ContactsView> {
         Provider.of<ContactListState>(context, listen: false).filter = newVal;
       },
     );
-    return Column(children: [Padding(padding: EdgeInsets.all(8), child: txtfield), Expanded(child: _buildContactList())]);
+    return Column(children: [Padding(padding: const EdgeInsets.all(8), child: txtfield), Expanded(child: _buildContactList())]);
   }
 
   Widget _buildContactList() {
@@ -485,7 +483,7 @@ class _ContactsViewState extends State<ContactsView> {
       itemCount: tilesSearchResult.length,
       initialScrollIndex: initialScroll,
       shrinkWrap: true,
-      physics: BouncingScrollPhysics(),
+      physics: const BouncingScrollPhysics(),
       semanticChildCount: tilesSearchResult.length,
       itemBuilder: (context, index) {
         if (tilesSearchResult.length > index) {
@@ -494,7 +492,7 @@ class _ContactsViewState extends State<ContactsView> {
         return Container();
       },
       separatorBuilder: (BuildContext context, int index) {
-        return Divider(height: 1);
+        return const Divider(height: 1);
       },
     );
 
@@ -507,7 +505,7 @@ class _ContactsViewState extends State<ContactsView> {
 
     Navigator.of(context).push(
       PageRouteBuilder(
-        settings: RouteSettings(name: "addcontact"),
+        settings: const RouteSettings(name: "addcontact"),
         pageBuilder: (builderContext, a1, a2) {
           return MultiProvider(
             providers: [
@@ -517,7 +515,7 @@ class _ContactsViewState extends State<ContactsView> {
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
@@ -527,15 +525,15 @@ class _ContactsViewState extends State<ContactsView> {
 
     Navigator.of(context).push(
       PageRouteBuilder(
-        settings: RouteSettings(name: "profileremoteservers"),
+        settings: const RouteSettings(name: "profileremoteservers"),
         pageBuilder: (bcontext, a1, a2) {
           return MultiProvider(
             providers: [ChangeNotifierProvider.value(value: profileInfoState), Provider.value(value: Provider.of<FlwtchState>(context))],
-            child: ProfileServersView(),
+            child: const ProfileServersView(),
           );
         },
         transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+        transitionDuration: const Duration(milliseconds: 200),
       ),
     );
   }
@@ -550,17 +548,17 @@ class _ContactsViewState extends State<ContactsView> {
           return Padding(
               padding: MediaQuery.of(context).viewInsets,
               child: RepaintBoundary(
-                  child: Container(
+                  child: SizedBox(
                 height: Platform.isAndroid ? 250 : 200, // bespoke value courtesy of the [TextField] docs
                 child: Center(
                     child: Padding(
-                        padding: EdgeInsets.all(2.0),
+                        padding: const EdgeInsets.all(2.0),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisSize: MainAxisSize.max,
                           children: <Widget>[
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Expanded(
@@ -568,9 +566,9 @@ class _ContactsViewState extends State<ContactsView> {
                                     message: AppLocalizations.of(context)!.tooltipAddContact,
                                     child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
-                                        minimumSize: Size.fromWidth(399),
-                                        maximumSize: Size.fromWidth(400),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
+                                        minimumSize: const Size.fromWidth(399),
+                                        maximumSize: const Size.fromWidth(400),
+                                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                       ),
                                       child: Text(
                                         AppLocalizations.of(context)!.addContact,
@@ -582,7 +580,7 @@ class _ContactsViewState extends State<ContactsView> {
                                         _pushAddContact(false);
                                       },
                                     ))),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Expanded(
@@ -590,24 +588,24 @@ class _ContactsViewState extends State<ContactsView> {
                                   message: groupsEnabled ? AppLocalizations.of(context)!.addServerTooltip : AppLocalizations.of(context)!.thisFeatureRequiresGroupExpermientsToBeEnabled,
                                   child: ElevatedButton(
                                     style: ElevatedButton.styleFrom(
-                                      minimumSize: Size.fromWidth(399),
-                                      maximumSize: Size.fromWidth(400),
-                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
-                                    ),
-                                    child: Text(
-                                      AppLocalizations.of(context)!.addServerTitle,
-                                      semanticsLabel: AppLocalizations.of(context)!.addServerTitle,
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(fontFamily: "Inter", fontSize: 10.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                                      minimumSize: const Size.fromWidth(399),
+                                      maximumSize: const Size.fromWidth(400),
+                                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                     ),
                                     onPressed: groupsEnabled
                                         ? () {
                                             _pushAddContact(false);
                                           }
                                         : null,
+                                    child: Text(
+                                      AppLocalizations.of(context)!.addServerTitle,
+                                      semanticsLabel: AppLocalizations.of(context)!.addServerTitle,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(fontFamily: "Inter", fontSize: 10.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                                    ),
                                   )),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                             Expanded(
@@ -615,23 +613,23 @@ class _ContactsViewState extends State<ContactsView> {
                                     message: groupsEnabled ? AppLocalizations.of(context)!.createGroupTitle : AppLocalizations.of(context)!.thisFeatureRequiresGroupExpermientsToBeEnabled,
                                     child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
-                                        minimumSize: Size.fromWidth(399),
-                                        maximumSize: Size.fromWidth(400),
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
-                                      ),
-                                      child: Text(
-                                        AppLocalizations.of(context)!.createGroupTitle,
-                                        semanticsLabel: AppLocalizations.of(context)!.createGroupTitle,
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(fontFamily: "Inter", fontSize: 10.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                                        minimumSize: const Size.fromWidth(399),
+                                        maximumSize: const Size.fromWidth(400),
+                                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                       ),
                                       onPressed: groupsEnabled
                                           ? () {
                                               _pushAddContact(true);
                                             }
                                           : null,
+                                      child: Text(
+                                        AppLocalizations.of(context)!.createGroupTitle,
+                                        semanticsLabel: AppLocalizations.of(context)!.createGroupTitle,
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(fontFamily: "Inter", fontSize: 10.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                                      ),
                                     ))),
-                            SizedBox(
+                            const SizedBox(
                               height: 20,
                             ),
                           ],
@@ -640,14 +638,14 @@ class _ContactsViewState extends State<ContactsView> {
         });
   }
 
-  void _showQRCode(String profile_code) {
+  void _showQRCode(String profileCode) {
     showModalBottomSheet<dynamic>(
       context: context,
       builder: (BuildContext context) {
         return Wrap(children: <Widget>[
           Center(
             child: QrImageView(
-              data: profile_code,
+              data: profileCode,
               version: QrVersions.auto,
               size: 400.0,
               backgroundColor: Provider.of<Settings>(context).theme.backgroundPaneColor,

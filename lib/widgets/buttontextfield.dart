@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 // Callers must provide a text controller, label helper text and a validator.
 class CwtchButtonTextField extends StatefulWidget {
   CwtchButtonTextField({
+    super.key,
     required this.controller,
     required this.onPressed,
     required this.icon,
@@ -48,7 +49,7 @@ class _CwtchButtonTextFieldState extends State<CwtchButtonTextField> {
     return Consumer<Settings>(builder: (context, theme, child) {
       return Container(
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(),
+          decoration: const BoxDecoration(),
           // Horrifying Hack: Flutter doesn't give us direct control over system menus but instead picks BG color from TextButtonThemeData ¯\_(ツ)_/¯
           child: Theme(
               data: Theme.of(context).copyWith(
@@ -65,7 +66,7 @@ class _CwtchButtonTextFieldState extends State<CwtchButtonTextField> {
                 enableIMEPersonalizedLearning: false,
                 onChanged: widget.onChanged,
                 maxLines: 1,
-                style: widget.textStyle == null ? TextStyle(overflow: TextOverflow.clip) : widget.textStyle,
+                style: widget.textStyle ?? const TextStyle(overflow: TextOverflow.clip),
                 decoration: InputDecoration(
                     labelText: widget.labelText,
                     labelStyle: TextStyle(color: theme.current().mainTextColor, backgroundColor: theme.current().textfieldBackgroundColor),
@@ -73,7 +74,7 @@ class _CwtchButtonTextFieldState extends State<CwtchButtonTextField> {
                       onPressed: widget.onPressed,
                       icon: widget.icon,
                       splashRadius: Material.defaultSplashRadius / 2,
-                      padding: EdgeInsets.fromLTRB(0.0, 4.0, 2.0, 2.0),
+                      padding: const EdgeInsets.fromLTRB(0.0, 4.0, 2.0, 2.0),
                       tooltip: widget.tooltip,
                       enableFeedback: true,
                       color: theme.current().mainTextColor,
@@ -91,7 +92,7 @@ class _CwtchButtonTextFieldState extends State<CwtchButtonTextField> {
                       color: theme.current().textfieldErrorColor,
                       fontWeight: FontWeight.bold,
                     ),
-                    contentPadding: EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
+                    contentPadding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
                     enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(6.0), borderSide: BorderSide(color: theme.current().textfieldBorderColor, width: 1.0))),
               )));
     });

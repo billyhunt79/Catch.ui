@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/widgets/cwtchlabel.dart';
 import 'package:cwtch/widgets/passwordfield.dart';
 import 'package:cwtch/widgets/textfield.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/settings.dart';
 import 'package:provider/provider.dart';
@@ -13,11 +11,10 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../errorHandler.dart';
 import '../main.dart';
-import '../config.dart';
 
 /// Pane to add or edit a server
 class AddEditServerView extends StatefulWidget {
-  const AddEditServerView();
+  const AddEditServerView({super.key});
 
   @override
   _AddEditServerViewState createState() => _AddEditServerViewState();
@@ -83,8 +80,8 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                     child: Form(
                         key: _formKey,
                         child: Container(
-                            margin: EdgeInsets.fromLTRB(30, 5, 30, 10),
-                            padding: EdgeInsets.fromLTRB(20, 5, 20, 10),
+                            margin: const EdgeInsets.fromLTRB(30, 5, 30, 10),
+                            padding: const EdgeInsets.fromLTRB(20, 5, 20, 10),
                             child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                               // Onion
                               Visibility(
@@ -96,12 +93,12 @@ class _AddEditServerViewState extends State<AddEditServerView> {
 
                               // Description
                               Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 CwtchLabel(label: AppLocalizations.of(context)!.serverDescriptionLabel),
                                 Text(AppLocalizations.of(context)!.serverDescriptionDescription),
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 CwtchTextField(
@@ -111,7 +108,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                 )
                               ]),
 
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
 
@@ -143,7 +140,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                 onChanged: (bool value) {
                                   serverInfoState.setAutostart(value);
 
-                                  if (!serverInfoState.onion.isEmpty) {
+                                  if (serverInfoState.onion.isNotEmpty) {
                                     Provider.of<FlwtchState>(context, listen: false).cwtch.SetServerAttribute(serverInfoState.onion, "autostart", value ? "true" : "false");
                                   }
                                 },
@@ -156,7 +153,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                               Visibility(
                                   visible: serverInfoState.onion.isNotEmpty && serverInfoState.running,
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     Text(
@@ -182,7 +179,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                               Visibility(
                                   visible: serverInfoState.onion.isEmpty,
                                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     Checkbox(
@@ -195,16 +192,16 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                       AppLocalizations.of(context)!.radioUsePassword,
                                       style: TextStyle(color: settings.current().mainTextColor),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 24),
+                                        padding: const EdgeInsets.symmetric(horizontal: 24),
                                         child: Text(
                                           usePassword ? AppLocalizations.of(context)!.encryptedServerDescription : AppLocalizations.of(context)!.plainServerDescription,
                                           textAlign: TextAlign.center,
                                         )),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                   ])),
@@ -214,12 +211,12 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                   visible: serverInfoState.onion.isNotEmpty && serverInfoState.isEncrypted,
                                   child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
                                     CwtchLabel(label: AppLocalizations.of(context)!.currentPasswordLabel),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     CwtchPasswordField(
                                       controller: ctrlrOldPass,
-                                      autoFillHints: [AutofillHints.newPassword],
+                                      autoFillHints: const [AutofillHints.newPassword],
                                       validator: (value) {
                                         // Password field can be empty when just updating the profile, not on creation
                                         if (serverInfoState.isEncrypted && serverInfoState.onion.isEmpty && value.isEmpty && usePassword) {
@@ -231,7 +228,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                         return null;
                                       },
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                   ])),
@@ -242,7 +239,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                 visible: serverInfoState.onion.isEmpty && usePassword,
                                 child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                                   CwtchLabel(label: AppLocalizations.of(context)!.newPassword),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 20,
                                   ),
                                   CwtchPasswordField(
@@ -258,11 +255,11 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                       return null;
                                     },
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 20,
                                   ),
                                   CwtchLabel(label: AppLocalizations.of(context)!.password2Label),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 20,
                                   ),
                                   CwtchPasswordField(
@@ -280,7 +277,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                 ]),
                               ),
 
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
 
@@ -301,7 +298,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                               Visibility(
                                   visible: serverInfoState.onion.isNotEmpty,
                                   child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     Tooltip(
@@ -310,7 +307,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                           onPressed: () {
                                             showAlertDialog(context);
                                           },
-                                          icon: Icon(Icons.delete_forever),
+                                          icon: const Icon(Icons.delete_forever),
                                           label: Text(AppLocalizations.of(context)!.deleteBtn),
                                         ))
                                   ]))
@@ -364,7 +361,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
             const Duration(milliseconds: 500),
             () {
               if (globalErrorHandler.deletedServerSuccess) {
-                final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.deleteServerSuccess + ":" + onion));
+                final snackBar = SnackBar(content: Text("${AppLocalizations.of(context)!.deleteServerSuccess}:$onion"));
                 ScaffoldMessenger.of(context).showSnackBar(snackBar);
                 Navigator.of(context).popUntil((route) => route.settings.name == "servers"); // dismiss dialog
               } else {

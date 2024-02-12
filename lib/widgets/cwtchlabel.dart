@@ -6,7 +6,7 @@ import '../settings.dart';
 // Provides a styled Label
 // Callers must provide a label text
 class CwtchLabel extends StatefulWidget {
-  CwtchLabel({required this.label});
+  const CwtchLabel({super.key, required this.label});
   final String label;
 
   @override

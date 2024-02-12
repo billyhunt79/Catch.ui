@@ -13,6 +13,8 @@ import 'globalsettingsview.dart';
 /// Tor Status View provides all info on Tor network state and the (future) ability to configure the network in a variety
 /// of ways (restart, enable bridges, enable pluggable transports etc)
 class TorStatusView extends StatefulWidget {
+  const TorStatusView({super.key});
+
   @override
   _TorStatusView createState() => _TorStatusView();
 }
@@ -63,7 +65,7 @@ class _TorStatusView extends State<TorStatusView> {
                       ),
                       child: Column(children: [
                         ListTile(
-                          leading: TorIcon(),
+                          leading: const TorIcon(),
                           title: Text(AppLocalizations.of(context)!.torStatus),
                           subtitle: Text(torStatus.progress == 100 ? AppLocalizations.of(context)!.networkStatusOnline : torStatus.status),
                           trailing: ElevatedButton(
@@ -109,7 +111,7 @@ class _TorStatusView extends State<TorStatusView> {
                                   title: Text(AppLocalizations.of(context)!.torSettingsCustomSocksPort),
                                   subtitle: Text(AppLocalizations.of(context)!.torSettingsCustomSocksPortDescription),
                                   leading: Icon(CwtchIcons.swap_horiz_24px, color: settings.current().mainTextColor),
-                                  trailing: Container(
+                                  trailing: SizedBox(
                                       width: MediaQuery.of(context).size.width / 4,
                                       child: CwtchTextField(
                                         number: true,
@@ -140,7 +142,7 @@ class _TorStatusView extends State<TorStatusView> {
                                   title: Text(AppLocalizations.of(context)!.torSettingsCustomControlPort),
                                   subtitle: Text(AppLocalizations.of(context)!.torSettingsCustomControlPortDescription),
                                   leading: Icon(CwtchIcons.swap_horiz_24px, color: settings.current().mainTextColor),
-                                  trailing: Container(
+                                  trailing: SizedBox(
                                       width: MediaQuery.of(context).size.width / 4,
                                       child: CwtchTextField(
                                         number: true,
@@ -182,7 +184,7 @@ class _TorStatusView extends State<TorStatusView> {
                               Visibility(
                                   visible: settings.useCustomTorConfig,
                                   child: Padding(
-                                      padding: EdgeInsets.all(5),
+                                      padding: const EdgeInsets.all(5),
                                       child: CwtchTextField(
                                         controller: torConfigController,
                                         multiLine: true,

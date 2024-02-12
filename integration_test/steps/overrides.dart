@@ -149,7 +149,7 @@ StepDefinitionGeneric ExpectWidgetWithTextWithin() {
           );
         }
       }()
-          .timeout(Duration(seconds: 120));
+          .timeout(const Duration(seconds: 120));
     },
     configuration: StepDefinitionConfiguration()..timeout = const Duration(days: 1),
   );
@@ -173,7 +173,7 @@ StepDefinitionGeneric WaitUntilTextExists() {
                 ));
         }
       }()
-          .timeout(Duration(seconds: 120));
+          .timeout(const Duration(seconds: 120));
     },
     configuration: StepDefinitionConfiguration()..timeout = const Duration(days: 1),
   );
@@ -195,7 +195,7 @@ StepDefinitionGeneric WaitUntilTooltipExists() {
                   context.world.appDriver.findBy(ofType, FindType.tooltip),
                 );
         },
-        timeout: Duration(seconds: 120),
+        timeout: const Duration(seconds: 120),
       );
     },
     configuration: StepDefinitionConfiguration()..timeout = const Duration(days: 1),
@@ -213,7 +213,7 @@ mixin _SwipeHelper on When4WithWorld<SwipeDirection, int, String, String, Flutte
       await world.appDriver.scroll(
         finder,
         dx: offset.toDouble(),
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
         timeout: timeout,
       );
     } else {
@@ -222,7 +222,7 @@ mixin _SwipeHelper on When4WithWorld<SwipeDirection, int, String, String, Flutte
       await world.appDriver.scroll(
         finder,
         dy: offset.toDouble(),
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
         timeout: timeout,
       );
     }
@@ -237,7 +237,7 @@ class SwipeOnType extends When4WithWorld<SwipeDirection, int, String, String, Fl
     String typeOf,
     String text,
   ) async {
-    final finder = this.world.appDriver.findByDescendant(this.world.appDriver.findBy(widgetTypeByName(typeOf), FindType.type), this.world.appDriver.findBy(text, FindType.text));
+    final finder = world.appDriver.findByDescendant(world.appDriver.findBy(widgetTypeByName(typeOf), FindType.type), world.appDriver.findBy(text, FindType.text));
     await swipeOnFinder(finder, direction, swipeAmount);
   }
 
@@ -259,8 +259,6 @@ Type widgetTypeByName(String input1) {
       return ElevatedButton;
     case "IconButton":
       return IconButton;
-    case "ProfileRow":
-      return ProfileRow;
     default:
       throw ("Unknown type $input1. add to integration_test/features/overrides.dart");
   }

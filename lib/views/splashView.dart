@@ -1,6 +1,5 @@
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/themes/opaque.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -9,6 +8,8 @@ import '../main.dart';
 import '../settings.dart';
 
 class SplashView extends StatefulWidget {
+  const SplashView({super.key});
+
   @override
   _SplashViewState createState() => _SplashViewState();
 }
@@ -25,17 +26,17 @@ class _SplashViewState extends State<SplashView> {
 
     return Consumer<AppState>(
         builder: (context, appState, child) => Scaffold(
-              key: Key("SplashView"),
+              key: const Key("SplashView"),
               body: Center(
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
-                Image(
+                const Image(
                   image: AssetImage("assets/core/knott-white.png"),
                   filterQuality: FilterQuality.medium,
                   isAntiAlias: true,
                   width: 200,
                   height: 200,
                 ),
-                Image(
+                const Image(
                   image: AssetImage("assets/cwtch_title.png"),
                   filterQuality: FilterQuality.medium,
                   isAntiAlias: true,
@@ -44,7 +45,7 @@ class _SplashViewState extends State<SplashView> {
                     padding: const EdgeInsets.all(20.0),
                     child: Column(children: [
                       Padding(
-                          padding: EdgeInsets.all(6.0),
+                          padding: const EdgeInsets.all(6.0),
                           child: Text(
                               appState.appError != ""
                                   ? appState.appError
@@ -61,7 +62,7 @@ class _SplashViewState extends State<SplashView> {
                             color: Provider.of<Settings>(context).theme.defaultButtonActiveColor,
                           ))
                     ])),
-                Image(image: AssetImage("assets/Open_Privacy_Logo_lightoutline.png")),
+                const Image(image: AssetImage("assets/Open_Privacy_Logo_lightoutline.png")),
               ])),
             ));
   }

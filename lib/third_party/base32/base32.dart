@@ -109,7 +109,7 @@ class base32 {
     base32 = _pad(base32, encoding: encoding);
 
     if (!_isValid(base32, encoding: encoding)) {
-      throw FormatException('Invalid Base32 characters');
+      throw const FormatException('Invalid Base32 characters');
     }
 
     if (encoding == Encoding.crockford) {

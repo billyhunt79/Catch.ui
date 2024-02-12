@@ -1,8 +1,6 @@
 import 'dart:collection';
-import 'dart:ui';
 import 'dart:core';
 
-import 'package:cwtch/themes/cwtch.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -64,7 +62,7 @@ class Settings extends ChangeNotifier {
   String _customTorConfig = "";
   int _socksPort = -1;
   int _controlPort = -1;
-  String _customTorAuth = "";
+  final String _customTorAuth = "";
   bool _useTorCache = false;
   String _torCacheDir = "";
   bool _useSemanticDebugger = false;
@@ -77,12 +75,12 @@ class Settings extends ChangeNotifier {
 
   bool get profileMode => _profileMode;
   set profileMode(bool newval) {
-    this._profileMode = newval;
+    _profileMode = newval;
     notifyListeners();
   }
 
   set useSemanticDebugger(bool newval) {
-    this._useSemanticDebugger = newval;
+    _useSemanticDebugger = newval;
     notifyListeners();
   }
 
@@ -107,20 +105,20 @@ class Settings extends ChangeNotifier {
   /// isExperimentEnabled can be used to safely check whether a particular
   /// experiment is enabled
   bool isExperimentEnabled(String experiment) {
-    if (this.experimentsEnabled) {
-      if (this.experiments.containsKey(experiment)) {
+    if (experimentsEnabled) {
+      if (experiments.containsKey(experiment)) {
         // We now know it cannot be null...
-        return this.experiments[experiment]! == true;
+        return experiments[experiment]! == true;
       }
     }
 
     // allow message formatting to be turned off even when experiments are
     // disabled...
     if (experiment == FormattingExperiment) {
-      if (this.experiments.containsKey(FormattingExperiment)) {
+      if (experiments.containsKey(FormattingExperiment)) {
         // If message formatting has not explicitly been turned off, then
         // turn it on by default (even when experiments are disabled)
-        return this.experiments[experiment]! == true;
+        return experiments[experiment]! == true;
       } else {
         return true; // enable by default
       }
@@ -133,7 +131,7 @@ class Settings extends ChangeNotifier {
   /// be sent to the function and new settings will be instantiated based on the contents.
   handleUpdate(dynamic settings) {
     // Set Theme and notify listeners
-    this.setTheme(settings["Theme"], settings["ThemeMode"] ?? mode_dark);
+    setTheme(settings["Theme"], settings["ThemeMode"] ?? mode_dark);
     _themeImages = settings["ThemeImages"] ?? false;
 
     // Set Locale and notify listeners
@@ -141,9 +139,7 @@ class Settings extends ChangeNotifier {
 
     // Decide whether to enable Experiments
     var fontScale = settings["FontScaling"];
-    if (fontScale == null) {
-      fontScale = 1.0;
-    }
+    fontScale ??= 1.0;
     _fontScaling = double.parse(fontScale.toString()).clamp(0.5, 2.0);
 
     blockUnknownConnections = settings["BlockUnknownConnections"] ?? false;
@@ -154,7 +150,7 @@ class Settings extends ChangeNotifier {
     preserveHistoryByDefault = settings["DefaultSaveHistory"] ?? false;
 
     // Set the internal experiments map. Casting from the Map<dynamic, dynamic> that we get from JSON
-    experiments = new HashMap<String, bool>.from(settings["Experiments"]);
+    experiments = HashMap<String, bool>.from(settings["Experiments"]);
 
     // single pane vs dual pane preferences
     _uiColumnModePortrait = uiColumnModeFromString(settings["UIColumnModePortrait"]);
@@ -192,15 +188,15 @@ class Settings extends ChangeNotifier {
   switchLocaleByCode(String languageCode) {
     var code = languageCode.split("_");
     if (code.length == 1) {
-      this.switchLocale(Locale(languageCode));
+      switchLocale(Locale(languageCode));
     } else {
-      this.switchLocale(Locale(code[0], code[1]));
+      switchLocale(Locale(code[0], code[1]));
     }
   }
 
   /// Handle Font Scaling
   set fontScaling(double newFontScaling) {
-    this._fontScaling = newFontScaling;
+    _fontScaling = newFontScaling;
     notifyListeners();
   }
 
@@ -208,7 +204,7 @@ class Settings extends ChangeNotifier {
 
   // a convenience function to scale fonts dynamically...
   TextStyle scaleFonts(TextStyle input) {
-    return input.copyWith(fontSize: (input.fontSize ?? 12) * this.fontScaling);
+    return input.copyWith(fontSize: (input.fontSize ?? 12) * fontScaling);
   }
 
   /// Switch the Locale of the App
@@ -280,28 +276,28 @@ class Settings extends ChangeNotifier {
   DualpaneMode get uiColumnModePortrait => _uiColumnModePortrait;
 
   set uiColumnModePortrait(DualpaneMode newval) {
-    this._uiColumnModePortrait = newval;
+    _uiColumnModePortrait = newval;
     notifyListeners();
   }
 
   DualpaneMode get uiColumnModeLandscape => _uiColumnModeLandscape;
 
   set uiColumnModeLandscape(DualpaneMode newval) {
-    this._uiColumnModeLandscape = newval;
+    _uiColumnModeLandscape = newval;
     notifyListeners();
   }
 
   NotificationPolicy get notificationPolicy => _notificationPolicy;
 
   set notificationPolicy(NotificationPolicy newpol) {
-    this._notificationPolicy = newpol;
+    _notificationPolicy = newpol;
     notifyListeners();
   }
 
   NotificationContent get notificationContent => _notificationContent;
 
   set notificationContent(NotificationContent newcon) {
-    this._notificationContent = newcon;
+    _notificationContent = newcon;
     notifyListeners();
   }
 
@@ -320,15 +316,16 @@ class Settings extends ChangeNotifier {
   }
 
   static List<DualpaneMode> uiColumnModeOptions(bool isLandscape) {
-    if (isLandscape)
+    if (isLandscape) {
       return [
         DualpaneMode.CopyPortrait,
         DualpaneMode.Single,
         DualpaneMode.Dual1to2,
         DualpaneMode.Dual1to4,
       ];
-    else
+    } else {
       return [DualpaneMode.Single, DualpaneMode.Dual1to2, DualpaneMode.Dual1to4];
+    }
   }
 
   static DualpaneMode uiColumnModeFromString(String m) {
@@ -477,7 +474,7 @@ class Settings extends ChangeNotifier {
   /// event bus.
   dynamic asJson() {
     return {
-      "Locale": this.locale.toString(),
+      "Locale": locale.toString(),
       "Theme": theme.theme,
       "ThemeMode": theme.mode,
       "ThemeImages": _themeImages,
@@ -486,7 +483,7 @@ class Settings extends ChangeNotifier {
       "NotificationPolicy": _notificationPolicy.toString(),
       "NotificationContent": _notificationContent.toString(),
       "StreamerMode": streamerMode,
-      "ExperimentsEnabled": this.experimentsEnabled,
+      "ExperimentsEnabled": experimentsEnabled,
       "Experiments": experiments,
       "StateRootPane": 0,
       "FirstTime": false,

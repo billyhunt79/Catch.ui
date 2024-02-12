@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
-import 'dart:io' show Platform;
 import 'package:cwtch/cwtch/cwtchNotifier.dart';
 import 'package:path/path.dart' as path;
 
@@ -13,7 +12,6 @@ import 'package:cwtch/cwtch/cwtch.dart';
 import '../config.dart';
 
 import "package:path/path.dart" show dirname, join;
-import 'dart:io' show Platform;
 
 /////////////////////
 ///   Cwtch API   ///
@@ -132,7 +130,7 @@ class CwtchFfi implements Cwtch {
   late DynamicLibrary library;
   late CwtchNotifier cwtchNotifier;
   late Isolate cwtchIsolate;
-  ReceivePort _receivePort = ReceivePort();
+  final ReceivePort _receivePort = ReceivePort();
   bool _isL10nInit = false;
   String _assetsDir = path.join(Directory.current.path, "data", "flutter_assets");
   String _cwtchDir = "";
@@ -162,10 +160,11 @@ class CwtchFfi implements Cwtch {
     }
     library = DynamicLibrary.open(libraryPath);
     cwtchNotifier = _cwtchNotifier;
-    cwtchNotifier.setMessageSeenCallback((String profile, int conversation, DateTime time) => {this.SetConversationAttribute(profile, conversation, LastMessageSeenTimeKey, time.toIso8601String())});
+    cwtchNotifier.setMessageSeenCallback((String profile, int conversation, DateTime time) => {SetConversationAttribute(profile, conversation, LastMessageSeenTimeKey, time.toIso8601String())});
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<void> Start() async {
     String home = "";
     String bundledTor = "";
@@ -264,15 +263,18 @@ class CwtchFfi implements Cwtch {
     });
   }
 
+  @override
   String getAssetsDir() {
     return _assetsDir;
   }
 
+  @override
   Future<String> getCwtchDir() async {
     return _cwtchDir;
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<void> ReconnectCwtchForeground() async {
     var reconnectCwtch = library.lookup<NativeFunction<Void Function()>>("c_ReconnectCwtchForeground");
     // ignore: non_constant_identifier_names
@@ -310,13 +312,13 @@ class CwtchFfi implements Cwtch {
     final Free = free.asFunction<FreeFn>();
 
     // ignore: non_constant_identifier_names
-    final GetAppBusEvent = () {
+    GetAppBusEvent() {
       // ignore: non_constant_identifier_names
       Pointer<Utf8> result = GetAppbusEvent();
       String event = result.toDartString();
       Free(result);
       return event;
-    };
+    }
 
     while (true) {
       final event = GetAppBusEvent();
@@ -330,6 +332,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void CreateProfile(String nick, String pass, bool autostart) {
     var createProfileC = library.lookup<NativeFunction<void_from_string_string_byte_function>>("c_CreateProfile");
     // ignore: non_constant_identifier_names
@@ -342,6 +345,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void ActivatePeerEngine(String profile) {
     var activatePeerEngineC = library.lookup<NativeFunction<string_to_void_function>>("c_ActivatePeerEngine");
     final ActivatePeerEngine = activatePeerEngineC.asFunction<StringFn>();
@@ -351,6 +355,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void DeactivatePeerEngine(String profile) {
     var deactivatePeerEngineC = library.lookup<NativeFunction<string_to_void_function>>("c_DeactivatePeerEngine");
     final DeactivatePeerEngine = deactivatePeerEngineC.asFunction<StringFn>();
@@ -360,6 +365,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void LoadProfiles(String pass) {
     var loadProfileC = library.lookup<NativeFunction<string_to_void_function>>("c_LoadProfiles");
     // ignore: non_constant_identifier_names
@@ -370,6 +376,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<String> GetMessage(String profile, int handle, int index) async {
     var getMessageC = library.lookup<NativeFunction<get_json_blob_from_str_int_int_function>>("c_GetMessage");
     // ignore: non_constant_identifier_names
@@ -383,6 +390,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   Future<dynamic> GetMessages(String profile, int handle, int index, int count) async {
     var getMessagesC = library.lookup<NativeFunction<get_json_blob_from_str_int_int_int_function>>("c_GetMessages");
     // ignore: non_constant_identifier_names
@@ -499,6 +507,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
+  @override
   void ExportPreviewedFile(String sourceFile, String suggestion) {
     // android only - do nothing
   }

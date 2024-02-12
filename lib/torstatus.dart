@@ -9,24 +9,24 @@ class TorStatus extends ChangeNotifier {
   TorStatus({this.connected = false, this.progress = 0, this.status = "", this.version = ""});
 
   /// Called by the event bus.
-  handleUpdate(int new_progress, String new_status) {
+  handleUpdate(int newProgress, String newStatus) {
     if (progress == 100) {
       connected = true;
     } else {
       connected = false;
     }
 
-    progress = new_progress;
-    status = new_status;
-    if (new_progress != 100) {
-      status = "$new_progress% - $new_status";
+    progress = newProgress;
+    status = newStatus;
+    if (newProgress != 100) {
+      status = "$newProgress% - $newStatus";
     }
 
     notifyListeners();
   }
 
-  updateVersion(String new_version) {
-    version = new_version;
+  updateVersion(String newVersion) {
+    version = newVersion;
     notifyListeners();
   }
 }

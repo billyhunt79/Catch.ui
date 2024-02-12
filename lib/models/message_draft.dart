@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 
 /// A "MessageDraft" structure that stores information about in-progress message drafts.
 /// MessageDraft stores text, quoted replies, and attached images.
@@ -14,43 +13,43 @@ class MessageDraft extends ChangeNotifier {
   }
 
   bool isEmpty() {
-    return (this._quotedReference == null) || (this.messageText.isEmpty);
+    return (_quotedReference == null) || (messageText.isEmpty);
   }
 
   String get messageText => ctrlCompose.text;
 
   set messageText(String text) {
-    this.ctrlCompose.text = text;
+    ctrlCompose.text = text;
     notifyListeners();
   }
 
   set quotedReference(int index) {
-    this._quotedReference = QuotedReference(index);
+    _quotedReference = QuotedReference(index);
     notifyListeners();
   }
 
   void attachInvite(int handle) {
-    this._inviteHandle = handle;
+    _inviteHandle = handle;
     notifyListeners();
   }
 
   int? getInviteHandle() {
-    return this._inviteHandle;
+    return _inviteHandle;
   }
 
   QuotedReference? getQuotedMessage() {
-    return this._quotedReference;
+    return _quotedReference;
   }
 
   void clearQuotedReference() {
-    this._quotedReference = null;
+    _quotedReference = null;
     notifyListeners();
   }
 
   void clearDraft() {
-    this._quotedReference = null;
-    this.ctrlCompose.clear();
-    this._inviteHandle = null;
+    _quotedReference = null;
+    ctrlCompose.clear();
+    _inviteHandle = null;
     notifyListeners();
   }
 
@@ -61,7 +60,7 @@ class MessageDraft extends ChangeNotifier {
   }
 
   void clearInvite() {
-    this._inviteHandle = null;
+    _inviteHandle = null;
   }
 }
 

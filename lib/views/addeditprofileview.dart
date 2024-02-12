@@ -20,11 +20,10 @@ import '../constants.dart';
 import '../cwtch_icons_icons.dart';
 import '../errorHandler.dart';
 import '../main.dart';
-import '../themes/opaque.dart';
 import '../settings.dart';
 
 class AddEditProfileView extends StatefulWidget {
-  const AddEditProfileView({Key? key}) : super(key: key);
+  const AddEditProfileView({super.key});
 
   @override
   _AddEditProfileViewState createState() => _AddEditProfileViewState();
@@ -93,8 +92,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                     child: Form(
                         key: _formKey,
                         child: Container(
-                            margin: EdgeInsets.all(30),
-                            padding: EdgeInsets.all(20),
+                            margin: const EdgeInsets.all(30),
+                            padding: const EdgeInsets.all(20),
                             child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty,
@@ -121,7 +120,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                         }, () {
                                                           final snackBar = SnackBar(
                                                             content: Text(AppLocalizations.of(context)!.msgFileTooBig),
-                                                            duration: Duration(seconds: 4),
+                                                            duration: const Duration(seconds: 4),
                                                           );
                                                           ScaffoldMessenger.of(context).showSnackBar(snackBar);
                                                         }, () {});
@@ -145,7 +144,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                           child: Column(
                                             children: [
                                               Padding(
-                                                  padding: EdgeInsets.all(5.0),
+                                                  padding: const EdgeInsets.all(5.0),
                                                   child: CwtchTextField(
                                                       controller: ctrlrAttribute1,
                                                       multiLine: false,
@@ -154,9 +153,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-attribute-1", profileAttribute1);
                                                         Provider.of<ProfileInfoState>(context, listen: false).attributes[0] = profileAttribute1;
                                                       },
-                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[0] ?? AppLocalizations.of(context)!.profileInfoHint!)),
+                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[0] ?? AppLocalizations.of(context)!.profileInfoHint)),
                                               Padding(
-                                                  padding: EdgeInsets.all(5.0),
+                                                  padding: const EdgeInsets.all(5.0),
                                                   child: CwtchTextField(
                                                       controller: ctrlrAttribute2,
                                                       multiLine: false,
@@ -165,9 +164,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-attribute-2", profileAttribute2);
                                                         Provider.of<ProfileInfoState>(context, listen: false).attributes[1] = profileAttribute2;
                                                       },
-                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[1] ?? AppLocalizations.of(context)!.profileInfoHint2!)),
+                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[1] ?? AppLocalizations.of(context)!.profileInfoHint2)),
                                               Padding(
-                                                  padding: EdgeInsets.all(5.0),
+                                                  padding: const EdgeInsets.all(5.0),
                                                   child: CwtchTextField(
                                                       controller: ctrlrAttribute3,
                                                       multiLine: false,
@@ -176,21 +175,21 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-attribute-3", profileAttribute3);
                                                         Provider.of<ProfileInfoState>(context, listen: false).attributes[2] = profileAttribute3;
                                                       },
-                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[2] ?? AppLocalizations.of(context)!.profileInfoHint3!)),
+                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[2] ?? AppLocalizations.of(context)!.profileInfoHint3)),
                                             ],
                                           ))
                                     ],
                                   )),
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 CwtchLabel(label: AppLocalizations.of(context)!.displayNameLabel),
-                                SizedBox(
+                                const SizedBox(
                                   height: 20,
                                 ),
                                 CwtchTextField(
-                                  key: Key("displayNameFormElement"),
+                                  key: const Key("displayNameFormElement"),
                                   controller: ctrlrNick,
                                   autofocus: false,
                                   hintText: AppLocalizations.of(context)!.yourDisplayName,
@@ -205,18 +204,18 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty,
                                   child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     CwtchLabel(label: AppLocalizations.of(context)!.addressLabel),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     CwtchButtonTextField(
                                       controller: ctrlrOnion,
                                       onPressed: _copyOnion,
                                       readonly: true,
-                                      icon: Icon(
+                                      icon: const Icon(
                                         CwtchIcons.address_copy,
                                         size: 32,
                                       ),
@@ -258,7 +257,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 onChanged: (bool value) {
                                   Provider.of<ProfileInfoState>(context, listen: false).autostart = value;
 
-                                  if (!Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty) {
+                                  if (Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty) {
                                     Provider.of<FlwtchState>(context, listen: false)
                                         .cwtch
                                         .SetProfileAttribute(Provider.of<ProfileInfoState>(context, listen: false).onion, "profile.autostart", value ? "true" : "false");
@@ -280,7 +279,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     onChanged: (bool value) {
                                       Provider.of<ProfileInfoState>(context, listen: false).appearOfflineAtStartup = value;
                                       var onion = Provider.of<ProfileInfoState>(context, listen: false).onion;
-                                      if (!onion.isEmpty) {
+                                      if (onion.isNotEmpty) {
                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", value ? "true" : "false");
                                       }
                                     },
@@ -291,14 +290,14 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
 
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isEmpty,
-                                  child: SizedBox(
+                                  child: const SizedBox(
                                     height: 20,
                                   )),
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isEmpty,
                                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
                                     Checkbox(
-                                      key: Key("passwordCheckBox"),
+                                      key: const Key("passwordCheckBox"),
                                       value: usePassword,
                                       fillColor: MaterialStateProperty.all(theme.current().defaultButtonColor),
                                       activeColor: theme.current().defaultButtonActiveColor,
@@ -308,17 +307,17 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       AppLocalizations.of(context)!.radioUsePassword,
                                       style: TextStyle(color: theme.current().mainTextColor),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 20,
                                     ),
                                     Padding(
-                                        padding: EdgeInsets.symmetric(horizontal: 24),
+                                        padding: const EdgeInsets.symmetric(horizontal: 24),
                                         child: Text(
                                           usePassword ? AppLocalizations.of(context)!.encryptedProfileDescription : AppLocalizations.of(context)!.plainProfileDescription,
                                           textAlign: TextAlign.center,
                                         ))
                                   ])),
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
                               Visibility(
@@ -328,13 +327,13 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty && Provider.of<ProfileInfoState>(context).isEncrypted,
                                       child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                                         CwtchLabel(label: AppLocalizations.of(context)!.currentPasswordLabel),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 20,
                                         ),
                                         CwtchPasswordField(
-                                          key: Key("currentPasswordFormElement"),
+                                          key: const Key("currentPasswordFormElement"),
                                           controller: ctrlrOldPass,
-                                          autoFillHints: [AutofillHints.newPassword],
+                                          autoFillHints: const [AutofillHints.newPassword],
                                           validator: (value) {
                                             // Password field can be empty when just updating the profile, not on creation
                                             if (Provider.of<ProfileInfoState>(context, listen: false).isEncrypted &&
@@ -349,16 +348,16 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                             return null;
                                           },
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           height: 20,
                                         ),
                                       ])),
                                   CwtchLabel(label: AppLocalizations.of(context)!.newPassword),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 20,
                                   ),
                                   CwtchPasswordField(
-                                    key: Key("passwordFormElement"),
+                                    key: const Key("passwordFormElement"),
                                     controller: ctrlrPass,
                                     validator: (value) {
                                       // Password field can be empty when just updating the profile, not on creation
@@ -371,15 +370,15 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       return null;
                                     },
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 20,
                                   ),
                                   CwtchLabel(label: AppLocalizations.of(context)!.password2Label),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 20,
                                   ),
                                   CwtchPasswordField(
-                                      key: Key("confirmPasswordFormElement"),
+                                      key: const Key("confirmPasswordFormElement"),
                                       controller: ctrlrPass2,
                                       validator: (value) {
                                         // Password field can be empty when just updating the profile, not on creation
@@ -393,22 +392,22 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       }),
                                 ]),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
                               ElevatedButton(
                                 onPressed: _createPressed,
                                 style: ElevatedButton.styleFrom(
-                                  minimumSize: Size(400, 75),
-                                  maximumSize: Size(800, 75),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
+                                  minimumSize: const Size(400, 75),
+                                  maximumSize: const Size(800, 75),
+                                  shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                 ),
                                 child: Text(
                                   Provider.of<ProfileInfoState>(context).onion.isEmpty ? AppLocalizations.of(context)!.addNewProfileBtn : AppLocalizations.of(context)!.saveProfileBtn,
                                   textAlign: TextAlign.center,
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
                               Visibility(
@@ -417,29 +416,29 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       message: AppLocalizations.of(context)!.exportProfileTooltip,
                                       child: ElevatedButton.icon(
                                         style: ElevatedButton.styleFrom(
-                                          minimumSize: Size(400, 75),
-                                          maximumSize: Size(800, 75),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
+                                          minimumSize: const Size(400, 75),
+                                          maximumSize: const Size(800, 75),
+                                          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                         ),
                                         onPressed: () {
                                           if (Platform.isAndroid) {
-                                            Provider.of<FlwtchState>(context, listen: false).cwtch.ExportProfile(ctrlrOnion.value.text, ctrlrOnion.value.text + ".tar.gz");
-                                            final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.fileSavedTo + " " + ctrlrOnion.value.text + ".tar.gz"));
+                                            Provider.of<FlwtchState>(context, listen: false).cwtch.ExportProfile(ctrlrOnion.value.text, "${ctrlrOnion.value.text}.tar.gz");
+                                            final snackBar = SnackBar(content: Text("${AppLocalizations.of(context)!.fileSavedTo} ${ctrlrOnion.value.text}.tar.gz"));
                                             ScaffoldMessenger.of(context).showSnackBar(snackBar);
                                           } else {
                                             showCreateFilePicker(context).then((name) {
                                               if (name != null) {
                                                 Provider.of<FlwtchState>(context, listen: false).cwtch.ExportProfile(ctrlrOnion.value.text, name);
-                                                final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.fileSavedTo + " " + name));
+                                                final snackBar = SnackBar(content: Text("${AppLocalizations.of(context)!.fileSavedTo} $name"));
                                                 ScaffoldMessenger.of(context).showSnackBar(snackBar);
                                               }
                                             });
                                           }
                                         },
-                                        icon: Icon(Icons.import_export),
+                                        icon: const Icon(Icons.import_export),
                                         label: Text(AppLocalizations.of(context)!.exportProfile),
                                       ))),
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
                               Visibility(
@@ -448,17 +447,17 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       message: AppLocalizations.of(context)!.enterCurrentPasswordForDelete,
                                       child: ElevatedButton.icon(
                                         style: ElevatedButton.styleFrom(
-                                          minimumSize: Size(400, 75),
-                                          maximumSize: Size(800, 75),
+                                          minimumSize: const Size(400, 75),
+                                          backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
+                                          maximumSize: const Size(800, 75),
                                           shape: RoundedRectangleBorder(
                                               side: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor, width: 2.0),
-                                              borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
-                                          primary: Provider.of<Settings>(context).theme.backgroundMainColor,
+                                              borderRadius: const BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                         ),
                                         onPressed: () {
                                           showAlertDialog(context);
                                         },
-                                        icon: Icon(Icons.delete_forever),
+                                        icon: const Icon(Icons.delete_forever),
                                         label: Text(AppLocalizations.of(context)!.deleteBtn, style: TextStyle(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor)),
                                       )))
                             ]))))));
@@ -467,7 +466,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   }
 
   void _copyOnion() {
-    Clipboard.setData(new ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
+    Clipboard.setData(ClipboardData(text: Provider.of<ProfileInfoState>(context, listen: false).onion));
     final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboardNotification));
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
@@ -547,7 +546,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
             const Duration(milliseconds: 500),
             () {
               if (globalErrorHandler.deleteProfileSuccess) {
-                final snackBar = SnackBar(content: Text(AppLocalizations.of(context)!.deleteProfileSuccess + ":" + onion));
+                final snackBar = SnackBar(content: Text("${AppLocalizations.of(context)!.deleteProfileSuccess}:$onion"));
                 ScaffoldMessenger.of(context).showSnackBar(snackBar);
                 Navigator.of(context).popUntil((route) => route.isFirst); // dismiss dialog
               } else {

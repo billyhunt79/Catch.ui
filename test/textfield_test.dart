@@ -15,20 +15,22 @@ import 'package:provider/provider.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-var settingsEnglishDark = Settings(Locale("en", ''), CwtchDark());
-var settingsEnglishLight = Settings(Locale("en", ''), CwtchLight());
+var settingsEnglishDark = Settings(const Locale("en", ''), CwtchDark());
+var settingsEnglishLight = Settings(const Locale("en", ''), CwtchLight());
 ChangeNotifierProvider<Settings> getSettingsEnglishDark() => ChangeNotifierProvider.value(value: settingsEnglishDark);
 
 String file(String slug) {
-  return "textfield_" + slug + ".png";
+  return "textfield_$slug.png";
 }
 
 void main() {
   testWidgets('Textfield widget test', (WidgetTester tester) async {
-    tester.binding.window.physicalSizeTestValue = Size(800, 300);
+    tester.binding.window.physicalSizeTestValue = const Size(800, 300);
     final TextEditingController ctrlr1 = TextEditingController();
 
-    Widget testWidget = CwtchTextField(controller: ctrlr1, validator: (value) {  }, hintText: '',);
+    Widget testWidget = CwtchTextField(controller: ctrlr1, validator: (value) {
+      return null;
+      }, hintText: '',);
 
     Widget testHarness = MultiProvider(
       providers:[getSettingsEnglishDark()],
@@ -61,12 +63,12 @@ void main() {
   //=\\
 
   testWidgets('Textfield form validation test', (WidgetTester tester) async {
-    tester.binding.window.physicalSizeTestValue = Size(800, 300);
+    tester.binding.window.physicalSizeTestValue = const Size(800, 300);
     final formKey = GlobalKey<FormState>();
     final TextEditingController ctrlr1 = TextEditingController();
-    final String strLabel1 = "Age (*Required)";
-    final String strFail1 = "Required field";
-    final String strFail2 = "Please enter an integer";
+    const String strLabel1 = "Age (*Required)";
+    const String strFail1 = "Required field";
+    const String strFail2 = "Please enter an integer";
 
     Widget testWidget = CwtchTextField(
       controller: ctrlr1,
