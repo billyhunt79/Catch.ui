@@ -15,7 +15,8 @@ import 'steps/form_elements.dart';
 import 'steps/overrides.dart';
 import 'steps/text.dart';
 import 'steps/utils.dart';
-
+import 'package:flutter_test/flutter_test.dart'; // NEEDED DO NOT REMOVE EVEN IF DART ANALYZER SAYS SO
+import 'package:glob/glob.dart';
 part 'gherkin_suite_test.g.dart';
 
 const REPLACED_BY_SCRIPT = <String>['integration_test/features/**.feature'];
