@@ -4,7 +4,6 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   connectivity_plus
-  miniaudio
   screen_retriever
   url_launcher_windows
   win_toast

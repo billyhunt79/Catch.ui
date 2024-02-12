@@ -30,6 +30,7 @@ extern "C" {
                     if (latestFrame.empty()) {
                         break;
                     }
+
                 }
                 cap.release();
         }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:cwtch/config.dart';
+import 'package:cwtch/third_party/miniaudio/lib/miniaudio.dart';
 import 'package:flutter/widgets.dart';
 
 enum ModalState { none, storageMigration, shutdown }
@@ -28,6 +29,10 @@ class AppState extends ChangeNotifier {
 
   void SetCwtchInit() {
     cwtchInit = true;
+    var audio = MiniAudio();
+    audio.initAudio().then((value) {
+      audio.playAudio("assets/sounds_online.wav");
+    });
     notifyListeners();
   }
 

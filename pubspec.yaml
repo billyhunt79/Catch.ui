@@ -57,7 +57,7 @@ dependencies:
   camera_linux:
       path: lib/third_party/camera_linux
   miniaudio:
-    path: lib/third_party/miniaudio
+      path: lib/third_party/miniaudio
   # misc plugins
   qr_flutter: ^4.0.0
 
