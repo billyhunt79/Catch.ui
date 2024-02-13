@@ -1,6 +1,8 @@
 {
     "@@locale": "ko",
-    "@@last_modified": "2024-02-08T10:33:11+01:00",
+    "@@last_modified": "2024-02-12T08:05:24+01:00",
+    "settingsExperimentsShowPerformanceDescription": "Display an overlay graph of render time.",
+    "settingsExperimentsShowPerformanceTitle": "Show Performance Overlay",
     "sendAnInvitation": "초대를 보냈습니다: ",
     "sendInvite": "연락처 또는 그룹 초대 보내기",
     "pasteAddressToAddContact": "Paste a cwtch address, invitation or key bundle here to add a new conversation",

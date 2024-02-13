@@ -132,7 +132,7 @@ class YmlTheme extends OpaqueThemeType {
       val = yml["themes"][mode]["theme"][val] ?? val;
     }
     if (!(val is int)) {
-      val = yml["themes"][mode]?["colors"][val] ?? val;
+      val = yml["themes"][mode]?["colors"]?[val] ?? val;
     }
     if (!(val is int)) {
       val = yml["colors"]?[val];

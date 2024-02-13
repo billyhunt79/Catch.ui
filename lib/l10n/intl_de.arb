@@ -1,6 +1,8 @@
 {
     "@@locale": "de",
-    "@@last_modified": "2024-02-08T10:33:11+01:00",
+    "@@last_modified": "2024-02-12T08:05:24+01:00",
+    "settingsExperimentsShowPerformanceTitle": "Leistungs-Overlay anzeigen",
+    "settingsExperimentsShowPerformanceDescription": "Zeigt ein Overlay-Diagramm der Renderzeit an.",
     "defaultScalingText": "Text in Standardgröße (Skalierungsfaktor:",
     "deleteServerConfirmBtn": "Server wirklich löschen",
     "groupsOnThisServerLabel": "Gruppen, in denen ich bin, werden auf diesem Server gehostet",

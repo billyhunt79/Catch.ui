@@ -52,8 +52,8 @@ class _GlobalSettingsAboutViewState extends State<GlobalSettingsAboutView> {
                           ]),
                       SwitchListTile(
                         // TODO: Translate, Remove, OR Hide Prior to Release
-                        title: Text("Show Performance Overlay"),
-                        subtitle: Text("Display an overlay graph of render time."),
+                        title: Text(AppLocalizations.of(context)!.settingsExperimentsShowPerformanceTitle),
+                        subtitle: Text(AppLocalizations.of(context)!.settingsExperimentsShowPerformanceDescription),
                         value: settings.profileMode,
                         onChanged: (bool value) {
                           setState(() {

@@ -1,6 +1,8 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2024-02-08T10:33:11+01:00",
+    "@@last_modified": "2024-02-12T08:05:24+01:00",
+    "settingsExperimentsShowPerformanceDescription": "Display an overlay graph of render time.",
+    "settingsExperimentsShowPerformanceTitle": "Show Performance Overlay",
     "settingsImportThemeButton": "Import Theme",
     "settingsImportThemeDescription": "Select theme directory to import for use in Cwtch",
     "settingsImportThemeTitle": "Import Theme",
