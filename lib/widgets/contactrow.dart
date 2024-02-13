@@ -120,7 +120,7 @@ class _ContactRowState extends State<ContactRow> {
                             )),
                         Container(
                             padding: EdgeInsets.all(0),
-                            height: Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
+                            height: contact.isInvitation ? Provider.of<Settings>(context).fontScaling * 14.0 + 35.0 : Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
                             child: contact.isInvitation == true
                                 ? Wrap(alignment: WrapAlignment.start, direction: Axis.vertical, children: <Widget>[
                                     Padding(

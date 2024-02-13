@@ -75,6 +75,7 @@ class FileBubbleState extends State<FileBubble> {
     var flagStarted = Provider.of<MessageMetadata>(context).attributes["file-downloaded"] == "true";
     var borderRadius = 15.0;
     var showFileSharing = Provider.of<Settings>(context).isExperimentEnabled(FileSharingExperiment);
+    var showImages = Provider.of<Settings>(context).isExperimentEnabled(ImagePreviewsExperiment);
     DateTime messageDate = Provider.of<MessageMetadata>(context).timestamp;
 
     var metadata = Provider.of<MessageMetadata>(context);
@@ -91,13 +92,16 @@ class FileBubbleState extends State<FileBubble> {
     var downloadComplete = (fromMe && path != null) || Provider.of<ProfileInfoState>(context).downloadComplete(widget.fileKey());
     var downloadInterrupted = Provider.of<ProfileInfoState>(context).downloadInterrupted(widget.fileKey());
 
+    var isImagePreview = false;
+    if (path != null) {
+      isImagePreview = Provider.of<Settings>(context).isImage(path);
+    }
+
     if (downloadComplete && path != null) {
-      var lpath = path.toLowerCase();
-      if (lpath.endsWith(".jpg") || lpath.endsWith(".jpeg") || lpath.endsWith(".png") || lpath.endsWith(".gif") || lpath.endsWith(".webp") || lpath.endsWith(".bmp")) {
+      if (isImagePreview) {
         if (myFile == null || myFile?.path != path) {
           setState(() {
             myFile = new File(path!);
-
             // reset
             if (myFile?.existsSync() == false) {
               myFile = null;
@@ -135,10 +139,13 @@ class FileBubbleState extends State<FileBubble> {
       }
     }
 
-    // we don't preview a non downloaded file...
-    if (widget.isPreview && myFile != null) {
+    // if we should show a preview i.e. we are in a quote bubble
+    // then do that here...
+    if (showImages && isImagePreview && widget.isPreview && myFile != null) {
+      // if the image exists then just show the image as a preview
       return getPreview(context);
-    } else if (widget.isPreview && myFile == null) {
+    } else if (showFileSharing && widget.isPreview) {
+      // otherwise just show a summary...
       return Row(
         children: [
           Icon(CwtchIcons.attached_file_3, size: 32, color: Provider.of<Settings>(context).theme.messageFromMeTextColor),
@@ -162,9 +169,7 @@ class FileBubbleState extends State<FileBubble> {
 
     if (!showFileSharing) {
       wdgDecorations = Text('\u202F');
-    } else if (fromMe) {
-      wdgDecorations = Text('\u202F');
-    } else if (downloadComplete && path != null) {
+    } else if ((fromMe || downloadComplete) && path != null) {
       // in this case, whatever marked download.complete would have also set the path
       if (myFile != null && Provider.of<Settings>(context).shouldPreview(path)) {
         isPreview = true;
@@ -178,6 +183,8 @@ class FileBubbleState extends State<FileBubble> {
                     pop(context, myFile!, widget.nameSuggestion);
                   },
                 )));
+      } else if (fromMe) {
+        wdgDecorations = Text('\u202F');
       } else {
         wdgDecorations = Visibility(
             visible: widget.interactive, child: SelectableText(AppLocalizations.of(context)!.fileSavedTo + ': ' + path + '\u202F', style: Provider.of<Settings>(context).scaleFonts(defaultTextStyle)));
