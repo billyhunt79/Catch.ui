@@ -122,7 +122,10 @@ class _MessageListState extends State<MessageList> {
                                   image: AssetImage("assets/core/negative_heart_512px.png"),
                                   colorFilter: ColorFilter.mode(Provider.of<Settings>(context).theme.hilightElementColor.withOpacity(0.15), BlendMode.srcIn))),
                       // Don't load messages for syncing server...
-                      child: loadMessages
+                      child:
+                      Padding(
+                          padding: EdgeInsets.fromLTRB(0.0, 0.0, 0.0, 20.0),
+                          child: loadMessages
                           ? ScrollablePositionedList.builder(
                               itemPositionsListener: widget.scrollListener,
                               itemScrollController: Provider.of<ContactInfoState>(outerContext).messageScrollController,
@@ -151,7 +154,7 @@ class _MessageListState extends State<MessageList> {
                                 );
                               },
                             )
-                          : null))
+                          : null)))
             ])));
   }
 }
