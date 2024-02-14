@@ -14,7 +14,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../main.dart';
 import '../models/message.dart';
 import '../settings.dart';
-import 'package:intl/intl.dart';
 
 class ContactRow extends StatefulWidget {
   int? messageIndex;
@@ -26,7 +25,7 @@ class ContactRow extends StatefulWidget {
 
 class _ContactRowState extends State<ContactRow> {
   bool isHover = false;
-  Message? cachedMessage = null;
+  Message? cachedMessage;
 
   @override
   Widget build(BuildContext context) {

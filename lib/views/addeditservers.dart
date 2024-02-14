@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/widgets/cwtchlabel.dart';
 import 'package:cwtch/widgets/passwordfield.dart';
 import 'package:cwtch/widgets/textfield.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/settings.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +11,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../errorHandler.dart';
 import '../main.dart';
-import '../config.dart';
 
 /// Pane to add or edit a server
 class AddEditServerView extends StatefulWidget {
@@ -143,7 +140,7 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                 onChanged: (bool value) {
                                   serverInfoState.setAutostart(value);
 
-                                  if (!serverInfoState.onion.isEmpty) {
+                                  if (serverInfoState.onion.isNotEmpty) {
                                     Provider.of<FlwtchState>(context, listen: false).cwtch.SetServerAttribute(serverInfoState.onion, "autostart", value ? "true" : "false");
                                   }
                                 },

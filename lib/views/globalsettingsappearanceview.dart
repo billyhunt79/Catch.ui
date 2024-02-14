@@ -14,7 +14,6 @@ import '../settings.dart';
 import '../themes/cwtch.dart';
 import '../themes/opaque.dart';
 import '../themes/yamltheme.dart';
-import '../widgets/folderpicker.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsAppearanceView extends StatefulWidget {
@@ -99,7 +98,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                     saveSettings(context);
                                   });
                                 },
-                                items: themes.keys.map<DropdownMenuItem<String>>((String themeId) {
+                                items: settings.themeloader.themes.keys.map<DropdownMenuItem<String>>((String themeId) {
                                   return DropdownMenuItem<String>(
                                     value: themeId,
                                     child: Text(getThemeName(context, themeId), style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)), //"ddi_$themeId", key: Key("ddi_$themeId")),
@@ -372,7 +371,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
 
     Directory targetDir = Directory(path.join(themesDir, themeName));
     // check if exists
-    if (themes.containsKey(themeName) || targetDir.existsSync()) {
+    if (settings.themeloader.themes.containsKey(themeName) || targetDir.existsSync()) {
       _modalConfirmOverwriteCustomTheme(srcDir, targetDir, themesDir, themeName, settings);
     } else {
       importTheme(srcDir, targetDir, themesDir, themeName, settings);
@@ -393,7 +392,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
 
     var data = await loadFileYamlTheme(path.join(targetDir.path, "theme.yml"), targetDir.path);
     if (data != null) {
-      themes[themeName] = data;
+      settings.themeloader.themes[themeName] = data;
     }
 
     if (settings.current().theme == themeName) {

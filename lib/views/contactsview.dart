@@ -19,7 +19,6 @@ import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import '../config.dart';
 import '../main.dart';
-import '../models/message.dart';
 import '../models/redaction.dart';
 import '../settings.dart';
 import '../themes/opaque.dart';
@@ -43,12 +42,12 @@ class ContactsView extends StatefulWidget {
 
 // selectConversation can be called from anywhere to set the active conversation
 void selectConversation(BuildContext context, int handle, int? messageIndex) {
-  int? index = null;
+  int? index;
 
   if (messageIndex != null) {
     // this message is loaded
     Provider.of<AppState>(context, listen: false).selectedSearchMessage = messageIndex;
-    Provider.of<AppState>(context, listen: false).initialScrollIndex = messageIndex!;
+    Provider.of<AppState>(context, listen: false).initialScrollIndex = messageIndex;
     EnvironmentConfig.debugLog("Looked up index $messageIndex");
   }
 
@@ -243,7 +242,7 @@ class _ContactsViewState extends State<ContactsView> {
                           color: Colors.white,
                         ),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.availabilityStatusAvailable!,
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusAvailable,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -256,7 +255,7 @@ class _ContactsViewState extends State<ContactsView> {
                           color: Colors.yellowAccent,
                         ),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.availabilityStatusAway!,
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusAway,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -269,7 +268,7 @@ class _ContactsViewState extends State<ContactsView> {
                           color: Colors.redAccent,
                         ),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.availabilityStatusBusy!,
+                            child: Text(AppLocalizations.of(context)!.availabilityStatusBusy,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -280,7 +279,7 @@ class _ContactsViewState extends State<ContactsView> {
                       child: Row(children: [
                         Icon(CwtchIcons.disconnect_from_contact),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.profileAppearOffline!,
+                            child: Text(AppLocalizations.of(context)!.profileAppearOffline,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -290,7 +289,7 @@ class _ContactsViewState extends State<ContactsView> {
                       child: Row(children: [
                         Icon(CwtchIcons.disconnect_from_contact),
                         Expanded(
-                            child: Text(AppLocalizations.of(context)!.profileAppearOnline!,
+                            child: Text(AppLocalizations.of(context)!.profileAppearOnline,
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -303,7 +302,7 @@ class _ContactsViewState extends State<ContactsView> {
                           color: settings.theme.mainTextColor,
                         ),
                         Expanded(
-                            child: Text((settings.blockUnknownConnections ? AppLocalizations.of(context)!.profileAllowUnknownContacts! : AppLocalizations.of(context)!.profileBlockUnknownContacts!),
+                            child: Text((settings.blockUnknownConnections ? AppLocalizations.of(context)!.profileAllowUnknownContacts : AppLocalizations.of(context)!.profileBlockUnknownContacts),
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -313,7 +312,7 @@ class _ContactsViewState extends State<ContactsView> {
                       child: Row(children: [
                         Icon(CwtchIcons.favorite_24dp, color: settings.theme.mainTextColor),
                         Expanded(
-                            child: Text((enabled ? AppLocalizations.of(context)!.profileDisableProfile! : AppLocalizations.of(context)!.profileEnableProfile!),
+                            child: Text((enabled ? AppLocalizations.of(context)!.profileDisableProfile : AppLocalizations.of(context)!.profileEnableProfile),
                                 textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
@@ -326,8 +325,7 @@ class _ContactsViewState extends State<ContactsView> {
                           color: settings.theme.mainTextColor,
                         ),
                         Expanded(
-                            child:
-                                Text(AppLocalizations.of(context)!.editProfile!, textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                            child: Text(AppLocalizations.of(context)!.editProfile, textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
                       ]),
                     ),
                   ],
@@ -640,14 +638,14 @@ class _ContactsViewState extends State<ContactsView> {
         });
   }
 
-  void _showQRCode(String profile_code) {
+  void _showQRCode(String profileCode) {
     showModalBottomSheet<dynamic>(
       context: context,
       builder: (BuildContext context) {
         return Wrap(children: <Widget>[
           Center(
             child: QrImageView(
-              data: profile_code,
+              data: profileCode,
               version: QrVersions.auto,
               size: 400.0,
               backgroundColor: Provider.of<Settings>(context).theme.backgroundPaneColor,

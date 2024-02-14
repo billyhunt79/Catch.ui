@@ -129,7 +129,7 @@ class MessageCache extends ChangeNotifier {
   void addNew(String profileOnion, int conversation, int messageID, DateTime timestamp, String senderHandle, String senderImage, bool isAuto, String data, String contenthash) {
     this.cache[messageID] = MessageInfo(MessageMetadata(profileOnion, conversation, messageID, timestamp, senderHandle, senderImage, "", {}, false, false, isAuto, contenthash), data);
     this.cacheByIndex.insert(0, LocalIndexMessage(messageID));
-    if (contenthash != null && contenthash != "") {
+    if (contenthash != "") {
       this.cacheByHash[contenthash] = messageID;
     }
   }

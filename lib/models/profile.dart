@@ -14,8 +14,6 @@ import '../views/contactsview.dart';
 import 'contact.dart';
 import 'contactlist.dart';
 import 'filedownloadprogress.dart';
-import 'message.dart';
-import 'messagecache.dart';
 import 'profileservers.dart';
 
 class ProfileInfoState extends ChangeNotifier {
@@ -241,7 +239,7 @@ class ProfileInfoState extends ChangeNotifier {
     this._unreadMessages = 0;
     this.replaceServers(serverJson);
 
-    if (contactsJson != null && contactsJson != "" && contactsJson != "null") {
+    if (contactsJson != "" && contactsJson != "null") {
       List<dynamic> contacts = jsonDecode(contactsJson);
       contacts.forEach((contact) {
         var profileContact = this._contacts.getContact(contact["identifier"]);

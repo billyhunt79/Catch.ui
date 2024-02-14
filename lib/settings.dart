@@ -1,8 +1,6 @@
 import 'dart:collection';
-import 'dart:ui';
 import 'dart:core';
 
-import 'package:cwtch/themes/cwtch.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -42,7 +40,6 @@ enum NotificationContent {
 class Settings extends ChangeNotifier {
   Locale locale;
   late PackageInfo packageInfo;
-  OpaqueThemeType theme;
   bool _themeImages = false;
 
   // explicitly set experiments to false until told otherwise...
@@ -70,6 +67,8 @@ class Settings extends ChangeNotifier {
   bool _useSemanticDebugger = false;
   double _fontScaling = 1.0;
 
+  ThemeLoader themeloader = ThemeLoader();
+
   String get torCacheDir => _torCacheDir;
 
   // Whether to show the profiling interface, not saved
@@ -88,8 +87,12 @@ class Settings extends ChangeNotifier {
 
   bool get useSemanticDebugger => _useSemanticDebugger;
 
+  String? _themeId;
+  String? _mode;
+  OpaqueThemeType get theme => themeloader.getTheme(_themeId, _mode);
   void setTheme(String themeId, String mode) {
-    theme = getTheme(themeId, mode);
+    _themeId = themeId;
+    _mode = mode;
     notifyListeners();
   }
 
@@ -464,7 +467,7 @@ class Settings extends ChangeNotifier {
   }
 
   /// Construct a default settings object.
-  Settings(this.locale, this.theme);
+  Settings(this.locale);
 
   String _blodeuweddPath = "";
   String get blodeuweddPath => _blodeuweddPath;

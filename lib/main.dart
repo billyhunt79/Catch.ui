@@ -1,9 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:isolate';
 import 'package:cwtch/config.dart';
 import 'package:cwtch/notification_manager.dart';
-import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/views/doublecolview.dart';
 import 'package:cwtch/views/messageview.dart';
 import 'package:flutter/foundation.dart';
@@ -33,9 +31,7 @@ import 'themes/opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-import 'package:intl/intl.dart' as intl;
-
-var globalSettings = Settings(Locale("en", ''), CwtchDark());
+var globalSettings = Settings(Locale("en", ''));
 var globalErrorHandler = ErrorHandler();
 var globalTorStatus = TorStatus();
 var globalAppState = AppState();
@@ -80,7 +76,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
   @override
   initState() {
     print("initState() started, setting up handlers");
-    globalSettings = Settings(Locale("en", ''), CwtchDark());
+    globalSettings = Settings(Locale("en", ''));
     globalErrorHandler = ErrorHandler();
     globalTorStatus = TorStatus();
     globalAppState = AppState();
@@ -109,9 +105,11 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     }
     print("initState: invoking cwtch.Start()");
     // Cwtch.start can take time, we don't want it blocking first splash screen draw, so postpone a smidge to let splash render
-    Future.delayed(const Duration(milliseconds: 50), () async {
-      await cwtch.Start();
-      LoadThemes(await cwtch.getCwtchDir());
+
+    cwtch.Start().then((vale) {
+      cwtch.getCwtchDir().then((dir) {
+        globalSettings.themeloader.LoadThemes(dir);
+      });
     });
     print("initState: starting connectivityListener");
     if (EnvironmentConfig.TEST_MODE == false) {
@@ -128,7 +126,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
   // gracefully fails and NOPs, as it's not a required functionality
   startConnectivityListener() async {
     try {
-      connectivityStream = await Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
+      connectivityStream = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
         // Got a new connectivity status!
         if (result == ConnectivityResult.none) {
           connectivityState = ConnectivityState.confirmed_offline;
@@ -161,6 +159,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
   @override
   Widget build(BuildContext context) {
     globalSettings.initPackageInfo();
+
     return MultiProvider(
       providers: [
         getFlwtchStateProvider(),
@@ -172,10 +171,6 @@ class FlwtchState extends State<Flwtch> with WindowListener {
         getServerListStateProvider(),
       ],
       builder: (context, widget) {
-        // in test mode...rebuild everything every second...if cwtch isn't loaded...
-        if (EnvironmentConfig.TEST_MODE && cwtch.IsLoaded() == false) {
-          Timer t = new Timer.periodic(Duration(seconds: 1), (Timer t) => setState(() {}));
-        }
         return Consumer2<Settings, AppState>(
           builder: (context, settings, appState, child) => MaterialApp(
             key: Key('app'),
@@ -193,7 +188,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
             title: 'Cwtch',
             showSemanticsDebugger: settings.useSemanticDebugger,
             theme: mkThemeData(settings),
-            home: (!appState.cwtchInit || appState.modalState != ModalState.none) || !cwtch.IsLoaded() ? SplashView() : ProfileMgrView(),
+            home: (!appState.cwtchInit || appState.modalState != ModalState.none) ? SplashView() : ProfileMgrView(),
           ),
         );
       },
@@ -256,7 +251,6 @@ class FlwtchState extends State<Flwtch> with WindowListener {
         exit(0);
       }
     }
-    ;
   }
 
   // Invoked via notificationClickChannel by MyBroadcastReceiver in MainActivity.kt

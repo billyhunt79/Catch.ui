@@ -16,7 +16,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:cwtch/widgets/profilerow.dart';
 import 'package:provider/provider.dart';
-import '../config.dart';
 import '../main.dart';
 import '../torstatus.dart';
 import 'addeditprofileview.dart';
@@ -178,7 +177,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
     );
   }
 
-  void _pushAddProfile(bcontext, {onion: ""}) {
+  void _pushAddProfile(bcontext, {onion = ""}) {
     Navigator.popUntil(bcontext, (route) => route.isFirst);
 
     Navigator.of(context).push(
@@ -246,11 +245,11 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                                     child: ElevatedButton(
                                       style: ElevatedButton.styleFrom(
                                         minimumSize: Size(399, 20),
+                                        backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
                                         maximumSize: Size(400, 20),
                                         shape: RoundedRectangleBorder(
                                             side: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor, width: 2.0),
                                             borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
-                                        primary: Provider.of<Settings>(context).theme.backgroundMainColor,
                                       ),
                                       child: Text(AppLocalizations.of(context)!.importProfile,
                                           semanticsLabel: AppLocalizations.of(context)!.importProfile,
@@ -308,7 +307,9 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                               autofocus: true,
                               controller: ctrlrPassword,
                               action: unlock,
-                              validator: (value) {},
+                              validator: (value) {
+                                return null;
+                              },
                             ),
                             SizedBox(
                               height: 20,

@@ -10,7 +10,6 @@ import '../config.dart';
 import '../cwtch_icons_icons.dart';
 import '../main.dart';
 import '../settings.dart';
-import '../themes/opaque.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsAboutView extends StatefulWidget {

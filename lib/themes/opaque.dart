@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:ui';
 import 'dart:core';
 
 import 'package:cwtch/themes/cwtch.dart';
@@ -21,36 +20,41 @@ final TextStyle defaultTextStyle = TextStyle(fontFamily: "Inter", fontWeight: Fo
 final TextStyle defaultTextButtonStyle = defaultTextStyle.copyWith(fontWeight: FontWeight.bold);
 final TextStyle defaultDropDownMenuItemTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 16);
 
-Map<String, Map<String, OpaqueThemeType>> themes = Map();
+class ThemeLoader extends ChangeNotifier {
+  Map<String, Map<String, OpaqueThemeType>> themes = Map();
 
-LoadThemes(String cwtchDir) async {
-  themes = await loadBuiltinThemes();
-  final customThemes = await loadCustomThemes(path.join(cwtchDir, custom_themes_subdir));
-  themes.addAll(customThemes);
-}
-
-OpaqueThemeType getTheme(String themeId, String mode) {
-  if (themeId == "") {
-    themeId = cwtch_theme;
-  }
-  if (themeId == mode_light) {
-    themeId = cwtch_theme;
-    mode = mode_light;
-  }
-  if (themeId == mode_dark) {
-    themeId = cwtch_theme;
-    mode = mode_dark;
+  LoadThemes(String cwtchDir) async {
+    themes.clear(); // clear themes...
+    loadBuiltinThemes().then((builtinThemes) {
+      themes.addAll(builtinThemes);
+      notifyListeners();
+      loadCustomThemes(path.join(cwtchDir, custom_themes_subdir)).then((customThemes) {
+        themes.addAll(customThemes);
+        notifyListeners();
+      });
+    });
   }
 
-  var theme = themes[themeId]?[mode] ?? themes[themeId]?[flipMode(mode)];
-  return theme ?? CwtchDark();
-}
-
-String flipMode(String mode) {
-  if (mode == mode_dark) {
-    return mode_light;
+  OpaqueThemeType getTheme(String? themeId, String? mode) {
+    if (themeId == null) {
+      themeId = cwtch_theme;
+    }
+    if (themeId == mode_light) {
+      mode = mode_light;
+    }
+    if (themeId == mode_dark) {
+      mode = mode_dark;
+    }
+    var theme = themes[themeId]?[mode] ?? themes[themeId]?[flipMode(mode ?? mode_dark)];
+    return theme ?? CwtchDark();
   }
-  return mode_dark;
+
+  String flipMode(String mode) {
+    if (mode == mode_dark) {
+      return mode_light;
+    }
+    return mode_dark;
+  }
 }
 
 Color lighten(Color color, [double amount = 0.15]) {
@@ -172,13 +176,11 @@ ThemeData mkThemeData(Settings opaque) {
   return ThemeData(
       hoverColor: opaque.current().backgroundHilightElementColor.withOpacity(0.5),
       visualDensity: VisualDensity.adaptivePlatformDensity,
-      primarySwatch: getMaterialColor(opaque.current().topbarColor),
       primaryIconTheme: IconThemeData(
         color: opaque.current().mainTextColor,
       ),
       primaryColor: opaque.current().mainTextColor,
       canvasColor: opaque.current().backgroundMainColor,
-      backgroundColor: opaque.current().backgroundMainColor,
       highlightColor: opaque.current().hilightElementColor,
       iconTheme: IconThemeData(
         color: opaque.current().toolbarIconColor,
@@ -282,5 +284,6 @@ ThemeData mkThemeData(Settings opaque) {
       snackBarTheme: SnackBarThemeData(
         backgroundColor: opaque.current().snackbarBackgroundColor,
         contentTextStyle: TextStyle(color: opaque.current().snackbarTextColor),
-      ));
+      )
+  );
 }

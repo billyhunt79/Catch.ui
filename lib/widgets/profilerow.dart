@@ -1,9 +1,7 @@
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contactlist.dart';
 import 'package:cwtch/models/profile.dart';
-import 'package:cwtch/models/profilelist.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:cwtch/views/addeditprofileview.dart';
 import 'package:cwtch/views/contactsview.dart';
 import 'package:cwtch/views/doublecolview.dart';
@@ -11,7 +9,6 @@ import 'package:cwtch/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../errorHandler.dart';
 import '../main.dart';
 import '../settings.dart';
 
@@ -116,7 +113,7 @@ class _ProfileRowState extends State<ProfileRow> {
     );
   }
 
-  void _pushEditProfile({onion: "", displayName: "", profileImage: "", encrypted: true}) {
+  void _pushEditProfile({onion = "", displayName = "", profileImage = "", encrypted = true}) {
     Navigator.of(context).push(
       PageRouteBuilder(
         pageBuilder: (bcontext, a1, a2) {

@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import '../settings.dart';
 import 'buttontextfield.dart';
 import 'package:path/path.dart' as path;
-import 'cwtchlabel.dart';
 
 class CwtchFolderPicker extends StatefulWidget {
   final String label;

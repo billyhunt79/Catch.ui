@@ -20,7 +20,7 @@ class ProfileImage extends StatefulWidget {
       this.tooltip = "",
       this.disabled = false,
       this.badgeEdit = false,
-      this.badgeIcon = null});
+      this.badgeIcon});
   final double diameter;
   final String imagePath;
   final Color border;

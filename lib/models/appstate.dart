@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:cwtch/config.dart';
 import 'package:flutter/widgets.dart';
@@ -33,13 +32,13 @@ class AppState extends ChangeNotifier {
 
   void SetAppError(String error) {
     appError = error;
-    EnvironmentConfig.debugLog("App Error: ${appError}");
+    EnvironmentConfig.debugLog("App Error: $appError");
     notifyListeners();
   }
 
   void SetModalState(ModalState newState) {
     modalState = newState;
-    EnvironmentConfig.debugLog("Modal State: ${newState}");
+    EnvironmentConfig.debugLog("Modal State: $newState");
     notifyListeners();
   }
 
