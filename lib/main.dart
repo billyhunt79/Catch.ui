@@ -1,9 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:isolate';
 import 'package:cwtch/config.dart';
 import 'package:cwtch/notification_manager.dart';
-import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/views/doublecolview.dart';
 import 'package:cwtch/views/messageview.dart';
 import 'package:flutter/foundation.dart';
@@ -32,8 +30,6 @@ import 'dart:io' show Platform, exit;
 import 'themes/opaque.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-
-import 'package:intl/intl.dart' as intl;
 
 var globalSettings = Settings(Locale("en", ''));
 var globalErrorHandler = ErrorHandler();
@@ -130,7 +126,7 @@ class FlwtchState extends State<Flwtch> with WindowListener {
   // gracefully fails and NOPs, as it's not a required functionality
   startConnectivityListener() async {
     try {
-      connectivityStream = await Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
+      connectivityStream = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
         // Got a new connectivity status!
         if (result == ConnectivityResult.none) {
           connectivityState = ConnectivityState.confirmed_offline;
@@ -255,7 +251,6 @@ class FlwtchState extends State<Flwtch> with WindowListener {
         exit(0);
       }
     }
-    ;
   }
 
   // Invoked via notificationClickChannel by MyBroadcastReceiver in MainActivity.kt

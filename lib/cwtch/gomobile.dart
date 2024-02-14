@@ -77,7 +77,7 @@ class CwtchGomobile implements Cwtch {
   Future<void> Start() async {
     print("gomobile.dart: Start()...");
     androidHomeDirectoryStr = (await androidHomeDirectory).path;
-    _cwtchDir = path.join(await androidHomeDirectoryStr, ".cwtch");
+    _cwtchDir = path.join(androidHomeDirectoryStr, ".cwtch");
     if (EnvironmentConfig.BUILD_VER == dev_version) {
       _cwtchDir = path.join(_cwtchDir, "dev");
     }

@@ -7,7 +7,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:cwtch/themes/opaque.dart';
-import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/settings.dart';
 import 'package:cwtch/widgets/textfield.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,7 +26,9 @@ void main() {
     tester.binding.window.physicalSizeTestValue = Size(800, 300);
     final TextEditingController ctrlr1 = TextEditingController();
 
-    Widget testWidget = CwtchTextField(controller: ctrlr1, validator: (value) {  }, hintText: '',);
+    Widget testWidget = CwtchTextField(controller: ctrlr1, validator: (value) {
+      return null;
+      }, hintText: '',);
 
     Widget testHarness = MultiProvider(
       providers:[getSettingsEnglishDark()],

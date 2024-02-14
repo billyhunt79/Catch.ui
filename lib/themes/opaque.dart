@@ -1,8 +1,6 @@
 import 'dart:io';
-import 'dart:ui';
 import 'dart:core';
 
-import 'package:cwtch/config.dart';
 import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/themes/yamltheme.dart';
 import 'package:flutter/material.dart';
@@ -26,8 +24,9 @@ class ThemeLoader extends ChangeNotifier {
   Map<String, Map<String, OpaqueThemeType>> themes = Map();
 
   LoadThemes(String cwtchDir) async {
-    loadBuiltinThemes().then((dir) {
-      themes.addAll(dir);
+    themes.clear(); // clear themes...
+    loadBuiltinThemes().then((builtinThemes) {
+      themes.addAll(builtinThemes);
       notifyListeners();
       loadCustomThemes(path.join(cwtchDir, custom_themes_subdir)).then((customThemes) {
         themes.addAll(customThemes);
@@ -177,13 +176,11 @@ ThemeData mkThemeData(Settings opaque) {
   return ThemeData(
       hoverColor: opaque.current().backgroundHilightElementColor.withOpacity(0.5),
       visualDensity: VisualDensity.adaptivePlatformDensity,
-      primarySwatch: getMaterialColor(opaque.current().topbarColor),
       primaryIconTheme: IconThemeData(
         color: opaque.current().mainTextColor,
       ),
       primaryColor: opaque.current().mainTextColor,
       canvasColor: opaque.current().backgroundMainColor,
-      backgroundColor: opaque.current().backgroundMainColor,
       highlightColor: opaque.current().hilightElementColor,
       iconTheme: IconThemeData(
         color: opaque.current().toolbarIconColor,
@@ -287,5 +284,6 @@ ThemeData mkThemeData(Settings opaque) {
       snackBarTheme: SnackBarThemeData(
         backgroundColor: opaque.current().snackbarBackgroundColor,
         contentTextStyle: TextStyle(color: opaque.current().snackbarTextColor),
-      ));
+      )
+  );
 }

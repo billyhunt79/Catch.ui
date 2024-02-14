@@ -20,7 +20,6 @@ import '../constants.dart';
 import '../cwtch_icons_icons.dart';
 import '../errorHandler.dart';
 import '../main.dart';
-import '../themes/opaque.dart';
 import '../settings.dart';
 
 class AddEditProfileView extends StatefulWidget {
@@ -154,7 +153,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-attribute-1", profileAttribute1);
                                                         Provider.of<ProfileInfoState>(context, listen: false).attributes[0] = profileAttribute1;
                                                       },
-                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[0] ?? AppLocalizations.of(context)!.profileInfoHint!)),
+                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[0] ?? AppLocalizations.of(context)!.profileInfoHint)),
                                               Padding(
                                                   padding: EdgeInsets.all(5.0),
                                                   child: CwtchTextField(
@@ -165,7 +164,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-attribute-2", profileAttribute2);
                                                         Provider.of<ProfileInfoState>(context, listen: false).attributes[1] = profileAttribute2;
                                                       },
-                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[1] ?? AppLocalizations.of(context)!.profileInfoHint2!)),
+                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[1] ?? AppLocalizations.of(context)!.profileInfoHint2)),
                                               Padding(
                                                   padding: EdgeInsets.all(5.0),
                                                   child: CwtchTextField(
@@ -176,7 +175,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.profile-attribute-3", profileAttribute3);
                                                         Provider.of<ProfileInfoState>(context, listen: false).attributes[2] = profileAttribute3;
                                                       },
-                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[2] ?? AppLocalizations.of(context)!.profileInfoHint3!)),
+                                                      hintText: Provider.of<ProfileInfoState>(context).attributes[2] ?? AppLocalizations.of(context)!.profileInfoHint3)),
                                             ],
                                           ))
                                     ],
@@ -258,7 +257,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 onChanged: (bool value) {
                                   Provider.of<ProfileInfoState>(context, listen: false).autostart = value;
 
-                                  if (!Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty) {
+                                  if (Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty) {
                                     Provider.of<FlwtchState>(context, listen: false)
                                         .cwtch
                                         .SetProfileAttribute(Provider.of<ProfileInfoState>(context, listen: false).onion, "profile.autostart", value ? "true" : "false");
@@ -280,7 +279,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     onChanged: (bool value) {
                                       Provider.of<ProfileInfoState>(context, listen: false).appearOfflineAtStartup = value;
                                       var onion = Provider.of<ProfileInfoState>(context, listen: false).onion;
-                                      if (!onion.isEmpty) {
+                                      if (onion.isNotEmpty) {
                                         Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(onion, "profile.appear-offline", value ? "true" : "false");
                                       }
                                     },
@@ -449,11 +448,11 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                       child: ElevatedButton.icon(
                                         style: ElevatedButton.styleFrom(
                                           minimumSize: Size(400, 75),
+                                          backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
                                           maximumSize: Size(800, 75),
                                           shape: RoundedRectangleBorder(
                                               side: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor, width: 2.0),
                                               borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
-                                          primary: Provider.of<Settings>(context).theme.backgroundMainColor,
                                         ),
                                         onPressed: () {
                                           showAlertDialog(context);

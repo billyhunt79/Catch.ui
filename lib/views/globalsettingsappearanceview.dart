@@ -14,7 +14,6 @@ import '../settings.dart';
 import '../themes/cwtch.dart';
 import '../themes/opaque.dart';
 import '../themes/yamltheme.dart';
-import '../widgets/folderpicker.dart';
 import 'globalsettingsview.dart';
 
 class GlobalSettingsAppearanceView extends StatefulWidget {

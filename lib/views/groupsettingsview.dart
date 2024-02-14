@@ -109,7 +109,9 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                             ),
                             CwtchTextField(
                               controller: TextEditingController(text: Provider.of<ContactInfoState>(context, listen: false).server),
-                              validator: (value) {},
+                              validator: (value) {
+                                return null;
+                              },
                               hintText: '',
                             )
                           ]),

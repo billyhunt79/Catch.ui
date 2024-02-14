@@ -3,8 +3,6 @@ import 'package:cwtch/views/addeditservers.dart';
 import 'package:cwtch/widgets/passwordfield.dart';
 import 'package:cwtch/widgets/serverrow.dart';
 import 'package:flutter/material.dart';
-import 'package:cwtch/torstatus.dart';
-import 'package:cwtch/widgets/tor_icon.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -112,7 +110,9 @@ class _ServersView extends State<ServersView> {
                               autofocus: true,
                               controller: ctrlrPassword,
                               action: unlock,
-                              validator: (value) {},
+                              validator: (value) {
+                                return null;
+                              },
                             ),
                             SizedBox(
                               height: 20,

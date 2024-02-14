@@ -1,26 +1,15 @@
-import 'dart:convert';
-import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/profile.dart';
-import 'package:cwtch/models/profileservers.dart';
 import 'package:cwtch/models/remoteserver.dart';
-import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/widgets/buttontextfield.dart';
-import 'package:cwtch/widgets/contactrow.dart';
 import 'package:cwtch/widgets/cwtchlabel.dart';
-import 'package:cwtch/widgets/passwordfield.dart';
-import 'package:cwtch/widgets/textfield.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/settings.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../errorHandler.dart';
 import '../main.dart';
-import '../config.dart';
-import '../models/appstate.dart';
 import '../themes/opaque.dart';
 
 /// Pane to add or edit a server

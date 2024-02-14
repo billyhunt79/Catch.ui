@@ -11,7 +11,6 @@ import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:cwtch/widgets/messageBubbleWidgetHelpers.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../main.dart';
@@ -100,7 +99,7 @@ class FileBubbleState extends State<FileBubble> {
     if (downloadComplete && path != null) {
       if (isImagePreview) {
         if (myFile == null || myFile?.path != path) {
-          myFile = new File(path!);
+          myFile = new File(path);
           // reset
           if (myFile?.existsSync() == false) {
             myFile = null;

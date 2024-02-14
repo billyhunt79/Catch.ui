@@ -1,12 +1,9 @@
-import 'dart:convert';
-
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/remoteserver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cwtch/errorHandler.dart';
-import 'package:cwtch/models/profileservers.dart';
 import 'package:cwtch/settings.dart';
 import 'package:cwtch/widgets/buttontextfield.dart';
 import 'package:cwtch/widgets/cwtchlabel.dart';
@@ -237,7 +234,9 @@ class _AddContactViewState extends State<AddContactView> {
                           controller: ctrlrGroupName,
                           hintText: AppLocalizations.of(bcontext)!.groupNameLabel,
                           onChanged: (newValue) {},
-                          validator: (value) {},
+                          validator: (value) {
+                            return null;
+                          },
                         ),
                         SizedBox(
                           height: 20,

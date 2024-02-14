@@ -54,7 +54,7 @@ class ContactListState extends ChangeNotifier {
       if (otherGroups != null && otherGroups.isNotEmpty) {
         EnvironmentConfig.debugLog("sharing antispam tickets to new group. FIXME: in Cwtch 1.14");
         var antispamTickets = otherGroups[0].antispamTickets;
-        _contacts.last!.antispamTickets = antispamTickets;
+        _contacts.last.antispamTickets = antispamTickets;
       }
       servers?.addGroup(newContact);
     }
