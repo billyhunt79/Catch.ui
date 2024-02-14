@@ -259,7 +259,7 @@ class _MessageViewState extends State<MessageView> {
             actions: appBarButtons,
           ),
           body: Padding(
-              padding: EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 182.0),
+              padding: EdgeInsets.fromLTRB(8.0, 8.0, 8.0, 164.0),
               child: MessageList(
                 scrollListener,
               )),
