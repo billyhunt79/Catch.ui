@@ -17,7 +17,7 @@ import "package:flutter_driver/driver_extension.dart";
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glob/glob.dart';
 
-var globalSettings = Settings(Locale("en", ''), CwtchDark());
+var globalSettings = Settings(Locale("en", ''));
 var globalErrorHandler = ErrorHandler();
 
 Future<void> main() async {

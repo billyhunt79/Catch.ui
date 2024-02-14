@@ -100,23 +100,22 @@ class FileBubbleState extends State<FileBubble> {
     if (downloadComplete && path != null) {
       if (isImagePreview) {
         if (myFile == null || myFile?.path != path) {
-          setState(() {
-            myFile = new File(path!);
-            // reset
-            if (myFile?.existsSync() == false) {
-              myFile = null;
-              Provider.of<ProfileInfoState>(context).downloadReset(widget.fileKey());
-              Provider.of<MessageMetadata>(context).attributes["filepath"] = null;
-              Provider.of<MessageMetadata>(context).attributes["file-downloaded"] = "false";
-              Provider.of<MessageMetadata>(context).attributes["file-missing"] = "true";
-              Provider.of<FlwtchState>(context).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "file-downloaded", "false");
-              Provider.of<FlwtchState>(context).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "filepath", "");
-              Provider.of<FlwtchState>(context).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "file-missing", "true");
-            } else {
-              Provider.of<MessageMetadata>(context).attributes["file-missing"] = "false";
-              Provider.of<FlwtchState>(context).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "file-missing", "false");
-            }
-          });
+          myFile = new File(path!);
+          // reset
+          if (myFile?.existsSync() == false) {
+            myFile = null;
+            //Provider.of<ProfileInfoState>(context, listen: false).downloadReset(widget.fileKey());
+            Provider.of<MessageMetadata>(context, listen: false).attributes["filepath"] = null;
+            Provider.of<MessageMetadata>(context, listen: false).attributes["file-downloaded"] = "false";
+            Provider.of<MessageMetadata>(context, listen: false).attributes["file-missing"] = "true";
+            Provider.of<FlwtchState>(context, listen: false).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "file-downloaded", "false");
+            Provider.of<FlwtchState>(context, listen: false).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "filepath", "");
+            Provider.of<FlwtchState>(context, listen: false).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "file-missing", "true");
+          } else {
+            Provider.of<MessageMetadata>(context, listen: false).attributes["file-missing"] = "false";
+            Provider.of<FlwtchState>(context, listen: false).cwtch.SetMessageAttribute(metadata.profileOnion, metadata.conversationIdentifier, 0, metadata.messageID, "file-missing", "false");
+            setState(() {});
+          }
         }
       }
     }

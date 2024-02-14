@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui';
 import 'dart:core';
 
+import 'package:cwtch/config.dart';
 import 'package:cwtch/themes/cwtch.dart';
 import 'package:cwtch/themes/yamltheme.dart';
 import 'package:flutter/material.dart';
@@ -21,36 +22,40 @@ final TextStyle defaultTextStyle = TextStyle(fontFamily: "Inter", fontWeight: Fo
 final TextStyle defaultTextButtonStyle = defaultTextStyle.copyWith(fontWeight: FontWeight.bold);
 final TextStyle defaultDropDownMenuItemTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 16);
 
-Map<String, Map<String, OpaqueThemeType>> themes = Map();
+class ThemeLoader extends ChangeNotifier {
+  Map<String, Map<String, OpaqueThemeType>> themes = Map();
 
-LoadThemes(String cwtchDir) async {
-  themes = await loadBuiltinThemes();
-  final customThemes = await loadCustomThemes(path.join(cwtchDir, custom_themes_subdir));
-  themes.addAll(customThemes);
-}
-
-OpaqueThemeType getTheme(String themeId, String mode) {
-  if (themeId == "") {
-    themeId = cwtch_theme;
-  }
-  if (themeId == mode_light) {
-    themeId = cwtch_theme;
-    mode = mode_light;
-  }
-  if (themeId == mode_dark) {
-    themeId = cwtch_theme;
-    mode = mode_dark;
+  LoadThemes(String cwtchDir) async {
+    loadBuiltinThemes().then((dir) {
+      themes.addAll(dir);
+      notifyListeners();
+      loadCustomThemes(path.join(cwtchDir, custom_themes_subdir)).then((customThemes) {
+        themes.addAll(customThemes);
+        notifyListeners();
+      });
+    });
   }
 
-  var theme = themes[themeId]?[mode] ?? themes[themeId]?[flipMode(mode)];
-  return theme ?? CwtchDark();
-}
-
-String flipMode(String mode) {
-  if (mode == mode_dark) {
-    return mode_light;
+  OpaqueThemeType getTheme(String? themeId, String? mode) {
+    if (themeId == null) {
+      themeId = cwtch_theme;
+    }
+    if (themeId == mode_light) {
+      mode = mode_light;
+    }
+    if (themeId == mode_dark) {
+      mode = mode_dark;
+    }
+    var theme = themes[themeId]?[mode] ?? themes[themeId]?[flipMode(mode ?? mode_dark)];
+    return theme ?? CwtchDark();
   }
-  return mode_dark;
+
+  String flipMode(String mode) {
+    if (mode == mode_dark) {
+      return mode_light;
+    }
+    return mode_dark;
+  }
 }
 
 Color lighten(Color color, [double amount = 0.15]) {
