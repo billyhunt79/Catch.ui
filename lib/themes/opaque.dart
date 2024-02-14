@@ -284,6 +284,5 @@ ThemeData mkThemeData(Settings opaque) {
       snackBarTheme: SnackBarThemeData(
         backgroundColor: opaque.current().snackbarBackgroundColor,
         contentTextStyle: TextStyle(color: opaque.current().snackbarTextColor),
-      )
-  );
+      ));
 }
