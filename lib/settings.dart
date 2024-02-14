@@ -88,6 +88,7 @@ class Settings extends ChangeNotifier {
   bool get useSemanticDebugger => _useSemanticDebugger;
 
   String? _themeId;
+  String? get themeId => _themeId;
   String? _mode;
   OpaqueThemeType get theme => themeloader.getTheme(_themeId, _mode);
   void setTheme(String themeId, String mode) {
@@ -481,7 +482,7 @@ class Settings extends ChangeNotifier {
   dynamic asJson() {
     return {
       "Locale": this.locale.toString(),
-      "Theme": theme.theme,
+      "Theme": _themeId,
       "ThemeMode": theme.mode,
       "ThemeImages": _themeImages,
       "PreviousPid": -1,
