@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
     package="im.cwtch.flwtch">
     <!-- io.flutter.app.FlutterApplication is an android.app.Application that
          calls FlutterMain.startInitialization(this); in its onCreate method.
@@ -38,14 +38,21 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <!--Needed to run in background (lol)-->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
 
     </application>
 
     <!--Needed to access Tor socket-->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!--Needed to run in background (lol)-->
+    <!-- Needed for running in the background -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- As of Android 13 this permission is required -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <!-- Ability to ask user to exempt app from power management (which can kill it more frequently especially on some devices.
          Allows app to use ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS -->
