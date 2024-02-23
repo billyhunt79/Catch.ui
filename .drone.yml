@@ -115,7 +115,7 @@ steps:
       - genhtml coverage/lcov.info -o coverage/html
 
   - name: deploy-buildfiles
-    image: kroniak/ssh-client
+    image: openpriv/drone-gogs
     pull: if-not-exists
     environment:
       BUILDFILES_KEY:
