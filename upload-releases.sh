@@ -6,7 +6,7 @@ RELEASEID=$(curl -s -X 'GET' "https://git.openprivacy.ca/api/v1/repos/$DRONE_REP
 echo $RELEASEID
 if [ "$RELEASEID" = "null" ]; then
     # $var is empty
-    exit 1
+    exit 0
 fi
 
 
@@ -20,5 +20,5 @@ then
 	echo "Success posting to $URL"
 else
 	echo "ERROR HTTP $RESULT posting to $URL"
-	exit 1
+	exit 0
 fi
