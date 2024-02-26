@@ -119,6 +119,7 @@ steps:
     environment:
       BUILDFILES_KEY:
         from_secret: buildfiles_key
+    secrets: [gogs_account_token]
     volumes:
       - name: deps
         path: /root/.pub-cache
