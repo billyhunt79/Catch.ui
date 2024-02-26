@@ -131,7 +131,7 @@ steps:
       - apt update
       - apt install -y jq openssh-client ca-certificates curl
       - cd deploy
-      - ../upload-releases.sh cwtch-`cat VERSION`.apk application/vnd.android.package-archive
+      - ../upload-releases.sh cwtch-`cat ../VERSION`.apk application/vnd.android.package-archive
 
   - name: deploy-buildfiles
     image: kroniak/ssh-client
