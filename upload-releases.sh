@@ -10,7 +10,7 @@ if [ "$RELEASEID" = "null" ]; then
 fi
 
 
-URL="https://git.openprivacy.ca/api/v1/repos/$DRONE_REPO/releases/$RELEASEID/assets?name=$1"
+URL="https://git.openprivacy.ca/api/v1/repos/$DRONE_REPO/releases/$RELEASEID/assets?name=$3"
 FILE="@$1"
 RESULT=$(curl -o /dev/null -w "%{http_code}" -X POST -H "Authorization: token $GOGS_ACCOUNT_TOKEN" -H "accept: application/json"  -H "Content-Type: multipart/form-data" -F "attachment=$FILE;type=$2" $URL)
 
