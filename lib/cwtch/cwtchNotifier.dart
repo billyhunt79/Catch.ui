@@ -3,6 +3,7 @@ import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/main.dart';
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
+import 'package:cwtch/models/message.dart';
 import 'package:cwtch/models/profilelist.dart';
 import 'package:cwtch/models/remoteserver.dart';
 import 'package:cwtch/models/servers.dart';
@@ -58,7 +59,7 @@ class CwtchNotifier {
     // EnvironmentConfig.debugLog("NewEvent $type $data");
     switch (type) {
       case "CwtchStarted":
-        if (data["Reload"] == "true" && profileCN.num > 0 ) {
+        if (data["Reload"] == "true" && profileCN.num > 0) {
           // don't reload...
           // unless we have loaded no profiles...then there isnt a risk and this
           // might be a first time (e.g. new apk, existing service)
@@ -66,6 +67,7 @@ class CwtchNotifier {
           EnvironmentConfig.debugLog("Reloading....${data}");
           flwtchState.cwtch.LoadProfiles(DefaultPassword);
         }
+
         appState.SetCwtchInit();
         break;
       case "CwtchStartError":

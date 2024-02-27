@@ -577,9 +577,6 @@ class MainActivity: FlutterActivity() {
                 result.success(Cwtch.searchConversations(profile, pattern))
                 return
             }
-            "ReconnectCwtchForeground" -> {
-                Cwtch.reconnectCwtchForeground()
-            }
             "Shutdown" -> {
                 Cwtch.shutdownCwtch();
             }
