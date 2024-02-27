@@ -64,7 +64,6 @@ class CwtchNotifier {
           // unless we have loaded no profiles...then there isnt a risk and this
           // might be a first time (e.g. new apk, existing service)
         } else {
-          EnvironmentConfig.debugLog("Reloading....${data}");
           flwtchState.cwtch.LoadProfiles(DefaultPassword);
         }
 
