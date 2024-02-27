@@ -177,6 +177,9 @@ class FlwtchWorker(context: Context, parameters: WorkerParameters) :
                                                 .build()
 
                                         notificationManager.notify(getNotificationID(data.getString("ProfileOnion"), channelId), newNotification)
+                                        if (fh != null) {
+                                            fh.close()
+                                        }
                                     }
 
                                 }
