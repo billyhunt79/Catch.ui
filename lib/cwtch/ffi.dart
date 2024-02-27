@@ -270,14 +270,6 @@ class CwtchFfi implements Cwtch {
     return _cwtchDir;
   }
 
-  // ignore: non_constant_identifier_names
-  Future<void> ReconnectCwtchForeground() async {
-    var reconnectCwtch = library.lookup<NativeFunction<Void Function()>>("c_ReconnectCwtchForeground");
-    // ignore: non_constant_identifier_names
-    final ReconnectCwtchForeground = reconnectCwtch.asFunction<void Function()>();
-    ReconnectCwtchForeground();
-  }
-
   // Called on object being disposed to (presumably on app close) to close the isolate that's listening to libcwtch-go events
   @override
   void dispose() {

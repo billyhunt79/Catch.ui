@@ -86,12 +86,6 @@ class CwtchGomobile implements Cwtch {
     cwtchPlatform.invokeMethod("Start", {"appDir": _cwtchDir, "torPath": torPath});
   }
 
-  @override
-  // ignore: non_constant_identifier_names
-  Future<void> ReconnectCwtchForeground() async {
-    cwtchPlatform.invokeMethod("ReconnectCwtchForeground", {});
-  }
-
   // Handle libcwtch-go events (received via kotlin) and dispatch to the cwtchNotifier
   Future<void> _handleAppbusEvent(MethodCall call) async {
     final String json = call.arguments;
