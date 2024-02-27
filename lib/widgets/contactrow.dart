@@ -7,6 +7,7 @@ import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/redaction.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/views/contactsview.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/widgets/profileimage.dart';
 import 'package:provider/provider.dart';
@@ -121,35 +122,37 @@ class _ContactRowState extends State<ContactRow> {
                             padding: EdgeInsets.all(0),
                             height: contact.isInvitation ? Provider.of<Settings>(context).fontScaling * 14.0 + 35.0 : Provider.of<Settings>(context).fontScaling * 14.0 + 5.0,
                             child: contact.isInvitation == true
-                                ? Wrap(alignment: WrapAlignment.start, direction: Axis.vertical, children: <Widget>[
-                                    Padding(
-                                        padding: EdgeInsets.all(2),
-                                        child: TextButton.icon(
-                                          label: Text(
-                                            AppLocalizations.of(context)!.tooltipAcceptContactRequest,
-                                            style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
-                                          ),
-                                          icon: Icon(
-                                            Icons.favorite,
-                                            size: 16,
-                                            color: Provider.of<Settings>(context).theme.mainTextColor,
-                                          ),
-                                          onPressed: _btnApprove,
-                                        )),
-                                    Padding(
-                                        padding: EdgeInsets.all(2),
-                                        child: TextButton.icon(
-                                          label: Text(
-                                            AppLocalizations.of(context)!.tooltipRejectContactRequest,
-                                            style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
-                                          ),
-                                          style: ButtonStyle(
-                                              backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
-                                              foregroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.mainTextColor)),
-                                          icon: Icon(Icons.delete, size: 16, color: Provider.of<Settings>(context).theme.mainTextColor),
-                                          onPressed: _btnReject,
-                                        ))
-                                  ])
+                                ? FittedBox(
+                                    fit: BoxFit.cover,
+                                    child: Row(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: <Widget>[
+                                      Padding(
+                                          padding: EdgeInsets.all(2),
+                                          child: TextButton.icon(
+                                            label: Text(
+                                              AppLocalizations.of(context)!.tooltipAcceptContactRequest,
+                                              style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
+                                            ),
+                                            icon: Icon(
+                                              Icons.favorite,
+                                              size: 16,
+                                              color: Provider.of<Settings>(context).theme.mainTextColor,
+                                            ),
+                                            onPressed: _btnApprove,
+                                          )),
+                                      Padding(
+                                          padding: EdgeInsets.all(2),
+                                          child: TextButton.icon(
+                                            label: Text(
+                                              AppLocalizations.of(context)!.tooltipRejectContactRequest,
+                                              style: Provider.of<Settings>(context).scaleFonts(defaultTextButtonStyle),
+                                            ),
+                                            style: ButtonStyle(
+                                                backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
+                                                foregroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.mainTextColor)),
+                                            icon: Icon(Icons.delete, size: 16, color: Provider.of<Settings>(context).theme.mainTextColor),
+                                            onPressed: _btnReject,
+                                          ))
+                                    ]))
                                 : (contact.isBlocked
                                     ? IconButton(
                                         padding: EdgeInsets.symmetric(vertical: 2.0, horizontal: 0.0),
@@ -168,15 +171,17 @@ class _ContactRowState extends State<ContactRow> {
                             child: Container(
                                 padding: EdgeInsets.all(0),
                                 height: Provider.of<Settings>(context).fontScaling * 13.0 + 5.0,
-                                child: Text(
-                                  contact.onion,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Provider.of<Settings>(context).scaleFonts(TextStyle(
-                                      fontSize: 13.0,
-                                      fontFamily: "RobotoMono",
-                                      color: ((contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor) as Color)
-                                          .withOpacity(0.8))),
-                                ))),
+                                child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      contact.onion,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Provider.of<Settings>(context).scaleFonts(TextStyle(
+                                          fontSize: 13.0,
+                                          fontFamily: "RobotoMono",
+                                          color: ((contact.isBlocked ? Provider.of<Settings>(context).theme.portraitBlockedTextColor : Provider.of<Settings>(context).theme.mainTextColor) as Color)
+                                              .withOpacity(0.8))),
+                                    )))),
                       ],
                     ))),
             Visibility(

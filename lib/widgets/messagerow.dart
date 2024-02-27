@@ -9,6 +9,7 @@ import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/third_party/base32/base32.dart';
 import 'package:cwtch/views/contactsview.dart';
+import 'package:cwtch/widgets/messageloadingbubble.dart';
 import 'package:cwtch/widgets/staticmessagebubble.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/widgets/profileimage.dart';
@@ -57,6 +58,12 @@ class MessageRowState extends State<MessageRow> with SingleTickerProviderStateMi
 
   @override
   Widget build(BuildContext context) {
+    // message cache will return a malformed metadata object
+    // if for whatever reason this message doesn't exist
+    if (Provider.of<MessageMetadata>(context).senderHandle == "") {
+      EnvironmentConfig.debugLog("error, cache returned malformed message. This is likely a programming bug.");
+      return MessageLoadingBubble();
+    }
     var fromMe = Provider.of<MessageMetadata>(context).senderHandle == Provider.of<ProfileInfoState>(context).onion;
     var isContact = Provider.of<ProfileInfoState>(context).contactList.findContact(Provider.of<MessageMetadata>(context).senderHandle) != null;
     var isGroup = Provider.of<ProfileInfoState>(context).contactList.getContact(Provider.of<MessageMetadata>(context, listen: false).conversationIdentifier)!.isGroup;

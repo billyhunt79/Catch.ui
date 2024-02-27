@@ -130,6 +130,7 @@ class ByIndex implements CacheHandler {
 
       for (; i < messagesWrapper.length; i++) {
         var messageInfo = MessageWrapperToInfo(profileOnion, conversationIdentifier, messagesWrapper[i]);
+        messageInfo.metadata.lastChecked = DateTime.now();
         cache.addIndexed(messageInfo, start + i);
       }
     } catch (e, stacktrace) {
