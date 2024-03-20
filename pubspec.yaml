@@ -28,6 +28,7 @@ dependencies:
   #intl_translation: any
   flutter_localizations:
     sdk: flutter
+  intl: any
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -40,7 +41,7 @@ dependencies:
 
   glob: any
   scrollable_positioned_list: 0.3.8
-  file_picker: 5.2.11
+  file_picker: 5.3.4
   url_launcher: ^6.0.18
   window_manager: ^0.3.2
   yaml: ^3.1.2
@@ -56,10 +57,11 @@ dependencies:
     path: lib/third_party/connectivity_plus/connectivity_plus
   # misc plugins
   qr_flutter: ^4.0.0
-
+  path: any
 dev_dependencies:
   msix: ^3.12.2
   build_runner: any
+  path: any
   flutter_gherkin:
     #path: ./flutter_gherkin
     git:
@@ -72,8 +74,7 @@ dev_dependencies:
 #flutter_lokalise:
 #  project_id: "737094205fceda35c50aa2.60364948"
 #  api_token: "0407300fe4aa1edf1c1818e56234589e74c83c59" # Read only api Token from Dan
-
-
+  gherkin: any
 flutter_intl:
   enabled: true
 

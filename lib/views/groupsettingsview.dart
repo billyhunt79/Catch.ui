@@ -71,8 +71,8 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                       minHeight: viewportConstraints.maxHeight,
                     ),
                     child: Container(
-                        margin: EdgeInsets.all(10),
-                        padding: EdgeInsets.all(2),
+                        color: settings.theme.backgroundPaneColor,
+                        padding: EdgeInsets.all(12),
                         child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                           // Nickname Save Button
                           Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [

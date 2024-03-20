@@ -15,7 +15,11 @@ const mode_dark = "dark";
 
 final TextStyle defaultSmallTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.normal, fontSize: 10);
 final TextStyle defaultMessageTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w400, fontSize: 13, fontFamilyFallback: [Platform.isWindows ? 'Segoe UI Emoji' : "Noto Color Emoji"]);
-final TextStyle defaultFormLabelTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 20);
+final TextStyle defaultFormLabelTextStyle = TextStyle(
+  fontFamily: "Inter",
+  fontWeight: FontWeight.bold,
+  fontSize: 20,
+);
 final TextStyle defaultTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.w500, fontSize: 12);
 final TextStyle defaultTextButtonStyle = defaultTextStyle.copyWith(fontWeight: FontWeight.bold);
 final TextStyle defaultDropDownMenuItemTextStyle = TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, fontSize: 16);
@@ -186,6 +190,12 @@ ThemeData mkThemeData(Settings opaque) {
         color: opaque.current().toolbarIconColor,
       ),
       cardColor: opaque.current().backgroundMainColor,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: opaque.current().backgroundPaneColor,
+        constraints: const BoxConstraints(
+          maxWidth: double.infinity,
+        ),
+      ),
       appBarTheme: AppBarTheme(
           systemOverlayStyle: SystemUiOverlayStyle(
             // Status bar color
@@ -202,7 +212,8 @@ ThemeData mkThemeData(Settings opaque) {
           actionsIconTheme: IconThemeData(
             color: opaque.current().mainTextColor,
           )),
-
+      listTileTheme: ListTileThemeData(titleTextStyle: defaultFormLabelTextStyle, subtitleTextStyle: defaultMessageTextStyle),
+      iconButtonTheme: IconButtonThemeData(style: ButtonStyle(textStyle: MaterialStateProperty.all(defaultFormLabelTextStyle))),
       //bottomNavigationBarTheme: BottomNavigationBarThemeData(type: BottomNavigationBarType.fixed, backgroundColor: opaque.current().backgroundHilightElementColor),  // Can't determine current use
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
@@ -231,12 +242,12 @@ ThemeData mkThemeData(Settings opaque) {
       ),
       scrollbarTheme: ScrollbarThemeData(thumbVisibility: MaterialStateProperty.all(false), thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
       tabBarTheme: TabBarTheme(
-        labelColor: opaque.current().mainTextColor,
-        unselectedLabelColor: opaque.current().mainTextColor,
-        indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor)),
-        labelStyle: opaque.scaleFonts(defaultTextButtonStyle),
-        unselectedLabelStyle: opaque.scaleFonts(defaultTextStyle),
-      ),
+          labelColor: opaque.current().mainTextColor,
+          unselectedLabelColor: opaque.current().mainTextColor,
+          indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor)),
+          labelStyle: opaque.scaleFonts(defaultTextButtonStyle),
+          unselectedLabelStyle: opaque.scaleFonts(defaultTextStyle),
+          tabAlignment: TabAlignment.center),
       dialogTheme: DialogTheme(
           backgroundColor: opaque.current().backgroundPaneColor,
           titleTextStyle: TextStyle(fontFamily: "Inter", fontWeight: FontWeight.bold, color: opaque.current().mainTextColor),

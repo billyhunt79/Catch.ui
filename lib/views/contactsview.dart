@@ -69,9 +69,6 @@ void selectConversation(BuildContext context, int handle, int? messageIndex) {
   // triggers update in Double/TripleColumnView
   Provider.of<ContactInfoState>(context, listen: false).hoveredIndex = -1;
   Provider.of<AppState>(context, listen: false).selectedConversation = handle;
-  if (index != null) {
-    Provider.of<AppState>(context, listen: false).initialScrollIndex = unread;
-  }
 
   // if in singlepane mode, push to the stack
   var isLandscape = Provider.of<AppState>(context, listen: false).isLandscape(context);
@@ -124,6 +121,7 @@ class _ContactsViewState extends State<ContactsView> {
     return ScaffoldMessenger(
         key: scaffoldKey,
         child: Scaffold(
+            backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
             endDrawerEnableOpenDragGesture: false,
             drawerEnableOpenDragGesture: false,
             appBar: AppBar(

@@ -35,6 +35,7 @@ class _DoubleColumnViewState extends State<DoubleColumnView> {
                   color: Provider.of<Settings>(context).theme.backgroundMainColor,
                   child: Card(
                       margin: EdgeInsets.all(0.0),
+                      color: Provider.of<Settings>(context).theme.backgroundMainColor,
                       shape: new RoundedRectangleBorder(side: new BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonColor, width: 4.0), borderRadius: BorderRadius.circular(4.0)),
                       child: Center(child: Text(AppLocalizations.of(context)!.addContactFirst))))
               : //dev

@@ -23,6 +23,7 @@ class _ProfileRowState extends State<ProfileRow> {
     var profile = Provider.of<ProfileInfoState>(context);
     return Card(
         clipBehavior: Clip.antiAlias,
+        color: Colors.transparent,
         margin: EdgeInsets.all(0.0),
         child: InkWell(
           child: Row(
@@ -44,7 +45,7 @@ class _ProfileRowState extends State<ProfileRow> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                      height: 18.0 * Provider.of<Settings>(context).fontScaling + 10.0,
+                      height: 18.0 * Provider.of<Settings>(context).fontScaling + 18.0,
                       clipBehavior: Clip.hardEdge,
                       decoration: BoxDecoration(),
                       padding: EdgeInsets.all(5.0),

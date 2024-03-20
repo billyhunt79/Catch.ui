@@ -90,7 +90,7 @@ class _MessageViewState extends State<MessageView> {
   Widget build(BuildContext context) {
     // After leaving a conversation the selected conversation is set to null...
     if (Provider.of<ContactInfoState>(context, listen: false).profileOnion == "") {
-      return Card(child: Center(child: Text(AppLocalizations.of(context)!.addContactFirst)));
+      return Container(color: Provider.of<Settings>(context).theme.backgroundMainColor, child: Center(child: Text(AppLocalizations.of(context)!.addContactFirst)));
     }
 
     var showMessageFormattingPreview = Provider.of<Settings>(context).isExperimentEnabled(FormattingExperiment);
@@ -177,8 +177,8 @@ class _MessageViewState extends State<MessageView> {
         onPressed: _pushContactSettings));
 
     var appState = Provider.of<AppState>(context);
-    return WillPopScope(
-        onWillPop: _onWillPop,
+    return PopScope(
+        onPopInvoked: _onWillPop,
         child: Scaffold(
           backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
           floatingActionButton: showDown
@@ -266,7 +266,7 @@ class _MessageViewState extends State<MessageView> {
         ));
   }
 
-  Future<bool> _onWillPop() async {
+  Future<bool> _onWillPop(popd) async {
     Provider.of<ContactInfoState>(context, listen: false).unreadMessages = 0;
 
     var previouslySelected = Provider.of<AppState>(context, listen: false).selectedConversation;
@@ -434,6 +434,7 @@ class _MessageViewState extends State<MessageView> {
 
     Provider.of<FlwtchState>(context, listen: false).cwtch.SetConversationAttribute(profileOnion, identifier, LastMessageSeenTimeKey, DateTime.now().toIso8601String());
     focusNode.requestFocus();
+    Provider.of<ContactInfoState>(context, listen: false).messageDraft.clearDraft();
   }
 
   Widget senderInviteChrome(String chrome, String targetName) {
@@ -487,7 +488,7 @@ class _MessageViewState extends State<MessageView> {
               backgroundColor: Provider.of<Settings>(context).theme.messageFromOtherBackgroundColor),
           textAlign: TextAlign.left,
           textWidthBasis: TextWidthBasis.longestLine,
-          constraints: BoxConstraints.expand(),
+          constraints: null,
         ));
 
     var showMessageFormattingPreview = Provider.of<Settings>(context).isExperimentEnabled(FormattingExperiment);
@@ -631,9 +632,9 @@ class _MessageViewState extends State<MessageView> {
 
     var textField = Container(
         decoration: BoxDecoration(border: Border(top: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor))),
-        child: RawKeyboardListener(
+        child: KeyboardListener(
             focusNode: FocusNode(),
-            onKey: handleKeyPress,
+            onKeyEvent: handleKeyPress,
             child: Padding(
               padding: EdgeInsets.all(8),
               child: TextFormField(
@@ -806,21 +807,21 @@ class _MessageViewState extends State<MessageView> {
       children = [invite, composeBox];
     }
 
-    return Container(color: Provider.of<Settings>(context).theme.backgroundMainColor, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: children));
+    return Container(
+        color: Provider.of<Settings>(context).theme.backgroundMainColor, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children));
   }
 
   // Send the message if enter is pressed without the shift key...
-  void handleKeyPress(RawKeyEvent event) {
-    var data = event.data;
-    if (event is RawKeyUpEvent) {
-      if ((data.logicalKey == LogicalKeyboardKey.enter && !event.isShiftPressed) || data.logicalKey == LogicalKeyboardKey.numpadEnter && !event.isShiftPressed) {
-        // Don't send when inserting a new line that is not at the end of the message
-        if (Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose.selection.baseOffset !=
-            Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose.text.length) {
-          return;
-        }
-        _sendMessage();
+  void handleKeyPress(KeyEvent event) {
+    var key = event.logicalKey;
+    if ((event.logicalKey == LogicalKeyboardKey.enter && !HardwareKeyboard.instance.isShiftPressed) || event.logicalKey == LogicalKeyboardKey.numpadEnter && HardwareKeyboard.instance.isShiftPressed) {
+      // Don't send when inserting a new line that is not at the end of the message
+      if (Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose.selection.baseOffset !=
+          Provider.of<ContactInfoState>(context, listen: false).messageDraft.ctrlCompose.text.length) {
+        return;
       }
+      _sendMessage();
+      Provider.of<ContactInfoState>(context, listen: false).messageDraft.clearDraft();
     }
   }
 
