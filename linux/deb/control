@@ -3,3 +3,4 @@ Version: VERSION
 Maintainer: Open Privacy Research Society
 Architecture: all
 Description: Metadata resistant privacy platform designed to help you resist surveillance
+Depends: tor (>= 0.4.8.10)
