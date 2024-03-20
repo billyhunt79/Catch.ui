@@ -126,7 +126,7 @@ class SelectableLinkify extends StatelessWidget {
   /// Called when the user changes the selection of text (including the cursor location).
   final SelectionChangedCallback? onSelectionChanged;
 
-  final BoxConstraints constraints;
+  final BoxConstraints? constraints;
 
   const SelectableLinkify({
     Key? key,
@@ -161,7 +161,7 @@ class SelectableLinkify extends StatelessWidget {
     this.cursorHeight,
     this.selectionControls,
     this.onSelectionChanged,
-    required this.constraints,
+    this.constraints,
   }) : super(key: key);
 
   @override
@@ -235,7 +235,7 @@ TextSpan buildTextSpan(
   LinkCallback? onOpen,
   required BuildContext context,
   bool useMouseRegion = false,
-  required BoxConstraints constraints,
+  BoxConstraints? constraints,
 }) {
   // Ok, so the problem here is that Flutter really wants to optimize this function
   // out of the rebuild process. This is fine when the screen gets smaller because
@@ -247,7 +247,7 @@ TextSpan buildTextSpan(
   // (I tried a few other things, including the docs-sanctioned MediaQuery.sizeOf(context) - which promises a rebuild
   // but Flutter is pretty good at optimizing "useless" checks out)
   String inlineText = "\u0020";
-  if (constraints.maxWidth % 2 == 0) {
+  if (constraints != null && constraints.maxWidth % 2 == 0) {
     inlineText = "\u00A0";
   }
   elements.add(TextElement(inlineText));

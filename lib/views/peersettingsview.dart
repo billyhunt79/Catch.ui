@@ -105,8 +105,8 @@ class _PeerSettingsViewState extends State<PeerSettingsView> {
                       minHeight: viewportConstraints.maxHeight,
                     ),
                     child: Container(
-                        margin: EdgeInsets.all(10),
-                        padding: EdgeInsets.all(2),
+                        color: settings.theme.backgroundPaneColor,
+                        padding: EdgeInsets.all(12),
                         child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
                           Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
                             ProfileImage(

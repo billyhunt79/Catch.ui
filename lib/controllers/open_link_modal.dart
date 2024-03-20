@@ -37,7 +37,7 @@ void modalOpenLink(BuildContext ctx, LinkableElement link) {
                               final snackBar = SnackBar(
                                 content: Text(
                                   AppLocalizations.of(bcontext)!.copiedToClipboardNotification,
-                                  style: Provider.of<Settings>(bcontext).scaleFonts(defaultTextButtonStyle),
+                                  style: Provider.of<Settings>(bcontext, listen: false).scaleFonts(defaultTextButtonStyle),
                                 ),
                               );
 

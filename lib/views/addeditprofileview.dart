@@ -92,8 +92,8 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                     child: Form(
                         key: _formKey,
                         child: Container(
-                            margin: EdgeInsets.all(30),
-                            padding: EdgeInsets.all(20),
+                            color: theme.theme.backgroundPaneColor,
+                            padding: EdgeInsets.all(50),
                             child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.center, children: [
                               Visibility(
                                   visible: Provider.of<ProfileInfoState>(context).onion.isNotEmpty,

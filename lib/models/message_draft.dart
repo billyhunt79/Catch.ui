@@ -49,6 +49,8 @@ class MessageDraft extends ChangeNotifier {
   void clearDraft() {
     this._quotedReference = null;
     this.ctrlCompose.clear();
+    this.ctrlCompose.clearComposing();
+    this.ctrlCompose.text = "";
     this._inviteHandle = null;
     notifyListeners();
   }

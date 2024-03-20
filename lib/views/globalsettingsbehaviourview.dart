@@ -69,108 +69,108 @@ class _GlobalSettingsBehaviourViewState extends State<GlobalSettingsBehaviourVie
             child: SingleChildScrollView(
                 clipBehavior: Clip.antiAlias,
                 controller: settingsListScrollController,
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 20),
                 child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: viewportConstraints.maxHeight,
-                    ),
-                    child: Column(children: [
-                      Visibility(
-                        visible: Platform.isAndroid,
-                        child: SwitchListTile(
-                          title: Text(AppLocalizations.of(context)!.settingAndroidPowerExemption),
-                          subtitle: Text(AppLocalizations.of(context)!.settingAndroidPowerExemptionDescription),
-                          value: powerExempt,
-                          onChanged: (bool value) {
-                            if (value) {
-                              requestBatteryExemption();
-                            } else {
-                              // We can't ask for it to be turned off, show an informational popup
-                              showBatteryDialog(context);
-                            }
-                          },
-                          activeTrackColor: settings.theme.defaultButtonColor,
-                          inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
-                          secondary: Icon(Icons.power, color: settings.current().mainTextColor),
-                        ),
-                      ),
-                      ListTile(
-                        title: Text(AppLocalizations.of(context)!.notificationPolicySettingLabel),
-                        subtitle: Text(AppLocalizations.of(context)!.notificationPolicySettingDescription),
-                        trailing: Container(
-                            width: MediaQuery.of(context).size.width / 4,
-                            child: DropdownButton(
-                                isExpanded: true,
-                                value: settings.notificationPolicy,
-                                onChanged: (NotificationPolicy? newValue) {
-                                  settings.notificationPolicy = newValue!;
-                                  saveSettings(context);
-                                },
-                                items: NotificationPolicy.values.map<DropdownMenuItem<NotificationPolicy>>((NotificationPolicy value) {
-                                  return DropdownMenuItem<NotificationPolicy>(
-                                    value: value,
-                                    child: Text(Settings.notificationPolicyToString(value, context), overflow: TextOverflow.ellipsis, style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
-                                  );
-                                }).toList())),
-                        leading: Icon(CwtchIcons.chat_bubble_empty_24px, color: settings.current().mainTextColor),
-                      ),
-                      ListTile(
-                        title: Text(AppLocalizations.of(context)!.notificationContentSettingLabel),
-                        subtitle: Text(AppLocalizations.of(context)!.notificationContentSettingDescription),
-                        trailing: Container(
-                            width: MediaQuery.of(context).size.width / 4,
-                            child: DropdownButton(
-                                isExpanded: true,
-                                value: settings.notificationContent,
-                                onChanged: (NotificationContent? newValue) {
-                                  settings.notificationContent = newValue!;
-                                  saveSettings(context);
-                                },
-                                items: NotificationContent.values.map<DropdownMenuItem<NotificationContent>>((NotificationContent value) {
-                                  return DropdownMenuItem<NotificationContent>(
-                                    value: value,
-                                    child: Text(Settings.notificationContentToString(value, context), overflow: TextOverflow.ellipsis, style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
-                                  );
-                                }).toList())),
-                        leading: Icon(CwtchIcons.chat_bubble_empty_24px, color: settings.current().mainTextColor),
-                      ),
-                      SwitchListTile(
-                        title: Text(AppLocalizations.of(context)!.blockUnknownLabel),
-                        subtitle: Text(AppLocalizations.of(context)!.descriptionBlockUnknownConnections),
-                        value: settings.blockUnknownConnections,
-                        onChanged: (bool value) {
-                          if (value) {
-                            settings.forbidUnknownConnections();
-                          } else {
-                            settings.allowUnknownConnections();
-                          }
+                    constraints: BoxConstraints(minHeight: viewportConstraints.maxHeight, maxWidth: viewportConstraints.maxWidth),
+                    child: Container(
+                        color: settings.theme.backgroundPaneColor,
+                        child: Column(children: [
+                          Visibility(
+                            visible: Platform.isAndroid,
+                            child: SwitchListTile(
+                              title: Text(AppLocalizations.of(context)!.settingAndroidPowerExemption),
+                              subtitle: Text(AppLocalizations.of(context)!.settingAndroidPowerExemptionDescription),
+                              value: powerExempt,
+                              onChanged: (bool value) {
+                                if (value) {
+                                  requestBatteryExemption();
+                                } else {
+                                  // We can't ask for it to be turned off, show an informational popup
+                                  showBatteryDialog(context);
+                                }
+                              },
+                              activeTrackColor: settings.theme.defaultButtonColor,
+                              inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                              secondary: Icon(Icons.power, color: settings.current().mainTextColor),
+                            ),
+                          ),
+                          ListTile(
+                            title: Text(AppLocalizations.of(context)!.notificationPolicySettingLabel),
+                            subtitle: Text(AppLocalizations.of(context)!.notificationPolicySettingDescription),
+                            trailing: Container(
+                                width: MediaQuery.of(context).size.width / 4,
+                                child: DropdownButton(
+                                    isExpanded: true,
+                                    value: settings.notificationPolicy,
+                                    onChanged: (NotificationPolicy? newValue) {
+                                      settings.notificationPolicy = newValue!;
+                                      saveSettings(context);
+                                    },
+                                    items: NotificationPolicy.values.map<DropdownMenuItem<NotificationPolicy>>((NotificationPolicy value) {
+                                      return DropdownMenuItem<NotificationPolicy>(
+                                        value: value,
+                                        child: Text(Settings.notificationPolicyToString(value, context), overflow: TextOverflow.ellipsis, style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
+                                      );
+                                    }).toList())),
+                            leading: Icon(CwtchIcons.chat_bubble_empty_24px, color: settings.current().mainTextColor),
+                          ),
+                          ListTile(
+                            title: Text(AppLocalizations.of(context)!.notificationContentSettingLabel),
+                            subtitle: Text(AppLocalizations.of(context)!.notificationContentSettingDescription),
+                            trailing: Container(
+                                width: MediaQuery.of(context).size.width / 4,
+                                child: DropdownButton(
+                                    isExpanded: true,
+                                    value: settings.notificationContent,
+                                    onChanged: (NotificationContent? newValue) {
+                                      settings.notificationContent = newValue!;
+                                      saveSettings(context);
+                                    },
+                                    items: NotificationContent.values.map<DropdownMenuItem<NotificationContent>>((NotificationContent value) {
+                                      return DropdownMenuItem<NotificationContent>(
+                                        value: value,
+                                        child:
+                                            Text(Settings.notificationContentToString(value, context), overflow: TextOverflow.ellipsis, style: settings.scaleFonts(defaultDropDownMenuItemTextStyle)),
+                                      );
+                                    }).toList())),
+                            leading: Icon(CwtchIcons.chat_bubble_empty_24px, color: settings.current().mainTextColor),
+                          ),
+                          SwitchListTile(
+                            title: Text(AppLocalizations.of(context)!.blockUnknownLabel),
+                            subtitle: Text(AppLocalizations.of(context)!.descriptionBlockUnknownConnections),
+                            value: settings.blockUnknownConnections,
+                            onChanged: (bool value) {
+                              if (value) {
+                                settings.forbidUnknownConnections();
+                              } else {
+                                settings.allowUnknownConnections();
+                              }
 
-                          // Save Settings...
-                          saveSettings(context);
-                        },
-                        activeTrackColor: settings.theme.defaultButtonColor,
-                        inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
-                        secondary: Icon(CwtchIcons.block_unknown, color: settings.current().mainTextColor),
-                      ),
-                      SwitchListTile(
-                        title: Text(AppLocalizations.of(context)!.defaultPreserveHistorySetting),
-                        subtitle: Text(AppLocalizations.of(context)!.preserveHistorySettingDescription),
-                        value: settings.preserveHistoryByDefault,
-                        onChanged: (bool value) {
-                          if (value) {
-                            settings.setPreserveHistoryDefault();
-                          } else {
-                            settings.setDeleteHistoryDefault();
-                          }
+                              // Save Settings...
+                              saveSettings(context);
+                            },
+                            activeTrackColor: settings.theme.defaultButtonColor,
+                            inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                            secondary: Icon(CwtchIcons.block_unknown, color: settings.current().mainTextColor),
+                          ),
+                          SwitchListTile(
+                            title: Text(AppLocalizations.of(context)!.defaultPreserveHistorySetting),
+                            subtitle: Text(AppLocalizations.of(context)!.preserveHistorySettingDescription),
+                            value: settings.preserveHistoryByDefault,
+                            onChanged: (bool value) {
+                              if (value) {
+                                settings.setPreserveHistoryDefault();
+                              } else {
+                                settings.setDeleteHistoryDefault();
+                              }
 
-                          // Save Settings...
-                          saveSettings(context);
-                        },
-                        activeTrackColor: settings.theme.defaultButtonColor,
-                        inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
-                        secondary: Icon(CwtchIcons.peer_history, color: settings.current().mainTextColor),
-                      ),
-                    ]))));
+                              // Save Settings...
+                              saveSettings(context);
+                            },
+                            activeTrackColor: settings.theme.defaultButtonColor,
+                            inactiveTrackColor: settings.theme.defaultButtonDisabledColor,
+                            secondary: Icon(CwtchIcons.peer_history, color: settings.current().mainTextColor),
+                          ),
+                        ])))));
       });
     });
   }
