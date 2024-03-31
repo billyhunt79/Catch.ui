@@ -7,6 +7,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../main.dart';
 import '../settings.dart';
+import '../themes/cwtch.dart';
 
 class SplashView extends StatefulWidget {
   @override
@@ -26,6 +27,7 @@ class _SplashViewState extends State<SplashView> {
 
     return Consumer<AppState>(
         builder: (context, appState, child) => Scaffold(
+              backgroundColor: darkGreyPurple, // Cwtch Dark Background
               key: Key("SplashView"),
               body: Center(
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -55,7 +57,7 @@ class _SplashViewState extends State<SplashView> {
                                           ? AppLocalizations.of(context)!.storageMigrationModalMessage
                                           : AppLocalizations.of(context)!.shuttingDownApp, // Todo l10n AppLocalizations.of(context)!.storageMigrationModalMessage
                               style: defaultTextButtonStyle.copyWith(
-                                  fontSize: 16.0, color: appState.appError == "" ? Provider.of<Settings>(context).theme.mainTextColor : Provider.of<Settings>(context).theme.textfieldErrorColor))),
+                                  fontSize: 16.0, fontFamily: "Inter", color: appState.appError == "" ? whiteishPurple : hotPink))),
                       Visibility(
                           visible: appState.modalState == ModalState.storageMigration || appState.modalState == ModalState.shutdown,
                           child: LinearProgressIndicator(
