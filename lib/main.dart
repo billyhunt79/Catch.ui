@@ -103,13 +103,10 @@ class FlwtchState extends State<Flwtch> with WindowListener {
           new CwtchNotifier(profs, globalSettings, globalErrorHandler, globalTorStatus, newDesktopNotificationsManager(_notificationSelectConvo), globalAppState, globalServersList, this);
       cwtch = CwtchFfi(cwtchNotifier);
     }
-    print("initState: invoking cwtch.Start()");
     // Cwtch.start can take time, we don't want it blocking first splash screen draw, so postpone a smidge to let splash render
-
-    cwtch.Start().then((vale) {
-      cwtch.getCwtchDir().then((dir) {
-        globalSettings.themeloader.LoadThemes(dir);
-      });
+    Future.delayed(const Duration(milliseconds: 100), () {
+      print("initState delayed: invoking cwtch.Start()");
+      cwtch.Start();
     });
     print("initState: starting connectivityListener");
     if (EnvironmentConfig.TEST_MODE == false) {

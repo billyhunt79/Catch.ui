@@ -58,6 +58,11 @@ class CwtchNotifier {
     // EnvironmentConfig.debugLog("NewEvent $type $data");
     switch (type) {
       case "CwtchStarted":
+
+        flwtchState.cwtch.getCwtchDir().then((dir) {
+          globalSettings.themeloader.LoadThemes(dir);
+        });
+
         if (data["Reload"] == "true" && profileCN.num > 0) {
           // don't reload...
           // unless we have loaded no profiles...then there isnt a risk and this
