@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cwtch/config.dart';
+import 'package:cwtch/main.dart';
 import 'package:flutter/widgets.dart';
 
 enum ModalState { none, storageMigration, shutdown }
@@ -17,6 +18,8 @@ class AppState extends ChangeNotifier {
   bool _unreadMessagesBelow = false;
   bool _disableFilePicker = false;
   bool _focus = true;
+  bool _settingsLoaded = false;
+  bool _themesLoaded = false;
 
   StreamController<bool> _profilesUnreadNotifyControler = StreamController<bool>();
   late Stream<bool> profilesUnreadNotify;
@@ -84,6 +87,18 @@ class AppState extends ChangeNotifier {
     _focus = newVal;
     notifyListeners();
   }
+
+  set settingsLoaded(bool newVal) {
+    _settingsLoaded = newVal;
+    notifyListeners();
+  }
+
+  set themesLoaded(bool newVal) {
+    _themesLoaded = newVal;
+    notifyListeners();
+  }
+
+  bool get loaded => cwtchInit && _settingsLoaded && globalSettings.themeloader.themes.length > 0 && modalState == ModalState.none;
 
   bool isLandscape(BuildContext c) => MediaQuery.of(c).size.width > MediaQuery.of(c).size.height;
 

@@ -31,6 +31,7 @@ class _TorStatusView extends State<TorStatusView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.torNetworkStatus),
       ),

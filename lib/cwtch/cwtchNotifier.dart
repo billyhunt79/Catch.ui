@@ -59,9 +59,7 @@ class CwtchNotifier {
     switch (type) {
       case "CwtchStarted":
 
-        flwtchState.cwtch.getCwtchDir().then((dir) {
-          globalSettings.themeloader.LoadThemes(dir);
-        });
+
 
         if (data["Reload"] == "true" && profileCN.num > 0) {
           // don't reload...
@@ -310,6 +308,7 @@ class CwtchNotifier {
         break;
       case "UpdateGlobalSettings":
         settings.handleUpdate(jsonDecode(data["Data"]));
+        appState.settingsLoaded = true;
         break;
       case "UpdatedProfileAttribute":
         if (data["Key"] == "public.profile.name") {
