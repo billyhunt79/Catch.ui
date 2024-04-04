@@ -1,0 +1,5 @@
+<resources>
+    <color name="darkGreyPurple">#281831</color>
+    <color name="testGreen">#00ff00</color>
+    <color name="ic_launcher_background">@color/darkGreyPurple</color>
+</resources>

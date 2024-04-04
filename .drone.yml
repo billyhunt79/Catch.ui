@@ -363,6 +363,7 @@ steps:
     commands:
       - export PATH=$PATH:/Users/drone/bin/flutter/bin
       - export PATH=$GEM_HOME/ruby/2.6.0/bin:$PATH
+      - flutter doctor
       - flutter build macos --dart-define BUILD_VER=`cat VERSION` --dart-define BUILD_DATE=`cat COMMIT_DATE`
       - export PATH=$PATH:/opt/homebrew/bin/ #create-dmg
       - macos/package-release.sh
