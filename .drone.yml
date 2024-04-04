@@ -239,7 +239,7 @@ steps:
       - flutter pub get
       - $Env:version += type .\VERSION
       - $Env:commitdate += type .\COMMIT_DATE
-      - $Env:releasedir = "build\\windows\\runner\\Release\\"
+      - $Env:releasedir = "build\\windows\\x64\\runner\\Release\\"
       - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdate
       - copy windows\libCwtch.dll $Env:releasedir
       # flutter hasn't worked out it's packaging of required dll's so we have to resort to this manual nonsense
@@ -266,7 +266,7 @@ steps:
     commands:
       - $Env:version += type .\VERSION
       - $Env:commitdate += type .\COMMIT_DATE
-      - $Env:releasedir = "build\\windows\\runner\\Release\\"
+      - $Env:releasedir = "build\\windows\\x64\\runner\\Release\\"
       - $Env:zip = 'cwtch-' + $Env:version + '.zip'
       - $Env:zipsha = $Env:zip + '.sha512.txt'
       - $Env:buildname = 'flwtch-' + $Env:commitdate + '-' + $Env:version
