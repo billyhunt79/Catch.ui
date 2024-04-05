@@ -87,7 +87,7 @@ Section
     # define what to install and place it in the output path
     # Filler for .sh to populate with contents of deploy/windows
     #FILESLISTSTART
-        FILE /r "..\..\build\windows\runner\Release\"
+        FILE /r "..\..\build\windows\x64\runner\Release\"
     #FILESLISTEND
 
     CreateDirectory "$SMPROGRAMS\Cwtch"
