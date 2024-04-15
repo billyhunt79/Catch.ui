@@ -212,7 +212,8 @@ ThemeData mkThemeData(Settings opaque) {
           actionsIconTheme: IconThemeData(
             color: opaque.current().mainTextColor,
           )),
-      listTileTheme: ListTileThemeData(titleTextStyle: defaultFormLabelTextStyle, subtitleTextStyle: defaultMessageTextStyle),
+      listTileTheme: ListTileThemeData(
+          titleTextStyle: defaultFormLabelTextStyle.copyWith(color: opaque.current().mainTextColor), subtitleTextStyle: defaultMessageTextStyle.copyWith(color: opaque.current().mainTextColor)),
       iconButtonTheme: IconButtonThemeData(style: ButtonStyle(textStyle: MaterialStateProperty.all(defaultFormLabelTextStyle))),
       //bottomNavigationBarTheme: BottomNavigationBarThemeData(type: BottomNavigationBarType.fixed, backgroundColor: opaque.current().backgroundHilightElementColor),  // Can't determine current use
       textButtonTheme: TextButtonThemeData(
@@ -245,8 +246,8 @@ ThemeData mkThemeData(Settings opaque) {
           labelColor: opaque.current().mainTextColor,
           unselectedLabelColor: opaque.current().mainTextColor,
           indicator: UnderlineTabIndicator(borderSide: BorderSide(color: opaque.current().defaultButtonActiveColor)),
-          labelStyle: opaque.scaleFonts(defaultTextButtonStyle),
-          unselectedLabelStyle: opaque.scaleFonts(defaultTextStyle),
+          labelStyle: opaque.scaleFonts(defaultTextButtonStyle).copyWith(color: opaque.current().mainTextColor),
+          unselectedLabelStyle: opaque.scaleFonts(defaultTextStyle).copyWith(color: opaque.current().mainTextColor),
           tabAlignment: TabAlignment.center),
       dialogTheme: DialogTheme(
           backgroundColor: opaque.current().backgroundPaneColor,
