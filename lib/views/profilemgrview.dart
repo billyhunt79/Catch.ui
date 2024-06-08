@@ -89,6 +89,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
       icon: TorIcon(),
       onPressed: _pushTorStatus,
       splashRadius: Material.defaultSplashRadius / 2,
+      color: Provider.of<ProfileListState>(context).profiles.isEmpty ? Provider.of<Settings>(context).theme.defaultButtonColor : Provider.of<Settings>(context).theme.mainTextColor,
       tooltip: Provider.of<TorStatus>(context).progress == 100
           ? AppLocalizations.of(context)!.networkStatusOnline
           : (Provider.of<TorStatus>(context).progress == 0 ? AppLocalizations.of(context)!.networkStatusDisconnected : AppLocalizations.of(context)!.networkStatusAttemptingTor),
@@ -242,10 +243,9 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                             Expanded(
                                 child: Tooltip(
                                     message: AppLocalizations.of(context)!.importProfileTooltip,
-                                    child: ElevatedButton(
+                                    child: OutlinedButton(
                                       style: ElevatedButton.styleFrom(
                                         minimumSize: Size(399, 20),
-                                        backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
                                         maximumSize: Size(400, 20),
                                         shape: RoundedRectangleBorder(
                                             side: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor, width: 2.0),
@@ -253,7 +253,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                                       ),
                                       child: Text(AppLocalizations.of(context)!.importProfile,
                                           semanticsLabel: AppLocalizations.of(context)!.importProfile,
-                                          style: TextStyle(color: Provider.of<Settings>(context).theme.mainTextColor, fontWeight: FontWeight.bold)),
+                                      ),
                                       onPressed: () {
                                         // 10GB profiles should be enough for anyone?
                                         showFilePicker(context, MaxGeneralFileSharingSize, (file) {
@@ -359,8 +359,8 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                     Tooltip(
                         message: AppLocalizations.of(context)!.tooltipUnlockProfiles,
-                        child: TextButton.icon(
-                          icon: Icon(CwtchIcons.lock_open_24px, color: Provider.of<Settings>(context).current().defaultButtonTextColor),
+                        child: FilledButton.icon(
+                          icon: Icon(CwtchIcons.lock_open_24px),
                           style: TextButton.styleFrom(
                             minimumSize: Size(MediaQuery.of(context).size.width * 0.79, 80),
                             maximumSize: Size(MediaQuery.of(context).size.width * 0.8, 80),
@@ -369,7 +369,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                           label: Text(
                             AppLocalizations.of(context)!.unlock,
                             semanticsLabel: AppLocalizations.of(context)!.unlock,
-                            style: TextStyle(fontWeight: FontWeight.bold, color: Provider.of<Settings>(context).current().defaultButtonTextColor),
+                            style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                           onPressed: () {
                             _modalUnlockProfiles();
@@ -395,8 +395,8 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                   Tooltip(
                       message: AppLocalizations.of(context)!.addProfileTitle,
-                      child: TextButton.icon(
-                        icon: Icon(Icons.add, color: Provider.of<Settings>(context).current().mainTextColor),
+                      child: FilledButton.icon(
+                        icon: Icon(Icons.add),
                         style: TextButton.styleFrom(
                           minimumSize: Size(MediaQuery.of(context).size.width * 0.79, 80),
                           maximumSize: Size(MediaQuery.of(context).size.width * 0.8, 80),

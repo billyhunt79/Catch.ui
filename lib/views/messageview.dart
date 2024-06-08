@@ -624,7 +624,7 @@ class _MessageViewState extends State<MessageView> {
 
     var vline = Padding(
         padding: EdgeInsets.symmetric(vertical: 1, horizontal: 2),
-        child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.messageFromMeTextColor)));
+        child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarIconColor)));
 
     var formattingToolbar = Container(
         decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor),
@@ -920,7 +920,7 @@ class _MessageViewState extends State<MessageView> {
                               height: 10,
                             )),
                         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          ElevatedButton(
+                          OutlinedButton(
                             child: Text(AppLocalizations.of(context)!.cancel, semanticsLabel: AppLocalizations.of(context)!.cancel),
                             onPressed: () {
                               Navigator.pop(bcontext);
@@ -929,7 +929,7 @@ class _MessageViewState extends State<MessageView> {
                           SizedBox(
                             width: 20,
                           ),
-                          ElevatedButton(
+                          FilledButton(
                             child: Text(AppLocalizations.of(context)!.btnSendFile, semanticsLabel: AppLocalizations.of(context)!.btnSendFile),
                             onPressed: () {
                               _sendFile(path);

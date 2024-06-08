@@ -118,7 +118,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                                   //.fileSharingSettingsDownloadFolderDescription,
                                   trailing: Container(
                                       width: MediaQuery.of(context).size.width / 4,
-                                      child: ElevatedButton.icon(
+                                      child: OutlinedButton.icon(
                                         label: Text(AppLocalizations.of(context)!.settingsImportThemeButton),
                                         onPressed: Provider.of<AppState>(context).disableFilePicker
                                             ? null

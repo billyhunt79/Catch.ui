@@ -152,7 +152,7 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                             ),
                             Tooltip(
                                 message: AppLocalizations.of(context)!.archiveConversation,
-                                child: ElevatedButton.icon(
+                                child: OutlinedButton.icon(
                                   onPressed: () {
                                     var profileOnion = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
                                     var handle = Provider.of<ContactInfoState>(context, listen: false).identifier;
@@ -173,17 +173,13 @@ class _GroupSettingsViewState extends State<GroupSettingsView> {
                             Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
                               Tooltip(
                                   message: AppLocalizations.of(context)!.leaveConversation,
-                                  child: TextButton.icon(
+                                  child: OutlinedButton.icon(
                                     onPressed: () {
                                       showAlertDialog(context);
                                     },
-                                    style: ButtonStyle(
-                                        backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.backgroundPaneColor),
-                                        foregroundColor: MaterialStateProperty.all(Provider.of<Settings>(context).theme.mainTextColor)),
                                     icon: Icon(CwtchIcons.leave_group),
                                     label: Text(
                                       AppLocalizations.of(context)!.leaveConversation,
-                                      style: settings.scaleFonts(defaultTextButtonStyle.copyWith(decoration: TextDecoration.underline)),
                                     ),
                                   ))
                             ])

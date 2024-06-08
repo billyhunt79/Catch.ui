@@ -414,11 +414,10 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                   visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,
                                   child: Tooltip(
                                       message: AppLocalizations.of(context)!.exportProfileTooltip,
-                                      child: ElevatedButton.icon(
-                                        style: ElevatedButton.styleFrom(
+                                      child: OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
                                           minimumSize: Size(400, 75),
                                           maximumSize: Size(800, 75),
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                         ),
                                         onPressed: () {
                                           if (Platform.isAndroid) {
@@ -445,10 +444,9 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                   visible: Provider.of<ProfileInfoState>(context, listen: false).onion.isNotEmpty,
                                   child: Tooltip(
                                       message: AppLocalizations.of(context)!.enterCurrentPasswordForDelete,
-                                      child: ElevatedButton.icon(
-                                        style: ElevatedButton.styleFrom(
+                                      child: FilledButton.icon(
+                                        style: FilledButton.styleFrom(
                                           minimumSize: Size(400, 75),
-                                          backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
                                           maximumSize: Size(800, 75),
                                           shape: RoundedRectangleBorder(
                                               side: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor, width: 2.0),
@@ -458,7 +456,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                           showAlertDialog(context);
                                         },
                                         icon: Icon(Icons.delete_forever),
-                                        label: Text(AppLocalizations.of(context)!.deleteBtn, style: TextStyle(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor)),
+                                        label: Text(AppLocalizations.of(context)!.deleteBtn),
                                       )))
                             ]))))));
       });

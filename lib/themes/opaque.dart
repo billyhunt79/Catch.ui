@@ -236,9 +236,35 @@ ThemeData mkThemeData(Settings opaque) {
           enableFeedback: true,
           textStyle: MaterialStateProperty.all(opaque.scaleFonts(defaultTextButtonStyle)),
           padding: MaterialStateProperty.all(EdgeInsets.all(20)),
-          shape: MaterialStateProperty.all(RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6.0),
-          )),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.disabled) ? opaque.current().defaultButtonDisabledColor : opaque.current().defaultButtonColor),
+          foregroundColor: MaterialStateProperty.all(opaque.current().defaultButtonTextColor),
+          overlayColor: MaterialStateProperty.resolveWith((states) => (states.contains(MaterialState.pressed) && states.contains(MaterialState.hovered))
+              ? opaque.current().defaultButtonActiveColor
+              : states.contains(MaterialState.disabled)
+              ? opaque.current().defaultButtonDisabledColor
+              : null),
+          enableFeedback: true,
+          textStyle: MaterialStateProperty.all(opaque.scaleFonts(defaultTextButtonStyle)),
+          padding: MaterialStateProperty.all(EdgeInsets.all(20)),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+          style: ButtonStyle(
+            backgroundColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.disabled) ? opaque.current().defaultButtonDisabledColor : opaque.current().backgroundMainColor),
+            foregroundColor: MaterialStateProperty.all(opaque.current().mainTextColor),
+            side: MaterialStateProperty.all(BorderSide(color: opaque.current().defaultButtonColor)),
+            overlayColor: MaterialStateProperty.resolveWith((states) => (states.contains(MaterialState.pressed) && states.contains(MaterialState.hovered))
+                ? opaque.current().defaultButtonActiveColor
+                : states.contains(MaterialState.disabled)
+                ? opaque.current().defaultButtonDisabledColor
+                : null),
+            enableFeedback: true,
+            textStyle: MaterialStateProperty.all(opaque.scaleFonts(defaultTextButtonStyle)),
+            padding: MaterialStateProperty.all(EdgeInsets.all(20)),
         ),
       ),
       scrollbarTheme: ScrollbarThemeData(thumbVisibility: MaterialStateProperty.all(false), thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
