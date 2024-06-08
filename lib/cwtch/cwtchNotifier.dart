@@ -196,6 +196,12 @@ class CwtchNotifier {
         var isAuto = data['Auto'] == "true";
         String contenthash = data['ContentHash'];
 
+        dynamic message = jsonDecode(data["Data"]);
+        var overlay = int.parse(message['o'].toString());
+        if (overlay > 1024 && overlay & 0x07 != 0) {
+          break;
+        }
+
         var selectedProfile = appState.selectedProfile == data["ProfileOnion"];
         var selectedConversation = selectedProfile && appState.selectedConversation == identifier;
         profileCN.getProfile(data["ProfileOnion"])?.newMessage(
