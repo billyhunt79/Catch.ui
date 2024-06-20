@@ -278,7 +278,7 @@ packages:
     description:
       path: "."
       ref: main
-      resolved-ref: bb837e0860c0b374d20b8dfa2ddad4e801cbb69d
+      resolved-ref: f05e541bb23b15f140f5afc3d671ed1a11948297
       url: "https://git.openprivacy.ca/openprivacy/flutter_gherkin"
     source: git
     version: "3.0.0-rc.18"
@@ -993,5 +993,5 @@ packages:
     source: hosted
     version: "3.1.2"
 sdks:
-  dart: ">=3.4.3 <4.0.0"
+  dart: ">=3.4.0 <4.0.0"
   flutter: ">=3.22.0"
