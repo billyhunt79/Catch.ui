@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:core';
 
+import 'package:cwtch/config.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -318,9 +319,11 @@ class Settings extends ChangeNotifier {
         return [1, 2];
       case DualpaneMode.Dual1to4:
         return [1, 4];
+      default:
+        // this should be unreachable thanks to the check above...
+        EnvironmentConfig.debugLog("impossible column configuration: portrait/$uiColumnModePortrait landscape/$uiColumnModeLandscape");
+        return [1];
     }
-    print("impossible column configuration: portrait/$uiColumnModePortrait landscape/$uiColumnModeLandscape");
-    return [1];
   }
 
   static List<DualpaneMode> uiColumnModeOptions(bool isLandscape) {

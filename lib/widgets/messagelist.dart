@@ -84,7 +84,7 @@ class _MessageListState extends State<MessageList> {
                   visible: showMessageWarning,
                   child: Container(
                       padding: EdgeInsets.all(5.0),
-                      color: Provider.of<Settings>(context).theme.defaultButtonActiveColor,
+                      color: Provider.of<Settings>(context).theme.backgroundHilightElementColor,
                       child: DefaultTextStyle(
                         style: TextStyle(color: Provider.of<Settings>(context).theme.defaultButtonTextColor),
                         child: showSyncing

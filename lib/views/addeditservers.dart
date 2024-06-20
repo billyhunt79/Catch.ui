@@ -281,16 +281,15 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                                 height: 20,
                               ),
 
-
-                                  Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                    ElevatedButton(
-                                      onPressed: serverInfoState.onion.isEmpty ? _createPressed : _savePressed,
-                                      child: Text(
-                                        serverInfoState.onion.isEmpty ? AppLocalizations.of(context)!.addServerTitle : AppLocalizations.of(context)!.saveServerButton,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                ]),
+                              Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                ElevatedButton(
+                                  onPressed: serverInfoState.onion.isEmpty ? _createPressed : _savePressed,
+                                  child: Text(
+                                    serverInfoState.onion.isEmpty ? AppLocalizations.of(context)!.addServerTitle : AppLocalizations.of(context)!.saveServerButton,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ]),
                               Visibility(
                                   visible: serverInfoState.onion.isNotEmpty,
                                   child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [

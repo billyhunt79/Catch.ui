@@ -623,15 +623,14 @@ class _MessageViewState extends State<MessageView> {
         });
 
     var vline = Padding(
-        padding: EdgeInsets.symmetric(vertical: 1, horizontal: 2),
-        child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarIconColor)));
+        padding: EdgeInsets.symmetric(vertical: 1, horizontal: 2), child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarIconColor)));
 
     var formattingToolbar = Container(
-        decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor),
+        decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.backgroundHilightElementColor),
         child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [bold, italic, code, superscript, strikethrough, vline, preview]));
 
     var textField = Container(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor))),
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: Provider.of<Settings>(context).theme.backgroundHilightElementColor))),
         child: KeyboardListener(
             focusNode: FocusNode(),
             onKeyEvent: handleKeyPress,
