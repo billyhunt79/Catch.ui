@@ -49,6 +49,9 @@ typedef VoidFromStringBoolBoolBool = void Function(Pointer<Utf8>, int, bool, boo
 typedef void_from_string_string_byte_function = Void Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int8);
 typedef VoidFromStringStringByteFn = void Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int);
 
+typedef string_from_string_string_byte_function = Pointer<Utf8> Function(Pointer<Utf8>, Int32, Pointer<Utf8>, Int32, Int8);
+typedef StringFromStringStringByteFn = Pointer<Utf8> Function(Pointer<Utf8>, int, Pointer<Utf8>, int, int);
+
 typedef string_to_void_function = Void Function(Pointer<Utf8> str, Int32 length);
 typedef StringFn = void Function(Pointer<Utf8> dir, int);
 
@@ -321,12 +324,14 @@ class CwtchFfi implements Cwtch {
 
   // ignore: non_constant_identifier_names
   void CreateProfile(String nick, String pass, bool autostart) {
-    var createProfileC = library.lookup<NativeFunction<void_from_string_string_byte_function>>("c_CreateProfile");
+    var createProfileC = library.lookup<NativeFunction<string_from_string_string_byte_function>>("c_CreateProfile");
     // ignore: non_constant_identifier_names
-    final CreateProfile = createProfileC.asFunction<VoidFromStringStringByteFn>();
+    final CreateProfile = createProfileC.asFunction<StringFromStringStringByteFn>();
     final utf8nick = nick.toNativeUtf8();
     final ut8pass = pass.toNativeUtf8();
-    CreateProfile(utf8nick, utf8nick.length, ut8pass, ut8pass.length, autostart ? 1 : 0);
+    var profileHandleBytes = CreateProfile(utf8nick, utf8nick.length, ut8pass, ut8pass.length, autostart ? 1 : 0);
+    String profileHandle = profileHandleBytes.toDartString();
+    _UnsafeFreePointerAnyUseOfThisFunctionMustBeDoubleApproved(profileHandleBytes);
     malloc.free(utf8nick);
     malloc.free(ut8pass);
   }
