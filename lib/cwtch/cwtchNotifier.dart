@@ -77,6 +77,7 @@ class CwtchNotifier {
         profileCN.add(
           data["Identity"],
           data["name"],
+          data["private-name"],
           data["picture"],
           data["defaultPicture"],
           data["ContactsJson"],
@@ -329,6 +330,8 @@ class CwtchNotifier {
               profileCN.getProfile(data["ProfileOnion"])?.downloadSetPathForSender(filekey, data["Data"]);
             }
           }
+        } else if (data["Key"].toString().startsWith("local.profile.private-name")) {
+          profileCN.getProfile(data["ProfileOnion"])?.setPrivateName(data["Data"]);
         } else if (data["Key"].toString().startsWith("public.profile.profile-attribute")) {
           // ignore these events...
         } else if (data["Key"].toString().startsWith("public.profile.profile-status")) {

@@ -33,6 +33,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   final _formKey = GlobalKey<FormState>();
 
   final ctrlrNick = TextEditingController(text: "");
+  final ctrlrPrivateName = TextEditingController(text: "");
   final ctrlrOldPass = TextEditingController(text: "");
   final ctrlrPass = TextEditingController(text: "");
   final ctrlrPass2 = TextEditingController(text: "");
@@ -54,6 +55,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     if (nickname.isNotEmpty) {
       ctrlrNick.text = nickname;
     }
+    ctrlrPrivateName.text = Provider.of<ProfileInfoState>(context, listen: false).getPrivateName();
   }
 
   @override
@@ -199,6 +201,19 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                     }
                                     return null;
                                   },
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                CwtchLabel(label: AppLocalizations.of(context)!.privateNameLabel),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                CwtchTextField(
+                                  key: Key("privateNameFormElement"),
+                                  controller: ctrlrPrivateName,
+                                  autofocus: false,
+                                  hintText: AppLocalizations.of(context)!.privateNameHint,
                                 ),
                               ]),
                               Visibility(
@@ -476,25 +491,31 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
     if (_formKey.currentState!.validate()) {
       if (Provider.of<ProfileInfoState>(context, listen: false).onion.isEmpty) {
         if (usePassword == true) {
-          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, ctrlrPass.value.text, Provider.of<ProfileInfoState>(context, listen: false).autostart);
-          Navigator.of(context).pop();
+          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, ctrlrPass.value.text, Provider.of<ProfileInfoState>(context, listen: false).autostart)
+              .then((profile_id)  {
+                print("profile_id: $profile_id");
+                Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(profile_id, "profile.private-name", ctrlrPrivateName.value.text);});
+
         } else {
-          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, DefaultPassword, Provider.of<ProfileInfoState>(context, listen: false).autostart);
-          Navigator.of(context).pop();
+          Provider.of<FlwtchState>(context, listen: false).cwtch.CreateProfile(ctrlrNick.value.text, DefaultPassword, Provider.of<ProfileInfoState>(context, listen: false).autostart)
+              .then((profile_id) {
+            print("profile_id: $profile_id");
+            Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(profile_id, "profile.private-name", ctrlrPrivateName.value.text);});
         }
+        Navigator.of(context).pop();
       } else {
         // Profile Editing
+        var profile = Provider.of<ProfileInfoState>(context, listen: false).onion;
+        // update name
+        Provider.of<ProfileInfoState>(context, listen: false).nickname = ctrlrNick.value.text;
+        Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(profile, "profile.name", ctrlrNick.value.text);
+        Provider.of<ProfileInfoState>(context, listen: false).setPrivateName(ctrlrPrivateName.value.text);
+          Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(profile, "profile.private-name", ctrlrPrivateName.value.text);
+
         if (ctrlrPass.value.text.isEmpty) {
-          // Don't update password, only update name
-          Provider.of<ProfileInfoState>(context, listen: false).nickname = ctrlrNick.value.text;
-          Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(Provider.of<ProfileInfoState>(context, listen: false).onion, "profile.name", ctrlrNick.value.text);
           Navigator.of(context).pop();
         } else {
-          // At this points passwords have been validated to be the same and not empty
-          // Update both password and name, even if name hasn't been changed...
-          var profile = Provider.of<ProfileInfoState>(context, listen: false).onion;
-          Provider.of<ProfileInfoState>(context, listen: false).nickname = ctrlrNick.value.text;
-          Provider.of<FlwtchState>(context, listen: false).cwtch.SetProfileAttribute(profile, "profile.name", ctrlrNick.value.text);
+          // At this points passwords have been validated to be the same and not empty so update password
           // Use default password if the profile is unencrypted
           var password = Provider.of<ProfileInfoState>(context, listen: false).isEncrypted ? ctrlrOldPass.text : DefaultPassword;
           Provider.of<FlwtchState>(context, listen: false).cwtch.ChangePassword(profile, password, ctrlrPass.text, ctrlrPass2.text);

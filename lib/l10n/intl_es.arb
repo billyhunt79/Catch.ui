@@ -1,6 +1,8 @@
 {
     "@@locale": "es",
-    "@@last_modified": "2024-02-12T08:05:24+01:00",
+    "@@last_modified": "2024-06-23T20:32:41+02:00",
+    "privateNameHint": "Private name for this account (never shared)",
+    "privateNameLabel": "Private Name",
     "settingsExperimentsShowPerformanceDescription": "Display an overlay graph of render time.",
     "settingsExperimentsShowPerformanceTitle": "Show Performance Overlay",
     "settingsImportThemeButton": "Import Theme",

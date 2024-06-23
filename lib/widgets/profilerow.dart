@@ -48,17 +48,36 @@ class _ProfileRowState extends State<ProfileRow> {
                       height: 18.0 * Provider.of<Settings>(context).fontScaling + 18.0,
                       clipBehavior: Clip.hardEdge,
                       decoration: BoxDecoration(),
-                      padding: EdgeInsets.all(5.0),
-                      child: Text(
-                        profile.nickname,
-                        semanticsLabel: profile.nickname,
-                        style: TextStyle(fontFamily: "Inter", fontSize: 18.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
-                        softWrap: true,
-                        overflow: TextOverflow.ellipsis,
-                      )),
+                      padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+                      child:
+                          Text(
+                            profile.nickname,
+                            semanticsLabel: profile.nickname,
+                            style: TextStyle(fontFamily: "Inter", fontSize: 18.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                            softWrap: true,
+                            overflow: TextOverflow.ellipsis,
+                          )),
+                  Visibility( visible: profile.getPrivateName().isNotEmpty,
+                    child: Container(
+                        height: 16.0 * Provider.of<Settings>(context).fontScaling + 16.0,
+                        clipBehavior: Clip.hardEdge,
+                        decoration: BoxDecoration(),
+                        padding: EdgeInsets.fromLTRB(10, 0, 10, 0), // side padding because Container clip and text + italics has problems
+                        child: Text(
+                          profile.getPrivateName(),
+                          semanticsLabel: profile.getPrivateName(),
+                          style: TextStyle(fontFamily: "Inter", fontStyle: FontStyle.italic, fontSize: 16.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                          softWrap: true,
+                          overflow: TextOverflow.ellipsis,
+                  ))),
                   Visibility(
                       visible: !Provider.of<Settings>(context).streamerMode,
-                      child: ExcludeSemantics(
+                      child: Container(
+                          clipBehavior: Clip.hardEdge,
+                          decoration: BoxDecoration(),
+                          height: 14.0 * Provider.of<Settings>(context).fontScaling + 14.0,
+                          padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+                          child: ExcludeSemantics(
                           child: Text(
                         profile.onion,
                         softWrap: true,
@@ -67,8 +86,8 @@ class _ProfileRowState extends State<ProfileRow> {
                             fontSize: 14.0 * Provider.of<Settings>(context).fontScaling,
                             color: ((Provider.of<Settings>(context).theme.mainTextColor) as Color).withOpacity(0.8)),
                         overflow: TextOverflow.ellipsis,
-                      )))
-                ],
+                      ))))
+                  ],
               )),
               IconButton(
                 enableFeedback: true,

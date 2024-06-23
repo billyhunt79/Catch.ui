@@ -21,6 +21,7 @@ class ProfileInfoState extends ChangeNotifier {
   ContactListState _contacts = ContactListState();
   final String onion;
   String _nickname = "";
+  String _privateName = "";
   String _imagePath = "";
   String _defaultImagePath = "";
   int _unreadMessages = 0;
@@ -40,6 +41,7 @@ class ProfileInfoState extends ChangeNotifier {
   ProfileInfoState({
     required this.onion,
     nickname = "",
+    privateName = "",
     imagePath = "",
     defaultImagePath = "",
     unreadMessages = 0,
@@ -52,6 +54,7 @@ class ProfileInfoState extends ChangeNotifier {
     String,
   }) {
     this._nickname = nickname;
+    this._privateName = privateName;
     this._imagePath = imagePath;
     this._defaultImagePath = defaultImagePath;
     this._unreadMessages = unreadMessages;
@@ -446,6 +449,14 @@ class ProfileInfoState extends ChangeNotifier {
 
   void downloadReset(String fileKey) {
     this._downloads.remove(fileKey);
+    notifyListeners();
+  }
+  
+  String getPrivateName() {
+    return _privateName;
+  }
+  void setPrivateName(String pn) {
+    _privateName = pn;
     notifyListeners();
   }
 

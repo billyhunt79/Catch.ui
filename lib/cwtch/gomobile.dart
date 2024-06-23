@@ -94,8 +94,8 @@ class CwtchGomobile implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  void CreateProfile(String nick, String pass, bool autostart) {
-    cwtchPlatform.invokeMethod("CreateProfile", {"nick": nick, "pass": pass, "autostart": autostart});
+  Future<String>  CreateProfile(String nick, String pass, bool autostart) {
+    return cwtchPlatform.invokeMethod("CreateProfile", {"nick": nick, "pass": pass, "autostart": autostart}) as Future<String>;
   }
 
   // ignore: non_constant_identifier_names

@@ -731,6 +731,7 @@ class _MessageViewState extends State<MessageView> {
                           child: IconButton(
                             icon: Icon(Icons.highlight_remove),
                             splashRadius: Material.defaultSplashRadius / 2,
+                            color: Provider.of<Settings>(context).theme.messageFromMeTextColor,
                             tooltip: AppLocalizations.of(context)!.tooltipRemoveThisQuotedMessage,
                             onPressed: () {
                               Provider.of<ContactInfoState>(context, listen: false).messageDraft.clearInvite();
@@ -787,6 +788,9 @@ class _MessageViewState extends State<MessageView> {
                         child: IconButton(
                           icon: Icon(Icons.highlight_remove),
                           splashRadius: Material.defaultSplashRadius / 2,
+                          color: message.getMetadata().senderHandle != Provider.of<AppState>(context).selectedProfile
+                              ? Provider.of<Settings>(context).theme.messageFromOtherTextColor
+                              : Provider.of<Settings>(context).theme.messageFromMeTextColor,
                           tooltip: AppLocalizations.of(context)!.tooltipRemoveThisQuotedMessage,
                           onPressed: () {
                             Provider.of<ContactInfoState>(context, listen: false).messageDraft.clearQuotedReference();

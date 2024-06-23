@@ -411,7 +411,8 @@ class MainActivity: FlutterActivity() {
                 val nick: String = call.argument("nick") ?: ""
                 val pass: String = call.argument("pass") ?: ""
                 val autostart: Boolean = call.argument("autostart") ?: true
-                Cwtch.createProfile(nick, pass, autostart)
+                result.success(Cwtch.createProfile(nick, pass, autostart))
+                return
             }
             "LoadProfiles" -> {
                 val pass: String = call.argument("pass") ?: ""
