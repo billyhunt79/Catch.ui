@@ -4,7 +4,7 @@ Feature: Block unknown contacts setting
     Given I wait until the widget with type 'ProfileMgrView' is present
     Given I tap the 'OpenSettingsView' button
     And I wait until the text "Behaviour" is present
-    When I tap the 'OpenSettingsBehaviour button
+    When I tap the 'OpenSettingsBehaviour' button
     And I wait until the text "Block Unknown Contacts" is present
     When I tap the widget that contains the text "Block Unknown Contacts"
     Then I expect the switch that contains the text "Block Unknown Contacts" to be checked

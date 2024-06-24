@@ -251,8 +251,9 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
                                             side: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor, width: 2.0),
                                             borderRadius: BorderRadius.horizontal(left: Radius.circular(180), right: Radius.circular(180))),
                                       ),
-                                      child: Text(AppLocalizations.of(context)!.importProfile,
-                                          semanticsLabel: AppLocalizations.of(context)!.importProfile,
+                                      child: Text(
+                                        AppLocalizations.of(context)!.importProfile,
+                                        semanticsLabel: AppLocalizations.of(context)!.importProfile,
                                       ),
                                       onPressed: () {
                                         // 10GB profiles should be enough for anyone?

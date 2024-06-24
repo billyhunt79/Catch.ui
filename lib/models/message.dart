@@ -55,6 +55,7 @@ Message compileOverlay(MessageInfo messageInfo) {
         return FileMessage(messageInfo.metadata, content);
       default:
         // Metadata is valid, content is not..
+        EnvironmentConfig.debugLog("unknown overlay:$overlay");
         return MalformedMessage(messageInfo.metadata);
     }
   } catch (e) {
