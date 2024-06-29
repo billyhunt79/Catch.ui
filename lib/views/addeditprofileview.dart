@@ -411,6 +411,7 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
                                 height: 20,
                               ),
                               ElevatedButton(
+                                key: Key("createOrSaveProfileBtn"),
                                 onPressed: _createPressed,
                                 style: ElevatedButton.styleFrom(
                                   minimumSize: Size(400, 75),

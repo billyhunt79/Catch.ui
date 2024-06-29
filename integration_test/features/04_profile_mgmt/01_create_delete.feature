@@ -75,7 +75,8 @@ Feature: Basic Profile Management
         When I tap the "IconButton" widget with tooltip "Edit Profile Alice (Encrypted)"
         Then I expect the text 'Display Name' to be present
         Then I fill the "displayNameFormElement" field with "Carol (Encrypted)"
-        And I tap the widget that contains the text "Save Profile"
+        And I scroll to the "createOrSaveProfileBtn" button
+        And I tap the "createOrSaveProfileBtn" button
         And I wait until the widget with type 'ProfileMgrView' is present
         Then I expect a "ProfileRow" widget with text "Carol (Encrypted)"
 

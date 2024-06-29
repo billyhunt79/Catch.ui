@@ -85,9 +85,10 @@ StepDefinitionGeneric AbsentWidgetWithText() {
 
 StepDefinitionGeneric TapButtonWithText() {
   return given1<String, FlutterWorld>(
-    RegExp(r'I tap the {string} (?:button|element|label|icon|field|text|widget)$'),
+    RegExp(r'I tap the {string} (?:button|element|label|icon|field|text|widget)'),
     (input1, context) async {
       final finder = context.world.appDriver.findByDescendant(context.world.appDriver.findBy(Flwtch, FindType.type), context.world.appDriver.findBy(input1, FindType.key), firstMatchOnly: true);
+      print(finder);
       await context.world.appDriver.scrollIntoView(finder);
       await context.world.appDriver.tap(finder);
       await context.world.appDriver.waitForAppToSettle();

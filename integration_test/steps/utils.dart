@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cwtch/main.dart';
 import 'package:flutter_gherkin/flutter_gherkin.dart';
 import 'package:gherkin/gherkin.dart';
 
@@ -20,3 +21,16 @@ StepDefinitionGeneric TakeScreenshot() {
   );
 }
 
+StepDefinitionGeneric ScrollToButton() {
+  return given1<String, FlutterWorld>(
+    RegExp(r'I scroll to the {string} (?:button|element|label|icon|field|text|widget)'),
+        (input1, context) async {
+      final finder = context.world.appDriver.findByDescendant(context.world.appDriver.findBy(Flwtch, FindType.type), context.world.appDriver.findBy(input1, FindType.key), firstMatchOnly: true);
+      print("have a finder for button $input1");
+      print(finder);
+      print("scrolling to...");
+      await context.world.appDriver.scrollIntoView(finder);
+      await context.world.appDriver.waitForAppToSettle();
+    },
+  );
+}

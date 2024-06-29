@@ -37,10 +37,12 @@ void main() async {
     DropdownChoose(),
     // utils
     TakeScreenshot(),
+    ScrollToButton(),
     // overrides
     TapWidgetWithType(),
     TapWidgetWithLabel(),
     TapWidgetWithTooltip(),
+    TapButtonWithText(),
     ExpectWidgetWithText(),
     AbsentWidgetWithText(),
     WaitUntilTypeExists(),
