@@ -217,13 +217,26 @@ steps:
       #- ssh-keyscan -H git.openprivacy.ca >> ..\known_hosts
       - echo $Env:buildbot_key_b64 > ..\id_rsa.b64
       - certutil -decode ..\id_rsa.b64 ..\id_rsa
+      - dir c:\
+      - dir c:\drone
+      - dir c:\drone\src
+      - cd
       - git init
+      - dir .git
+      - whoami
+      - powershell -command "Get-Acl .git"
+      - powershell -command "Get-Acl ."
       # -o UserKnownHostsFile=../known_hosts
-      - git config core.sshCommand 'ssh -o StrictHostKeyChecking=no -i ../id_rsa'
+      - git config --global core.sshCommand 'ssh -o StrictHostKeyChecking=no -i ../id_rsa'
       - git remote add origin gogs@git.openprivacy.ca:$Env:DRONE_REPO.git
       - git pull origin trunk
       - git fetch --tags
       - git checkout $Env:DRONE_COMMIT
+      - echo "hello" > test.txt
+      - powershell -command "New-Item -ItemType SymbolicLink -Path .\new.txt  -Target .\test.txt"
+      - echo "hello" > C:\test.txt
+      - powershell -command "New-Item -ItemType SymbolicLink -Path .\new2.txt  -Target 'C:\test.txt'"
+      - powershell -command "New-Item -ItemType SymbolicLink -Path .\test.dll  -Target 'C:\Windows\System32\user32.dll'"
 
   - name: fetch
     image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
