@@ -193,22 +193,152 @@ trigger:
     - push
     - pull_request
 
+# preserving windows/docker pipeline just in case
+#---
+#kind: pipeline
+#type: docker
+#name: windows-docker
+#
+#platform:
+#  os: windows
+#  #arch: amd64
+#  version: 1809
+#
+#clone:
+#  disable: true
+#
+#steps:
+#  - name: clone
+#    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
+#    environment:
+#      buildbot_key_b64:
+#        from_secret: buildbot_key_b64
+#    commands:
+#      #- # force by pass of ssh host key check, less secure
+#      #- ssh-keyscan -H git.openprivacy.ca >> ..\known_hosts
+#      - echo $Env:buildbot_key_b64 > ..\id_rsa.b64
+#      - certutil -decode ..\id_rsa.b64 ..\id_rsa
+#      - dir c:\
+#      - dir c:\drone
+#      - dir c:\drone\src
+#      - cd
+#      - git init
+#      - dir .git
+#      - whoami
+#      - powershell -command "Get-Acl .git"
+#      - powershell -command "Get-Acl ."
+#      # -o UserKnownHostsFile=../known_hosts
+#      - git config --global core.sshCommand 'ssh -o StrictHostKeyChecking=no -i ../id_rsa'
+#      - git remote add origin gogs@git.openprivacy.ca:$Env:DRONE_REPO.git
+#      - git pull origin trunk
+#      - git fetch --tags
+#      - git checkout $Env:DRONE_COMMIT
+#      - echo "hello" > test.txt
+#      - powershell -command "New-Item -ItemType SymbolicLink -Path .\new.txt  -Target .\test.txt"
+#      - echo "hello" > C:\test.txt
+#      - powershell -command "New-Item -ItemType SymbolicLink -Path .\new2.txt  -Target 'C:\test.txt'"
+#      - powershell -command "New-Item -ItemType SymbolicLink -Path .\test.dll  -Target 'C:\Windows\System32\user32.dll'"
+#
+#  - name: fetch
+#    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
+#    commands:
+#      - git describe --tags --abbrev=1 > VERSION
+#      - git log -1 --format=%cd --date=format:'%Y-%m-%d-%H-%M' > COMMIT_DATE
+#      - .\fetch-tor-win.ps1
+#      - .\fetch-libcwtch-go.ps1
+#
+#  - name: build-windows
+#    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
+#    commands:
+#      - flutter pub get
+#      - $Env:version += type .\VERSION
+#      - $Env:commitdate += type .\COMMIT_DATE
+#      - $Env:releasedir = "build\\windows\\x64\\runner\\Release\\"
+#      - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdate
+#      - copy windows\libCwtch.dll $Env:releasedir
+#      # flutter hasn't worked out it's packaging of required dll's so we have to resort to this manual nonsense
+#      # https://github.com/google/flutter-desktop-embedding/issues/587
+#      # https://github.com/flutter/flutter/issues/53167
+#      - copy 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.36.32532\x64\Microsoft.VC143.CRT\vcruntime140.dll' $Env:releasedir
+#      - copy 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.36.32532\x64\Microsoft.VC143.CRT\vcruntime140_1.dll' $Env:releasedir
+#      - copy 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.36.32532\x64\Microsoft.VC143.CRT\msvcp140.dll' $Env:releasedir
+#      - copy README.md $Env:releasedir\
+#      - copy windows\*.bat $Env:releasedir\
+#      - powershell -command "Expand-Archive -Path tor.zip -DestinationPath $Env:releasedir\Tor"
+#
+#  - name: package-windows
+#    image: openpriv/nsis
+#    pull: if-not-exists
+#    when:
+#      event: push
+#      status: [ success ]
+#    environment:
+#      pfx:
+#        from_secret: pfx2022_b64
+#      pfx_pass:
+#        from_secret: pfx_pass
+#    commands:
+#      - $Env:version += type .\VERSION
+#      - $Env:commitdate += type .\COMMIT_DATE
+#      - $Env:releasedir = "build\\windows\\x64\\runner\\Release\\"
+#      - $Env:zip = 'cwtch-' + $Env:version + '.zip'
+#      - $Env:zipsha = $Env:zip + '.sha512.txt'
+#      - $Env:buildname = 'flwtch-' + $Env:commitdate + '-' + $Env:version
+#      - $Env:builddir = $Env:buildname
+#      - echo $Env:pfx > codesign.pfx.b64
+#      - certutil -decode codesign.pfx.b64 codesign.pfx
+#      - signtool sign /v /fd sha256 /a /f codesign.pfx /p $Env:pfx_pass /tr http://timestamp.digicert.com $Env:releasedir\cwtch.exe
+#      - signtool sign /v /fd sha256 /a /f codesign.pfx /p $Env:pfx_pass /tr http://timestamp.digicert.com $Env:releasedir\libCwtch.dll
+#      - signtool sign /v /fd sha256 /a /f codesign.pfx /p $Env:pfx_pass /tr http://timestamp.digicert.com $Env:releasedir\flutter_windows.dll
+#      - copy windows\runner\resources\knot_128.ico $Env:releasedir\cwtch.ico
+#      - makensis windows\nsis\cwtch-installer.nsi
+#      - move windows\nsis\cwtch-installer.exe cwtch-installer.exe
+#      - signtool sign /v /fd sha256 /a /f codesign.pfx /p $Env:pfx_pass /tr http://timestamp.digicert.com cwtch-installer.exe
+#      - powershell -command "(Get-FileHash cwtch-installer.exe -Algorithm sha512).Hash" > cwtch-installer.sha512.txt
+#      - mkdir deploy
+#      - mkdir deploy\$Env:builddir
+#      - move $Env:releasedir $Env:builddir
+#      - powershell -command "Compress-Archive -Path $Env:builddir -DestinationPath cwtch.zip"
+#      - powershell -command "(Get-FileHash cwtch.zip -Algorithm sha512).Hash" > $Env:zipsha
+#      - move cwtch-installer.exe deploy\$Env:builddir\cwtch-installer-$Env:version.exe
+#      - move cwtch.zip deploy\$Env:builddir\$Env:zip
+#      - move *.sha512.txt deploy\$Env:builddir
+#
+#  - name: deploy-windows
+#    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
+#    when:
+#      event: push
+#      status: [ success ]
+#    environment:
+#      BUILDFILES_KEY:
+#        from_secret: buildfiles_key
+#    commands:
+#      - echo $Env:BUILDFILES_KEY > id_rsab64
+#      - certutil -decode id_rsab64 id_rsa
+#      - scp -r -o StrictHostKeyChecking=no -i id_rsa deploy\\* buildfiles@build.openprivacy.ca:/home/buildfiles/buildfiles/
+#
+#trigger:
+#  # repo: cwtch.im/cwtch-ui # allow forks to build?
+#  branch: trunk
+#  event:
+#    - push
+#    - pull_request
+
 ---
 kind: pipeline
-type: docker
-name: windows
+type: exec
+name: windows-exec
 
 platform:
   os: windows
   #arch: amd64
-  version: 1809
+  #version: 1809
 
 clone:
   disable: true
 
 steps:
   - name: clone
-    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
     environment:
       buildbot_key_b64:
         from_secret: buildbot_key_b64
@@ -217,56 +347,43 @@ steps:
       #- ssh-keyscan -H git.openprivacy.ca >> ..\known_hosts
       - echo $Env:buildbot_key_b64 > ..\id_rsa.b64
       - certutil -decode ..\id_rsa.b64 ..\id_rsa
-      - dir c:\
-      - dir c:\drone
-      - dir c:\drone\src
-      - cd
       - git init
-      - dir .git
-      - whoami
-      - powershell -command "Get-Acl .git"
-      - powershell -command "Get-Acl ."
       # -o UserKnownHostsFile=../known_hosts
       - git config --global core.sshCommand 'ssh -o StrictHostKeyChecking=no -i ../id_rsa'
       - git remote add origin gogs@git.openprivacy.ca:$Env:DRONE_REPO.git
       - git pull origin trunk
       - git fetch --tags
       - git checkout $Env:DRONE_COMMIT
-      - echo "hello" > test.txt
-      - powershell -command "New-Item -ItemType SymbolicLink -Path .\new.txt  -Target .\test.txt"
-      - echo "hello" > C:\test.txt
-      - powershell -command "New-Item -ItemType SymbolicLink -Path .\new2.txt  -Target 'C:\test.txt'"
-      - powershell -command "New-Item -ItemType SymbolicLink -Path .\test.dll  -Target 'C:\Windows\System32\user32.dll'"
 
   - name: fetch
-    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
     commands:
       - git describe --tags --abbrev=1 > VERSION
       - git log -1 --format=%cd --date=format:'%Y-%m-%d-%H-%M' > COMMIT_DATE
       - .\fetch-tor-win.ps1
       - .\fetch-libcwtch-go.ps1
+      - $Env:PUB_CACHE = ".pub_cache/"
+      - mkdir $Env:PUB_CACHE
+      - flutter pub get
 
   - name: build-windows
-    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
     commands:
-      - flutter pub get
+      - $Env:PUB_CACHE = ".pub_cache/"
       - $Env:version += type .\VERSION
       - $Env:commitdate += type .\COMMIT_DATE
       - $Env:releasedir = "build\\windows\\x64\\runner\\Release\\"
-      - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdate
+      - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdates
       - copy windows\libCwtch.dll $Env:releasedir
       # flutter hasn't worked out it's packaging of required dll's so we have to resort to this manual nonsense
       # https://github.com/google/flutter-desktop-embedding/issues/587
       # https://github.com/flutter/flutter/issues/53167
-      - copy 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.36.32532\x64\Microsoft.VC143.CRT\vcruntime140.dll' $Env:releasedir
-      - copy 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.36.32532\x64\Microsoft.VC143.CRT\vcruntime140_1.dll' $Env:releasedir
-      - copy 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Redist\MSVC\14.36.32532\x64\Microsoft.VC143.CRT\msvcp140.dll' $Env:releasedir
+      - copy 'C:\Windows\System32\vcruntime140.dll' $Env:releasedir
+      - copy 'C:\Windows\System32\vcruntime140_1.dll' $Env:releasedir
+      - copy 'C:\Windows\System32\msvcp140.dll' $Env:releasedir
       - copy README.md $Env:releasedir\
       - copy windows\*.bat $Env:releasedir\
       - powershell -command "Expand-Archive -Path tor.zip -DestinationPath $Env:releasedir\Tor"
 
   - name: package-windows
-    image: openpriv/nsis
     pull: if-not-exists
     when:
       event: push
@@ -304,7 +421,6 @@ steps:
       - move *.sha512.txt deploy\$Env:builddir
 
   - name: deploy-windows
-    image: openpriv/flutter-desktop:windows-sdk30-fstable-3.22.2
     when:
       event: push
       status: [ success ]
@@ -322,6 +438,8 @@ trigger:
   event:
     - push
     - pull_request
+
+
 
 ---
 kind: pipeline
