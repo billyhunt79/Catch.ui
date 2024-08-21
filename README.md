@@ -135,3 +135,5 @@ Text(AppLocalizations.of(context)!.stringIdentifer),
 
 With `generate: true` in `pubspec.yaml`, the Flutter build process checks `l10n.yaml` for input/output filenames.
 
+test
+
