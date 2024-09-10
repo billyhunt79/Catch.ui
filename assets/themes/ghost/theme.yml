@@ -39,6 +39,7 @@ themes:
       textfieldBorderColor: userBubble
       textfieldHintColor: font
       toolbarIconColor: settings
+      toolbarBackgroundColor: darkDarkBlue
       topbarColor: header
       chatReactionIconColor: reaction
       chatImage: Ghost.png
@@ -77,7 +78,8 @@ themes:
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
       textfieldHintColor: font
-      toolbarIconColor: 0xffffff
+      toolbarIconColor: settings
+      toolbarBackgroundColor: peerBubble
       topbarColor: header
       chatReactionIconColor: reaction
       chatImage: Ghost.png

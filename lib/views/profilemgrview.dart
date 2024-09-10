@@ -381,7 +381,7 @@ class _ProfileMgrViewState extends State<ProfileMgrView> {
 
         final divided = ListTile.divideTiles(
           context: context,
-          color: Provider.of<Settings>(context).theme.backgroundPaneColor,
+          color: Provider.of<Settings>(context).theme.backgroundMainColor,
           tiles: widgetTiles,
         ).toList();
 

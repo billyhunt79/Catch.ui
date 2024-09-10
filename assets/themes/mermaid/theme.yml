@@ -37,6 +37,7 @@ themes:
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
       topbarColor: header  # darkGreyPurple
+      toolbarBackgroundColor: peerBubble
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
       chatImage: Mermaid.png
@@ -79,6 +80,7 @@ themes:
       textfieldBorderColor: userBubble
       textfieldHintColor: font
       toolbarIconColor: 0xffffff
+      toolbarBackgroundColor: accent
       topbarColor: header  # softPurple
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction

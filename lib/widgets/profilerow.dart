@@ -21,14 +21,13 @@ class _ProfileRowState extends State<ProfileRow> {
   @override
   Widget build(BuildContext context) {
     var profile = Provider.of<ProfileInfoState>(context);
-    return Card(
-        clipBehavior: Clip.antiAlias,
-        color: Colors.transparent,
-        margin: EdgeInsets.all(0.0),
-        child: InkWell(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
+    return InkWell(
+          enableFeedback: true,
+          splashFactory: InkSplash.splashFactory,
+          child: Ink(
+            color:  Colors.transparent,
+            child: Container(
+              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.center, children: [
               Padding(
                   padding: const EdgeInsets.all(6.0), //border size
                   child: ProfileImage(
@@ -99,7 +98,7 @@ class _ProfileRowState extends State<ProfileRow> {
                 },
               )
             ],
-          ),
+          ))),
           onTap: () {
             setState(() {
               var appState = Provider.of<AppState>(context, listen: false);
@@ -109,7 +108,7 @@ class _ProfileRowState extends State<ProfileRow> {
               _pushContactList(profile, appState.isLandscape(context)); //orientation == Orientation.landscape);
             });
           },
-        ));
+        );
   }
 
   void _pushContactList(ProfileInfoState profile, bool isLandscape) {

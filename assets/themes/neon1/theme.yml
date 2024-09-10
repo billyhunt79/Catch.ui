@@ -31,6 +31,7 @@ themes:
       scrollbarDefaultColor: accent
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
+      toolbarBackgroundColor: accent
       topbarColor: header  # darkGreyPurple
       sendHintTextColor: userBubble
       chatReactionIconColor: reaction
@@ -73,6 +74,7 @@ themes:
       textfieldBorderColor: userBubble
       textfieldHintColor: font
       toolbarIconColor: settings  # darkPurple
+      toolbarBackgroundColor: accent
       topbarColor: header  # softPurple
       sendHintTextColor: 0xeac1ff
       chatReactionIconColor: reaction

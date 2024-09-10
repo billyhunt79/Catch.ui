@@ -127,6 +127,7 @@ abstract class OpaqueThemeType {
   get dropShadowColor => red;
 
   get toolbarIconColor => red;
+  get toolbarBackgroundColor => red;
   get chatReactionIconColor => red;
   get messageFromMeBackgroundColor => red;
   get messageFromMeTextColor => red;

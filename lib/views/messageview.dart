@@ -513,7 +513,7 @@ class _MessageViewState extends State<MessageView> {
       child: Column(
         children: [
           Container(
-              decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor),
+              decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarBackgroundColor),
               child: Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.max, children: [preview])),
           Container(
               decoration: BoxDecoration(border: Border(top: BorderSide(color: Provider.of<Settings>(context).theme.defaultButtonActiveColor))),
@@ -626,7 +626,7 @@ class _MessageViewState extends State<MessageView> {
         padding: EdgeInsets.symmetric(vertical: 1, horizontal: 2), child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarIconColor)));
 
     var formattingToolbar = Container(
-        decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.backgroundHilightElementColor),
+        decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarBackgroundColor),
         child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [bold, italic, code, superscript, strikethrough, vline, preview]));
 
     var textField = Container(

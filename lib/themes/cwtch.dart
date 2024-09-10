@@ -84,6 +84,7 @@ class CwtchDark extends OpaqueThemeType {
   get textfieldHintColor => mainTextColor;
   get textfieldSelectionColor => accent;
   get toolbarIconColor => settings; //whiteishPurple;
+  get toolbarBackgroundColor => deepPurple;
   get topbarColor => header; //darkGreyPurple;
   get menuBackgroundColor => accent;
   get menuTextColor => darkGreyPurple;
@@ -138,6 +139,7 @@ class CwtchLight extends OpaqueThemeType {
   get textfieldHintColor => font;
   get textfieldSelectionColor => accent;
   get toolbarIconColor => settings; //darkPurple;
+  get toolbarBackgroundColor => accent;
   get topbarColor => header; //softPurple;
   get menuBackgroundColor => accent;
   get menuTextColor => whitePurple;

@@ -59,6 +59,7 @@ themes:
       textfieldErrorColor: hotPink
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
+      toolbarBackgroundColor: deepPurple
       topbarColor: header  # darkGreyPurple
       chatImage: Cwtch.png
       chatImageColor: peerBubble
@@ -102,6 +103,7 @@ themes:
       textfieldErrorColor: hotPink
       textfieldHintColor: font
       toolbarIconColor: background  # darkPurple
+      toolbarBackgroundColor: accent
       topbarColor: header  # softPurple
       chatImage: Cwtch.png
       chatImageColor: 0xf1dff0

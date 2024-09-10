@@ -30,6 +30,7 @@ themes:
       portraitOnlineBorderColor: font
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
+      toolbarBackgroundColor: accent
       topbarColor: header  # darkGreyPurple
       sendHintTextColor: peerBubble
       chatReactionIconColor: reaction
@@ -72,6 +73,7 @@ themes:
       textfieldBorderColor: userBubble
       textfieldHintColor:  mainTextColor
       toolbarIconColor: background  # darkPurple
+      toolbarBackgroundColor: accent
       topbarColor: header  # softPurple
       sendHintTextColor: 0xffd494
       chatReactionIconColor: reaction

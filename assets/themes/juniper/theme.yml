@@ -21,6 +21,7 @@ themes:
       defaultButtonColor: accent
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings
+      toolbarBackgroundColor: 0xbd9686
       messageFromMeBackgroundColor: userBubble
       messageFromMeTextColor: font
       messageFromOtherBackgroundColor: peerBubble

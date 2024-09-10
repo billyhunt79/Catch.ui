@@ -34,6 +34,7 @@ themes:
       textfieldBorderColor: userBubble
       textfieldHintColor: mainTextColor
       toolbarIconColor: settings  # whiteishPurple
+      toolbarBackgroundColor: accent
       topbarColor: header  # darkGreyPurple
       chatReactionIconColor: reaction
       chatImage: Witch.png
@@ -74,7 +75,8 @@ themes:
       textfieldBackgroundColor: background
       textfieldBorderColor: userBubble
       textfieldHintColor: font
-      toolbarIconColor: settings  # darkPurple
+      toolbarIconColor: background
+      toolbarBackgroundColor: accent
       topbarColor: header  # softPurple
       chatReactionIconColor: reaction
       chatImage: Witch.png
