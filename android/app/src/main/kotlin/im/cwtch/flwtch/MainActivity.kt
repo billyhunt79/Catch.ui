@@ -73,16 +73,14 @@ class MainActivity: FlutterActivity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
-        // Todo: when we support SDK 31
-        // hideOverlay()
+        hideOverlay()
     }
 
-    /*
     @TargetApi(31)
     fun hideOverlay() {
         window.setHideOverlayWindows(true);
     }
-    */
+
 
     // handles clicks received from outside the app (ie, notifications)
     override fun onNewIntent(intent: Intent) {

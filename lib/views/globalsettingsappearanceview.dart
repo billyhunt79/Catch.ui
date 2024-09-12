@@ -71,9 +71,9 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
                             value: settings.current().mode == mode_light,
                             onChanged: (bool value) {
                               if (value) {
-                                settings.setTheme(settings.theme.theme, mode_light);
+                                settings.setTheme(settings.themeId ?? "cwtch", mode_light);
                               } else {
-                                settings.setTheme(settings.theme.theme, mode_dark);
+                                settings.setTheme(settings.themeId ?? "cwtch", mode_dark);
                               }
 
 // Save Settings...

@@ -1,5 +1,6 @@
 import 'dart:collection';
 import 'dart:core';
+import 'dart:io';
 
 import 'package:cwtch/config.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ const BlodeuweddExperiment = "blodeuwedd";
 
 enum DualpaneMode {
   Single,
+  // TODO: makde default on desktop
   Dual1to2,
   Dual1to4,
   CopyPortrait,
@@ -46,7 +48,7 @@ class Settings extends ChangeNotifier {
   // explicitly set experiments to false until told otherwise...
   bool experimentsEnabled = false;
   HashMap<String, bool> experiments = HashMap.identity();
-  DualpaneMode _uiColumnModePortrait = DualpaneMode.Single;
+  DualpaneMode _uiColumnModePortrait = Platform.isAndroid ? DualpaneMode.Single : DualpaneMode.Dual1to2;
   DualpaneMode _uiColumnModeLandscape = DualpaneMode.CopyPortrait;
 
   NotificationPolicy _notificationPolicy = NotificationPolicy.DefaultAll;

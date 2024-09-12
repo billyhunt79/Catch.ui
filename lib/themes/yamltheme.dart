@@ -14,7 +14,6 @@ import '../main.dart';
 Future<Map<String, Map<String, OpaqueThemeType>>> loadBuiltinThemes() async {
   final manifestJson = await rootBundle.loadString('AssetManifest.json');
   final themesList = json.decode(manifestJson).keys.where((String key) => key.startsWith('assets/themes'));
-
   Map<String, Map<String, OpaqueThemeType>> themes = Map();
 
   for (String themefile in themesList) {

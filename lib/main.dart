@@ -315,7 +315,9 @@ class FlwtchState extends State<Flwtch> with WindowListener {
     globalAppState.focus = false;
   }
 
-  void onWindowClose() {}
+  void onWindowClose() {
+    Provider.of<FlwtchState>(navKey.currentContext!, listen: false).shutdown();
+  }
 
   @override
   void dispose() {

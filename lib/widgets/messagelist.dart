@@ -74,7 +74,7 @@ class _MessageListState extends State<MessageList> {
                     });
                   },
                 ))
-            : CircularProgressIndicator(color: Provider.of<Settings>(context).theme.defaultButtonTextColor));
+            : CircularProgressIndicator(color: Provider.of<Settings>(context).theme.hilightElementColor));
 
     return RepaintBoundary(
         child: Container(
@@ -86,7 +86,7 @@ class _MessageListState extends State<MessageList> {
                       padding: EdgeInsets.all(5.0),
                       color: Provider.of<Settings>(context).theme.backgroundHilightElementColor,
                       child: DefaultTextStyle(
-                        style: TextStyle(color: Provider.of<Settings>(context).theme.defaultButtonTextColor),
+                        style: TextStyle(color: Provider.of<Settings>(context).theme.hilightElementColor),
                         child: showSyncing
                             ? Text(AppLocalizations.of(context)!.serverNotSynced, textAlign: TextAlign.center)
                             : showOfflineWarning
