@@ -40,6 +40,7 @@ class _ProfileServersView extends State<ProfileServersView> {
     importServerList.insert(0, DropdownMenuItem<String>(value: "", child: Text(AppLocalizations.of(context)!.importLocalServerSelectText)));
 
     return Scaffold(
+        backgroundColor: Provider.of<Settings>(context, listen: false).theme.backgroundMainColor,
         appBar: AppBar(
           title: Text(MediaQuery.of(context).size.width > 600 ? AppLocalizations.of(context)!.manageKnownServersLong : AppLocalizations.of(context)!.manageKnownServersShort),
         ),

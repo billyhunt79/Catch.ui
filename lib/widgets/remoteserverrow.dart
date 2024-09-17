@@ -21,11 +21,13 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
     var description = server.description.isNotEmpty ? server.description : server.onion;
     var running = server.status == "Synced";
     return Consumer<ProfileInfoState>(builder: (context, profile, child) {
-      return Card(
-          clipBehavior: Clip.antiAlias,
-          margin: EdgeInsets.all(0.0),
-          child: InkWell(
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          return InkWell(
+              enableFeedback: true,
+              splashFactory: InkSplash.splashFactory,
+              child: Ink(
+                  color:  Colors.transparent,
+                  child: Container(
+                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Padding(
                     padding: const EdgeInsets.all(6.0), //border size
                     child: Row(children: [
@@ -69,7 +71,7 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
                         )),
                   ],
                 )),
-              ]),
+              ]))),
               onTap: () {
                 Navigator.of(context).push(
                   PageRouteBuilder(
@@ -84,7 +86,7 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
                     transitionDuration: Duration(milliseconds: 200),
                   ),
                 );
-              }));
+              });
     });
   }
 }

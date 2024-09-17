@@ -19,11 +19,14 @@ class _ServerRowState extends State<ServerRow> {
   @override
   Widget build(BuildContext context) {
     var server = Provider.of<ServerInfoState>(context);
-    return Card(
-        clipBehavior: Clip.antiAlias,
-        margin: EdgeInsets.all(0.0),
-        child: InkWell(
-            child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+    return
+      InkWell(
+          enableFeedback: true,
+          splashFactory: InkSplash.splashFactory,
+          child: Ink(
+              color:  Colors.transparent,
+              child: Container(
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Padding(
                   padding: const EdgeInsets.all(6.0), //border size
                   child: Row(children: [
@@ -85,22 +88,26 @@ class _ServerRowState extends State<ServerRow> {
                   _pushEditServer(server);
                 },
               )
-            ]),
+            ]))),
             onTap: () {
               _pushEditServer(server);
-            }));
+            });
   }
 
   void _pushEditServer(ServerInfoState server) {
     Provider.of<ErrorHandler>(context, listen: false).reset();
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      settings: RouteSettings(name: "serveraddedit"),
-      builder: (BuildContext context) {
-        return MultiProvider(
-          providers: [ChangeNotifierProvider.value(value: server)],
-          child: AddEditServerView(),
-        );
-      },
+    Navigator.of(context).push(
+        //MaterialPageRoute<void>(
+        PageRouteBuilder(
+          settings: RouteSettings(name: "serveraddedit"),
+          pageBuilder: (bcontext, a1, a2) {
+            return MultiProvider(
+              providers: [ChangeNotifierProvider.value(value: server)],
+              child: AddEditServerView(),
+            );
+          },
+        transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
+        transitionDuration: Duration(milliseconds: 200),
     ));
   }
 }
