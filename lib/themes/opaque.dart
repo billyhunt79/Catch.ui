@@ -268,6 +268,16 @@ ThemeData mkThemeData(Settings opaque) {
         ),
       ),
       scrollbarTheme: ScrollbarThemeData(thumbVisibility: MaterialStateProperty.all(false), thumbColor: MaterialStateProperty.all(opaque.current().scrollbarDefaultColor)),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: opaque.current().defaultButtonColor, // color of slider bar for left active region
+        inactiveTrackColor: opaque.theme.defaultButtonDisabledColor, // color of slider bar for right inactive region
+        thumbColor: opaque.current().mainTextColor, // color of slider widget
+        overlayColor: opaque.current().mainTextColor, // color around active widget
+        valueIndicatorColor: opaque.current().backgroundHilightElementColor,
+        valueIndicatorTextStyle:
+          opaque.scaleFonts(defaultDropDownMenuItemTextStyle).copyWith(color: opaque.current().hilightElementColor),
+        valueIndicatorShape: RectangularSliderValueIndicatorShape(), //RoundSliderThumbShape(),
+      ),
       tabBarTheme: TabBarTheme(
           labelColor: opaque.current().mainTextColor,
           unselectedLabelColor: opaque.current().mainTextColor,

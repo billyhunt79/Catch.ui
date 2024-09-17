@@ -44,6 +44,7 @@ class _RemoteServerViewState extends State<RemoteServerView> {
 
     return Consumer3<ProfileInfoState, RemoteServerInfoState, Settings>(builder: (context, profile, serverInfoState, settings, child) {
       return Scaffold(
+          backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
           appBar: AppBar(title: Text(ctrlrDesc.text.isNotEmpty ? ctrlrDesc.text : serverInfoState.onion)),
           body: Container(
               margin: EdgeInsets.fromLTRB(30, 0, 30, 10),
