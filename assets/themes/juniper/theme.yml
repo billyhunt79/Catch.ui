@@ -28,9 +28,9 @@ themes:
       messageFromOtherTextColor: font
       textfieldBackgroundColor: peerBubble
       textfieldBorderColor: userBubble
-      backgroundHilightElementColor: accent
+      backgroundHilightElementColor: peerBubble # accent
       sendHintTextColor: accentAlt
-      hilightElementColor: accentAlt
+      hilightElementColor: font
       defaultButtonTextColor: mainTextColor
       defaultButtonDisabledColor: peerBubble
       defaultButtonDisabledTextColor: peerBubble
@@ -52,3 +52,5 @@ themes:
       messageSelectionColor: accent
       textfieldSelectionColor: accent
       menuBackgroundColor: accent
+      snackbarTextColor: font
+      snackbarBackgroundColor: peerBubble

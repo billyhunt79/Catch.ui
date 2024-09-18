@@ -186,7 +186,7 @@ ThemeData mkThemeData(Settings opaque) {
       ),
       primaryColor: opaque.current().mainTextColor,
       canvasColor: opaque.current().backgroundMainColor,
-      highlightColor: opaque.current().hilightElementColor,
+      highlightColor: opaque.current().mode == mode_light ? darken(opaque.current().backgroundHilightElementColor) : lighten(opaque.current().backgroundHilightElementColor),
       iconTheme: IconThemeData(
         color: opaque.current().toolbarIconColor,
       ),
