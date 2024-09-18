@@ -274,8 +274,7 @@ ThemeData mkThemeData(Settings opaque) {
         thumbColor: opaque.current().mainTextColor, // color of slider widget
         overlayColor: opaque.current().mainTextColor, // color around active widget
         valueIndicatorColor: opaque.current().backgroundHilightElementColor,
-        valueIndicatorTextStyle:
-          opaque.scaleFonts(defaultDropDownMenuItemTextStyle).copyWith(color: opaque.current().hilightElementColor),
+        valueIndicatorTextStyle: opaque.scaleFonts(defaultDropDownMenuItemTextStyle).copyWith(color: opaque.current().hilightElementColor),
         valueIndicatorShape: RectangularSliderValueIndicatorShape(), //RoundSliderThumbShape(),
       ),
       tabBarTheme: TabBarTheme(

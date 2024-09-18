@@ -17,7 +17,7 @@ abstract class Cwtch {
   String getAssetsDir();
 
   // ignore: non_constant_identifier_names
-  Future<String>  CreateProfile(String nick, String pass, bool autostart);
+  Future<String> CreateProfile(String nick, String pass, bool autostart);
 
   // ignore: non_constant_identifier_names
   void ActivatePeerEngine(String profile);

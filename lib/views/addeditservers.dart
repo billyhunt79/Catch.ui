@@ -74,9 +74,9 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                 controller: controller,
                 clipBehavior: Clip.antiAlias,
                 child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                       minHeight: viewportConstraints.maxHeight,
-                      ),
+                    constraints: BoxConstraints(
+                      minHeight: viewportConstraints.maxHeight,
+                    ),
                     child: Form(
                         key: _formKey,
                         child: Container(

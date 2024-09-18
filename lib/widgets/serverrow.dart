@@ -19,13 +19,12 @@ class _ServerRowState extends State<ServerRow> {
   @override
   Widget build(BuildContext context) {
     var server = Provider.of<ServerInfoState>(context);
-    return
-      InkWell(
-          enableFeedback: true,
-          splashFactory: InkSplash.splashFactory,
-          child: Ink(
-              color:  Colors.transparent,
-              child: Container(
+    return InkWell(
+        enableFeedback: true,
+        splashFactory: InkSplash.splashFactory,
+        child: Ink(
+            color: Colors.transparent,
+            child: Container(
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Padding(
                   padding: const EdgeInsets.all(6.0), //border size
@@ -89,9 +88,9 @@ class _ServerRowState extends State<ServerRow> {
                 },
               )
             ]))),
-            onTap: () {
-              _pushEditServer(server);
-            });
+        onTap: () {
+          _pushEditServer(server);
+        });
   }
 
   void _pushEditServer(ServerInfoState server) {
@@ -99,15 +98,15 @@ class _ServerRowState extends State<ServerRow> {
     Navigator.of(context).push(
         //MaterialPageRoute<void>(
         PageRouteBuilder(
-          settings: RouteSettings(name: "serveraddedit"),
-          pageBuilder: (bcontext, a1, a2) {
-            return MultiProvider(
-              providers: [ChangeNotifierProvider.value(value: server)],
-              child: AddEditServerView(),
-            );
-          },
-        transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-        transitionDuration: Duration(milliseconds: 200),
+      settings: RouteSettings(name: "serveraddedit"),
+      pageBuilder: (bcontext, a1, a2) {
+        return MultiProvider(
+          providers: [ChangeNotifierProvider.value(value: server)],
+          child: AddEditServerView(),
+        );
+      },
+      transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
+      transitionDuration: Duration(milliseconds: 200),
     ));
   }
 }

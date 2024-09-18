@@ -22,12 +22,15 @@ class _ProfileRowState extends State<ProfileRow> {
   Widget build(BuildContext context) {
     var profile = Provider.of<ProfileInfoState>(context);
     return InkWell(
-          enableFeedback: true,
-          splashFactory: InkSplash.splashFactory,
-          child: Ink(
-            color:  Colors.transparent,
-            child: Container(
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.center, children: [
+      enableFeedback: true,
+      splashFactory: InkSplash.splashFactory,
+      child: Ink(
+          color: Colors.transparent,
+          child: Container(
+              child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
               Padding(
                   padding: const EdgeInsets.all(6.0), //border size
                   child: ProfileImage(
@@ -48,27 +51,27 @@ class _ProfileRowState extends State<ProfileRow> {
                       clipBehavior: Clip.hardEdge,
                       decoration: BoxDecoration(),
                       padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
-                      child:
-                          Text(
-                            profile.nickname,
-                            semanticsLabel: profile.nickname,
-                            style: TextStyle(fontFamily: "Inter", fontSize: 18.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                      child: Text(
+                        profile.nickname,
+                        semanticsLabel: profile.nickname,
+                        style: TextStyle(fontFamily: "Inter", fontSize: 18.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
+                        softWrap: true,
+                        overflow: TextOverflow.ellipsis,
+                      )),
+                  Visibility(
+                      visible: profile.getPrivateName().isNotEmpty,
+                      child: Container(
+                          height: 16.0 * Provider.of<Settings>(context).fontScaling + 16.0,
+                          clipBehavior: Clip.hardEdge,
+                          decoration: BoxDecoration(),
+                          padding: EdgeInsets.fromLTRB(10, 0, 10, 0), // side padding because Container clip and text + italics has problems
+                          child: Text(
+                            profile.getPrivateName(),
+                            semanticsLabel: profile.getPrivateName(),
+                            style: TextStyle(fontFamily: "Inter", fontStyle: FontStyle.italic, fontSize: 16.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
                             softWrap: true,
                             overflow: TextOverflow.ellipsis,
-                          )),
-                  Visibility( visible: profile.getPrivateName().isNotEmpty,
-                    child: Container(
-                        height: 16.0 * Provider.of<Settings>(context).fontScaling + 16.0,
-                        clipBehavior: Clip.hardEdge,
-                        decoration: BoxDecoration(),
-                        padding: EdgeInsets.fromLTRB(10, 0, 10, 0), // side padding because Container clip and text + italics has problems
-                        child: Text(
-                          profile.getPrivateName(),
-                          semanticsLabel: profile.getPrivateName(),
-                          style: TextStyle(fontFamily: "Inter", fontStyle: FontStyle.italic, fontSize: 16.0 * Provider.of<Settings>(context).fontScaling, fontWeight: FontWeight.bold),
-                          softWrap: true,
-                          overflow: TextOverflow.ellipsis,
-                  ))),
+                          ))),
                   Visibility(
                       visible: !Provider.of<Settings>(context).streamerMode,
                       child: Container(
@@ -77,16 +80,16 @@ class _ProfileRowState extends State<ProfileRow> {
                           height: 14.0 * Provider.of<Settings>(context).fontScaling + 14.0,
                           padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                           child: ExcludeSemantics(
-                          child: Text(
-                        profile.onion,
-                        softWrap: true,
-                        style: TextStyle(
-                            fontFamily: "RobotoMono",
-                            fontSize: 14.0 * Provider.of<Settings>(context).fontScaling,
-                            color: ((Provider.of<Settings>(context).theme.mainTextColor) as Color).withOpacity(0.8)),
-                        overflow: TextOverflow.ellipsis,
-                      ))))
-                  ],
+                              child: Text(
+                            profile.onion,
+                            softWrap: true,
+                            style: TextStyle(
+                                fontFamily: "RobotoMono",
+                                fontSize: 14.0 * Provider.of<Settings>(context).fontScaling,
+                                color: ((Provider.of<Settings>(context).theme.mainTextColor) as Color).withOpacity(0.8)),
+                            overflow: TextOverflow.ellipsis,
+                          ))))
+                ],
               )),
               IconButton(
                 enableFeedback: true,
@@ -99,16 +102,16 @@ class _ProfileRowState extends State<ProfileRow> {
               )
             ],
           ))),
-          onTap: () {
-            setState(() {
-              var appState = Provider.of<AppState>(context, listen: false);
-              appState.selectedProfile = profile.onion;
-              appState.selectedConversation = null;
+      onTap: () {
+        setState(() {
+          var appState = Provider.of<AppState>(context, listen: false);
+          appState.selectedProfile = profile.onion;
+          appState.selectedConversation = null;
 
-              _pushContactList(profile, appState.isLandscape(context)); //orientation == Orientation.landscape);
-            });
-          },
-        );
+          _pushContactList(profile, appState.isLandscape(context)); //orientation == Orientation.landscape);
+        });
+      },
+    );
   }
 
   void _pushContactList(ProfileInfoState profile, bool isLandscape) {
