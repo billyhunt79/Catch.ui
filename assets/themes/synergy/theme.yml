@@ -48,7 +48,7 @@ themes:
       chatReactionIconColor: reaction
       chatImageColor: userBubble
       snackbarBackgroundColor: accent
-      snackbarTextColor: userBubble
+      snackbarTextColor: font
       messageSelectionColor: accent
       textfieldSelectionColor: accent
       menuBackgroundColor: accent
@@ -64,7 +64,7 @@ themes:
       reaction: 0xB4C6F8
     theme:
       backgroundHilightElementColor: peerBubble
-      hilightElementColor: accent
+      hilightElementColor: font
       backgroundMainColor: background
       backgroundPaneColor: background
       defaultButtonColor: accent
@@ -77,7 +77,7 @@ themes:
       messageFromOtherBackgroundColor: peerBubble
       messageFromOtherTextColor: font
       portraitContactBadgeColor: accent
-      portraitOfflineBorderColor: peerBubble
+      portraitOfflineBorderColor: reaction
       portraitOnlineBorderColor: font
       portraitBackgroundColor: peerBubble
       scrollbarDefaultColor: accent

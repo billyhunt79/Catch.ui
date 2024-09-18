@@ -13,6 +13,7 @@ themes:
       accent: 0x873C14
       reaction: 0x873C14
     theme:
+      hilightElementColor: font
       backgroundMainColor: background  # darkGreyPurple
       backgroundPaneColor: header  # darkGreyPurple
       defaultButtonColor: accent  # hotPink
@@ -52,6 +53,7 @@ themes:
       accent: 0x422850
       reaction: 0xFF9800
     theme:
+      hilightElementColor: font
       backgroundHilightElementColor: peerBubble
       backgroundMainColor: background  # whitePurple
       backgroundPaneColor: background  # whitePurple
