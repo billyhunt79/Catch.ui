@@ -331,7 +331,7 @@ class CwtchFfi implements Cwtch {
     final CreateProfile = createProfileC.asFunction<StringFromStringStringByteFn>();
     final utf8nick = nick.toNativeUtf8();
     final ut8pass = pass.toNativeUtf8();
-    Pointer<Utf8> resultUnsafe =  CreateProfile(utf8nick, utf8nick.length, ut8pass, ut8pass.length, autostart ? 1 : 0);
+    Pointer<Utf8> resultUnsafe = CreateProfile(utf8nick, utf8nick.length, ut8pass, ut8pass.length, autostart ? 1 : 0);
     String resultSafe = resultUnsafe.toDartString();
     _UnsafeFreePointerAnyUseOfThisFunctionMustBeDoubleApproved(resultUnsafe);
     malloc.free(utf8nick);

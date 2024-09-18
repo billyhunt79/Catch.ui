@@ -451,10 +451,11 @@ class ProfileInfoState extends ChangeNotifier {
     this._downloads.remove(fileKey);
     notifyListeners();
   }
-  
+
   String getPrivateName() {
     return _privateName;
   }
+
   void setPrivateName(String pn) {
     _privateName = pn;
     notifyListeners();
