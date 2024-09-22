@@ -114,8 +114,15 @@ class UrlLinkifier extends Linkifier {
     var list = <LinkifyElement>[];
 
     // code -> bold -> italic -> super -> sub -> strike
-    // not we don't currently allow combinations of these elements the first
+    // note we don't currently allow combinations of these elements the first
     // one to match a given set will be the only style applied - this will be fixed
+
+    // Per #836, URLs should be lower priority than code. Since URL parsing logic
+    // is more complicated than a simple regex and is implemented in the recursing
+    // function, code regex is injected before the URL logic one level up.
+    // To preserve behaviour when the clickable links experiment is disabled,
+    // the code regex is preserved here for the time being.
+    // Eventually this might all be replaced by a more advanced formatting parser.
     final formattingPrecedence = [
       Formatter(_codeRegex, CodeElement.new),
       Formatter(_boldRegex, BoldElement.new),
@@ -153,53 +160,67 @@ class UrlLinkifier extends Linkifier {
         if (options.parseLinks == false && options.messageFormatting == false) {
           list.add(element);
         } else if (options.parseLinks == true) {
-          // check if there is a link...
-          var match = options.looseUrl ? _looseUrlRegex.firstMatch(element.text) : _urlRegex.firstMatch(element.text);
-
-          // if not then we only have to consider formatting...
-          if (match == null) {
-            // only do formatting if message formatting is enabled
-            if (options.messageFormatting == false) {
-              list.add(element);
-            } else {
-              // add all the formatting elements contained in this text
-              list.addAll(parseFormatting(element, options));
+          // Per #836, code block formatting needs to take precedence over URLs.
+          // Only in this combination of conditionals is this additional logic required.
+          var codeBlockMatch = _codeRegex.firstMatch(element.text);
+          if (codeBlockMatch != null) {
+            final text = element.text.replaceFirst(codeBlockMatch.group(0)!, '');
+            if (codeBlockMatch.group(1)?.isNotEmpty == true) {
+              list.addAll(parse([TextElement(codeBlockMatch.group(1)!)], options));
             }
-          } else {
-            final text = element.text.replaceFirst(match.group(0)!, '');
-
-            if (match.group(1)?.isNotEmpty == true) {
-              // we match links first and the feed everything before the link
-              // back through the parser
-              list.addAll(parse([TextElement(match.group(1)!)], options));
-            }
-
-            if (match.group(2)?.isNotEmpty == true) {
-              var originalUrl = match.group(2)!;
-              String? end;
-
-              if ((options.excludeLastPeriod) && originalUrl[originalUrl.length - 1] == ".") {
-                end = ".";
-                originalUrl = originalUrl.substring(0, originalUrl.length - 1);
-              }
-
-              var url = originalUrl;
-
-              // If protocol has not been specified then append a protocol
-              // to the start of the URL so that it can be opened...
-              if (!url.startsWith("https://") && !url.startsWith("http://")) {
-                url = "https://" + url;
-              }
-
-              list.add(UrlElement(url, originalUrl));
-
-              if (end != null) {
-                list.add(TextElement(end));
-              }
-            }
-
+            list.add(CodeElement(codeBlockMatch.group(2)!));
             if (text.isNotEmpty) {
               list.addAll(parse([TextElement(text)], options));
+            }
+          } else {
+            // check if there is a link...
+            var match = options.looseUrl ? _looseUrlRegex.firstMatch(element.text) : _urlRegex.firstMatch(element.text);
+
+            // if not then we only have to consider formatting...
+            if (match == null) {
+              // only do formatting if message formatting is enabled
+              if (options.messageFormatting == false) {
+                list.add(element);
+              } else {
+                // add all the formatting elements contained in this text
+                list.addAll(parseFormatting(element, options));
+              }
+            } else {
+              final text = element.text.replaceFirst(match.group(0)!, '');
+
+              if (match.group(1)?.isNotEmpty == true) {
+                // we match links first and the feed everything before the link
+                // back through the parser
+                list.addAll(parse([TextElement(match.group(1)!)], options));
+              }
+
+              if (match.group(2)?.isNotEmpty == true) {
+                var originalUrl = match.group(2)!;
+                String? end;
+
+                if ((options.excludeLastPeriod) && originalUrl[originalUrl.length - 1] == ".") {
+                  end = ".";
+                  originalUrl = originalUrl.substring(0, originalUrl.length - 1);
+                }
+
+                var url = originalUrl;
+
+                // If protocol has not been specified then append a protocol
+                // to the start of the URL so that it can be opened...
+                if (!url.startsWith("https://") && !url.startsWith("http://")) {
+                  url = "https://" + url;
+                }
+
+                list.add(UrlElement(url, originalUrl));
+
+                if (end != null) {
+                  list.add(TextElement(end));
+                }
+              }
+
+              if (text.isNotEmpty) {
+                list.addAll(parse([TextElement(text)], options));
+              }
             }
           }
         } else if (options.messageFormatting == true) {
