@@ -163,7 +163,7 @@ class UrlLinkifier extends Linkifier {
           // Per #836, code block formatting needs to take precedence over URLs.
           // Only in this combination of conditionals is this additional logic required.
           var codeBlockMatch = _codeRegex.firstMatch(element.text);
-          if (codeBlockMatch != null) {
+          if (codeBlockMatch != null && options.messageFormatting == true) {
             final text = element.text.replaceFirst(codeBlockMatch.group(0)!, '');
             if (codeBlockMatch.group(1)?.isNotEmpty == true) {
               list.addAll(parse([TextElement(codeBlockMatch.group(1)!)], options));
