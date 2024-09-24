@@ -68,6 +68,11 @@ class _FileSharingViewState extends State<FileSharingView> {
                       });
                     });
               },
+              // Here is seemingly approximately the location where date dividers could be injected.
+              // See #589 fore description. Seems like this lambda could get refactored out into
+              // a testable function that determines time in the past relative to now and emits
+              // a localized text banner as necessary. Time and language localization creates
+              // a possible difficulty for this one.
               separatorBuilder: (BuildContext context, int index) {
                 return Divider(height: 1);
               },
