@@ -11,6 +11,48 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../cwtch_icons_icons.dart';
 
+bool isToday(DateTime timestamp, DateTime now) {
+  return timestamp.month == now.month && timestamp.day == now.day && timestamp.year == now.year;
+}
+
+bool isYesterday(DateTime timestamp, DateTime now) {
+  // need to find out how inDays handles fractional days.
+  return timestamp.day != now.day && timestamp.difference(now).inDays < 1;
+}
+
+bool isEarlierThisWeek(DateTime timestamp, DateTime now) {
+  // note that dart internally measures weeks starting from Mondays,
+  // so the idea of something being earlier this week is finicky.
+  return timestamp.difference(now).inDays > 1 && time
+}
+
+bool isLastWeek(DateTime timestamp, DateTime now) {
+
+}
+
+bool isEarlierThisMonth(DateTime timestamp, DateTime now) {
+
+}
+
+bool isEarlierThisYear(DateTime timestamp, DateTime now) {
+
+}
+
+bool isEarlierThanThisYear(DateTime timestamp, DateTime now) {
+
+}
+
+List<dynamic> injectTimeHeaders(List<dynamic> sharedFiles) {
+  List<dynamic> result = List<dynamic>.empty();
+  for (var i = 0; i < sharedFiles.length; ++i) {
+    result.insert(sharedFiles[i], result.length);
+  }
+  return result;
+}
+
+
+
+
 class FileSharingView extends StatefulWidget {
   @override
   _FileSharingViewState createState() => _FileSharingViewState();
