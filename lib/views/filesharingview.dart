@@ -11,40 +11,111 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../cwtch_icons_icons.dart';
 
-bool isToday(DateTime timestamp, DateTime now) {
-  return timestamp.month == now.month && timestamp.day == now.day && timestamp.year == now.year;
+bool isToday(DateTime inputTimestamp, DateTime inputNow) {
+  final localTimestamp = inputTimestamp.toLocal();
+  final localNow = inputNow.toLocal();
+  return localTimestamp.day == localNow.day && localTimestamp.month == localNow.month && localTimestamp.year == localNow.year;
 }
 
-bool isYesterday(DateTime timestamp, DateTime now) {
+bool isYesterday(DateTime inputTimestamp, DateTime inputNow) {
   // need to find out how inDays handles fractional days.
-  return timestamp.day != now.day && timestamp.difference(now).inDays < 1;
+  final localTimestamp = inputTimestamp.toLocal();
+  final localNow = inputNow.toLocal();
+  final adjustedTimestamp = localTimestamp.add(const Duration(hours: 24));
+  return isToday(adjustedTimestamp, localNow);
 }
 
-bool isEarlierThisWeek(DateTime timestamp, DateTime now) {
+bool isThisWeek(DateTime inputTimestamp, DateTime inputNow) {
   // note that dart internally measures weeks starting from Mondays,
   // so the idea of something being earlier this week is finicky.
-  return timestamp.difference(now).inDays > 1 && time
+  final localTimestamp = inputTimestamp.toLocal();
+  final localNow = inputNow.toLocal();
+  final thisWeekLb = DateTime(localNow.year, localNow.month, localNow.day).subtract(Duration(days: localNow.weekday - 1, microseconds: 1));
+  final thisWeekUb = thisWeekLb.add(const Duration(days: DateTime.daysPerWeek, microseconds: 1));
+  return thisWeekLb.isBefore(localTimestamp) && thisWeekUb.isAfter(localTimestamp);
 }
 
-bool isLastWeek(DateTime timestamp, DateTime now) {
-
+bool isLastWeek(DateTime inputTimestamp, DateTime inputNow) {
+  // this inherits the same week definition issues as isEarlierThisWeek.
+  final adjustedTimestamp = inputTimestamp.toLocal().add(Duration(days: DateTime.daysPerWeek));
+  return isThisWeek(adjustedTimestamp, inputNow);
 }
 
-bool isEarlierThisMonth(DateTime timestamp, DateTime now) {
-
+bool isThisMonth(DateTime inputTimestamp, DateTime inputNow) {
+  final localTimestamp = inputTimestamp.toLocal();
+  final localNow = inputNow.toLocal();
+  return localTimestamp.month == localNow.month && localTimestamp.year == localNow.year;
 }
 
-bool isEarlierThisYear(DateTime timestamp, DateTime now) {
-
+bool isLastMonth(DateTime inputTimestamp, DateTime inputNow) {
+  final localTimestamp = inputTimestamp.toLocal();
+  final localNow = inputNow.toLocal();
+  return (localTimestamp.year == localNow.year && localTimestamp.month == localNow.month - 1) || (localTimestamp.year == localNow.year - 1 && localTimestamp.month == DateTime.december && localNow.month == DateTime.january);
 }
 
-bool isEarlierThanThisYear(DateTime timestamp, DateTime now) {
+bool isThisYear(DateTime inputTimestamp, DateTime inputNow) {
+  final localTimestamp = inputTimestamp.toLocal();
+  final localNow = inputNow.toLocal();
+  return localTimestamp.year == localNow.year;
+}
 
+bool isEarlierThanThisYear(DateTime inputTimestamp, DateTime inputNow) {
+  final localTimestamp = inputTimestamp.toLocal();
+  final localNow = inputNow.toLocal();
+  return localTimestamp.year < localNow.year;
+}
+
+enum FileRelativeTime {
+    Today,
+    Yesterday,
+    ThisWeek,
+    LastWeek,
+    ThisMonth,
+    LastMonth,
+    ThisYear,
+    Earlier,
+}
+
+FileRelativeTime assignRelativeTime(DateTime timestamp, DateTime now) {
+  if (isToday(timestamp, now)) {
+    return Today;
+  } else if (isYesterday(timestamp, now)) {
+    return Yesterday;
+  } else if (isThisWeek(timestamp, now)) {
+    return ThisWeek;
+  } else if (isLastWeek(timestamp, now)) {
+    return LastWeek;
+  } else if (isThisMonth(timestamp, now)) {
+    return ThisMonth;
+  } else if (isLastMonth(timestamp, now)) {
+    return LastMonth;
+  } else if (isThisYear(timestamp, now)) {
+    return ThisYear;
+  } else if (isEarlierThanThisYear(timestamp, now)) {
+    return Earlier;
+  } else {
+    throw Exception("assignRelativeTime: impossible time comparison encountered, likely bug in cwtch-ui");
+  }
+}
+
+String getPrettyRelativeTime(FileRelativeTime t) {
+  var res = t.name;
+  if (t == Today) {
+    return "Today";
+  } else if 
 }
 
 List<dynamic> injectTimeHeaders(List<dynamic> sharedFiles) {
   List<dynamic> result = List<dynamic>.empty();
+  final currentTime = DateTime.now();
+  var previousFileTime = Today;
   for (var i = 0; i < sharedFiles.length; ++i) {
+    final fileTime = DateTime.parse(sharedFiles[i]["SharedTime"]);
+    final relativeTime = assignRelativeTime(fileTime, currentTime);
+    if (relativeTime != previousFileTime) {
+      result.insert({"TimeHeader": getPrettyString(relativeTime)}, result.length);
+      previousFileTime = relativeTime;
+    }
     result.insert(sharedFiles[i], result.length);
   }
   return result;
