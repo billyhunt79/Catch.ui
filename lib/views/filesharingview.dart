@@ -95,14 +95,30 @@ FileRelativeTime assignRelativeTime(DateTime timestamp, DateTime now) {
   }
 }
 
-String getPrettyRelativeTime(FileRelativeTime t) {
-  var res = t.name;
-  RegExp exp = RegExp(r'([a-z])([A-Z])');
-  res = res.replaceAllMapped(exp, (Match m) => "${m[1]} ${m[2]}");
-  return res;
+String getLocalizedRelativeTime(BuildContext context, FileRelativeTime t) {
+  switch (t) {
+    case FileRelativeTime.Today:
+      return AppLocalizations.of(context)!.relativeTimeToday;
+    case FileRelativeTime.Yesterday:
+      return AppLocalizations.of(context)!.relativeTimeYesterday;
+    case FileRelativeTime.ThisWeek:
+      return AppLocalizations.of(context)!.relativeTimeThisWeek;
+    case FileRelativeTime.LastWeek:
+      return AppLocalizations.of(context)!.relativeTimeLastWeek;
+    case FileRelativeTime.ThisMonth:
+      return AppLocalizations.of(context)!.relativeTimeThisMonth;
+    case FileRelativeTime.LastMonth:
+      return AppLocalizations.of(context)!.relativeTimeLastMonth;
+    case FileRelativeTime.ThisYear:
+      return AppLocalizations.of(context)!.relativeTimeThisYear;
+    case FileRelativeTime.Earlier:
+      return AppLocalizations.of(context)!.relativeTimeEarlier;
+    default:
+      return "erroneous unlocalized time descriptor";
+  }
 }
 
-List<dynamic> injectTimeHeaders(List<dynamic> sharedFiles) {
+List<dynamic> injectTimeHeaders(BuildContext context, List<dynamic> sharedFiles) {
   final result = <dynamic>[];
   final currentTime = DateTime.now();
   var previousFileTime = FileRelativeTime.Today;
@@ -111,7 +127,7 @@ List<dynamic> injectTimeHeaders(List<dynamic> sharedFiles) {
     final fileTime = DateTime.parse(sharedFiles[i]["DateShared"]);
     final relativeTime = assignRelativeTime(fileTime, currentTime);
     if (relativeTime != previousFileTime || i == sharedFiles.length - 1) {
-      result.insert(result.length, {"TimeHeader": getPrettyRelativeTime(previousFileTime)});
+      result.insert(result.length, {"TimeHeader": getLocalizedRelativeTime(context, previousFileTime)});
       previousFileTime = relativeTime;
     }
   }
@@ -147,7 +163,7 @@ class _FileSharingViewState extends State<FileSharingView> {
               final cmp = a["DateShared"].toString().compareTo(b["DateShared"].toString());
               return cmp == 0 ? a["FileKey"].compareTo(b["FileKey"]) : cmp;
             });
-            sharedFiles = injectTimeHeaders(sharedFiles);
+            sharedFiles = injectTimeHeaders(context, sharedFiles);
 
             var fileList = ScrollablePositionedList.separated(
               itemScrollController: ItemScrollController(),

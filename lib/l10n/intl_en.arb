@@ -419,5 +419,13 @@
     "createGroupTab": "Create a group",
     "createGroupBtn": "Create",
     "defaultGroupName": "Awesome Group",
-    "createGroupTitle": "Create Group"
+    "createGroupTitle": "Create Group",
+    "relativeTimeToday": "Today",
+    "relativeTimeYesterday": "Yesterday",
+    "relativeTimeThisWeek": "This Week",
+    "relativeTimeLastWeek": "Last Week",
+    "relativeTimeThisMonth": "This Month",
+    "relativeTimeLastMonth": "Last Month",
+    "relativeTimeThisYear": "This Year",
+    "relativeTimeEarlier": "Earlier"
 }
