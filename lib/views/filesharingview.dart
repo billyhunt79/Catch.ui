@@ -103,13 +103,13 @@ String getPrettyRelativeTime(FileRelativeTime t) {
 }
 
 List<dynamic> injectTimeHeaders(List<dynamic> sharedFiles) {
-  List<dynamic> result = List<dynamic>.empty();
+  final result = <dynamic>[];
   final currentTime = DateTime.now();
   var previousFileTime = FileRelativeTime.Today;
   for (var i = 0; i < sharedFiles.length; ++i) {
-    final fileTime = DateTime.parse(sharedFiles[i]["SharedTime"]);
+    final fileTime = DateTime.parse(sharedFiles[i]["DateShared"]);
     final relativeTime = assignRelativeTime(fileTime, currentTime);
-    if (relativeTime != previousFileTime) {
+    if (relativeTime != previousFileTime || i == 0) {
       result.insert(result.length, {"TimeHeader": getPrettyRelativeTime(relativeTime)});
       previousFileTime = relativeTime;
     }
@@ -145,6 +145,7 @@ class _FileSharingViewState extends State<FileSharingView> {
             sharedFiles.sort((a, b) {
               return a["DateShared"].toString().compareTo(b["DateShared"].toString());
             });
+            sharedFiles = injectTimeHeaders(sharedFiles);
 
             var fileList = ScrollablePositionedList.separated(
               itemScrollController: ItemScrollController(),
@@ -154,6 +155,13 @@ class _FileSharingViewState extends State<FileSharingView> {
               physics: BouncingScrollPhysics(),
               semanticChildCount: sharedFiles.length,
               itemBuilder: (context, index) {
+                // new for #589: some entries in the time-sorted list 
+                if (sharedFiles[index].containsKey("TimeHeader")) {
+                  return ListTile(
+                      title: Text(sharedFiles[index]["TimeHeader"]),
+                      dense: true
+                  );
+                }
                 String filekey = sharedFiles[index]["FileKey"];
                 // This makes the UI *very* slow when enabled. But can be useful for debugging
                 // Uncomment if necessary.
