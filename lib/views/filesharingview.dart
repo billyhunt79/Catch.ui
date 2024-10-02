@@ -157,7 +157,11 @@ class _FileSharingViewState extends State<FileSharingView> {
               physics: BouncingScrollPhysics(),
               semanticChildCount: sharedFiles.length,
               itemBuilder: (context, index) {
-                // new for #589: some entries in the time-sorted list 
+                // New for #589: some entries in the time-sorted list 
+                // are placeholders for relative time headers. These should
+                // be placed in simple tiles for aesthetic pleasure.
+                // The dict only contains TimeHeader key, and as such
+                // the downstream logic needs to be avoided.
                 if (sharedFiles[index].containsKey("TimeHeader")) {
                   return ListTile(
                       title: Text(sharedFiles[index]["TimeHeader"]),
