@@ -18,11 +18,8 @@ bool isToday(DateTime inputTimestamp, DateTime inputNow) {
 }
 
 bool isYesterday(DateTime inputTimestamp, DateTime inputNow) {
-  // need to find out how inDays handles fractional days.
-  final localTimestamp = inputTimestamp.toLocal();
-  final localNow = inputNow.toLocal();
-  final adjustedTimestamp = localTimestamp.add(const Duration(hours: 24));
-  return isToday(adjustedTimestamp, localNow);
+  final adjustedTimestamp = inputTimestamp.add(const Duration(hours: 24));
+  return isToday(adjustedTimestamp, inputNow);
 }
 
 bool isThisWeek(DateTime inputTimestamp, DateTime inputNow) {
@@ -36,7 +33,7 @@ bool isThisWeek(DateTime inputTimestamp, DateTime inputNow) {
 }
 
 bool isLastWeek(DateTime inputTimestamp, DateTime inputNow) {
-  // this inherits the same week definition issues as isEarlierThisWeek.
+  // this inherits the same week definition issues as isThisWeek.
   final adjustedTimestamp = inputTimestamp.toLocal().add(Duration(days: DateTime.daysPerWeek));
   return isThisWeek(adjustedTimestamp, inputNow);
 }
@@ -78,21 +75,21 @@ enum FileRelativeTime {
 
 FileRelativeTime assignRelativeTime(DateTime timestamp, DateTime now) {
   if (isToday(timestamp, now)) {
-    return Today;
+    return FileRelativeTime.Today;
   } else if (isYesterday(timestamp, now)) {
-    return Yesterday;
+    return FileRelativeTime.Yesterday;
   } else if (isThisWeek(timestamp, now)) {
-    return ThisWeek;
+    return FileRelativeTime.ThisWeek;
   } else if (isLastWeek(timestamp, now)) {
-    return LastWeek;
+    return FileRelativeTime.LastWeek;
   } else if (isThisMonth(timestamp, now)) {
-    return ThisMonth;
+    return FileRelativeTime.ThisMonth;
   } else if (isLastMonth(timestamp, now)) {
-    return LastMonth;
+    return FileRelativeTime.LastMonth;
   } else if (isThisYear(timestamp, now)) {
-    return ThisYear;
+    return FileRelativeTime.ThisYear;
   } else if (isEarlierThanThisYear(timestamp, now)) {
-    return Earlier;
+    return FileRelativeTime.Earlier;
   } else {
     throw Exception("assignRelativeTime: impossible time comparison encountered, likely bug in cwtch-ui");
   }
@@ -100,29 +97,26 @@ FileRelativeTime assignRelativeTime(DateTime timestamp, DateTime now) {
 
 String getPrettyRelativeTime(FileRelativeTime t) {
   var res = t.name;
-  if (t == Today) {
-    return "Today";
-  } else if 
+  RegExp exp = RegExp(r'([a-z])([A-Z])');
+  res = res.replaceAllMapped(exp, (Match m) => "${m[1]} ${m[2]}");
+  return res;
 }
 
 List<dynamic> injectTimeHeaders(List<dynamic> sharedFiles) {
   List<dynamic> result = List<dynamic>.empty();
   final currentTime = DateTime.now();
-  var previousFileTime = Today;
+  var previousFileTime = FileRelativeTime.Today;
   for (var i = 0; i < sharedFiles.length; ++i) {
     final fileTime = DateTime.parse(sharedFiles[i]["SharedTime"]);
     final relativeTime = assignRelativeTime(fileTime, currentTime);
     if (relativeTime != previousFileTime) {
-      result.insert({"TimeHeader": getPrettyString(relativeTime)}, result.length);
+      result.insert(result.length, {"TimeHeader": getPrettyRelativeTime(relativeTime)});
       previousFileTime = relativeTime;
     }
-    result.insert(sharedFiles[i], result.length);
+    result.insert(result.length, sharedFiles[i]);
   }
   return result;
 }
-
-
-
 
 class FileSharingView extends StatefulWidget {
   @override

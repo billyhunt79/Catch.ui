@@ -129,5 +129,33 @@ void main() {
       expect(isThisYear(time1, time2), false);
       expect(isEarlierThanThisYear(time1, time2), true);
     });
+
+    // testing each of these enumerated values seems rather ridiculous,
+    // but I'm here, and I'm a new contributor, so may as well be
+    // exhaustively thorough when possible.
+    test('getPrettyRelativeTime understands Today', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.Today), "Today");
+    });
+    test('getPrettyRelativeTime understands Yesterday', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.Yesterday), "Yesterday");
+    });
+    test('getPrettyRelativeTime understands ThisWeek', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.ThisWeek), "This Week");
+    });
+    test('getPrettyRelativeTime understands LastWeek', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.LastWeek), "Last Week");
+    });
+    test('getPrettyRelativeTime understands ThisMonth', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.ThisMonth), "This Month");
+    });
+    test('getPrettyRelativeTime understands LastMonth', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.LastMonth), "Last Month");
+    });
+    test('getPrettyRelativeTime understands ThisYear', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.ThisYear), "This Year");
+    });
+    test('getPrettyRelativeTime understands Earlier', () {
+      expect(getPrettyRelativeTime(FileRelativeTime.Earlier), "Earlier");
+    });
   });
 }
