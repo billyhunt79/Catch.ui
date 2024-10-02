@@ -142,8 +142,10 @@ class _FileSharingViewState extends State<FileSharingView> {
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             List<dynamic> sharedFiles = jsonDecode(snapshot.data as String) ?? List<dynamic>.empty();
+            // Stabilize sort when files are assigned identical DateShared.
             sharedFiles.sort((a, b) {
-              return a["DateShared"].toString().compareTo(b["DateShared"].toString());
+              final cmp = a["DateShared"].toString().compareTo(b["DateShared"].toString());
+              return cmp == 0 ? a["FileKey"].compareTo(b["FileKey"]) : cmp;
             });
             sharedFiles = injectTimeHeaders(sharedFiles);
 
