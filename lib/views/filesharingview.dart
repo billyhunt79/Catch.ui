@@ -107,13 +107,13 @@ List<dynamic> injectTimeHeaders(List<dynamic> sharedFiles) {
   final currentTime = DateTime.now();
   var previousFileTime = FileRelativeTime.Today;
   for (var i = 0; i < sharedFiles.length; ++i) {
+    result.insert(result.length, sharedFiles[i]);
     final fileTime = DateTime.parse(sharedFiles[i]["DateShared"]);
     final relativeTime = assignRelativeTime(fileTime, currentTime);
-    if (relativeTime != previousFileTime || i == 0) {
-      result.insert(result.length, {"TimeHeader": getPrettyRelativeTime(relativeTime)});
+    if (relativeTime != previousFileTime || i == sharedFiles.length - 1) {
+      result.insert(result.length, {"TimeHeader": getPrettyRelativeTime(previousFileTime)});
       previousFileTime = relativeTime;
     }
-    result.insert(result.length, sharedFiles[i]);
   }
   return result;
 }
