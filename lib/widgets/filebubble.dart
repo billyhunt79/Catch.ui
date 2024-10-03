@@ -51,13 +51,17 @@ class FileBubbleState extends State<FileBubble> {
   }
 
   Widget getPreview(context) {
+    const constraintSize = 150.0;
+    final imageSize = MediaQuery.sizeOf(context);
+    final aspectRatio = imageSize.width / imageSize.height;
+    final widgetWidth = (constraintSize * MediaQuery.devicePixelRatioOf(context)).round();
+    final memCacheWidth = min(widgetWidth, imageSize.width);
     return Container(
-        constraints: BoxConstraints(maxHeight: min(MediaQuery.of(context).size.height, 150)),
+        constraints: BoxConstraints(maxHeight: min(constraintSize, max(imageSize.width, imageSize.height))),
         child: Image.file(
           myFile!,
           // limit the amount of space the image can decode too, we keep this high-ish to allow quality previews...
-          cacheWidth: 1024,
-          cacheHeight: 1024,
+          cacheWidth: memCacheWidth.round(),
           filterQuality: FilterQuality.medium,
           fit: BoxFit.scaleDown,
           alignment: Alignment.center,
