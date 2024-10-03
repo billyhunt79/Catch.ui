@@ -21,6 +21,7 @@ themes:
       reaction: 0x96A5D4
     theme:
       backgroundHilightElementColor: darkDarkBlue
+      hilightElementColor: font
       backgroundMainColor: background
       backgroundPaneColor: header
       defaultButtonColor: accent
@@ -58,6 +59,7 @@ themes:
       reaction: 0x96A5D4
     theme:
       backgroundHilightElementColor: peerBubble
+      hilightElementColor: font
       backgroundMainColor: background
       backgroundPaneColor: background
       defaultButtonColor: accent

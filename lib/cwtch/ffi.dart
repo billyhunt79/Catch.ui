@@ -206,7 +206,9 @@ class CwtchFfi implements Cwtch {
     } else if (Platform.isMacOS) {
       _cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, "Library/Application Support/Cwtch");
       _assetsDir = "/Applications/Cwtch.app/Contents/Frameworks/App.framework/Versions/Current/Resources/flutter_assets/";
-      if (await File("Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
+      if (await File("macos/Tor/tor").exists()) {
+        bundledTor = "Cwtch.app/Contents/MacOS/Tor/tor";
+      } else if (await File("Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
         bundledTor = "Cwtch.app/Contents/MacOS/Tor/tor";
         _assetsDir = "Cwtch.app/Contents/Frameworks/App.framework/Versions/Current/Resources/flutter_assets/";
       } else if (await File("/Applications/Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
@@ -329,7 +331,7 @@ class CwtchFfi implements Cwtch {
     final CreateProfile = createProfileC.asFunction<StringFromStringStringByteFn>();
     final utf8nick = nick.toNativeUtf8();
     final ut8pass = pass.toNativeUtf8();
-    Pointer<Utf8> resultUnsafe =  CreateProfile(utf8nick, utf8nick.length, ut8pass, ut8pass.length, autostart ? 1 : 0);
+    Pointer<Utf8> resultUnsafe = CreateProfile(utf8nick, utf8nick.length, ut8pass, ut8pass.length, autostart ? 1 : 0);
     String resultSafe = resultUnsafe.toDartString();
     _UnsafeFreePointerAnyUseOfThisFunctionMustBeDoubleApproved(resultUnsafe);
     malloc.free(utf8nick);

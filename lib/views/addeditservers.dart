@@ -80,8 +80,9 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                     child: Form(
                         key: _formKey,
                         child: Container(
-                            margin: EdgeInsets.fromLTRB(30, 5, 30, 10),
-                            padding: EdgeInsets.fromLTRB(20, 5, 20, 10),
+                            color: settings.theme.backgroundPaneColor,
+                            //margin: EdgeInsets.fromLTRB(30, 5, 30, 10),
+                            padding: EdgeInsets.fromLTRB(50, 10, 50, 20),
                             child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                               // Onion
                               Visibility(

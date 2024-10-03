@@ -36,7 +36,7 @@ themes:
       defaultButtonDisabledTextColor: darkGreyPurple
       defaultButtonTextColor: whiteishPurple
       dropShadowColor: mauvePurple
-      hilightElementColor: purple
+      hilightElementColor: font # purple
       mainTextColor: font  # whiteishPurple
       messageFromMeBackgroundColor: userBubble  # mauvePurple
       messageFromMeTextColor: font  # whiteishPurple
@@ -80,7 +80,7 @@ themes:
       defaultButtonDisabledColor: softGrey
       defaultButtonTextColor: whitePurple  # ?
       dropShadowColor: purple
-      hilightElementColor: purple
+      hilightElementColor: font # purple
       mainTextColor: settings
       messageFromMeBackgroundColor: userBubble  # brightPurple
       messageFromMeTextColor: font  # mainTextColor

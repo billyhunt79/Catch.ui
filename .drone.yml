@@ -54,6 +54,7 @@ steps:
     commands:
       - flutter build linux --dart-define BUILD_VER=`cat VERSION` --dart-define BUILD_DATE=`cat COMMIT_DATE`
       - linux/package-release.sh
+      - git archive --format=tar.gz -o deploy/cwtch-ui-`cat VERSION`.tar.gz --prefix=cwtch-ui/ trunk
       - mkdir -p deploy/cwtch
       - mkdir -p deploy/deb/cwtch/usr
       - mkdir -p deploy/deb/cwtch/DEBIAN
@@ -143,6 +144,7 @@ steps:
         status: [ success ]
     commands:
       - ./upload-releases.sh deploy/cwtch-`cat VERSION`.apk application/vnd.android.package-archive cwtch-`cat VERSION`.apk
+      - ./upload-releases.sh deploy/cwtch-ui-`cat VERSION`.tar.gz  application/gzip cwtch-ui-`cat VERSION`.tar.gz
 
   - name: deploy-buildfiles
     image: kroniak/ssh-client

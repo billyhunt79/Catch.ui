@@ -21,11 +21,13 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
     var description = server.description.isNotEmpty ? server.description : server.onion;
     var running = server.status == "Synced";
     return Consumer<ProfileInfoState>(builder: (context, profile, child) {
-      return Card(
-          clipBehavior: Clip.antiAlias,
-          margin: EdgeInsets.all(0.0),
-          child: InkWell(
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+      return InkWell(
+          enableFeedback: true,
+          splashFactory: InkSplash.splashFactory,
+          child: Ink(
+              color: Colors.transparent,
+              child: Container(
+                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Padding(
                     padding: const EdgeInsets.all(6.0), //border size
                     child: Row(children: [
@@ -69,22 +71,22 @@ class _RemoteServerRowState extends State<RemoteServerRow> {
                         )),
                   ],
                 )),
-              ]),
-              onTap: () {
-                Navigator.of(context).push(
-                  PageRouteBuilder(
-                    settings: RouteSettings(name: "remoteserverview"),
-                    pageBuilder: (bcontext, a1, a2) {
-                      return MultiProvider(
-                        providers: [ChangeNotifierProvider.value(value: profile), ChangeNotifierProvider.value(value: server), Provider.value(value: Provider.of<FlwtchState>(context))],
-                        child: RemoteServerView(),
-                      );
-                    },
-                    transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
-                    transitionDuration: Duration(milliseconds: 200),
-                  ),
-                );
-              }));
+              ]))),
+          onTap: () {
+            Navigator.of(context).push(
+              PageRouteBuilder(
+                settings: RouteSettings(name: "remoteserverview"),
+                pageBuilder: (bcontext, a1, a2) {
+                  return MultiProvider(
+                    providers: [ChangeNotifierProvider.value(value: profile), ChangeNotifierProvider.value(value: server), Provider.value(value: Provider.of<FlwtchState>(context))],
+                    child: RemoteServerView(),
+                  );
+                },
+                transitionsBuilder: (c, anim, a2, child) => FadeTransition(opacity: anim, child: child),
+                transitionDuration: Duration(milliseconds: 200),
+              ),
+            );
+          });
     });
   }
 }
