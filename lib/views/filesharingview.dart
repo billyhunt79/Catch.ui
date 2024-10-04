@@ -11,6 +11,95 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../cwtch_icons_icons.dart';
 
+class FileSharingView extends StatefulWidget {
+  @override
+  _FileSharingViewState createState() => _FileSharingViewState();
+}
+
+class _FileSharingViewState extends State<FileSharingView> {
+  @override
+  Widget build(BuildContext context) {
+    var handle = Provider.of<ContactInfoState>(context).nickname;
+    if (handle.isEmpty) {
+      handle = Provider.of<ContactInfoState>(context).onion;
+    }
+
+    var profileHandle = Provider.of<ProfileInfoState>(context).onion;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(handle + " » " + AppLocalizations.of(context)!.manageSharedFiles),
+      ),
+      body: FutureBuilder(
+        future: Provider.of<FlwtchState>(context, listen: false).cwtch.GetSharedFiles(profileHandle, Provider.of<ContactInfoState>(context).identifier),
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            List<dynamic> sharedFiles = jsonDecode(snapshot.data as String) ?? List<dynamic>.empty();
+            // Stabilize sort when files are assigned identical DateShared.
+            sharedFiles.sort((a, b) {
+              final cmp = a["DateShared"].toString().compareTo(b["DateShared"].toString());
+              return cmp == 0 ? a["FileKey"].compareTo(b["FileKey"]) : cmp;
+            });
+            sharedFiles = injectTimeHeaders(context, sharedFiles);
+
+            var fileList = ScrollablePositionedList.separated(
+              itemScrollController: ItemScrollController(),
+              itemCount: sharedFiles.length,
+              shrinkWrap: true,
+              reverse: true,
+              physics: BouncingScrollPhysics(),
+              semanticChildCount: sharedFiles.length,
+              itemBuilder: (context, index) {
+                // New for #589: some entries in the time-sorted list 
+                // are placeholders for relative time headers. These should
+                // be placed in simple tiles for aesthetic pleasure.
+                // The dict only contains TimeHeader key, and as such
+                // the downstream logic needs to be avoided.
+                if (sharedFiles[index].containsKey("TimeHeader")) {
+                  return ListTile(
+                      title: Text(sharedFiles[index]["TimeHeader"]),
+                      dense: true
+                  );
+                }
+                String filekey = sharedFiles[index]["FileKey"];
+                // This makes the UI *very* slow when enabled. But can be useful for debugging
+                // Uncomment if necessary.
+                // EnvironmentConfig.debugLog("$sharedFiles " + sharedFiles[index].toString());
+                return SwitchListTile(
+                    title: Text(sharedFiles[index]["Path"]),
+                    subtitle: Text(sharedFiles[index]["DateShared"]),
+                    value: sharedFiles[index]["Active"],
+                    activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,
+                    inactiveTrackColor: Provider.of<Settings>(context).theme.defaultButtonDisabledColor,
+                    secondary: Icon(CwtchIcons.attached_file_3, color: Provider.of<Settings>(context).current().mainTextColor),
+                    onChanged: (newValue) {
+                      setState(() {
+                        if (newValue) {
+                          Provider.of<FlwtchState>(context, listen: false).cwtch.RestartSharing(profileHandle, filekey);
+                        } else {
+                          Provider.of<FlwtchState>(context, listen: false).cwtch.StopSharing(profileHandle, filekey);
+                        }
+                      });
+                    });
+              },
+              // Here is seemingly approximately the location where date dividers could be injected.
+              // See #589 fore description. Seems like this lambda could get refactored out into
+              // a testable function that determines time in the past relative to now and emits
+              // a localized text banner as necessary. Time and language localization creates
+              // a possible difficulty for this one.
+              separatorBuilder: (BuildContext context, int index) {
+                return Divider(height: 1);
+              },
+            );
+            return fileList;
+          }
+          return Container();
+        },
+      ),
+    );
+  }
+}
+
 bool isToday(DateTime inputTimestamp, DateTime inputNow) {
   final localTimestamp = inputTimestamp.toLocal();
   final localNow = inputNow.toLocal();
@@ -132,93 +221,4 @@ List<dynamic> injectTimeHeaders(BuildContext context, List<dynamic> sharedFiles)
     }
   }
   return result;
-}
-
-class FileSharingView extends StatefulWidget {
-  @override
-  _FileSharingViewState createState() => _FileSharingViewState();
-}
-
-class _FileSharingViewState extends State<FileSharingView> {
-  @override
-  Widget build(BuildContext context) {
-    var handle = Provider.of<ContactInfoState>(context).nickname;
-    if (handle.isEmpty) {
-      handle = Provider.of<ContactInfoState>(context).onion;
-    }
-
-    var profileHandle = Provider.of<ProfileInfoState>(context).onion;
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(handle + " » " + AppLocalizations.of(context)!.manageSharedFiles),
-      ),
-      body: FutureBuilder(
-        future: Provider.of<FlwtchState>(context, listen: false).cwtch.GetSharedFiles(profileHandle, Provider.of<ContactInfoState>(context).identifier),
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            List<dynamic> sharedFiles = jsonDecode(snapshot.data as String) ?? List<dynamic>.empty();
-            // Stabilize sort when files are assigned identical DateShared.
-            sharedFiles.sort((a, b) {
-              final cmp = a["DateShared"].toString().compareTo(b["DateShared"].toString());
-              return cmp == 0 ? a["FileKey"].compareTo(b["FileKey"]) : cmp;
-            });
-            sharedFiles = injectTimeHeaders(context, sharedFiles);
-
-            var fileList = ScrollablePositionedList.separated(
-              itemScrollController: ItemScrollController(),
-              itemCount: sharedFiles.length,
-              shrinkWrap: true,
-              reverse: true,
-              physics: BouncingScrollPhysics(),
-              semanticChildCount: sharedFiles.length,
-              itemBuilder: (context, index) {
-                // New for #589: some entries in the time-sorted list 
-                // are placeholders for relative time headers. These should
-                // be placed in simple tiles for aesthetic pleasure.
-                // The dict only contains TimeHeader key, and as such
-                // the downstream logic needs to be avoided.
-                if (sharedFiles[index].containsKey("TimeHeader")) {
-                  return ListTile(
-                      title: Text(sharedFiles[index]["TimeHeader"]),
-                      dense: true
-                  );
-                }
-                String filekey = sharedFiles[index]["FileKey"];
-                // This makes the UI *very* slow when enabled. But can be useful for debugging
-                // Uncomment if necessary.
-                // EnvironmentConfig.debugLog("$sharedFiles " + sharedFiles[index].toString());
-                return SwitchListTile(
-                    title: Text(sharedFiles[index]["Path"]),
-                    subtitle: Text(sharedFiles[index]["DateShared"]),
-                    value: sharedFiles[index]["Active"],
-                    activeTrackColor: Provider.of<Settings>(context).theme.defaultButtonColor,
-                    inactiveTrackColor: Provider.of<Settings>(context).theme.defaultButtonDisabledColor,
-                    secondary: Icon(CwtchIcons.attached_file_3, color: Provider.of<Settings>(context).current().mainTextColor),
-                    onChanged: (newValue) {
-                      setState(() {
-                        if (newValue) {
-                          Provider.of<FlwtchState>(context, listen: false).cwtch.RestartSharing(profileHandle, filekey);
-                        } else {
-                          Provider.of<FlwtchState>(context, listen: false).cwtch.StopSharing(profileHandle, filekey);
-                        }
-                      });
-                    });
-              },
-              // Here is seemingly approximately the location where date dividers could be injected.
-              // See #589 fore description. Seems like this lambda could get refactored out into
-              // a testable function that determines time in the past relative to now and emits
-              // a localized text banner as necessary. Time and language localization creates
-              // a possible difficulty for this one.
-              separatorBuilder: (BuildContext context, int index) {
-                return Divider(height: 1);
-              },
-            );
-            return fileList;
-          }
-          return Container();
-        },
-      ),
-    );
-  }
 }
