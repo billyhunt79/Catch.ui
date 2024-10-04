@@ -40,7 +40,7 @@ class _FileSharingViewState extends State<FileSharingView> {
               final cmp = a["DateShared"].toString().compareTo(b["DateShared"].toString());
               return cmp == 0 ? a["FileKey"].compareTo(b["FileKey"]) : cmp;
             });
-            sharedFiles = injectTimeHeaders(context, sharedFiles);
+            sharedFiles = injectTimeHeaders(AppLocalizations.of(context), sharedFiles, DateTime.now());
 
             var fileList = ScrollablePositionedList.separated(
               itemScrollController: ItemScrollController(),
@@ -184,40 +184,45 @@ FileRelativeTime assignRelativeTime(DateTime timestamp, DateTime now) {
   }
 }
 
-String getLocalizedRelativeTime(BuildContext context, FileRelativeTime t) {
+String getLocalizedRelativeTime(dynamic localizer, FileRelativeTime t) {
   switch (t) {
     case FileRelativeTime.Today:
-      return AppLocalizations.of(context)!.relativeTimeToday;
+      return localizer!.relativeTimeToday;
     case FileRelativeTime.Yesterday:
-      return AppLocalizations.of(context)!.relativeTimeYesterday;
+      return localizer!.relativeTimeYesterday;
     case FileRelativeTime.ThisWeek:
-      return AppLocalizations.of(context)!.relativeTimeThisWeek;
+      return localizer!.relativeTimeThisWeek;
     case FileRelativeTime.LastWeek:
-      return AppLocalizations.of(context)!.relativeTimeLastWeek;
+      return localizer!.relativeTimeLastWeek;
     case FileRelativeTime.ThisMonth:
-      return AppLocalizations.of(context)!.relativeTimeThisMonth;
+      return localizer!.relativeTimeThisMonth;
     case FileRelativeTime.LastMonth:
-      return AppLocalizations.of(context)!.relativeTimeLastMonth;
+      return localizer!.relativeTimeLastMonth;
     case FileRelativeTime.ThisYear:
-      return AppLocalizations.of(context)!.relativeTimeThisYear;
+      return localizer!.relativeTimeThisYear;
     case FileRelativeTime.Earlier:
-      return AppLocalizations.of(context)!.relativeTimeEarlier;
+      return localizer!.relativeTimeEarlier;
     default:
       return "erroneous unlocalized time descriptor";
   }
 }
 
-List<dynamic> injectTimeHeaders(BuildContext context, List<dynamic> sharedFiles) {
+List<dynamic> injectTimeHeaders(dynamic localizer, List<dynamic> sharedFiles, DateTime currentTime) {
   final result = <dynamic>[];
-  final currentTime = DateTime.now();
   var previousFileTime = FileRelativeTime.Today;
   for (var i = 0; i < sharedFiles.length; ++i) {
-    result.insert(result.length, sharedFiles[i]);
     final fileTime = DateTime.parse(sharedFiles[i]["DateShared"]);
     final relativeTime = assignRelativeTime(fileTime, currentTime);
-    if (relativeTime != previousFileTime || i == sharedFiles.length - 1) {
-      result.insert(result.length, {"TimeHeader": getLocalizedRelativeTime(context, previousFileTime)});
+    if (i == 0) {
       previousFileTime = relativeTime;
+    }
+    if (previousFileTime != relativeTime) {
+      result.insert(result.length, {"TimeHeader": getLocalizedRelativeTime(localizer, previousFileTime)});
+      previousFileTime = relativeTime;
+    }
+    result.insert(result.length, sharedFiles[i]);
+    if (i == sharedFiles.length - 1) {
+      result.insert(result.length, {"TimeHeader": getLocalizedRelativeTime(localizer, relativeTime)});
     }
   }
   return result;
