@@ -558,14 +558,19 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
       child: Text(AppLocalizations.of(context)!.cancel),
       onPressed: () {
         Navigator.of(context).pop(); // dismiss dialog
-        Navigator.of(context).pop();
       },
     );
     // For #939: provide an alert that a password must be provided to delete a password-protected profile.
+    Widget errorAcknowledgeButton = ElevatedButton(
+      child: Text(AppLocalizations.of(context)!.cancel),
+      onPressed: () {
+        Navigator.of(context)..pop()..pop(); // dismiss dialog
+      },
+    );
     AlertDialog passwordRequiredToDeleteAlert = AlertDialog(
       title: Text(AppLocalizations.of(context)!.enterCurrentPasswordForDelete),
       actions: [
-        cancelButton,
+        errorAcknowledgeButton,
       ],
     );
     Widget continueButton = ElevatedButton(
