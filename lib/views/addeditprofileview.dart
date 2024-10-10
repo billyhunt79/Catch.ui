@@ -552,7 +552,6 @@ class _AddEditProfileViewState extends State<AddEditProfileView> {
   }
 
   showAlertDialog(BuildContext context) {
-
     // set up the buttons
     Widget cancelButton = ElevatedButton(
       child: Text(AppLocalizations.of(context)!.cancel),
