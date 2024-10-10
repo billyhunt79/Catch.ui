@@ -67,6 +67,7 @@ dev_dependencies:
     git:
      url: https://git.openprivacy.ca/openprivacy/flutter_gherkin
      ref: main
+  test: ^1.5.1
 
 # Uncomment to update lokalise translations (see README for list of deps to comment out bc incompatibilities)
 #dev_dependencies:
