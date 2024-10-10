@@ -348,6 +348,19 @@ class _AddEditServerViewState extends State<AddEditServerView> {
         Navigator.of(context).pop(); // dismiss dialog
       },
     );
+    // For #939: provide an alert that a password must be provided to delete a password-protected profile.
+    Widget errorAcknowledgeButton = ElevatedButton(
+      child: Text(AppLocalizations.of(context)!.cancel),
+      onPressed: () {
+        Navigator.of(context)..pop()..pop(); // dismiss dialog
+      },
+    );
+    AlertDialog passwordRequiredToDeleteServerAlert = AlertDialog(
+      title: Text(AppLocalizations.of(context)!.enterCurrentPasswordForDeleteServer),
+      actions: [
+        errorAcknowledgeButton,
+      ],
+    );
     Widget continueButton = ElevatedButton(
         child: Text(AppLocalizations.of(context)!.deleteServerConfirmBtn),
         onPressed: () {
@@ -361,7 +374,12 @@ class _AddEditServerViewState extends State<AddEditServerView> {
                 ScaffoldMessenger.of(context).showSnackBar(snackBar);
                 Navigator.of(context).popUntil((route) => route.settings.name == "servers"); // dismiss dialog
               } else {
-                Navigator.of(context).pop();
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return passwordRequiredToDeleteServerAlert;
+                  },
+                );
               }
             },
           );
