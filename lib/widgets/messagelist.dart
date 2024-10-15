@@ -28,6 +28,13 @@ class _MessageListState extends State<MessageList> {
       MessageCache? cache = Provider.of<ProfileInfoState>(outerContext, listen: false).contactList.getContact(conversationId)?.messageCache;
       ByIndex(0).loadUnsynced(Provider.of<FlwtchState>(context, listen: false).cwtch, Provider.of<AppState>(outerContext, listen: false).selectedProfile!, conversationId, cache!);
     }
+    if (Provider.of<ContactInfoState>(outerContext, listen: false).everFetched == false) {
+      messageHandler(outerContext,
+                     Provider.of<ProfileInfoState>(outerContext, listen: false).onion,
+                     Provider.of<ContactInfoState>(outerContext, listen: false).identifier,
+                     ByIndex(Provider.of<ContactInfoState>(outerContext, listen: false).uiLoadedMessages));
+      Provider.of<ContactInfoState>(outerContext, listen: false).everFetched = true;
+    }
     var initi = Provider.of<AppState>(outerContext, listen: false).initialScrollIndex;
     bool isP2P = !Provider.of<ContactInfoState>(context).isGroup;
     bool isGroupAndSyncing = Provider.of<ContactInfoState>(context).isGroup == true && Provider.of<ContactInfoState>(context).status == "Authenticated";
@@ -129,13 +136,33 @@ class _MessageListState extends State<MessageList> {
                                   itemPositionsListener: widget.scrollListener,
                                   itemScrollController: Provider.of<ContactInfoState>(outerContext).messageScrollController,
                                   initialScrollIndex: initi > 4 ? initi - 4 : 0,
-                                  itemCount: Provider.of<ContactInfoState>(outerContext).totalMessages,
+                                  itemCount: Provider.of<ContactInfoState>(outerContext).uiLoadedMessages + 1,
                                   reverse: true, // NOTE: There seems to be a bug in flutter that corrects the mouse wheel scroll, but not the drag direction...
+                                  shrinkWrap: true,
                                   itemBuilder: (itemBuilderContext, index) {
                                     var profileOnion = Provider.of<ProfileInfoState>(itemBuilderContext, listen: false).onion;
                                     var contactHandle = Provider.of<ContactInfoState>(itemBuilderContext, listen: false).identifier;
                                     var messageIndex = index;
-
+                                    var loadedMessages = Provider.of<ContactInfoState>(itemBuilderContext, listen: false).uiLoadedMessages;
+                                    var endOfMessages = Provider.of<ContactInfoState>(itemBuilderContext, listen: false).totalMessages + 1;
+                                    if (index == endOfMessages - 1) {
+                                      return ListTile(
+                                        title: Text(AppLocalizations.of(itemBuilderContext)!.messageHistoryEndOfHistory,
+                                                    textAlign: TextAlign.center),
+                                        dense: true,
+                                      );
+                                    } else if (index >= loadedMessages) {
+                                      return ElevatedButton(
+                                        child: Text(AppLocalizations.of(itemBuilderContext)!.messageHistoryLoadOlderMessages),
+                                        key: Key("loadAdditionalMessages"),
+                                        onPressed: () {
+                                          messageHandler(itemBuilderContext, profileOnion, contactHandle, ByIndex(messageIndex));
+                                        },
+                                        style: ButtonStyle(
+                                          backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(itemBuilderContext).theme.messageFromMeBackgroundColor)
+                                        ),
+                                      );
+                                    }
                                     return FutureBuilder(
                                       future: messageHandler(itemBuilderContext, profileOnion, contactHandle, ByIndex(messageIndex)),
                                       builder: (fbcontext, snapshot) {

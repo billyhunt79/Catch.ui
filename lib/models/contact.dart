@@ -49,6 +49,7 @@ class ContactInfoState extends ChangeNotifier {
   late String _savePeerHistory;
   late int _unreadMessages = 0;
   late int _totalMessages = 0;
+  bool _everFetched = false;
   late DateTime _lastMessageReceivedTime; // last time we received a message, for sorting
   late DateTime _lastMessageSentTime; // last time a message reported being sent, for display
   late Map<String, GlobalKey<MessageRowState>> keys;
@@ -236,6 +237,14 @@ class ContactInfoState extends ChangeNotifier {
     this._totalMessages = newVal;
     this.messageCache.storageMessageCount = newVal;
     notifyListeners();
+  }
+
+  int get uiLoadedMessages => this.messageCache.uiLoadedMessages;
+
+  bool get everFetched => this._everFetched;
+
+  set everFetched(bool newVal) {
+    this._everFetched = newVal;
   }
 
   String get imagePath {

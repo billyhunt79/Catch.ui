@@ -435,5 +435,7 @@
     "relativeTimeThisMonth": "This Month",
     "relativeTimeLastMonth": "Last Month",
     "relativeTimeThisYear": "This Year",
-    "relativeTimeEarlier": "Earlier"
+    "relativeTimeEarlier": "Earlier",
+    "messageHistoryLoadOlderMessages": "Load Older Messages",
+    "messageHistoryEndOfHistory": "Beginning of Conversation History"
 }

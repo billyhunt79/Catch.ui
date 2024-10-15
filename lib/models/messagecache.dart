@@ -100,6 +100,8 @@ class MessageCache extends ChangeNotifier {
     this._storageMessageCount = newval;
   }
 
+  int get uiLoadedMessages => this.cacheByIndex.length;
+
   // On android reconnect, if backend supplied message count > UI message count, add the difference to the front of the index
   void addFrontIndexGap(int count) {
     this._indexUnsynced = count;

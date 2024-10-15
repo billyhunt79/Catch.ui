@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 
 import '../main.dart';
+import '../constants.dart';
 import 'messagecache.dart';
 import 'messages/filemessage.dart';
 import 'messages/invitemessage.dart';
@@ -86,7 +87,7 @@ class ByIndex implements CacheHandler {
 
     // otherwise we are going to fetch, so we'll fetch a chunk of messages
     // observationally flutter future builder seemed to be reaching for 20-40 message on pane load, so we start trying to load up to that many messages in one request
-    var amount = 40;
+    var amount = ItemsPerFetch;
     var start = index;
     // we have to keep the indexed cache contiguous so reach back to the end of it and start the fetch from there
     if (index > cache.cacheByIndex.length) {
