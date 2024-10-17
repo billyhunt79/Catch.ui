@@ -15,10 +15,12 @@ import 'contact.dart';
 import 'contactlist.dart';
 import 'filedownloadprogress.dart';
 import 'profileservers.dart';
+import 'search.dart';
 
 class ProfileInfoState extends ChangeNotifier {
   ProfileServerListState _servers = ProfileServerListState();
   ContactListState _contacts = ContactListState();
+  SearchState _searchState = SearchState();
   final String onion;
   String _nickname = "";
   String _privateName = "";
@@ -100,23 +102,6 @@ class ProfileInfoState extends ChangeNotifier {
       if (this._contacts.num > 0) {
         this._contacts.updateLastMessageReceivedTime(this._contacts.contacts.first.identifier, this._contacts.contacts.first.lastMessageReceivedTime);
       }
-    }
-  }
-
-  // Code for managing the state of the profile-wide search feature...
-  String activeSearchID = "";
-  List<SearchResult> activeSearchResults = List.empty(growable: true);
-
-  void newSearch(String activeSearchID) {
-    this.activeSearchID = activeSearchID;
-    this.activeSearchResults.clear();
-    notifyListeners();
-  }
-
-  void handleSearchResult(String searchID, int conversationIdentifier, int messageIndex) {
-    if (searchID == activeSearchID) {
-      activeSearchResults.add(SearchResult(searchID: searchID, conversationIdentifier: conversationIdentifier, messageIndex: messageIndex));
-      notifyListeners();
     }
   }
 
@@ -229,6 +214,14 @@ class ProfileInfoState extends ChangeNotifier {
   ContactListState get contactList => this._contacts;
 
   ProfileServerListState get serverList => this._servers;
+
+  SearchState get searchState => this._searchState;
+
+  List<ContactInfoState> filteredList() {
+    if (!this._searchState.isFiltered) return this._contacts.contacts;
+    return this._contacts.contacts.where((ContactInfoState c) => c.onion.toLowerCase().startsWith(this._searchState.filter) || (c.nickname.toLowerCase().contains(this._searchState.filter))).toList();
+  }
+
 
   @override
   void dispose() {

@@ -46,7 +46,7 @@ void selectConversation(BuildContext context, int handle, int? messageIndex) {
 
   if (messageIndex != null) {
     // this message is loaded
-    Provider.of<AppState>(context, listen: false).selectedSearchMessage = messageIndex;
+    Provider.of<SearchState>(context, listen: false).selectedSearchMessage = messageIndex;
     Provider.of<AppState>(context, listen: false).initialScrollIndex = messageIndex;
     EnvironmentConfig.debugLog("Looked up index $messageIndex");
   }
@@ -92,6 +92,7 @@ void _pushMessageView(BuildContext context, int handle) {
           providers: [
             ChangeNotifierProvider.value(value: profile),
             ChangeNotifierProvider.value(value: profile.contactList.getContact(handle)!),
+            ChangeNotifierProvider.value(value: profile.searchState),
           ],
           builder: (context, child) => MessageView(),
         );
@@ -104,13 +105,12 @@ void _pushMessageView(BuildContext context, int handle) {
 
 class _ContactsViewState extends State<ContactsView> {
   late TextEditingController ctrlrFilter;
-  bool showSearchBar = false;
   final scaffoldKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
   void initState() {
     super.initState();
-    ctrlrFilter = new TextEditingController(text: Provider.of<ContactListState>(context, listen: false).filter);
+    ctrlrFilter = new TextEditingController(text: Provider.of<SearchState>(context, listen: false).filter);
   }
 
   @override
@@ -118,6 +118,9 @@ class _ContactsViewState extends State<ContactsView> {
     var enabled = Provider.of<ProfileInfoState>(context, listen: false).enabled;
     var appearOffline = Provider.of<ProfileInfoState>(context, listen: false).appearOffline;
     var settings = Provider.of<Settings>(context, listen: false);
+    if (!Provider.of<SearchState>(context).searchActive) {
+      ctrlrFilter.text = "";
+    }
     return ScaffoldMessenger(
         key: scaffoldKey,
         child: Scaffold(
@@ -132,9 +135,13 @@ class _ContactsViewState extends State<ContactsView> {
                       icon: Icon(Icons.arrow_back),
                       tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                       onPressed: () {
-                        Provider.of<ProfileInfoState>(context, listen: false).recountUnread();
-                        Provider.of<AppState>(context, listen: false).selectedProfile = "";
-                        Navigator.of(context).pop();
+                        if (Provider.of<SearchState>(context, listen: false).searchActive) {
+                          Provider.of<SearchState>(context, listen: false).clearSearch();
+                        } else {
+                          Provider.of<ProfileInfoState>(context, listen: false).recountUnread();
+                          Provider.of<AppState>(context, listen: false).selectedProfile = "";
+                          Navigator.of(context).pop();
+                        }
                       },
                     )),
                 Positioned(
@@ -353,7 +360,7 @@ class _ContactsViewState extends State<ContactsView> {
                 color: Provider.of<Settings>(context).theme.defaultButtonTextColor,
               ),
             ),
-            body: showSearchBar || Provider.of<ContactListState>(context).isFiltered ? _buildFilterable() : _buildContactList()));
+            body: Provider.of<SearchState>(context).searchOrFiltered ? _buildFilterable() : _buildContactList()));
   }
 
   List<Widget> getActions(context) {
@@ -420,13 +427,10 @@ class _ContactsViewState extends State<ContactsView> {
     // Search contacts
     actions.add(IconButton(
         // need both conditions for displaying initial empty textfield and also allowing filters to be cleared if this widget gets lost/reset
-        icon: Icon(showSearchBar || Provider.of<ContactListState>(context).isFiltered ? Icons.search_off : Icons.search),
+        icon: Icon(Provider.of<SearchState>(context).searchOrFiltered ? Icons.search_off : Icons.search),
         splashRadius: Material.defaultSplashRadius / 2,
         onPressed: () {
-          Provider.of<ContactListState>(context, listen: false).filter = "";
-          setState(() {
-            showSearchBar = !showSearchBar;
-          });
+          Provider.of<SearchState>(context, listen: false).toggleSearch();
         }));
     return actions;
   }
@@ -435,19 +439,20 @@ class _ContactsViewState extends State<ContactsView> {
     Widget txtfield = CwtchTextField(
       controller: ctrlrFilter,
       hintText: AppLocalizations.of(context)!.search,
+      autofocus: true,
       onChanged: (newVal) {
         String profileHandle = Provider.of<ProfileInfoState>(context, listen: false).onion;
         Provider.of<FlwtchState>(context, listen: false).cwtch.SearchConversations(profileHandle, newVal).then((value) {
-          Provider.of<ProfileInfoState>(context, listen: false).newSearch(value);
+          Provider.of<SearchState>(context, listen: false).newSearch(value);
         });
-        Provider.of<ContactListState>(context, listen: false).filter = newVal;
+        Provider.of<SearchState>(context, listen: false).filter = newVal;
       },
     );
     return Column(children: [Padding(padding: EdgeInsets.all(8), child: txtfield), Expanded(child: _buildContactList())]);
   }
 
   Widget _buildContactList() {
-    var tilesSearchResult = Provider.of<ContactListState>(context).filteredList().map((ContactInfoState contact) {
+    var tilesSearchResult = Provider.of<ProfileInfoState>(context).filteredList().map((ContactInfoState contact) {
       return MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: contact),
@@ -458,13 +463,13 @@ class _ContactsViewState extends State<ContactsView> {
     });
 
     var initialScroll =
-        Provider.of<ProfileInfoState>(context, listen: false).contactList.filteredList().indexWhere((element) => element.identifier == Provider.of<AppState>(context).selectedConversation);
+        Provider.of<ProfileInfoState>(context, listen: false).filteredList().indexWhere((element) => element.identifier == Provider.of<AppState>(context).selectedConversation);
     if (initialScroll < 0) {
       initialScroll = 0;
     }
 
-    if (showSearchBar) {
-      List<SearchResult> searchResults = Provider.of<ProfileInfoState>(context).activeSearchResults;
+    if (Provider.of<SearchState>(context).searchActive) {
+      List<SearchResult> searchResults = Provider.of<SearchState>(context).activeSearchResults;
       tilesSearchResult = searchResults.map((SearchResult searchResult) {
         return MultiProvider(
           providers: [

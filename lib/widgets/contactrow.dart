@@ -5,6 +5,7 @@ import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/contactlist.dart';
 import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/redaction.dart';
+import 'package:cwtch/models/search.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/views/contactsview.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class _ContactRowState extends State<ContactRow> {
 
     bool selected = Provider.of<AppState>(context).selectedConversation == contact.identifier;
     if (selected && widget.messageIndex != null) {
-      if (selected && widget.messageIndex == Provider.of<AppState>(context).selectedSearchMessage) {
+      if (selected && widget.messageIndex == Provider.of<SearchState>(context).selectedSearchMessage) {
         selected = true;
       } else {
         selected = false;

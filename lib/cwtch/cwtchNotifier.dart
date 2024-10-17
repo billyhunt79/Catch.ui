@@ -5,6 +5,7 @@ import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/profilelist.dart';
 import 'package:cwtch/models/remoteserver.dart';
+import 'package:cwtch/models/search.dart';
 import 'package:cwtch/models/servers.dart';
 import 'package:cwtch/notification_manager.dart';
 
@@ -499,7 +500,7 @@ class CwtchNotifier {
         String searchID = data["SearchID"];
         var conversationIdentifier = int.parse(data["ConversationID"]);
         var messageIndex = int.parse(data["RowIndex"]);
-        profileCN.getProfile(data["ProfileOnion"])?.handleSearchResult(searchID, conversationIdentifier, messageIndex);
+        profileCN.getProfile(data["ProfileOnion"])?.searchState.handleSearchResult(searchID, conversationIdentifier, messageIndex);
         break;
       default:
         EnvironmentConfig.debugLog("unhandled event: $type");

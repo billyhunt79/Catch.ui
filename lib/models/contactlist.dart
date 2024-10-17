@@ -7,23 +7,10 @@ import 'profileservers.dart';
 class ContactListState extends ChangeNotifier {
   ProfileServerListState? servers;
   List<ContactInfoState> _contacts = [];
-  String _filter = "";
   int get num => _contacts.length;
-  int get numFiltered => isFiltered ? filteredList().length : num;
-  bool get isFiltered => _filter != "";
-  String get filter => _filter;
-  set filter(String newVal) {
-    _filter = newVal.toLowerCase();
-    notifyListeners();
-  }
 
   void connectServers(ProfileServerListState servers) {
     this.servers = servers;
-  }
-
-  List<ContactInfoState> filteredList() {
-    if (!isFiltered) return _contacts;
-    return _contacts.where((ContactInfoState c) => c.onion.toLowerCase().startsWith(_filter) || (c.nickname.toLowerCase().contains(_filter))).toList();
   }
 
   void addAll(Iterable<ContactInfoState> newContacts) {

@@ -1,6 +1,7 @@
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contactlist.dart';
 import 'package:cwtch/models/profile.dart';
+import 'package:cwtch/models/search.dart';
 import 'package:flutter/material.dart';
 import 'package:cwtch/views/addeditprofileview.dart';
 import 'package:cwtch/views/contactsview.dart';
@@ -121,7 +122,9 @@ class _ProfileRowState extends State<ProfileRow> {
         pageBuilder: (c, a1, a2) {
           return OrientationBuilder(builder: (orientationBuilderContext, orientation) {
             return MultiProvider(
-                providers: [ChangeNotifierProvider<ProfileInfoState>.value(value: profile), ChangeNotifierProvider<ContactListState>.value(value: profile.contactList)],
+                providers: [ChangeNotifierProvider<ProfileInfoState>.value(value: profile),
+                            ChangeNotifierProvider<ContactListState>.value(value: profile.contactList),
+                            ChangeNotifierProvider<SearchState>.value(value: profile.searchState)],
                 builder: (innercontext, widget) {
                   var appState = Provider.of<AppState>(context);
                   var settings = Provider.of<Settings>(context);
