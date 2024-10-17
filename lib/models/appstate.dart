@@ -13,7 +13,6 @@ class AppState extends ChangeNotifier {
   String appError = "";
   String? _selectedProfile;
   int? _selectedConversation;
-  int? _selectedSearchMessage;
   int _initialScrollIndex = 0;
   bool _unreadMessagesBelow = false;
   bool _disableFilePicker = false;
@@ -55,12 +54,6 @@ class AppState extends ChangeNotifier {
   int? get selectedConversation => _selectedConversation;
   set selectedConversation(int? newVal) {
     this._selectedConversation = newVal;
-    notifyListeners();
-  }
-
-  int? get selectedSearchMessage => _selectedSearchMessage;
-  set selectedSearchMessage(int? newVal) {
-    this._selectedSearchMessage = newVal;
     notifyListeners();
   }
 

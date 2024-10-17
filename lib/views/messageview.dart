@@ -12,6 +12,7 @@ import 'package:cwtch/models/message.dart';
 import 'package:cwtch/models/messagecache.dart';
 import 'package:cwtch/models/messages/quotedmessage.dart';
 import 'package:cwtch/models/profile.dart';
+import 'package:cwtch/models/search.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/third_party/linkify/flutter_linkify.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
@@ -273,8 +274,9 @@ class _MessageViewState extends State<MessageView> {
     if (previouslySelected != null) {
       Provider.of<ProfileInfoState>(context, listen: false).contactList.getContact(previouslySelected)!.unselected();
     }
-
+    Provider.of<SearchState>(context, listen: false).clearSearch();
     Provider.of<AppState>(context, listen: false).selectedConversation = null;
+    Provider.of<AppState>(context, listen: false).initialScrollIndex = 0;
     return true;
   }
 
