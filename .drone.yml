@@ -359,10 +359,8 @@ steps:
 
   - name: fetch
     commands:
-      - git describe --tags --abbrev=1 > VERSION
-      - git log -1 --format=%cd --date=format:'%Y-%m-%d-%H-%M' > COMMIT_DATE
-      - .\fetch-tor-win.ps1
-      - .\fetch-libcwtch-go.ps1
+      - .\windows\build\save-build-vars.ps1
+      - .\windows\build\fetch.ps1
       - $Env:PUB_CACHE = ".pub_cache/"
       - mkdir $Env:PUB_CACHE
       - flutter pub get
@@ -370,20 +368,9 @@ steps:
   - name: build-windows
     commands:
       - $Env:PUB_CACHE = ".pub_cache/"
-      - $Env:version += type .\VERSION
-      - $Env:commitdate += type .\COMMIT_DATE
-      - $Env:releasedir = "build\\windows\\x64\\runner\\Release\\"
-      - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdates
-      - copy windows\libCwtch.dll $Env:releasedir
-      # flutter hasn't worked out it's packaging of required dll's so we have to resort to this manual nonsense
-      # https://github.com/google/flutter-desktop-embedding/issues/587
-      # https://github.com/flutter/flutter/issues/53167
-      - copy 'C:\Windows\System32\vcruntime140.dll' $Env:releasedir
-      - copy 'C:\Windows\System32\vcruntime140_1.dll' $Env:releasedir
-      - copy 'C:\Windows\System32\msvcp140.dll' $Env:releasedir
-      - copy README.md $Env:releasedir\
-      - copy windows\*.bat $Env:releasedir\
-      - powershell -command "Expand-Archive -Path tor.zip -DestinationPath $Env:releasedir\Tor"
+      - .\windows\build\load-build-vars.ps1
+      - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdate
+      - .\windows\build\package-deps.ps1
 
   - name: package-windows
     pull: if-not-exists
@@ -396,9 +383,7 @@ steps:
       pfx_pass:
         from_secret: pfx_pass
     commands:
-      - $Env:version += type .\VERSION
-      - $Env:commitdate += type .\COMMIT_DATE
-      - $Env:releasedir = "build\\windows\\x64\\runner\\Release\\"
+      - .\windows\build\load-build-vars.ps1
       - $Env:zip = 'cwtch-' + $Env:version + '.zip'
       - $Env:zipsha = $Env:zip + '.sha512.txt'
       - $Env:buildname = 'flwtch-' + $Env:commitdate + '-' + $Env:version
@@ -409,7 +394,6 @@ steps:
       - signtool sign /v /fd sha256 /a /f codesign.pfx /p $Env:pfx_pass /tr http://timestamp.digicert.com /td SHA256 $Env:releasedir\cwtch.exe
       - signtool sign /v /fd sha256 /a /f codesign.pfx /p $Env:pfx_pass /tr http://timestamp.digicert.com /td SHA256 $Env:releasedir\libCwtch.dll
       - signtool sign /v /fd sha256 /a /f codesign.pfx /p $Env:pfx_pass /tr http://timestamp.digicert.com /td SHA256 $Env:releasedir\flutter_windows.dll
-      - copy windows\runner\resources\knot_128.ico $Env:releasedir\cwtch.ico
       - $env:Path += ';C:\Program Files (x86)\NSIS\Bin\'
       - makensis windows\nsis\cwtch-installer.nsi
       - move windows\nsis\cwtch-installer.exe cwtch-installer.exe
