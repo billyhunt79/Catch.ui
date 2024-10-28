@@ -1,6 +1,9 @@
 {
     "@@locale": "ja",
     "@@last_modified": "2024-06-23T20:32:41+02:00",
+    "contactDisconnectSummary": "Disconnect from Contact",
+    "messageHistoryEndOfHistory": "Beginning of Conversation History",
+    "messageHistoryLoadOlderMessages": "Load Older Messages",
     "relativeTimeEarlier": "Earlier",
     "relativeTimeThisYear": "This Year",
     "relativeTimeLastMonth": "Last Month",

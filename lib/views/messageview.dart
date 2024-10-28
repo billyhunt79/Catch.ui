@@ -15,6 +15,7 @@ import 'package:cwtch/models/profile.dart';
 import 'package:cwtch/models/search.dart';
 import 'package:cwtch/themes/opaque.dart';
 import 'package:cwtch/third_party/linkify/flutter_linkify.dart';
+import 'package:cwtch/widgets/conversation_options.dart';
 import 'package:cwtch/widgets/malformedbubble.dart';
 import 'package:cwtch/widgets/messageloadingbubble.dart';
 import 'package:cwtch/widgets/profileimage.dart';
@@ -98,32 +99,6 @@ class _MessageViewState extends State<MessageView> {
     var showFileSharing = Provider.of<Settings>(context).isExperimentEnabled(FileSharingExperiment);
     var appBarButtons = <Widget>[];
 
-    if (showFileSharing) {
-      appBarButtons.add(IconButton(
-          splashRadius: Material.defaultSplashRadius / 2, icon: Icon(CwtchIcons.manage_files), tooltip: AppLocalizations.of(context)!.manageSharedFiles, onPressed: _pushFileSharingSettings));
-    }
-
-    if (Provider.of<ContactInfoState>(context, listen: false).isOnline()) {
-      appBarButtons.add(IconButton(
-          splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(CwtchIcons.disconnect_from_contact),
-          tooltip: AppLocalizations.of(context)!.contactDisconnect,
-          onPressed: () {
-            if (Provider.of<ContactInfoState>(context, listen: false).isGroup) {
-              Provider.of<FlwtchState>(context, listen: false)
-                  .cwtch
-                  .DisconnectFromServer(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).server!);
-            } else {
-              Provider.of<FlwtchState>(context, listen: false)
-                  .cwtch
-                  .DisconnectFromPeer(Provider.of<ProfileInfoState>(context, listen: false).onion, Provider.of<ContactInfoState>(context, listen: false).onion);
-            }
-            // reset the disconnect button to allow for immediate connection...
-            Provider.of<ContactInfoState>(context, listen: false).lastRetryTime = DateTime.now().subtract(Duration(minutes: 2));
-            Provider.of<ContactInfoState>(context, listen: false).contactEvents.add(ContactEvent("Disconnect from Peer"));
-          }));
-    }
-
     var profile = Provider.of<ContactInfoState>(context, listen: false).profileOnion;
     var conversation = Provider.of<ContactInfoState>(context, listen: false).identifier;
 
@@ -171,11 +146,8 @@ class _MessageViewState extends State<MessageView> {
             _modalSendInvitation(context);
           }));
     }
-    appBarButtons.add(IconButton(
-        splashRadius: Material.defaultSplashRadius / 2,
-        icon: Provider.of<ContactInfoState>(context, listen: false).isGroup == true ? Icon(CwtchIcons.group_settings_24px) : Icon(CwtchIcons.peer_settings_24px),
-        tooltip: AppLocalizations.of(context)!.conversationSettings,
-        onPressed: _pushContactSettings));
+    
+    appBarButtons.add(ConversationOptions(_pushContactSettings, _pushFileSharingSettings));
 
     var appState = Provider.of<AppState>(context);
     return PopScope(
