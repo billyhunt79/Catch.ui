@@ -222,7 +222,6 @@ class ProfileInfoState extends ChangeNotifier {
     return this._contacts.contacts.where((ContactInfoState c) => c.onion.toLowerCase().startsWith(this._searchState.filter) || (c.nickname.toLowerCase().contains(this._searchState.filter))).toList();
   }
 
-
   @override
   void dispose() {
     super.dispose();

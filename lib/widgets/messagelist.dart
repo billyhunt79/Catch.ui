@@ -29,10 +29,8 @@ class _MessageListState extends State<MessageList> {
       ByIndex(0).loadUnsynced(Provider.of<FlwtchState>(context, listen: false).cwtch, Provider.of<AppState>(outerContext, listen: false).selectedProfile!, conversationId, cache!);
     }
     if (Provider.of<ContactInfoState>(outerContext, listen: false).everFetched == false) {
-      messageHandler(outerContext,
-                     Provider.of<ProfileInfoState>(outerContext, listen: false).onion,
-                     Provider.of<ContactInfoState>(outerContext, listen: false).identifier,
-                     ByIndex(Provider.of<ContactInfoState>(outerContext, listen: false).uiLoadedMessages));
+      messageHandler(outerContext, Provider.of<ProfileInfoState>(outerContext, listen: false).onion, Provider.of<ContactInfoState>(outerContext, listen: false).identifier,
+          ByIndex(Provider.of<ContactInfoState>(outerContext, listen: false).uiLoadedMessages));
       Provider.of<ContactInfoState>(outerContext, listen: false).everFetched = true;
     }
     var initi = Provider.of<AppState>(outerContext, listen: false).initialScrollIndex;
@@ -147,8 +145,7 @@ class _MessageListState extends State<MessageList> {
                                     var endOfMessages = Provider.of<ContactInfoState>(itemBuilderContext, listen: false).totalMessages + 1;
                                     if (index == endOfMessages - 1) {
                                       return ListTile(
-                                        title: Text(AppLocalizations.of(itemBuilderContext)!.messageHistoryEndOfHistory,
-                                                    textAlign: TextAlign.center),
+                                        title: Text(AppLocalizations.of(itemBuilderContext)!.messageHistoryEndOfHistory, textAlign: TextAlign.center),
                                         dense: true,
                                       );
                                     } else if (index >= loadedMessages) {
@@ -158,9 +155,7 @@ class _MessageListState extends State<MessageList> {
                                         onPressed: () {
                                           messageHandler(itemBuilderContext, profileOnion, contactHandle, ByIndex(messageIndex));
                                         },
-                                        style: ButtonStyle(
-                                          backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(itemBuilderContext).theme.messageFromMeBackgroundColor)
-                                        ),
+                                        style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(itemBuilderContext).theme.messageFromMeBackgroundColor)),
                                       );
                                     }
                                     return FutureBuilder(

@@ -352,7 +352,9 @@ class _AddEditServerViewState extends State<AddEditServerView> {
     Widget errorAcknowledgeButton = ElevatedButton(
       child: Text(AppLocalizations.of(context)!.cancel),
       onPressed: () {
-        Navigator.of(context)..pop()..pop(); // dismiss dialog
+        Navigator.of(context)
+          ..pop()
+          ..pop(); // dismiss dialog
       },
     );
     AlertDialog passwordRequiredToDeleteServerAlert = AlertDialog(

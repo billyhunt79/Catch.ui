@@ -146,7 +146,7 @@ class _MessageViewState extends State<MessageView> {
             _modalSendInvitation(context);
           }));
     }
-    
+
     appBarButtons.add(ConversationOptions(_pushContactSettings, _pushFileSharingSettings));
 
     var appState = Provider.of<AppState>(context);

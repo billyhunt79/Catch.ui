@@ -462,8 +462,7 @@ class _ContactsViewState extends State<ContactsView> {
       );
     });
 
-    var initialScroll =
-        Provider.of<ProfileInfoState>(context, listen: false).filteredList().indexWhere((element) => element.identifier == Provider.of<AppState>(context).selectedConversation);
+    var initialScroll = Provider.of<ProfileInfoState>(context, listen: false).filteredList().indexWhere((element) => element.identifier == Provider.of<AppState>(context).selectedConversation);
     if (initialScroll < 0) {
       initialScroll = 0;
     }

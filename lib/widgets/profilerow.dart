@@ -122,9 +122,11 @@ class _ProfileRowState extends State<ProfileRow> {
         pageBuilder: (c, a1, a2) {
           return OrientationBuilder(builder: (orientationBuilderContext, orientation) {
             return MultiProvider(
-                providers: [ChangeNotifierProvider<ProfileInfoState>.value(value: profile),
-                            ChangeNotifierProvider<ContactListState>.value(value: profile.contactList),
-                            ChangeNotifierProvider<SearchState>.value(value: profile.searchState)],
+                providers: [
+                  ChangeNotifierProvider<ProfileInfoState>.value(value: profile),
+                  ChangeNotifierProvider<ContactListState>.value(value: profile.contactList),
+                  ChangeNotifierProvider<SearchState>.value(value: profile.searchState)
+                ],
                 builder: (innercontext, widget) {
                   var appState = Provider.of<AppState>(context);
                   var settings = Provider.of<Settings>(context);

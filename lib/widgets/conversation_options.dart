@@ -67,18 +67,20 @@ class _ConversationOptionsState extends State<ConversationOptions> {
               ]),
             ),
             PopupMenuItem<ConversationOptionsMenu>(
-              value: ConversationOptionsMenu.disconnect,
-              enabled: true,
-              child: Tooltip(message: AppLocalizations.of(context)!.contactDisconnect, child: Row(
-                children: [
-                Icon(
-                  CwtchIcons.disconnect_from_contact,
-                  color: Colors.white,
-                ),
-                Expanded(
-                    child: Text(AppLocalizations.of(context)!.contactDisconnectSummary, textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
-              ]),
-            )),
+                value: ConversationOptionsMenu.disconnect,
+                enabled: true,
+                child: Tooltip(
+                  message: AppLocalizations.of(context)!.contactDisconnect,
+                  child: Row(children: [
+                    Icon(
+                      CwtchIcons.disconnect_from_contact,
+                      color: Colors.white,
+                    ),
+                    Expanded(
+                        child: Text(AppLocalizations.of(context)!.contactDisconnectSummary,
+                            textAlign: TextAlign.right, style: Provider.of<Settings>(context, listen: false).scaleFonts(defaultTextButtonStyle)))
+                  ]),
+                )),
             PopupMenuItem<ConversationOptionsMenu>(
               value: ConversationOptionsMenu.manage_shares,
               enabled: Provider.of<Settings>(context, listen: false).isExperimentEnabled(FileSharingExperiment),

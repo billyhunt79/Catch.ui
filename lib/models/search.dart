@@ -22,7 +22,6 @@ class SearchState extends ChangeNotifier {
 
   SearchState();
 
-
   void newSearch(String searchID) {
     this.activeSearchID = searchID;
     this.activeSearchResults.clear();

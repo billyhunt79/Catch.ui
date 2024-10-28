@@ -50,16 +50,13 @@ class _FileSharingViewState extends State<FileSharingView> {
               physics: BouncingScrollPhysics(),
               semanticChildCount: sharedFiles.length,
               itemBuilder: (context, index) {
-                // New for #589: some entries in the time-sorted list 
+                // New for #589: some entries in the time-sorted list
                 // are placeholders for relative time headers. These should
                 // be placed in simple tiles for aesthetic pleasure.
                 // The dict only contains TimeHeader key, and as such
                 // the downstream logic needs to be avoided.
                 if (sharedFiles[index].containsKey("TimeHeader")) {
-                  return ListTile(
-                      title: Text(sharedFiles[index]["TimeHeader"]),
-                      dense: true
-                  );
+                  return ListTile(title: Text(sharedFiles[index]["TimeHeader"]), dense: true);
                 }
                 String filekey = sharedFiles[index]["FileKey"];
                 // This makes the UI *very* slow when enabled. But can be useful for debugging
@@ -136,7 +133,8 @@ bool isThisMonth(DateTime inputTimestamp, DateTime inputNow) {
 bool isLastMonth(DateTime inputTimestamp, DateTime inputNow) {
   final localTimestamp = inputTimestamp.toLocal();
   final localNow = inputNow.toLocal();
-  return (localTimestamp.year == localNow.year && localTimestamp.month == localNow.month - 1) || (localTimestamp.year == localNow.year - 1 && localTimestamp.month == DateTime.december && localNow.month == DateTime.january);
+  return (localTimestamp.year == localNow.year && localTimestamp.month == localNow.month - 1) ||
+      (localTimestamp.year == localNow.year - 1 && localTimestamp.month == DateTime.december && localNow.month == DateTime.january);
 }
 
 bool isThisYear(DateTime inputTimestamp, DateTime inputNow) {
@@ -152,14 +150,14 @@ bool isEarlierThanThisYear(DateTime inputTimestamp, DateTime inputNow) {
 }
 
 enum FileRelativeTime {
-    Today,
-    Yesterday,
-    ThisWeek,
-    LastWeek,
-    ThisMonth,
-    LastMonth,
-    ThisYear,
-    Earlier,
+  Today,
+  Yesterday,
+  ThisWeek,
+  LastWeek,
+  ThisMonth,
+  LastMonth,
+  ThisYear,
+  Earlier,
 }
 
 FileRelativeTime assignRelativeTime(DateTime timestamp, DateTime now) {
