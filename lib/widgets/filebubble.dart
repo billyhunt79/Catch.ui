@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:cwtch/config.dart';
+import 'package:cwtch/cwtch/cwtch.dart';
 import 'package:cwtch/cwtch_icons_icons.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/filedownloadprogress.dart';
@@ -300,8 +301,14 @@ class FileBubbleState extends State<FileBubble> {
       }
     } else {
       try {
+        var downloadPath = Provider.of<Settings>(context, listen: false).downloadPath;
+        if (downloadPath == "") {
+          downloadPath = Provider.of<FlwtchState>(context, listen: false).cwtch.defaultDownloadPath() ?? "";
+        }
+
         selectedFileName = await FilePicker.platform.saveFile(
           fileName: widget.nameSuggestion,
+          initialDirectory: downloadPath,
           lockParentWindow: true,
         );
         if (selectedFileName != null) {
