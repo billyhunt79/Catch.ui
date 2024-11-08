@@ -30,6 +30,7 @@ class _FileSharingViewState extends State<FileSharingView> {
       appBar: AppBar(
         title: Text(handle + " » " + AppLocalizations.of(context)!.manageSharedFiles),
       ),
+      backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
       body: FutureBuilder(
         future: Provider.of<FlwtchState>(context, listen: false).cwtch.GetSharedFiles(profileHandle, Provider.of<ContactInfoState>(context).identifier),
         builder: (context, snapshot) {
