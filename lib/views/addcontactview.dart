@@ -48,6 +48,7 @@ class _AddContactViewState extends State<AddContactView> {
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.titleManageContacts),
       ),
+      backgroundColor: Provider.of<Settings>(context).theme.backgroundMainColor,
       body: _buildForm(),
     );
   }
