@@ -155,7 +155,6 @@ class _MessageListState extends State<MessageList> {
                                         onPressed: () {
                                           messageHandler(itemBuilderContext, profileOnion, contactHandle, ByIndex(messageIndex));
                                         },
-                                        style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Provider.of<Settings>(itemBuilderContext).theme.messageFromMeBackgroundColor)),
                                       );
                                     }
                                     return FutureBuilder(
