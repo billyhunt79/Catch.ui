@@ -207,7 +207,7 @@ class CwtchFfi implements Cwtch {
       _cwtchDir = envVars['CWTCH_HOME'] ?? path.join(envVars['HOME']!, "Library/Application Support/Cwtch");
       _assetsDir = "/Applications/Cwtch.app/Contents/Frameworks/App.framework/Versions/Current/Resources/flutter_assets/";
       if (await File("macos/Tor/tor").exists()) {
-        bundledTor = "Cwtch.app/Contents/MacOS/Tor/tor";
+        bundledTor = "macos/Tor/tor";
       } else if (await File("Cwtch.app/Contents/MacOS/Tor/tor").exists()) {
         bundledTor = "Cwtch.app/Contents/MacOS/Tor/tor";
         _assetsDir = "Cwtch.app/Contents/Frameworks/App.framework/Versions/Current/Resources/flutter_assets/";
