@@ -183,6 +183,7 @@ class _MessageViewState extends State<MessageView> {
                       : Provider.of<ContactInfoState>(context).defaultImagePath,
                   diameter: 42,
                   border: Provider.of<ContactInfoState>(context).getBorderColor(Provider.of<Settings>(context).theme),
+                  disabled: !Provider.of<ContactInfoState>(context).isOnline(),
                   badgeTextColor: Colors.red,
                   badgeColor: Provider.of<Settings>(context).theme.portraitContactBadgeColor,
                   badgeIcon: Provider.of<ContactInfoState>(context).isGroup
