@@ -206,6 +206,8 @@ ThemeData mkThemeData(Settings opaque) {
             statusBarBrightness: opaque.current().mode == mode_light ? Brightness.dark : Brightness.light, // For iOS (dark icons)
           ),
           backgroundColor: opaque.current().topbarColor,
+          // surfaceTint when not set changes when anything scrolls under it :(
+          surfaceTintColor: opaque.current().topbarColor,
           iconTheme: IconThemeData(
             color: opaque.current().mainTextColor,
           ),
