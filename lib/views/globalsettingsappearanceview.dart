@@ -376,10 +376,9 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
 
   void importTheme(Directory srcDir, Directory targetDir, String themesDir, String themeName, Settings settings) async {
     if (!targetDir.existsSync()) {
-      targetDir = await targetDir.create();
+      targetDir.createSync();
     }
 
-    // importTheme(newVal)
     await for (var entity in srcDir.list(recursive: false)) {
       if (entity is File) {
         entity.copySync(path.join(targetDir.path, path.basename(entity.path)));
@@ -391,7 +390,8 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
       settings.themeloader.themes[themeName] = data;
     }
 
-    if (settings.current().theme == themeName) {
+    var themeId = data?[mode_light]?.theme ?? data?[mode_dark]?.theme ?? themeName;
+    if (settings.current().theme == themeId) {
       settings.setTheme(themeName, settings.current().mode);
     }
   }
