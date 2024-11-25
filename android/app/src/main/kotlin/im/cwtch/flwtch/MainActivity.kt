@@ -78,7 +78,9 @@ class MainActivity: FlutterActivity() {
 
     @TargetApi(31)
     fun hideOverlay() {
-        window.setHideOverlayWindows(true);
+        if (Build.VERSION.SDK_INT >= 31) {
+            window.setHideOverlayWindows(true);
+        }
     }
 
 
@@ -202,16 +204,22 @@ class MainActivity: FlutterActivity() {
 
     @TargetApi(23)
     private fun checkIgnoreBatteryOpt(): Boolean {
-        val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-        return powerManager.isIgnoringBatteryOptimizations(this.packageName) ?: false;
+        if (Build.VERSION.SDK_INT >= 23) {
+            val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
+            return powerManager.isIgnoringBatteryOptimizations(this.packageName) ?: false;
+        } else {
+            return false;
+        }
     }
 
     @TargetApi(23)
     private fun requestBatteryExemption() {
-        val i = Intent()
-        i.action = ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
-        i.data = Uri.parse("package:" + this.packageName)
-        startActivityForResult(i, REQUEST_DOZE_WHITELISTING_CODE);
+        if (Build.VERSION.SDK_INT >= 23) {
+            val i = Intent()
+            i.action = ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+            i.data = Uri.parse("package:" + this.packageName)
+            startActivityForResult(i, REQUEST_DOZE_WHITELISTING_CODE);
+        }
     }
 
     private fun getNativeLibDir(): String {
