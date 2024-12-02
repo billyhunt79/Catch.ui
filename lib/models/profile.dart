@@ -78,7 +78,6 @@ class ProfileInfoState extends ChangeNotifier {
       List<dynamic> contacts = jsonDecode(contactsJson);
       this._contacts.addAll(contacts.map((contact) {
         this._unreadMessages += contact["numUnread"] as int;
-
         return ContactInfoState(this.onion, contact["identifier"], contact["onion"],
             nickname: contact["name"],
             localNickname: contact["attributes"]?["local.profile.name"] ?? "", // contact may not have a local name
@@ -292,10 +291,10 @@ class ProfileInfoState extends ChangeNotifier {
       int identifier, int messageID, DateTime timestamp, String senderHandle, String senderImage, bool isAuto, String data, String contenthash, bool selectedProfile, bool selectedConversation) {
     if (!selectedProfile) {
       unreadMessages++;
-      notifyListeners();
     }
 
     contactList.newMessage(identifier, messageID, timestamp, senderHandle, senderImage, isAuto, data, contenthash, selectedConversation);
+    notifyListeners();
   }
 
   void downloadInit(String fileKey, int numChunks) {

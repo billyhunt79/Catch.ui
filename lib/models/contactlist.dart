@@ -103,7 +103,7 @@ class ContactListState extends ChangeNotifier {
     }
   }
 
-  List<ContactInfoState> get contacts => _contacts.sublist(0); //todo: copy?? dont want caller able to bypass changenotifier
+  List<ContactInfoState> get contacts => _contacts; //todo: copy?? dont want caller able to bypass changenotifier
 
   ContactInfoState? getContact(int identifier) {
     int idx = _contacts.indexWhere((element) => element.identifier == identifier);
