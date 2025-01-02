@@ -55,7 +55,7 @@ class _ConversationOptionsState extends State<ConversationOptions> {
           return <PopupMenuEntry<ConversationOptionsMenu>>[
             PopupMenuItem<ConversationOptionsMenu>(
               value: ConversationOptionsMenu.settings,
-              enabled: Provider.of<ContactInfoState>(context, listen: false).isOnline(),
+              enabled: true,
               child: Row(children: [
                 Icon(
                   CwtchIcons.account_circle_24px,
@@ -68,7 +68,7 @@ class _ConversationOptionsState extends State<ConversationOptions> {
             ),
             PopupMenuItem<ConversationOptionsMenu>(
                 value: ConversationOptionsMenu.disconnect,
-                enabled: true,
+                enabled: Provider.of<ContactInfoState>(context, listen: false).isOnline(),
                 child: Tooltip(
                   message: AppLocalizations.of(context)!.contactDisconnect,
                   child: Row(children: [
