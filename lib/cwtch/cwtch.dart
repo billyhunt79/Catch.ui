@@ -6,6 +6,10 @@ const DefaultPassword = "be gay do crime";
 
 const LastMessageSeenTimeKey = "profile.lastMessageSeenTime";
 
+// Note: All calls to libcwtch that return results have to be of type Future<dynamic>
+// as we let clients of this class await on a future or not to get the eventual type.
+// trying to type on a future<string> here will exception as the gomobile implementation
+// cannot commit to such strong future types.
 abstract class Cwtch {
   Future<HashMap<String, String>> PlatformChannelInfo();
 
@@ -17,7 +21,7 @@ abstract class Cwtch {
   String getAssetsDir();
 
   // ignore: non_constant_identifier_names
-  Future<String> CreateProfile(String nick, String pass, bool autostart);
+  Future<dynamic> CreateProfile(String nick, String pass, bool autostart);
 
   // ignore: non_constant_identifier_names
   void ActivatePeerEngine(String profile);

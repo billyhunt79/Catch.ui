@@ -325,7 +325,7 @@ class CwtchFfi implements Cwtch {
   }
 
   // ignore: non_constant_identifier_names
-  Future<String> CreateProfile(String nick, String pass, bool autostart) async {
+  Future<dynamic> CreateProfile(String nick, String pass, bool autostart) async {
     var createProfileC = library.lookup<NativeFunction<string_from_string_string_byte_function>>("c_CreateProfile");
     // ignore: non_constant_identifier_names
     final CreateProfile = createProfileC.asFunction<StringFromStringStringByteFn>();

@@ -67,7 +67,11 @@ To build a release version and load normal profiles, use `build-release.sh X` in
 ### Building on Linux/Windows (for Android)
 
 - Follow the steps above to fetch `libCwtch-go` and `tor` (these will fetch Android versions of these binaries also)
+- you may need to run a variant of `flutter config --jdk-dir /usr/lib/jvm/java-17-openjdk-amd64` if your android studio is supplying a JDK too new for the gradle version we're on
+- for local builds and runs, you will want to enable the debug keyring to sign.
+  - in `android/app/build.gradle` on line ~73 comment out the `signingConfig` for `release` and uncomment the `debug` line
 - run `flutter run` with an Android phone connect via USB (or some other valid debug mode)
+- alternately `adb install build/app/outputs/flutter-apk/app-release.apk`
 
 ### Building on MacOS
 
