@@ -41,7 +41,7 @@ Future<Map<String, Map<String, OpaqueThemeType>>> loadCustomThemes(String themes
 
   Directory themesDir = Directory(themesDirPath);
   if (!themesDir.existsSync()) {
-    themesDir = await themesDir.create();
+    themesDir.createSync(recursive: true);
   }
   await themesDir.list(recursive: false).forEach((themeDir) async {
     //final themeDir = Directory(path.join(themesDir, themedir));
