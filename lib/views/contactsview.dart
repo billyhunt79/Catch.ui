@@ -452,7 +452,7 @@ class _ContactsViewState extends State<ContactsView> {
   }
 
   Widget _buildContactList() {
-    var tilesSearchResult = Provider.of<ProfileInfoState>(context).filteredList().map((ContactInfoState contact) {
+    var tilesFilteredContacts = Provider.of<ProfileInfoState>(context).filteredList().map((ContactInfoState contact) {
       return MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: contact),
@@ -469,7 +469,7 @@ class _ContactsViewState extends State<ContactsView> {
 
     if (Provider.of<SearchState>(context).searchActive) {
       List<SearchResult> searchResults = Provider.of<SearchState>(context).activeSearchResults;
-      tilesSearchResult = searchResults.map((SearchResult searchResult) {
+      var tilesSearchResult = searchResults.map((SearchResult searchResult) {
         return MultiProvider(
           providers: [
             ChangeNotifierProvider.value(value: Provider.of<ProfileInfoState>(context).contactList.getContact(searchResult.conversationIdentifier)),
@@ -478,18 +478,20 @@ class _ContactsViewState extends State<ContactsView> {
           builder: (context, child) => ContactRow(messageIndex: searchResult.messageIndex),
         );
       });
+      tilesFilteredContacts = tilesFilteredContacts.followedBy(tilesSearchResult);
     } else {}
+
 
     var contactList = ScrollablePositionedList.separated(
       itemScrollController: Provider.of<ProfileInfoState>(context).contactListScrollController,
-      itemCount: tilesSearchResult.length,
+      itemCount: tilesFilteredContacts.length,
       initialScrollIndex: initialScroll,
       shrinkWrap: true,
       physics: BouncingScrollPhysics(),
-      semanticChildCount: tilesSearchResult.length,
+      semanticChildCount: tilesFilteredContacts.length,
       itemBuilder: (context, index) {
-        if (tilesSearchResult.length > index) {
-          return tilesSearchResult.elementAt(index);
+        if (tilesFilteredContacts.length > index) {
+          return tilesFilteredContacts.elementAt(index);
         }
         return Container();
       },
