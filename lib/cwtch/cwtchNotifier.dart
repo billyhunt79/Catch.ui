@@ -186,7 +186,7 @@ class CwtchNotifier {
           if (data["ConnectionState"] != null) {
             contact.status = data["ConnectionState"];
           }
-          profileCN.getProfile(data["ProfileOnion"])?.contactList.resort();
+          profileCN.getProfile(data["ProfileOnion"])?.resortContacts();
         }
         break;
       case "NewMessageFromPeer":
@@ -410,7 +410,7 @@ class CwtchNotifier {
             contact.status = data["ConnectionState"];
           }
         });
-        profileCN.getProfile(data["ProfileOnion"])?.contactList.resort();
+        profileCN.getProfile(data["ProfileOnion"])?.resortContacts();
         break;
       case "UpdatedConversationAttribute":
         if (data["Path"] == "profile.name") {
