@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cwtch/config.dart';
 import 'package:cwtch/models/appstate.dart';
 import 'package:cwtch/models/contact.dart';
 import 'package:cwtch/models/contactlist.dart';
@@ -200,7 +201,7 @@ class _ContactRowState extends State<ContactRow> {
                     } else {
                       contact.pin(context);
                     }
-                    Provider.of<ContactListState>(context, listen: false).resort();
+                    Provider.of<ProfileInfoState>(context, listen: false).resortContacts();
                   },
                 ))
           ]))),

@@ -284,7 +284,7 @@ class ProfileInfoState extends ChangeNotifier {
         }
       });
     }
-    this._contacts.resort();
+    resortContacts();
   }
 
   void newMessage(
@@ -294,6 +294,11 @@ class ProfileInfoState extends ChangeNotifier {
     }
 
     contactList.newMessage(identifier, messageID, timestamp, senderHandle, senderImage, isAuto, data, contenthash, selectedConversation);
+    notifyListeners();
+  }
+
+  void resortContacts() {
+    _contacts.resort();
     notifyListeners();
   }
 
