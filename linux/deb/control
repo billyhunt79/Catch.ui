@@ -1,6 +1,7 @@
 Package: cwtch
 Version: VERSION
 Maintainer: Open Privacy Research Society
-Architecture: all
+Homepage: https://cwtch.im
+Architecture: amd64
 Description: Metadata resistant privacy platform designed to help you resist surveillance
 Depends: tor (>= 0.4.8.10)
