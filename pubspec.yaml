@@ -41,7 +41,7 @@ dependencies:
 
   glob: any
   scrollable_positioned_list: 0.3.8
-  file_picker: 5.3.4
+  file_picker: 9.1.0
   url_launcher: ^6.0.18
   window_manager: ^0.3.2
   yaml: ^3.1.2
@@ -51,7 +51,7 @@ dependencies:
   ## Windows 2022 and newer... we can't seem to automate compiling on win server 2019 containers
   ## So pinning to 0.0.2 for the forseeable future or until we change plugins
   win_toast: ^0.0.2
-  flutter_local_notifications: ^14.0.0+2
+  flutter_local_notifications: ^18.0.1
   dbus: ^0.7.8
   connectivity_plus:
     path: lib/third_party/connectivity_plus/connectivity_plus
