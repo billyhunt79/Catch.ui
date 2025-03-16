@@ -30,28 +30,20 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    compileSdkVersion 34
+    compileSdkVersion 35
+    ndkVersion "26.3.11579264"
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
         main.jniLibs.srcDirs += 'src/main/libs'
     }
 
-    lintOptions {
-        disable 'InvalidPackage'
-
-        // For some reason we get  Error: LottieAnimationView must extend android.view.View
-        // Given the newer gradle build...I'm not sure why, but it does impact functionality at all
-        // there is no information about this error and the command output suggests including the
-        // following:
-        abortOnError false
-    }
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "im.cwtch.flwtch"
-        minSdkVersion 19
-        targetSdkVersion 34
+        minSdkVersion 21 // Required by NDK 26.xxxx required by Gradle 8.xx
+        targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -76,12 +68,23 @@ android {
     }
 
     compileOptions {
+        coreLibraryDesugaringEnabled true // required by flutter_local_notifications
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_1_8.toString()
+    }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+    namespace 'im.cwtch.flwtch'
+    lint {
+        abortOnError false
+        disable 'InvalidPackage'
     }
 }
 
@@ -104,6 +107,9 @@ dependencies {
     // https://developer.android.com/jetpack/androidx/releases/test/#1.2.0
     androidTestImplementation 'androidx.test:runner:1.2.0'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
+
+    // required by fluter_local_notifications
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
 
     // WorkManager
 
