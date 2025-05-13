@@ -15,7 +15,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 1.15.5+46
+version: 1.16.0+47
 
 environment:
   sdk: ">=2.17.0 <4.0.0"
@@ -24,7 +24,7 @@ dependencies:
   flutter:
     sdk: flutter
   provider: ^6.0.3
-  package_info_plus: ^4.0.0
+  package_info_plus: ^8.3.0
   #intl_translation: any
   flutter_localizations:
     sdk: flutter
@@ -41,9 +41,9 @@ dependencies:
 
   glob: any
   scrollable_positioned_list: 0.3.8
-  file_picker: 9.1.0
+  file_picker: 10.1.8
   url_launcher: ^6.0.18
-  window_manager: ^0.3.2
+  window_manager: ^0.4.3
   yaml: ^3.1.2
   # notification plugins
   ## Somewhere between 0.0.2 and 0.3 they introduced a dependancy on a new Windows RT feature
@@ -51,6 +51,7 @@ dependencies:
   ## Windows 2022 and newer... we can't seem to automate compiling on win server 2019 containers
   ## So pinning to 0.0.2 for the forseeable future or until we change plugins
   win_toast: ^0.0.2
+  # sticking with 18.0.1 because 19.x on windows tries to include atlbase.h and that seems to go poorly
   flutter_local_notifications: ^18.0.1
   dbus: ^0.7.8
   connectivity_plus:

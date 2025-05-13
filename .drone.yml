@@ -8,7 +8,7 @@ clone:
 
 steps:
   - name: clone
-    image: openpriv/flutter-desktop:linux-fstable-3.22.2
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
     environment:
       buildbot_key_b64:
         from_secret: buildbot_key_b64
@@ -24,7 +24,7 @@ steps:
       - git checkout $DRONE_COMMIT
 
   - name: fetch
-    image: openpriv/flutter-desktop:linux-fstable-3.22.2
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
     volumes:
       - name: deps
         path: /root/.pub-cache
@@ -47,7 +47,7 @@ steps:
   #    #Todo: fix all the lint errors and add `-set_exit_status` above to enforce linting
 
   - name: build-linux
-    image: openpriv/flutter-desktop:linux-fstable-3.22.2
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
     volumes:
       - name: deps
         path: /root/.pub-cache
@@ -78,7 +78,7 @@ steps:
 
 
   - name: linux-ui-tests
-    image: openpriv/flutter-desktop:linux-fstable-3.22.2
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
     volumes:
       - name: deps
         path: /root/.pub-cache
@@ -87,7 +87,7 @@ steps:
       - ./run-tests-headless.sh "01_general|01_tor|02_global_settings|04_profile_mgmt"
 
   - name: test-build-android
-    image: openpriv/flutter-desktop:linux-fstable-3.22.2
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
     when:
       event: pull_request
     volumes:
@@ -97,7 +97,7 @@ steps:
       - flutter build apk --debug
 
   - name: build-android
-    image: openpriv/flutter-desktop:linux-fstable-3.22.2
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
     when:
       event: push
     environment:
@@ -121,7 +121,7 @@ steps:
       #- cp build/app/outputs/flutter-apk/app-debug.apk deploy/android
 
   - name: widget-tests
-    image:  openpriv/flutter-desktop:linux-fstable-3.22.2
+    image:  openpriv/flutter-desktop:linux-fstable-3.29.2
     volumes:
       - name: deps
         path: /root/.pub-cache
@@ -131,7 +131,7 @@ steps:
       - genhtml coverage/lcov.info -o coverage/html
 
   - name: upload-nightlies
-    image: openpriv/flutter-desktop:linux-fstable-3.22.2
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
     environment:
       GOGS_ACCOUNT_TOKEN:
         from_secret: gogs_account_token
