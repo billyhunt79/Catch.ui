@@ -361,15 +361,15 @@ steps:
     commands:
       - .\windows\build\save-build-vars.ps1
       - .\windows\build\fetch.ps1
-      - $Env:PUB_CACHE = ".pub_cache/"
+      - $Env:PUB_CACHE = (get-location).path + "pub_cache\"
       - mkdir $Env:PUB_CACHE
       - flutter pub get
 
   - name: build-windows
     commands:
-      - $Env:PUB_CACHE = ".pub_cache/"
+      - $Env:PUB_CACHE = (get-location).path + "pub_cache\"
       - .\windows\build\load-build-vars.ps1
-      - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdate
+      - flutter build windows --dart-define BUILD_VER=$Env:version --dart-define BUILD_DATE=$Env:commitdate --verbose
       - .\windows\build\package-deps.ps1
 
   - name: package-windows
