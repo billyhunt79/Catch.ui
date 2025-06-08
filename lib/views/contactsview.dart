@@ -481,7 +481,6 @@ class _ContactsViewState extends State<ContactsView> {
       tilesFilteredContacts = tilesFilteredContacts.followedBy(tilesSearchResult);
     } else {}
 
-
     var contactList = ScrollablePositionedList.separated(
       itemScrollController: Provider.of<ProfileInfoState>(context).contactListScrollController,
       itemCount: tilesFilteredContacts.length,

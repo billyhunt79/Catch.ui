@@ -14,7 +14,7 @@ fi
 if [ -f "BUILDDATE" ]; then
   BUILDDATE=`cat BUILDDATE`
 else
-  BUILDDATE=`date +%G-%m-%d-%H-%M`
+  BUILDDATE=`git log -1 --format=%cd --date=format:%G-%m-%d-%H-%M`
 fi
 
 flutter build $1 --dart-define BUILD_VER=$VERSION --dart-define BUILD_DATE=$BUILDDATE

@@ -36,15 +36,13 @@ steps:
       - mkdir deploy
       - ./fetch-libcwtch-go.sh
 
-  #- name: quality
-  #  image: golang
-  #  volumes:
-  #    - name: deps
-  #      path: /go
-  #  commands:
-  #    - go list ./... | xargs go vet
-  #    - go list ./... | xargs golint
-  #    #Todo: fix all the lint errors and add `-set_exit_status` above to enforce linting
+  - name: quality
+    image: openpriv/flutter-desktop:linux-fstable-3.29.2
+    volumes:
+      - name: deps
+        path: /root/.pub-cache
+    commands:
+      - dart format -l 200 --output=none --set-exit-if-changed lib/
 
   - name: build-linux
     image: openpriv/flutter-desktop:linux-fstable-3.29.2
