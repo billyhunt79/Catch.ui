@@ -71,7 +71,7 @@ steps:
       - cd deb
       - dpkg-deb --build cwtch
       - cd ..
-      - mv deb/cwtch.deb cwtch-$VERSION_amd64.deb
+      - mv deb/cwtch.deb cwtch-${VERSION}_amd64.deb
       - rm -r deb
 
 
