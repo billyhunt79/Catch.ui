@@ -50,13 +50,15 @@ steps:
       - name: deps
         path: /root/.pub-cache
     commands:
-      - flutter build linux --dart-define BUILD_VER=`cat VERSION` --dart-define BUILD_DATE=`cat COMMIT_DATE`
+      - export VERSION=`cat VERSION`
+      - export COMMIT_DATE=`cat COMMIT_DATE`
+      - flutter build linux --dart-define BUILD_VER=$VERSION --dart-define BUILD_DATE=$COMMIT_DATE
       - linux/package-release.sh
-      - git archive --format=tar.gz -o deploy/cwtch-ui-`cat VERSION`.tar.gz --prefix=cwtch-ui/ trunk
+      - git archive --format=tar.gz -o deploy/cwtch-ui-$VERSION.tar.gz --prefix=cwtch-ui/ trunk
       - mkdir -p deploy/cwtch
       - mkdir -p deploy/deb/cwtch/usr
       - mkdir -p deploy/deb/cwtch/DEBIAN
-      - export VERSION=`cat VERSION | tr -d 'v'`
+      - export VERSION=`echo $VERSION | tr -d 'v'`
       - sed "s|VERSION|$VERSION|g" linux/deb/control  > deploy/deb/cwtch/DEBIAN/control
       - cp -r build/linux/x64/release/bundle/* deploy/cwtch
       - cd deploy
@@ -66,14 +68,13 @@ steps:
       # we depend on tor, get it from the tor project apt repo
       - rm -r deb/cwtch/usr/lib/cwtch/Tor
       # Tar archives need a few tricks to make this deterministic, see https://reproducible-builds.org/docs/archives/
-      - tar --sort=name --mtime=`cat COMMIT_DATE` --owner=0 --group=0 --numeric-owner --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime -czf cwtch-`cat ../VERSION`.tar.gz cwtch
+      - tar --sort=name --mtime=$COMMIT_DATE --owner=0 --group=0 --numeric-owner --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime -czf cwtch-`cat ../VERSION`.tar.gz cwtch
       - rm -r cwtch
       - cd deb
       - dpkg-deb --build cwtch
       - cd ..
-      - mv deb/cwtch.deb cwtch-${VERSION}_amd64.deb
+      - mv deb/cwtch.deb cwtch-$${VERSION}_amd64.deb
       - rm -r deb
-
 
   - name: linux-ui-tests
     image: openpriv/flutter-desktop:linux-fstable-3.29.2
