@@ -403,7 +403,7 @@ steps:
       - move $Env:releasedir $Env:builddir
       - powershell -command "Compress-Archive -Path $Env:builddir -DestinationPath cwtch.zip"
       - powershell -command "(Get-FileHash cwtch.zip -Algorithm sha512).Hash" > $Env:zipsha
-      - move cwtch-installer.exe deploy\$Env:builddir\cwtch-installer-$Env:version.exe
+      - move cwtch-installer.exe deploy\$Env:builddir\cwtch-installer-unsigned-$Env:version.exe
       - move cwtch.zip deploy\$Env:builddir\$Env:zip
       - move *.sha512.txt deploy\$Env:builddir
 
