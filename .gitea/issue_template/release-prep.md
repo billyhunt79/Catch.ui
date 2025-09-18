@@ -15,6 +15,7 @@ title: "Do Release of Cwtch 1.xx"
 - [ ] make sure `LIBCWTCH-GO.version` is pointing to the latest [libcwtch-go on build files](https://build.openprivacy.ca/files/) (Ideally a tagged release too)
 - [ ] update [repliqate-scripts](https://git.openprivacy.ca/cwtch.im/repliqate-scripts) with new `cwtch-autobindings-v1.xx.x` scripts
 - [ ] Ensure that the `version` in `pubspec.yml` is updated to the proposed tagged version and the versioncode after the `+` has also been updated since the last release
+- [ ] Download latest translations from lokalise
 
 
 # Release 
