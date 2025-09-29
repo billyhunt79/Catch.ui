@@ -50,3 +50,8 @@ title: "Do Release of Cwtch 1.xx"
 	- [ ] update `src/pages/download.js` links, names and sha512sums
 	- [ ] commit and push
 	- [ ] find second party to confirm links and hashes
+
+## Post Release
+
+- [ ] Mastodon: post link to blog
+- [ ] Patreon: post link to blog
