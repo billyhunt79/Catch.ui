@@ -18,17 +18,28 @@ title: "Do Release of Cwtch 1.xx"
 	- make sure "Include all platform keys" is checked
 - [ ] Ensure that the `version` in `pubspec.yml` is updated to the proposed tagged version and the versioncode after the `+` has also been updated since the last release
 
+# Test
+
+- [ ] Linux
+- [ ] Windows
+- [ ] Macos
+- [ ] Android
 
 # Release 
 
 - [ ] Create [new Release](https://git.openprivacy.ca/cwtch.im/cwtch-ui/releases/new) in tag and name of v1.xx.x 
 	- [ ] fill in Changelog
-- [ ] [Rerun last merge to main](https://build.openprivacy.ca/cwtch.im/cwtch-ui) build to create version tagged release on [https://build.openprivacy.ca/files/](https://build.openprivacy.ca/files/)
+- [ ] [Rerun last merge to main build](https://build.openprivacy.ca/cwtch.im/cwtch-ui) build to create version tagged release on [https://build.openprivacy.ca/files/](https://build.openprivacy.ca/files/)
+- [ ] Upload results to [releases](https://git.openprivacy.ca/cwtch.im/cwtch-ui/releases)
 - [ ] Upload `.aab` to Play Store and promote next release to prod
 - [ ] Windows signing:
 	- [ ] Checkout latest code on windows build machine
 	- [ ] checkout to tagged branch
+	- [ ] confirm flutter version is matching build server version or upgrade
+	- [ ] run `fetch-libcwtch-go.ps1` and `fetch-tor-win.ps1`
 	- [ ] Plug in key
+	- [ ] run `windows\build\clean.ps1`
+	- [ ] run `windows\build\build.ps1`
 	- [ ] run `windows\build\make-signed-installer.ps1`
 	- [ ] upload installer to [Releases](https://git.openprivacy.ca/cwtch.im/cwtch-ui/releases)
 - [ ] Update debian apt repo
