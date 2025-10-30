@@ -68,7 +68,7 @@ steps:
       # we depend on tor, get it from the tor project apt repo
       - rm -r deb/cwtch/usr/lib/cwtch/Tor
       # Tar archives need a few tricks to make this deterministic, see https://reproducible-builds.org/docs/archives/
-      - tar --sort=name --mtime=`cat ../COMMIT_DATE` --owner=0 --group=0 --numeric-owner --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime -czf cwtch-`cat ../VERSION`.tar.gz cwtch
+      - tar --sort=name --owner=0 --group=0 --numeric-owner --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime -czf cwtch-`cat ../VERSION`.tar.gz cwtch
       - rm -r cwtch
       - cd deb
       - dpkg-deb --build cwtch
