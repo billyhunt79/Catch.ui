@@ -115,38 +115,6 @@ class _MessageViewState extends State<MessageView> {
           }));
     }
 
-    if (Provider.of<ContactInfoState>(context).isOnline()) {
-      if (showFileSharing) {
-        appBarButtons.add(IconButton(
-          splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(CwtchIcons.attached_file_3, size: 26, color: Provider.of<Settings>(context).theme.mainTextColor),
-          tooltip: AppLocalizations.of(context)!.tooltipSendFile,
-          onPressed: Provider.of<AppState>(context).disableFilePicker
-              ? null
-              : () {
-                  imagePreview = null;
-                  filesharing.showFilePicker(context, MaxGeneralFileSharingSize, (File file) {
-                    _confirmFileSend(context, file.path);
-                  }, () {
-                    final snackBar = SnackBar(
-                      content: Text(AppLocalizations.of(context)!.msgFileTooBig),
-                      duration: Duration(seconds: 4),
-                    );
-                    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                  }, () {});
-                },
-        ));
-      }
-
-      appBarButtons.add(IconButton(
-          splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(CwtchIcons.send_invite, size: 24),
-          tooltip: AppLocalizations.of(context)!.sendInvite,
-          onPressed: () {
-            _modalSendInvitation(context);
-          }));
-    }
-
     appBarButtons.add(ConversationOptions(_pushContactSettings, _pushFileSharingSettings));
 
     var appState = Provider.of<AppState>(context);
@@ -597,12 +565,52 @@ class _MessageViewState extends State<MessageView> {
           });
         });
 
+    var sendInvite = IconButton(
+      splashRadius: Material.defaultSplashRadius / 2,
+      icon: Icon(CwtchIcons.send_invite, size: 18),
+      tooltip: AppLocalizations.of(context)!.sendInvite,
+      onPressed: () {
+        _modalSendInvitation(context);
+      }
+    );
+
     var vline = Padding(
         padding: EdgeInsets.symmetric(vertical: 1, horizontal: 2), child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarIconColor)));
 
+    var toolbarButtons = [bold, italic, code, superscript, strikethrough, vline, preview];
+
+    if (Provider.of<ContactInfoState>(context).isOnline()) {
+      toolbarButtons.addAll([vline, sendInvite]);
+
+      if (Provider.of<Settings>(context).isExperimentEnabled(FileSharingExperiment)) {
+        toolbarButtons.add(
+          IconButton(
+	    splashRadius: Material.defaultSplashRadius / 2,
+	    icon: Icon(CwtchIcons.attached_file_3, size: 18, color: Provider.of<Settings>(context).theme.mainTextColor),
+	    tooltip: AppLocalizations.of(context)!.tooltipSendFile,
+	    onPressed: Provider.of<AppState>(context).disableFilePicker
+	      ? null
+	      : () {
+	        imagePreview = null;
+                filesharing.showFilePicker(context, MaxGeneralFileSharingSize, (File file) {
+                  _confirmFileSend(context, file.path);
+                }, () {
+                  final snackBar = SnackBar(
+                    content: Text(AppLocalizations.of(context)!.msgFileTooBig),
+                    duration: Duration(seconds: 4),
+                  );
+                  ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                }, () {});
+              },
+          )
+        );
+      }
+    }
+
     var formattingToolbar = Container(
-        decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarBackgroundColor),
-        child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [bold, italic, code, superscript, strikethrough, vline, preview]));
+      decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarBackgroundColor),
+      child: Row(mainAxisAlignment: MainAxisAlignment.start, children: toolbarButtons));
+
 
     var textField = Container(
         decoration: BoxDecoration(border: Border(top: BorderSide(color: Provider.of<Settings>(context).theme.backgroundHilightElementColor))),
