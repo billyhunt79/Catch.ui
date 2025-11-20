@@ -25,7 +25,7 @@ class _ConversationOptionsState extends State<ConversationOptions> {
     return PopupMenuButton<ConversationOptionsMenu>(
         icon: Provider.of<ContactInfoState>(context, listen: false).isGroup == true ? Icon(CwtchIcons.group_settings_24px) : Icon(CwtchIcons.peer_settings_24px),
         iconSize: 24,
-        tooltip: AppLocalizations.of(context)!.availabilityStatusTooltip,
+        tooltip: AppLocalizations.of(context)!.conversationSettings,
         splashRadius: Material.defaultSplashRadius / 2,
         onSelected: (ConversationOptionsMenu item) {
           switch (item) {
