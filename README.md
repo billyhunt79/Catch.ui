@@ -35,7 +35,7 @@ process was not cleaned up (See #711).
 First you will need a valid [flutter sdk installation](https://flutter.dev/docs/get-started/install).
 You will probably want to disable Analytics on the Flutter Tool: `flutter config --no-analytics`
 
-This project uses the flutter `stable` channel
+Once installed, run `flutter doctor` to check for missing dependencies used to build for your target platform. This project uses the flutter `stable` channel.
 
 Once flutter is set up, run `flutter pub get` from this project folder to fetch dependencies.
 
