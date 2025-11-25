@@ -565,26 +565,27 @@ class _MessageViewState extends State<MessageView> {
           });
         });
 
-    var sendInvite = IconButton(
-        splashRadius: Material.defaultSplashRadius / 2,
-        icon: Icon(CwtchIcons.send_invite, size: 18),
-        tooltip: AppLocalizations.of(context)!.sendInvite,
-        onPressed: () {
-          _modalSendInvitation(context);
-        });
-
     var vline = Padding(
         padding: EdgeInsets.symmetric(vertical: 1, horizontal: 2), child: Container(height: 16, width: 1, decoration: BoxDecoration(color: Provider.of<Settings>(context).theme.toolbarIconColor)));
 
     var toolbarButtons = [bold, italic, code, superscript, strikethrough, vline, preview];
 
     if (Provider.of<ContactInfoState>(context).isOnline()) {
-      toolbarButtons.addAll([vline, sendInvite]);
+      var expander = Expanded(child: Container());
+      var sendInvite = IconButton(
+          splashRadius: Material.defaultSplashRadius / 2,
+          icon: Icon(CwtchIcons.send_invite, size: 18),
+          tooltip: AppLocalizations.of(context)!.sendInvite,
+          onPressed: () {
+            _modalSendInvitation(context);
+          });
+
+      toolbarButtons.addAll([expander, sendInvite]);
 
       if (Provider.of<Settings>(context).isExperimentEnabled(FileSharingExperiment)) {
         toolbarButtons.add(IconButton(
           splashRadius: Material.defaultSplashRadius / 2,
-          icon: Icon(CwtchIcons.attached_file_3, size: 18, color: Provider.of<Settings>(context).theme.mainTextColor),
+          icon: Icon(Icons.attach_file, size: 18, color: Provider.of<Settings>(context).theme.mainTextColor),
           tooltip: AppLocalizations.of(context)!.tooltipSendFile,
           onPressed: Provider.of<AppState>(context).disableFilePicker
               ? null
