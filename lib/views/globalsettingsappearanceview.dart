@@ -392,6 +392,7 @@ class _GlobalSettingsAppearanceViewState extends State<GlobalSettingsAppearanceV
 
     var themeId = data?[mode_light]?.theme ?? data?[mode_dark]?.theme ?? themeName;
     if (settings.current().theme == themeId) {
+      PaintingBinding.instance.imageCache.clear();
       settings.setTheme(themeName, settings.current().mode);
     }
   }
